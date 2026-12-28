@@ -1,0 +1,66 @@
+/* 回单、翻页。翻页沿着纸面走，长单上下各有一个入口。 */
+:is(.lot,.chain) .receipt .deck.next{position:static}
+:is(.lot,.chain) .receipt .below>.key{max-width:none;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+:is(.lot,.chain) .receipt .turn-early{display:inline-flex;align-items:center;gap:6px;flex:none;min-height:44px;white-space:nowrap;padding:0 12px;border:1px solid var(--teal-ink);border-radius:4px;font:600 14px/1.4 var(--font-sans);color:var(--teal-ink)}
+:is(.lot,.chain) .receipt .turn-early:is(:hover,:active){background:var(--teal-soft)}
+.lot .receipt .next .quiet{min-height:44px}
+.chain .cash-check{margin-top:20px;padding-top:14px;border-top:1px solid var(--line-strong);font:400 14px/1.65 var(--font-sans);color:var(--ink-2);font-variant-numeric:tabular-nums}
+.chain .cash-check h3{font:700 20px/1.5 var(--serif);color:var(--ink)}
+.chain .cash-check p{margin:6px 0 0;max-width:36em}
+.chain .cash-check .cash-result{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 6px;color:var(--ink);font-weight:500}
+.chain .cash-result b{font:700 24px/1.4 var(--serif);white-space:nowrap}
+.chain .cash-check summary{min-height:44px;line-height:1.5;padding:12px 0 10px;font-weight:600}
+.chain .cash-check dl div{padding:5px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
+.chain .cash-check dl div:last-child{font-weight:700;border-top:1px solid var(--ink)}
+.chain .cash-check .pos{color:var(--teal-ink)}
+.chain .cash-check .neg{color:var(--coral-ink)}
+#progress .exercises{margin-top:18px}
+#progress .exercises button{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:48px;padding:8px 0;border-top:1px solid var(--line);font:500 14px/1.5 var(--font-sans);color:var(--teal-ink);text-align:left}
+#progress .exercises button:hover{background:var(--teal-soft)}
+#progress .exercises button b{color:var(--ink)}
+#progress .exercises button span:last-child{white-space:nowrap}
+#progress .exercises button small{display:block;color:var(--ink-2);font-size:13px}
+#progress [data-act=exercise-back]{min-height:44px}
+@media(max-width:480px){
+ #progress{padding:22px 18px 12px}
+ #progress::before{right:18px;height:48px}
+ #progress h2{font-size:24px}
+ #progress section,#progress .exercises{margin-top:12px}
+ #progress .choose{gap:8px;align-items:center}
+ #progress .choose .sign{padding:0 14px;font-size:17px}
+ #progress .choose .plain{min-height:48px;padding:0 12px;font-size:16px}
+}
+.chain .cash-check{max-width:40em}
+.chain .cash-check b{white-space:nowrap}
+@media (max-width:480px){
+ #progress p{font-size:15px;line-height:1.55}
+ #progress p.fine{font-size:13px}
+ #progress #progress-sheet>.quiet{margin-top:8px}
+}
+/* 书内金额成组，整句问话仍需按行折返。 */
+.chain .dsp-insight .dsp-ins-q b{white-space:normal}
+.chain .receipt :is(.dsp-root, .cash-check){overflow-wrap:break-word}
+.chain .cash-path{margin-top:8px;padding-top:12px;border-top:1px dashed var(--line-strong)}
+.chain .cash-path h4{font:700 17px/1.55 var(--serif);color:var(--ink)}
+.chain .cash-path dl{padding-top:8px}
+.chain .cash-path dl div:last-child{border-top:none;font-weight:400}
+.chain .cash-path dd{color:var(--ink);white-space:nowrap}
+.chain .cash-path p:last-child{font-size:14px;margin-top:10px}
+.chain .cash-path dl div:first-child{font-weight:700;color:var(--ink)}
+.chain .cash-path dl div{gap:8px}
+@media (max-width:374px){.lesson-label{display:none}}
+@media (max-width:899px){
+  .chain #cash-day{scroll-margin-block-start:64px}
+  .chain .dsp-root button,.lot [data-pb-root] button{scroll-margin-block-start:60px}
+}
+#progress .exercises button{line-height:1.45}
+
+.chain .cash-check{scroll-margin-block:16px}
+.chain [data-dispatch-actual] a{min-height:44px}
+@media(max-width:899px){.chain .paid-order+section{margin-top:22px}}
+/* 顶栏的局号选择与相邻按钮同高。窄屏保留两端安全间距。 */
+.bar #case-select{min-height:44px}
+@media(min-width:375px) and (max-width:410px){
+  .bar{gap:6px;padding-inline:8px}
+  .bar .tabs button{padding-inline:6px}
+}

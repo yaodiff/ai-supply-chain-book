@@ -1,0 +1,163 @@
+/* 酸奶店第 1 天开卖前局部样式（柜台开单联单精修版）。仅作用于 #book.op-cover，不动第 2–30 天、回单与他场。 */
+
+body:has(#book.op-cover) .bar .name{display:none}
+
+#book.op-cover .over .head.op-masthead{
+  display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;
+  gap:4px 12px;padding-bottom:5px;margin-bottom:2px;border-bottom:1px solid var(--line-strong);
+}
+.op-book-title{
+  position:relative;padding-left:10px;font:700 16px/1.35 var(--serif);
+  color:var(--ink);letter-spacing:.03em;white-space:nowrap;
+}
+.op-book-title::before{
+  content:"";position:absolute;left:0;top:.18em;bottom:.14em;width:3px;background:var(--teal);
+}
+.op-head-meta{
+  display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex:1 1 auto;min-width:0;
+  font:500 13px/1.4 var(--font-sans);color:var(--ink-3);
+}
+.op-day-tag{color:var(--ink-2);white-space:nowrap}
+
+/* 1280×800 桌面开篇：完整保留通栏街区与今早立牌脚柱，左右书桌对齐并完整落入 800px 首屏 */
+@media (min-width:900px){
+  #book.op-cover .over{padding-top:12px}
+  #book.op-cover .over :is(h1,.lede){width:fit-content;max-width:100%}
+  .op-day-tag{padding-left:12px;border-left:1px solid var(--line-strong)}
+  #book.op-cover .plate .wide svg{
+    width:100%;
+    height:clamp(496px,calc(100vh - 262px),546px);
+  }
+  #book.op-cover .desk{padding-top:5px;gap:0 44px}
+  #book.op-cover .op-week .days{height:auto;min-height:114px}
+  #book.op-cover .op-week .day b{line-height:1.25}
+  #book.op-cover .op-week .stack{width:24px}
+  #book.op-cover .op-week .stack svg{width:12px;height:12px}
+  #book.op-cover .op-week figcaption{margin-top:2px}
+  #book.op-cover .op-terms{margin-bottom:3px}
+  #book.op-cover .op-sheet{margin-bottom:4px}
+  #book.op-cover .op-row{padding:3px 6px}
+  #book.op-cover .qty button{width:44px;height:44px}
+  #book.op-cover .qty input{height:44px;font-size:34px}
+  #book.op-cover .sign{min-height:44px}
+  #book.op-cover .why{
+    display:flex;align-items:baseline;gap:12px;margin-top:3px;white-space:nowrap;
+  }
+  #book.op-cover .why input{flex:1 1 auto;width:auto;min-width:0;height:32px;font-size:16px}
+}
+
+/* 画中可操作立牌热区（桌面/390 触摸高 ≥44px，320 超窄屏 ≥36px 且相邻不重叠） */
+.op-plate{position:relative}
+.op-layer{position:absolute;inset:0;z-index:2;pointer-events:none}
+.op-spot{
+  position:absolute;pointer-events:auto;margin:0;padding:0;border:0;
+  min-width:44px;min-height:36px;background:transparent;cursor:pointer;border-radius:0;
+}
+.op-spot::after{
+  content:"";position:absolute;left:-2px;right:-2px;top:50%;
+  height:calc(var(--op-vis-h,100%) + 4px);transform:translateY(-50%);
+  border:1.5px solid transparent;border-radius:0;
+  transition:border-color 140ms ease,background-color 140ms ease;
+}
+.op-spot:hover::after,.op-spot[aria-pressed="true"]::after{
+  border-color:var(--teal);background:var(--teal-soft);
+}
+.op-spot:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.op-spot-order::after{border-color:var(--teal);border-style:dashed}
+.op-spot-order:hover::after,.op-plate.op-hl-order .op-spot-order::after{
+  border-style:solid;background:var(--teal-soft);
+}
+.op-spot-sign::after{display:none}
+
+/* 货架、店牌与门外三块落货位联动微高亮（仅换描边/浅底，不改罐盖语义色） */
+.op-plate.op-hl-stock svg g.stock{filter:drop-shadow(0 0 6px var(--teal))}
+.op-plate.op-hl-sign svg rect[data-op-sign]{stroke:var(--teal);stroke-width:3}
+.op-plate.op-hl-day0 svg path[data-op-pad="day0"],
+.op-plate.op-hl-day1 svg path[data-op-pad="day1"]{stroke:var(--teal);stroke-width:3;fill:var(--teal-soft)}
+.op-plate.op-hl-order svg path[data-op-pad="order"]{fill:var(--teal-soft-strong)}
+.op-qty-focus{box-shadow:0 0 0 2px var(--teal-soft-strong);border-radius:4px}
+
+/* 左侧：近七天实售题头（明确非需求）+ 今明后三天到货数字刻度（窄屏单行不折断） */
+#book.op-cover .op-week-head{
+  display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:2px 8px;
+  margin-bottom:3px;font:500 13px/1.35 var(--font-sans);color:var(--ink-3);
+}
+#book.op-cover .op-week-head strong{font-weight:600;color:var(--ink)}
+#book.op-cover .op-week .op-tick{justify-content:flex-end}
+#book.op-cover .op-week .op-tick small{
+  font:600 13px/1.25 var(--font-sans);color:var(--ink-3);white-space:nowrap;margin-bottom:2px;
+}
+#book.op-cover .op-week .op-tick-arrive::after{border-color:var(--teal)}
+#book.op-cover .op-week .op-tick-arrive small{color:var(--teal-ink)}
+#book.op-cover .op-week .op-tick-arrive.is-set::after{
+  border-style:solid;border-color:var(--teal);background:var(--teal-soft);
+}
+#book.op-cover .op-week .op-tick-arrive.is-set small{color:var(--ink);font-weight:700}
+#book.op-cover .op-week .op-tick.is-linked::after{background:var(--teal-soft-strong);border-color:var(--teal)}
+
+/* 右侧：条款栏 + 纸质三行柜台开单表（置于输入框上方，输入或软键盘弹出时不遮挡、零跳动） */
+#book.op-cover .op-terms{
+  margin:0 0 3px;font-size:14px;line-height:1.4;gap:2px 16px;
+}
+#book.op-cover .sum[hidden]{display:none!important}
+#book.op-cover .op-sheet{
+  margin:0 0 4px;border-top:1.5px solid var(--ink);border-bottom:1px solid var(--line-strong);
+  font:400 14px/1.38 var(--font-sans);
+}
+#book.op-cover .op-row{
+  display:grid;grid-template-columns:5.5em minmax(0,1fr);align-items:baseline;gap:8px;
+  padding:3px 6px;border-bottom:1px solid var(--line);
+  transition:background-color 140ms ease;
+}
+#book.op-cover .op-row:last-child{border-bottom:0}
+#book.op-cover .op-row dt{font-weight:600;color:var(--ink-2);white-space:nowrap}
+#book.op-cover .op-row label{cursor:pointer}
+#book.op-cover .op-row dd{color:var(--ink);min-width:0}
+#book.op-cover .op-row dd b{font-weight:700;color:var(--ink)}
+#book.op-cover .op-row-order dd b{color:var(--teal-ink)}
+#book.op-cover .op-sub{color:var(--ink-3);font-size:13px}
+#book.op-cover .op-row.is-linked{
+  background:var(--teal-soft);
+  box-shadow:inset 3px 0 var(--teal);
+}
+#book.op-cover .deck{margin-top:4px}
+
+@media (max-width:899px){
+  #book.op-cover .over{padding:6px 14px 4px}
+  #book.op-cover .over .head.op-masthead{
+    flex-direction:row;align-items:baseline;gap:2px 8px;padding-bottom:3px;margin-bottom:1px;
+  }
+  #book.op-cover .op-book-title{padding-left:8px;font-size:14px;line-height:1.3}
+  #book.op-cover .op-head-meta{width:auto;flex:1 0 auto;gap:6px;line-height:1.3}
+  #book.op-cover .op-week .days{height:auto;min-height:84px}
+  #book.op-cover .op-week figcaption{display:none}
+  #book.op-cover .op-terms{margin:4px 0 4px;font-size:13px;justify-content:space-between;gap:1px 8px}
+  #book.op-cover .op-sheet{margin-bottom:4px;font-size:13px;line-height:1.4}
+  #book.op-cover .op-row{grid-template-columns:5.1em minmax(0,1fr);gap:6px;padding:4px 4px 4px 6px}
+  #book.op-cover .ask .desk .deck,#book.op-cover.ask .desk .deck{margin-top:2px;padding-top:6px;padding-bottom:6px}
+  #book.op-cover .why{margin-top:10px}
+}
+
+/* 320×640 超窄屏精修：街区、七日实售、三行开单表与签单键全部落在 640px 首屏内，零跳动零溢出 */
+@media (max-width:350px){
+  #book.op-cover .over{padding:4px 12px 3px}
+  #book.op-cover .op-book-title{font-size:13px}
+  #book.op-cover.sheet h1,#book.op-cover .sheet h1{font-size:24px;line-height:1.2;margin:1px 0 2px}
+  #book.op-cover .sheet .lede{font-size:14px;line-height:1.38}
+  #book.op-cover .plate .narrow{aspect-ratio:760 / 428}
+  #book.op-cover .desk{padding:4px 10px 0}
+  #book.op-cover .op-week-head{margin-bottom:2px}
+  #book.op-cover .op-week .days{min-height:70px}
+  #book.op-cover .op-week .stack{width:18px}
+  #book.op-cover .op-week .stack svg{width:9px;height:9px}
+  #book.op-cover .op-week .op-tick small{font-size:13px}
+  #book.op-cover .op-sub{display:none}
+  #book.op-cover .op-row{grid-template-columns:4.8em minmax(0,1fr);padding:3px 4px 3px 6px}
+  #book.op-cover.ask .desk .deck,#book.op-cover .desk .deck{margin:2px -10px 0;padding:4px 10px calc(4px + env(safe-area-inset-bottom))}
+  #book.op-cover .qty input{height:44px}
+  #book.op-cover .sign{min-height:44px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .op-spot::after,#book.op-cover .op-row{transition:none!important}
+}

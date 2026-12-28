@@ -1,0 +1,33 @@
+/* 目录里的练习索引和章内往返。 */
+#article .practice-index{margin:12px 44px 0;border-top:1px solid var(--line-strong)}
+#article .practice-line,
+#article .practice-mark{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+#article .practice-line a,
+#article .practice-line button,
+#article .practice-mark button,
+#article .practice-again{display:inline-flex;align-items:center;min-height:48px;padding:0;font:600 15px/1.5 var(--font-sans);color:var(--teal-ink)}
+#article .practice-line a{font-size:14px;font-weight:500;gap:4px}
+#article .practice-line button::before{content:"";width:8px;height:8px;margin:0 12px 4px 4px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+#article .practice-line button[aria-expanded=true]::before{transform:rotate(225deg);margin-bottom:0;margin-top:4px}
+#article #practice-list:not([hidden]){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:24px}
+#article #practice-list button{display:flex;align-items:center;gap:12px;min-height:48px;padding:0;text-align:left;border-radius:0;border-bottom:1px solid var(--line);font:600 17px/1.5 var(--serif);color:var(--ink)}
+#article #practice-list b{color:var(--teal-ink);font-weight:700}
+#article .practice-mark{margin:24px 0 0;border-top:1px solid var(--line);font:600 15px/1.5 var(--font-sans)}
+#article .practice-mark+h2{margin-top:12px}
+#article .practice-mark+section{margin-top:8px}
+#article .practice-again{margin-bottom:16px;text-decoration:underline;text-underline-offset:.22em}
+#article .practice-index :focus-visible,
+#article .practice-mark button:focus-visible,
+#article .practice-again:focus-visible,
+#article .reading-list button:focus-visible{outline:2px solid var(--teal-ink);outline-offset:-2px}
+#article .practice-mark:focus-visible{outline:2px solid var(--teal-ink);outline-offset:4px}
+#article .reading-list .appendix-no{width:2.5em;font:600 15px/1.5 var(--font-sans)}
+@media(max-width:920px){
+  #article #practice-list:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}
+}
+@media(max-width:650px){
+  #article .practice-index{margin-inline:18px}
+  #article #practice-list button{font-size:16px;gap:8px}
+  #article .practice-line button,
+  #article .practice-mark button{font-size:14px}
+}

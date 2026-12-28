@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>动手学 AI 供应链　首单试玩</title>
+<style>
+/* 原书 tokens.css 设计令牌（零外链，浅深双色与 index.html 完全同源） */
+:root{
+  --serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","Noto Serif SC","STSong","SimSun",serif;
+  --font-sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+  --font-mono:ui-monospace,"SFMono-Regular","Menlo","Consolas",monospace;
+  --desk:#E9E1D2;--surface:#FFFDF9;--surface-alt:#EFE9DE;--surface-inset:#F4EFE5;
+  --ink:#172126;--ink-2:#425057;--ink-3:#5F6C74;--ink-inv:#FFFDF9;
+  --line:rgba(23,33,38,.12);--line-strong:rgba(23,33,38,.3);
+  --teal:#0B8770;--teal-hover:#086E5B;--teal-ink:#076957;--teal-soft:rgba(11,135,112,.12);--teal-soft-strong:rgba(11,135,112,.2);
+  --coral:#D95326;--coral-ink:#B33C15;--coral-soft:rgba(217,83,38,.1);
+  --gutter:rgba(23,33,38,.13);
+  --p-board-ink:#FFFDF9;--p-glass:#DDEFE9;--p-plaster:#F3ECDF;--p-tile:#56646A;--p-wood:#C79A6B;--p-wood-d:#9A6E43;--p-wood-l:#DDB98F;
+  --p-jar:#FBF6EA;--p-line:#26343B;
+  --p-cap:#0B8770;--p-cap-d:#076957;--p-cap-l:#3FA891;
+  --p-board:#1C282E;--p-ghost:#66747C;--p-text:#26343B;
+  --g-road:#C3D8D6;--g-walk:#FBF2DF;--g-curb:#DCCDAE;--g-paint:#FFFDF6;--g-grass:#C3D6A2;--g-water:#9CCBD2;--g-shadow:rgba(52,66,112,.17);--g-gap:#6B4A1D;--g-shine:rgba(255,250,230,.75);--g-walk-far:#F1E8D5;--g-zebra:#EFF4EE;--w-far:#CDBFA4;--short:#CF4520;--board-paper:#FFFDF6;--board-ink:#172126;
+  --w-lit:#FFE3A0;--w-dim:#8FA9B1;--w-shine:rgba(255,255,255,.3);--w-lamp:#FFE9B0;--w-glow:0;--skin:#E3B48F;--go:#0B8770;--go-deep:#076957;--go-soft:rgba(11,135,112,.2);--go-mid:rgba(11,135,112,.55);
+  --m-cream-t:#F4E9D1;--m-cream-l:#EBDDC1;--m-cream-r:#B4B0A7;
+  --m-brick-t:#E0BAA4;--m-brick-l:#C78A70;--m-brick-r:#9B766E;
+  --m-rose-t:#ECD0BF;--m-rose-l:#DDB0A0;--m-rose-r:#AA9090;
+  --m-ochre-t:#EAD6AE;--m-ochre-l:#D9BC82;--m-ochre-r:#A7997B;
+  --m-sage-t:#CFD7BE;--m-sage-l:#A9BD9F;--m-sage-r:#86998F;
+  --m-slate-t:#BFC8C7;--m-slate-l:#8DA3AF;--m-slate-r:#72879A;
+  --m-plum-t:#CBBDBC;--m-plum-l:#A38E9B;--m-plum-r:#81788C;
+  --m-stone-t:#E6E0D1;--m-stone-l:#D3CEC1;--m-stone-r:#A3A5A7;
+  --m-tile-t:#7D8A8F;--m-tile-l:#5C6F79;--m-tile-r:#506374;
+  --m-teal-t:#42A08B;--m-teal-l:#138A74;--m-teal-r:#1D7671;
+  --m-ink-t:#556063;--m-ink-l:#2B3A42;--m-ink-r:#2D3E4E;
+  --m-wood-t:#F1C886;--m-wood-l:#E6A33A;--m-wood-r:#B08748;
+  --m-far-t:#F3E9D5;--m-far-l:#E9DEC8;--m-far-r:#D1C4B0;
+  --m-leaf-t:#65A48A;--m-leaf-l:#3F8F73;--m-leaf-r:#3B7970;
+  --m-leafb-t:#B7CFB3;--m-leafb-l:#7FAE8B;--m-leafb-r:#688F81;
+  --m-trunk-t:#C0A88F;--m-trunk-l:#8E6A4B;--m-trunk-r:#735F54;
+  --veil:#8790C6;
+}
+[data-theme=dark]{
+  --desk:#0E1315;--surface:#1B2328;--surface-alt:#26313A;--surface-inset:#222B31;
+  --ink:#F1EEE8;--ink-2:#C3CCD1;--ink-3:#9AA7AF;--ink-inv:#0B1916;
+  --line:rgba(241,238,232,.14);--line-strong:rgba(241,238,232,.34);
+  --teal:#1FB296;--teal-hover:#2BC7A9;--teal-ink:#4BD6BA;--teal-soft:rgba(31,178,150,.16);--teal-soft-strong:rgba(31,178,150,.26);
+  --coral:#F07246;--coral-ink:#FF9470;--coral-soft:rgba(240,114,70,.14);--gutter:rgba(0,0,0,.3);
+  --p-board-ink:#F5F2EB;--p-glass:#2C5A56;--p-plaster:#1D272D;--p-tile:#2A363D;--p-wood:#8F6844;--p-wood-d:#6B4A2C;--p-wood-l:#A9805A;
+  --p-jar:#E9E2D2;--p-line:#0D1418;
+  --p-cap:#1A9E84;--p-cap-d:#0F5F50;--p-cap-l:#5CC9B2;
+  --p-board:#0C1317;--p-ghost:#A9BDB9;--p-text:#E7E3DA;
+  --g-road:#1D282F;--g-walk:#2A363D;--g-curb:#35434B;--g-paint:#8C9A9C;--g-grass:#26383A;--g-water:#1C3540;--g-shadow:rgba(2,7,11,.42);--g-gap:#2B1D09;--g-shine:rgba(255,236,190,.4);--g-walk-far:#222D34;--g-zebra:#34424A;--w-far:#4C5558;--short:#CB4420;--board-paper:#E9DFC9;--board-ink:#172126;
+  --w-lit:#FFD27A;--w-dim:#34505B;--w-shine:rgba(255,255,255,.12);--w-lamp:#FFD98C;--w-glow:1;--skin:#A98367;--go:#35D0B0;--go-deep:#0B7A66;--go-soft:rgba(53,208,176,.2);--go-mid:rgba(53,208,176,.5);
+  --m-cream-t:#656D6D;--m-cream-l:#5C615F;--m-cream-r:#383D3E;
+  --m-brick-t:#5A5555;--m-brick-l:#504543;--m-brick-r:#312C2E;
+  --m-rose-t:#616064;--m-rose-l:#585253;--m-rose-r:#353438;
+  --m-ochre-t:#60645B;--m-ochre-l:#565649;--m-ochre-r:#343632;
+  --m-sage-t:#526463;--m-sage-l:#465653;--m-sage-r:#2B3737;
+  --m-slate-t:#495C68;--m-slate-l:#3C4D59;--m-slate-r:#25313A;
+  --m-plum-t:#505662;--m-plum-l:#444652;--m-plum-r:#2A2D37;
+  --m-stone-t:#5E696D;--m-stone-l:#545C5F;--m-stone-r:#333A3E;
+  --m-tile-t:#3B4D58;--m-tile-l:#2C3C46;--m-tile-r:#1C2730;
+  --m-teal-t:#25766D;--m-teal-l:#136A5E;--m-teal-r:#0D423E;
+  --m-ink-t:#2C3D48;--m-ink-l:#1B2A33;--m-ink-r:#121D25;
+  --m-wood-t:#B8904B;--m-wood-l:#BC8937;--m-wood-r:#6F5427;
+  --m-far-t:#656E6F;--m-far-l:#5C6161;--m-far-r:#373D3F;
+  --m-leaf-t:#345A59;--m-leaf-l:#244B47;--m-leaf-r:#173030;
+  --m-leafb-t:#455F5D;--m-leafb-l:#38514C;--m-leafb-r:#223433;
+  --m-trunk-t:#4A4B4A;--m-trunk-l:#3D3A37;--m-trunk-r:#252627;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--desk);-webkit-text-size-adjust:100%;scroll-padding:64px 0 80px;color-scheme:light}
+[data-theme=dark]{color-scheme:dark}
+body{margin:0;color:var(--ink);background:var(--desk);font:400 16px/1.7 var(--serif);font-variant-numeric:tabular-nums lining-nums;overflow-wrap:anywhere}
+h1,h2,h3,h4,p,ol,ul,dl,dd,figure,fieldset,table{margin:0;padding:0}
+fieldset{border:0;min-width:0}ol,ul{list-style:none}
+h1,h2,h3{font-weight:700;text-wrap:balance}
+svg{display:block;max-width:100%}
+button,input,a{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+button:disabled{cursor:not-allowed;opacity:.5}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:3px}
+[tabindex="-1"]:focus{outline:0}
+.pos{color:var(--teal-ink)}.neg{color:var(--coral-ink)}
+.clause{display:inline-block}
+
+/* 顶栏：沿用原书 .bar，仅保留书名、试玩定位、离线书入口和深浅切换 */
+.bar{display:flex;align-items:center;gap:18px;max-width:1240px;min-height:56px;margin:0 auto;padding:0 20px;font:500 14px/1.2 var(--font-sans)}
+.bar .name{font:700 17px/1.2 var(--serif);white-space:nowrap}
+.bar .tag{color:var(--ink-2);padding-left:12px;border-left:1px solid var(--line-strong);white-space:nowrap}
+.bar-end{display:flex;align-items:center;gap:16px;margin-left:auto}
+.bar a,.bar button{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;color:var(--teal-ink);text-decoration:none;white-space:nowrap}
+.bar a:hover,.bar button:hover{text-decoration:underline;text-underline-offset:.3em}
+
+/* 书页主体：沿用原书 .spread 直角纸面、边缘叠纸阴影与通栏舞台 */
+.sheet{max-width:1240px;margin:0 auto;background:var(--surface);box-shadow:0 0 0 1px var(--line),3px 3px 0 -1px var(--surface),3px 3px 0 0 var(--line),6px 6px 0 -1px var(--surface),6px 6px 0 0 var(--line),0 24px 48px -28px rgba(23,33,38,.45)}
+.stage{position:relative}
+.over{position:absolute;inset:0 0 auto;z-index:1;padding:16px 44px 0;pointer-events:none}
+.over>*{pointer-events:auto}
+.over :is(h1,.lede,.masthead){text-shadow:0 0 5px var(--surface),0 0 5px var(--surface),0 0 10px var(--surface),0 0 16px var(--surface)}
+.masthead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;padding-bottom:6px;border-bottom:1px solid var(--line-strong);font:500 13px/1.4 var(--font-sans);color:var(--ink-2)}
+.masthead strong{position:relative;padding-left:10px;font:700 15px/1.35 var(--serif);color:var(--ink)}
+.masthead strong::before{content:"";position:absolute;left:0;top:.16em;bottom:.14em;width:3px;background:var(--teal)}
+.phase-pill{font:600 13px/1.4 var(--font-sans);color:var(--teal-ink)}
+.phase-pill.is-short{color:var(--coral-ink)}
+.stage h1{margin:8px 0 4px;font-size:38px;line-height:1.22;max-width:26em}
+.lede{max-width:42em;font-size:16px;line-height:1.65;color:var(--ink);text-wrap:pretty}
+.lede b{border-bottom:2px solid var(--teal)}
+.plate .wide svg,.plate .narrow svg{width:100%;height:auto}
+.plate .narrow{display:none}
+.veil{fill:var(--veil);opacity:.72;mix-blend-mode:multiply}
+[data-theme=dark] .veil{opacity:.38}
+.dusk{isolation:isolate}
+.glow{opacity:var(--w-glow)}.dusk .glow{opacity:0}
+
+/* 图例条：形状+文字并列，不靠纯色分辨 */
+.legend-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 18px;padding:8px 44px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surface-inset);font:400 13px/1.5 var(--font-sans);color:var(--ink-2)}
+.legend-items{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}
+.legend-items span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.legend-items svg{width:16px;height:19px;flex:none}
+.box-swatch{display:inline-block;width:14px;height:11px;border:1.8px dashed var(--go);background:var(--go-soft)}
+.box-swatch.solid{border:1px solid var(--p-wood-d);background:var(--m-wood-l)}
+
+/* 下方对开书桌 */
+.desk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:32px 48px;padding:22px 44px 32px;align-items:start}
+.col-ctx,.col-act{min-width:0}
+.col-head{padding-bottom:6px;margin-bottom:12px;border-bottom:2px solid var(--ink);display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px}
+.col-head h2{font:700 20px/1.4 var(--serif)}
+.col-head span{font:400 13px/1.4 var(--font-sans);color:var(--ink-3)}
+
+/* 近七天实售罐盖图（原书 .week 同款） */
+.week{margin-bottom:16px}
+.week-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:2px 8px;margin-bottom:4px;font:500 13px/1.4 var(--font-sans);color:var(--ink-2)}
+.week-head strong{font-weight:600;color:var(--ink)}
+.days,.axis{display:grid;grid-template-columns:repeat(7,1fr) 6px repeat(3,1fr);column-gap:6px}
+.days{align-items:end;min-height:108px}
+.day{display:flex;flex-direction:column;align-items:center}
+.day b{font:600 13px/1.35 var(--font-sans)}
+.stack{display:flex;flex-wrap:wrap-reverse;width:26px}
+.stack svg{width:13px;height:13px}
+.now{align-self:stretch;margin:10px auto 0;border-left:1px dashed var(--line-strong)}
+.wait{justify-content:flex-end}
+.wait small{font:600 13px/1.3 var(--font-sans);color:var(--ink-3);white-space:nowrap;margin-bottom:3px}
+.wait::after{content:"";width:26px;height:16px;border:1px dashed var(--ink-3);border-top:0}
+.wait.arrive::after{border-color:var(--teal)}
+.wait.arrive small{color:var(--teal-ink)}
+.wait.arrive.is-set::after{border-style:solid;background:var(--teal-soft)}
+.wait.arrive.is-set small{color:var(--ink);font-weight:700}
+.axis{padding-top:5px;border-top:1.5px solid var(--ink);font:500 13px/1.4 var(--font-sans);color:var(--ink-2);text-align:center;white-space:nowrap}
+.axis i{font-style:normal}.axis :first-child{text-align:left}
+.week figcaption{margin-top:5px;font:400 13px/1.55 var(--font-sans);color:var(--ink-3)}
+
+/* 条款清单 */
+.terms-list{border-top:1px solid var(--line-strong);font:400 14px/1.55 var(--font-sans);color:var(--ink-2)}
+.terms-list div{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:8px;padding:7px 0;border-bottom:1px solid var(--line)}
+.terms-list dt{font-weight:600;color:var(--ink);white-space:nowrap}
+.terms-list dd b{color:var(--ink);font-weight:600}
+
+/* 签单后的木架三栏并排货架变化（原书 ShelfLedger 同款木架） */
+.shelf-compare{margin-top:18px;padding-top:14px;border-top:2px solid var(--ink);font:400 14px/1.55 var(--font-sans)}
+.shelf-compare h3{font:700 18px/1.4 var(--serif);margin-bottom:4px;color:var(--ink)}
+.shelf-compare>.sub{font-size:13px;color:var(--ink-2);margin-bottom:10px}
+.racks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;text-align:center}
+.racks li{padding:8px 6px 10px;background:var(--surface-inset);border:1px solid var(--line)}
+.racks li.is-mine{border-color:var(--teal);box-shadow:inset 0 2px 0 var(--teal)}
+.racks h4{font:600 13px/1.35 var(--font-sans);color:var(--ink);margin-bottom:6px}
+.racks li>svg{width:100%;max-width:176px;margin:0 auto 6px}
+.racks strong{display:block;font:700 16px/1.35 var(--serif);color:var(--ink)}
+.racks strong.neg{color:var(--coral-ink)}
+.racks strong.pos{color:var(--teal-ink)}
+.racks small{display:block;font:400 13px/1.4 var(--font-sans);color:var(--ink-2);margin-top:2px}
+
+/* 右栏：补货签单操作台 */
+.quick-label{display:block;font:600 14px/1.5 var(--font-sans);color:var(--ink);margin-bottom:8px}
+.quick-picks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.pick-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:54px;padding:6px 4px;border:1px solid var(--line-strong);border-radius:4px;background:var(--surface);font:600 14px/1.25 var(--font-sans);color:var(--ink);transition:background-color 140ms ease,border-color 140ms ease}
+.pick-btn b{font:700 17px/1.2 var(--serif);white-space:nowrap}
+.pick-btn small{font:400 13px/1.25 var(--font-sans);color:var(--ink-2);margin-top:3px;white-space:nowrap}
+.pick-btn:hover{border-color:var(--teal);background:var(--teal-soft)}
+.pick-btn[aria-pressed="true"]{background:var(--go-deep);border-color:var(--go-deep);color:#fff}
+.pick-btn[aria-pressed="true"] small{color:#fff}
+[data-theme=dark] .pick-btn[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:var(--ink-inv)}
+[data-theme=dark] .pick-btn[aria-pressed="true"] small{color:var(--ink-inv)}
+
+/* 步进输入行（原书 .qty 同款） */
+.qty-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:8px 0 10px}
+.qty{display:flex;align-items:center;gap:8px}
+.qty>span{font:700 18px/1.2 var(--serif);white-space:nowrap}
+.qty button{width:44px;height:44px;border:1px solid var(--line-strong);border-radius:50%;background:var(--surface);font:400 22px/1 var(--font-sans);transition:background-color 140ms ease,border-color 140ms ease}
+.qty button:hover{border-color:var(--teal);background:var(--teal-soft)}
+.qty input{width:76px;height:46px;padding:0;border:0;border-bottom:2px solid var(--ink);border-radius:0;background:transparent;text-align:center;font:700 32px/1 var(--serif);caret-color:var(--teal)}
+.qty input:focus{outline:0;border-bottom-color:var(--teal);background:var(--teal-soft)}
+.qty input[aria-invalid="true"]{border-bottom-color:var(--coral);background:var(--coral-soft)}
+.qty-cap{font:400 13px/1.4 var(--font-sans);color:var(--ink-3)}
+
+/* 三行开单回显表 */
+.op-sheet{margin:4px 0 12px;border-top:1.5px solid var(--ink);border-bottom:1px solid var(--line-strong);font:400 14px/1.45 var(--font-sans)}
+.op-row{display:grid;grid-template-columns:5.6em minmax(0,1fr);align-items:baseline;gap:8px;padding:6px 6px;border-bottom:1px solid var(--line)}
+.op-row:last-child{border-bottom:0}
+.op-row dt{font-weight:600;color:var(--ink-2);white-space:nowrap}
+.op-row dd{color:var(--ink);min-width:0}
+.op-row.is-active{background:var(--teal-soft);box-shadow:inset 3px 0 var(--teal)}
+.op-sub{color:var(--ink-3);font-size:13px}
+
+.err{margin:0 0 10px;padding:6px 10px;border-left:3px solid var(--coral);background:var(--coral-soft);font:500 14px/1.5 var(--font-sans);color:var(--coral-ink)}
+.dirty-note{margin:0 0 10px;padding:6px 10px;border-left:3px solid var(--teal);background:var(--teal-soft);font:500 14px/1.5 var(--font-sans);color:var(--ink)}
+
+.sign{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:50px;padding:10px 22px;border-radius:4px;background:var(--teal);color:#fff;font:700 18px/1.3 var(--serif);letter-spacing:.04em;text-decoration:none;text-align:center;transition:background-color 140ms ease}
+.sign:hover{background:var(--teal-hover)}
+[data-theme=dark] .sign{color:var(--ink-inv)}
+.sign.is-secondary{background:var(--surface-inset);color:var(--ink);border:1px solid var(--line-strong);font-size:16px}
+.sign.is-secondary:hover{border-color:var(--teal);background:var(--teal-soft)}
+
+/* 签单后揭晓的账单小票（原书 .bill 同款锯齿小票） */
+.reveal-box{margin-top:16px;padding:20px 22px 24px;background:var(--surface-inset);border-top:3px solid var(--ink)}
+.reveal-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 12px;padding-bottom:8px;border-bottom:1px dashed var(--line-strong)}
+.reveal-head h3{font:700 20px/1.35 var(--serif);color:var(--ink)}
+.stamp-badge{padding:2px 10px;border:2px solid var(--teal);border-radius:4px;font:700 14px/1.4 var(--serif);color:var(--teal-ink);white-space:nowrap}
+.stamp-badge.is-short{border-color:var(--coral);color:var(--coral-ink)}
+
+.grid{width:100%;margin-top:10px;border-collapse:collapse;font:400 14px/1.45 var(--font-sans);text-align:right}
+.grid th,.grid td{padding:6px 5px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:break-word}
+.grid thead th{border-bottom:1.5px solid var(--ink);font-weight:600;font-size:13px;color:var(--ink-2)}
+.grid .cell-sub{display:block;font-size:13px;font-weight:400;color:var(--ink-2)}
+.grid th:first-child,.grid td:first-child{text-align:left;padding-left:0}
+.grid th:last-child,.grid td:last-child{padding-right:0}
+.grid tr.highlight-row{background:var(--teal-soft);font-weight:600}
+.grid tr.highlight-row.is-short{background:var(--coral-soft)}
+
+.twist-note{margin:12px 0 14px;padding-left:12px;border-left:2px solid var(--teal);font:400 14px/1.65 var(--font-sans);color:var(--ink-2)}
+.twist-note b{color:var(--ink);font-weight:600}
+
+.tried-list{margin:10px 0 14px;padding:8px 10px;background:var(--surface);border:1px solid var(--line);font:400 13px/1.55 var(--font-sans);color:var(--ink-2)}
+.tried-list strong{color:var(--ink);font-weight:600}
+
+.next-actions{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.next-sub{font:400 13px/1.55 var(--font-sans);color:var(--ink-2)}
+.quiet-links{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:4px;font:500 14px/1.5 var(--font-sans)}
+.quiet-links a,.quiet-links button{display:inline-flex;align-items:center;min-height:44px;color:var(--teal-ink);text-decoration:underline;text-underline-offset:.28em}
+
+.end-note{max-width:1240px;margin:0 auto;padding:20px 44px 34px;font:400 13px/1.7 var(--font-sans);color:var(--ink-2)}
+
+@media (max-width:1280px) and (min-width:900px){
+  .over{padding:14px 32px 0}
+  .stage h1{font-size:32px}
+  .sheet{margin:0 16px}
+  .legend-strip,.desk,.end-note{padding-inline:32px}
+  .desk{gap:28px 32px}
+}
+@media (max-width:899px){
+  body{background:var(--surface)}
+  .bar{position:sticky;top:0;z-index:5;min-height:48px;padding:0 14px;gap:10px;background:var(--surface);border-bottom:1px solid var(--line)}
+  .bar .tag{display:none}
+  .sheet{box-shadow:none}
+  .plate .wide{display:none}
+  .plate .narrow{display:block}
+  .stage{display:flex;flex-direction:column}
+  .over{position:static;padding:12px 16px 8px}
+  .over :is(h1,.lede,.masthead){text-shadow:none}
+  .stage h1{font-size:26px;margin:6px 0 4px}
+  .lede{font-size:15px;line-height:1.58}
+  .legend-strip{padding:8px 16px}
+  .desk{grid-template-columns:minmax(0,1fr);gap:24px;padding:16px 16px 26px}
+  /* 手机上把可操作的补货签单台排在前面，已知实售和对照表紧随其后，首屏直达操作 */
+  .col-act{order:1}
+  .col-ctx{order:2}
+  .end-note{padding:16px 16px 28px;border-top:1px solid var(--line)}
+}
+@media (max-width:359px){
+  .bar{padding:0 10px;gap:6px}
+  .bar .name{font-size:15px}
+  .bar-end{gap:10px}
+  .bar a,.bar button{font-size:13px}
+  .over{padding:10px 12px 6px}
+  .stage h1{font-size:23px}
+  .legend-strip,.desk,.end-note{padding-inline:12px}
+  .quick-picks{gap:5px}
+  .pick-btn{min-height:50px;padding:5px 2px}
+  .pick-btn b{font-size:15px}
+  .racks{grid-template-columns:1fr;gap:10px}
+  .racks li>svg{max-width:200px}
+  .days,.axis{column-gap:3px}
+  .stack{width:20px}.stack svg{width:10px;height:10px}
+  .wait::after{width:20px}
+  .reveal-box{padding:16px 12px 18px}
+  .grid{font-size:13px}
+  .grid th,.grid td{padding:5px 3px}
+}
+@media (prefers-reduced-motion:reduce){
+  .pick-btn,.qty button,.sign{transition:none!important}
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <strong class="name">动手学 AI 供应链</strong>
+  <span class="tag">首单试玩 · 槐荫小铺</span>
+  <div class="bar-end">
+    <a href="index.html">完整离线书</a>
+    <button type="button" id="theme-toggle" aria-pressed="false">深色</button>
+  </div>
+</header>
+
+<main class="sheet" id="try-app">
+  <section class="stage" aria-labelledby="stage-title">
+    <div class="over">
+      <div class="masthead">
+        <strong>槐荫小铺 · 酸奶补货试玩</strong>
+        <span class="phase-pill" id="phase-pill">第 1 天早上 · 开卖前</span>
+      </div>
+      <h1 id="stage-title"><span class="clause">柜里有 24 瓶酸奶，</span><span class="clause">今天订几箱？</span></h1>
+      <p class="lede" id="stage-lede">每箱 <b>6 瓶</b>（进价 36 元，每瓶卖 10 元），<b>两天交期</b>——今天订的货<b>后天早上</b>才到，今明两天只能靠现有的 <b>24 瓶</b>开卖。</p>
+    </div>
+    <div class="plate" id="plate"></div>
+  </section>
+
+  <div class="legend-strip" aria-label="图例说明">
+    <div class="legend-items">
+      <span><svg viewBox="-18 -33 36 41" aria-hidden="true"><use href="#j-jar"/></svg>在柜现货</span>
+      <span><svg viewBox="-18 -33 36 41" aria-hidden="true"><use href="#j-sold"/></svg>当天已售</span>
+      <span><svg viewBox="-18 -33 36 41" aria-hidden="true"><use href="#j-miss"/></svg>缺货未买到</span>
+      <span><i class="box-swatch" aria-hidden="true"></i>在途预览箱（6瓶）</span>
+      <span><i class="box-swatch solid" aria-hidden="true"></i>已到店木箱</span>
+    </div>
+    <span>一罐即一瓶，图上的罐数与账单一致</span>
+  </div>
+
+  <div class="desk">
+    <section class="col-ctx" aria-labelledby="ctx-heading">
+      <div class="col-head">
+        <h2 id="ctx-heading">开卖前你能看到的账</h2>
+        <span>H02 首单基线</span>
+      </div>
+      <div id="week-slot"></div>
+      <dl class="terms-list">
+        <div><dt>柜里现货</dt><dd><b>24 瓶</b>（从今天起可卖 5 天，路上 0 瓶在途）</dd></div>
+        <div><dt>箱规交期</dt><dd>每箱 <b>6 瓶 36 元</b>，不拆箱；第 1 天订，<b>第 3 天（后天）早</b>上架</dd></div>
+        <div><dt>售价风险</dt><dd>每瓶卖 <b>10 元</b>（毛利 4 元）；到店满 5 天卖不完报废，每瓶亏 6 元进价</dd></div>
+      </dl>
+      <div id="shelf-compare-slot" hidden></div>
+    </section>
+
+    <section class="col-act" aria-labelledby="act-heading">
+      <div class="col-head">
+        <h2 id="act-heading">签下第 1 张补货单</h2>
+        <span>可用款 1,000 元 · 最多 27 箱</span>
+      </div>
+
+      <form id="order-form" novalidate>
+        <span class="quick-label" id="quick-label">选一个整箱数（先看门外虚线箱预览，签单后揭晓后天货架）：</span>
+        <div class="quick-picks" role="group" aria-labelledby="quick-label" id="quick-picks">
+          <button type="button" class="pick-btn" data-pick="0" aria-pressed="false"><b>0 箱</b><small>不订</small></button>
+          <button type="button" class="pick-btn" data-pick="1" aria-pressed="false"><b>1 箱</b><small>6 瓶</small></button>
+          <button type="button" class="pick-btn" data-pick="2" aria-pressed="false"><b>2 箱</b><small>12 瓶</small></button>
+          <button type="button" class="pick-btn" data-pick="3" aria-pressed="false"><b>3 箱</b><small>18 瓶</small></button>
+          <button type="button" class="pick-btn" data-pick="4" aria-pressed="false"><b>4 箱</b><small>24 瓶</small></button>
+        </div>
+
+        <div class="qty-row">
+          <span class="sr" id="qty-label">订货箱数（0 到 27 的整数）</span>
+          <div class="qty">
+            <span aria-hidden="true">或填箱数</span>
+            <button type="button" id="btn-dec" aria-label="减一箱">−</button>
+            <input id="qty-input" inputmode="numeric" autocomplete="off" placeholder="?" aria-labelledby="qty-label" aria-describedby="form-err">
+            <button type="button" id="btn-inc" aria-label="加一箱">+</button>
+            <span aria-hidden="true">箱</span>
+          </div>
+          <span class="qty-cap">0–27 整箱均可试</span>
+        </div>
+
+        <dl class="op-sheet" aria-live="polite">
+          <div class="op-row">
+            <dt>今、明两天</dt>
+            <dd>0 瓶到货，全靠柜里现有的 <b>24 瓶</b>开卖</dd>
+          </div>
+          <div class="op-row" id="row-arrive">
+            <dt><label for="qty-input">后天早到</label></dt>
+            <dd id="dd-arrive">等你选箱数 <span class="op-sub">（第 3 天开门前上架）</span></dd>
+          </div>
+          <div class="op-row" id="row-money">
+            <dt>货款额度</dt>
+            <dd id="dd-money">可用 <b>1,000 元</b> <span class="op-sub">（第 4 天早付款，每箱 36 元）</span></dd>
+          </div>
+        </dl>
+
+        <p class="dirty-note" id="dirty-note" hidden></p>
+        <p class="err" id="form-err" role="alert" hidden></p>
+
+        <button type="submit" class="sign" id="submit-btn">签下首单，看后天货架</button>
+      </form>
+
+      <div id="reveal-slot" hidden></div>
+    </section>
+  </div>
+</main>
+
+<footer class="end-note">
+  本页与《动手学 AI 供应链》完整离线书共用同一套酸奶店引擎规则与 H02 首单账本，所有计算仅在本地浏览器完成，零联网、零外部请求。门店与客流为教学合成数据，不代表真实门店收益。
+</footer>
+
+<noscript>
+  <style>.bar,main,.end-note{display:none!important}</style>
+  <article style="max-width:40em;margin:12vh auto;padding:0 20px;font:400 16px/1.75 serif">
+    <h1>动手学 AI 供应链 · 首单试玩</h1>
+    <p>柜里有 24 瓶酸奶，每箱 6 瓶，今天订的货后天早上才到。请用启用了 JavaScript 的现代浏览器在本地打开 <code>try.html</code> 操作补货并查看货架变化，或直接打开同目录下的 <code>index.html</code>。</p>
+  </article>
+</noscript>
+
+<script>
+// 原书微缩街区矢量绘图核心（Art / Iso / Goods / Plates / Dairy 同源内联）
+const Art = (() => {
+  "use strict";
+  const f = x => +x.toFixed(1);
+  const times = (n, fn) => Array.from({length: n}, (_, i) => fn(i)).join('');
+  const ring = (n, r1, r2, off = 0) => times(n, i => { const a = i / n * 2 * Math.PI + off; return `<path d="M${f(24 + r1 * Math.cos(a))} ${f(24 + r1 * Math.sin(a))}L${f(24 + r2 * Math.cos(a))} ${f(24 + r2 * Math.sin(a))}"/>`; });
+  const ruffle = times(28, i => { const r = i % 2 ? 19.6 : 22, a = i / 14 * Math.PI; return (i ? 'L' : 'M') + f(24 + r * Math.cos(a)) + ' ' + f(24 + r * Math.sin(a)); }) + 'Z';
+  const defs = `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <symbol id="lid" viewBox="0 0 48 48"><path d="${ruffle}" fill="var(--p-cap)"/><circle cx="24" cy="24" r="13.5" fill="var(--p-cap-l)" fill-opacity=".5" stroke="var(--p-jar)" stroke-width="1.5"/><g stroke="var(--p-cap-d)" stroke-width="1.1" stroke-linecap="round">${ring(14, 15, 20, .11)}</g></symbol>
+  </defs></svg>`;
+  return {defs, times, f};
+})();
+
+const Iso = (() => {
+  "use strict";
+  const {times, f} = Art;
+  const KX = .866, KY = .6, KZ = .88;
+  const at = (x, y, z = 0) => [f((x - y) * KX), f((x + y) * KY - z * KZ)];
+  const line = pts => 'M' + pts.map(p => at(...p).join(' ')).join('L');
+  const poly = (pts, fill, extra = '') => `<path d="${line(pts)}Z" fill="${fill}" ${extra}/>`;
+  const m = (name, side) => `var(--m-${name}-${side})`;
+  const box = (x, y, z, w, d, h, k) =>
+    poly([[x, y + d, z + h], [x + w, y + d, z + h], [x + w, y + d, z], [x, y + d, z]], m(k, 'l')) +
+    poly([[x + w, y + d, z + h], [x + w, y, z + h], [x + w, y, z], [x + w, y + d, z]], m(k, 'r')) +
+    poly([[x, y, z + h], [x + w, y, z + h], [x + w, y + d, z + h], [x, y + d, z + h]], m(k, 't'));
+  const on = (a, b, c, d, p, body) => `<g transform="matrix(${a} ${b} ${c} ${d} ${p[0]} ${p[1]})">${body}</g>`;
+  const onL = (x, y, z, body) => on(KX, KY, 0, KZ, at(x, y, z), body);
+  const onR = (x, y, z, body) => on(KX, -KY, 0, KZ, at(x, y, z), body);
+  const rect = (x, y, w, h, fill, extra = '') => `<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}" fill="${fill}" ${extra}/>`;
+  function shade(x, y, w, d, h, z = 0) {
+    const s = [h * .85, -h * .3], base = [[x, y], [x + w, y], [x + w, y + d], [x, y + d]];
+    const p = base.concat(base.map(([a, b]) => [a + s[0], b + s[1]])).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    const cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]), half = list => { const h2 = []; for (const q of list) { while (h2.length > 1 && cross(h2.at(-2), h2.at(-1), q) <= 0) h2.pop(); h2.push(q); } h2.pop(); return h2; };
+    return poly([...half(p), ...half(p.slice().reverse())].map(q => [...q, z]), 'var(--g-shadow)');
+  }
+  const pane = (x, y, w, h, lit = 1, bars = 2) => rect(x - 1.5, y - 1.5, w + 3, h + 3, 'var(--m-ink-l)') + rect(x, y, w, h, `var(--w-${lit ? 'lit' : 'dim'})`) +
+    `<path d="M${f(x)} ${f(y + h)}L${f(x + w * .5)} ${f(y)}h${f(w * .22)}L${f(x + w * .22)} ${f(y + h)}Z" fill="var(--w-shine)"/>` +
+    `<path d="${times(bars - 1, i => `M${f(x + w / bars * (i + 1))} ${f(y)}v${f(h)}`)}" stroke="var(--m-ink-l)" stroke-width="1.2"/>` + rect(x - 3, y + h + 1.5, w + 6, 2.4, 'var(--m-cream-t)');
+  const tree = (x, y, s = 1, k = 'leaf') => { const [a, b] = at(x, y), blob = (dx, dy, r, c) => `<circle cx="${f(a + dx * s)}" cy="${f(b + dy * s)}" r="${f(r * s)}" fill="${m(k, c)}"/>`;
+    return shade(x - 3, y - 3, 7, 7, 34 * s) + `<ellipse cx="${f(a + 15 * s)}" cy="${f(b + 3 * s)}" rx="${f(17 * s)}" ry="${f(8 * s)}" fill="var(--g-shadow)"/><path d="M${f(a - 1.8 * s)} ${b}l${f(.6 * s)} ${f(-20 * s)}h${f(2.6 * s)}l${f(.8 * s)} ${f(20 * s)}Z" fill="var(--m-trunk-l)"/>` +
+      blob(7, -24, 11, 'r') + blob(-7, -25, 11.5, 'l') + blob(1, -34, 13, 'l') + blob(6, -33, 8, 'r') + blob(-3, -37, 9, 't') + blob(-10, -27, 5, 't'); };
+  const bush = (x, y, s = 1, k = 'leafb') => { const [a, b] = at(x, y); return `<ellipse cx="${f(a + 4 * s)}" cy="${b}" rx="${f(10 * s)}" ry="${f(4 * s)}" fill="var(--g-shadow)"/><circle cx="${f(a + 3 * s)}" cy="${f(b - 4 * s)}" r="${f(6 * s)}" fill="${m(k, 'r')}"/><circle cx="${f(a - 3 * s)}" cy="${f(b - 5 * s)}" r="${f(6 * s)}" fill="${m(k, 'l')}"/><circle cx="${f(a - 3.5 * s)}" cy="${f(b - 7.5 * s)}" r="${f(3 * s)}" fill="${m(k, 't')}"/>`; };
+  const lamp = (x, y) => { const [a, b] = at(x, y); return `<path d="M${a} ${b}v-46q0-7 7-7h4" stroke="var(--m-ink-l)" stroke-width="2" fill="none"/><path d="M${f(a - 3)} ${b}h6" stroke="var(--m-ink-l)" stroke-width="3" stroke-linecap="round"/><path d="M${f(a + 8)} ${f(b - 54)}h8l3 6h-14Z" fill="var(--m-ink-l)"/><ellipse cx="${f(a + 12)}" cy="${f(b - 47)}" rx="5" ry="2.4" fill="var(--w-lamp)"/><circle class="glow" cx="${f(a + 12)}" cy="${f(b - 45)}" r="26" fill="url(#lampglow)"/>`; };
+  const person = (x, y, coat, o = {}) => { const [a, b] = at(x, y, o.z || 0), s = o.s || 1; return `<g transform="translate(${a} ${b}) scale(${o.flip ? -s : s} ${s})"><ellipse cx="6" cy="0" rx="9" ry="3" fill="var(--g-shadow)"/><path d="M-3-1v-9h2.6v9ZM.8-1v-9h2.6v9Z" fill="var(--m-ink-l)"/><path d="M-5-8q-1-13 5-13t5 13q-5 2-10 0Z" fill="${coat}"/><path d="M4-18l${o.reach ? '7-2' : '3 7'}" stroke="${coat}" stroke-width="2.6" stroke-linecap="round"/><circle cy="-24" r="3.8" fill="var(--skin)"/><path d="M-4-24q0-5 4-5t4 4q-3-1-5-1t-3 2Z" fill="var(--m-ink-r)"/></g>`; };
+  const cat = (x, y, z = 0, s = .36) => { const [a, b] = at(x, y, z); return `<g transform="translate(${f(a - 14 * s)} ${f(b - 34 * s)}) scale(${s})"><path d="M4 34C-2 22 4 10 14 8L15-3l6 5h6l6-5 1 12c4 6 3 10 0 13 3 5 3 9 2 12Z" fill="var(--m-ink-r)"/><path d="M4 33c-10 2-14-4-10-9" stroke="var(--m-ink-r)" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M21 8.5h2M28 8.5h2" stroke="var(--w-lit)" stroke-width="2.4" stroke-linecap="round"/></g>`; };
+  const bike = (x, y) => { const [a, b] = at(x, y); return `<g transform="translate(${a} ${b})" fill="none" stroke="var(--m-ink-l)" stroke-width="1.5"><ellipse cx="-8" cy="-6" rx="5" ry="6.5"/><ellipse cx="9" cy="3" rx="5" ry="6.5"/><path d="M-8-6 0-3l5-10M0-3l9 6-4-16M-6-13l2 5M3-14l5 1" stroke="var(--m-teal-l)" stroke-width="2" stroke-linecap="round"/></g>`; };
+  const flat = (x, y, z, w, d, k) => box(x, y, z, w, d, 6, k) + poly([[x + 4, y + 4, z + 6], [x + w - 4, y + 4, z + 6], [x + w - 4, y + d - 4, z + 6], [x + 4, y + d - 4, z + 6]], m(k, 'l'));
+  function gable(x, y, z, w, d, h, k, wall) {
+    const c = y + d / 2, e = 4;
+    return poly([[x - e, y - e, z - 2], [x + w + e, y - e, z - 2], [x + w + e, c, z + h], [x - e, c, z + h]], m(k, 'r')) +
+      poly([[x + w, y, z], [x + w, y + d, z], [x + w, c, z + h - 2]], m(wall, 'r')) +
+      poly([[x - e, y + d + e, z - 2], [x + w + e, y + d + e, z - 2], [x + w + e, c, z + h], [x - e, c, z + h]], m(k, 'l'));
+  }
+  const can = (x, y, z, r, h, k) => { const [a, b] = at(x, y, z), rx = r * 1.22, ry = r * .85, H = h * KZ; return `<path d="M${f(a - rx)} ${f(b - H)}v${f(H)}a${f(rx)} ${f(ry)} 0 0 0 ${f(rx * 2)} 0v${f(-H)}Z" fill="${m(k, 'l')}"/><ellipse cx="${a}" cy="${f(b - H)}" rx="${f(rx)}" ry="${f(ry)}" fill="${m(k, 't')}"/>`; };
+  const span = (str, size) => [...String(str)].reduce((n, c) => n + (/[\x00-\x7f]/.test(c) ? .59 : 1.02), 0) * size;
+  function plate(X, Y, {head = '', main, tone = 'paper', k = 1, post = 12, edge}) {
+    const hw = head ? span(head, 20) + 16 : 0, mw = span(main, 21) + 20, w = (hw + mw) * k, h = 34 * k;
+    const x = edge ? Math.max(edge[0] + 12, Math.min(edge[1] - w - 16, X - w / 2)) : X - w / 2, y = Y - h - post * k;
+    const bg = {paper: 'var(--board-paper)', go: 'var(--go-deep)', short: 'var(--short)', wait: 'var(--g-walk)'}[tone];
+    const fg = tone === 'go' || tone === 'short' ? '#fff' : tone === 'wait' ? 'var(--teal-ink)' : 'var(--board-ink)';
+    const t = (tx, ty, str, size, fill, fam = 'font-sans') => `<text x="${f(x + tx * k)}" y="${f(y + ty * k)}" style="font:700 ${f(size * k)}px var(--${fam})" fill="${fill}">${str}</text>`;
+    return (post ? `<path d="M${f(x + 13 * k)} ${f(y + h)}v${f(post * k)}M${f(x + w - 13 * k)} ${f(y + h)}v${f(post * k)}" stroke="var(--m-ink-r)" stroke-width="${f(3 * k)}"/>` : '') +
+      `<path d="M${f(x)} ${f(y)}l4-3h${f(w)}l-4 3ZM${f(x + w)} ${f(y)}l4-3v${f(h)}l-4 3Z" fill="var(--m-ink-t)"/>` +
+      rect(x, y, w, h, 'var(--p-board)') + rect(x + hw * k + 2, y + 2, w - hw * k - 4, h - 4, bg) +
+      (head ? t(8, 24, head, 20, '#FFFDF9', 'serif') : '') + t(hw + 10, 24.5, main, 21, fg, 'font-sans');
+  }
+  return {plate, at, line, poly, box, m, onL, onR, rect, shade, pane, tree, bush, lamp, person, cat, bike, flat, gable, can};
+})();
+
+const Goods = (() => {
+  "use strict";
+  const {times} = Art, {at, poly, box, onL, onR, rect, line} = Iso;
+  const Q = 28, H = 21;
+  const slats = dark => times(3, i => rect(0, 1 + i * 7, Q, 5.4, dark ? 'var(--m-wood-r)' : 'var(--m-wood-l)')) + rect(0, 0, 3.4, H, dark ? 'var(--m-wood-r)' : 'var(--m-wood-t)') + rect(Q - 3.4, 0, 3.4, H, dark ? 'var(--m-wood-r)' : 'var(--m-wood-l)');
+  const crate = poly([[0, Q, H], [Q, Q, H], [Q, Q, 0], [0, Q, 0]], 'var(--g-gap)') + poly([[Q, Q, H], [Q, 0, H], [Q, 0, 0], [Q, Q, 0]], 'var(--g-gap)') + onL(0, Q, H, slats(0)) + onR(Q, Q, H, slats(1)) + poly([[0, 0, H], [Q, 0, H], [Q, Q, H], [0, Q, H]], 'var(--m-wood-t)');
+  const wire = (x, y, z, k, w = Q, d = Q, h = H, fill = 'var(--go-soft)') => `<g class="ghost ${k}" stroke-linejoin="round">${poly([[x, y + d, z], [x, y + d, z + h], [x, y, z + h], [x + w, y, z + h], [x + w, y, z], [x + w, y + d, z]], fill, 'stroke="var(--go)" stroke-width="2" stroke-dasharray="5 3.5"')}<path d="${line([[x, y + d, z + h], [x + w, y + d, z + h], [x + w, y, z + h]])}${line([[x + w, y + d, z + h], [x + w, y + d, z]])}" fill="none" stroke="var(--go)" stroke-width="2" stroke-dasharray="5 3.5"/></g>`;
+  const defs = `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><g id="i-crate">${crate}</g>
+    <radialGradient id="lampglow"><stop offset="0" stop-color="var(--w-lamp)" stop-opacity=".75"/><stop offset="1" stop-color="var(--w-lamp)" stop-opacity="0"/></radialGradient>
+    <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--surface)"/><stop offset=".55" stop-color="var(--surface)" stop-opacity=".82"/><stop offset=".8" stop-color="var(--surface)" stop-opacity=".35"/><stop offset="1" stop-color="var(--surface)" stop-opacity="0"/></linearGradient>
+    </defs></svg>`;
+  const put = (id, x, y, z = 0) => { const [a, b] = at(x, y, z); return `<use href="#${id}" x="${a}" y="${b}"/>`; };
+  function truck(x, y) {
+    const L = 66, W = 30, z = 8;
+    const wheel = u => { const p = at(x + u, y + W, 6); return `<ellipse cx="${p[0]}" cy="${p[1]}" rx="6" ry="7.5" fill="var(--m-ink-r)"/><ellipse cx="${p[0]}" cy="${p[1]}" rx="2.4" ry="3" fill="var(--m-stone-l)"/>`; };
+    const bed = box(x, y, z, 44, W, 4, 'tile'), cab = box(x + 45, y, z, 21, W, 25, 'teal');
+    const glass = onL(x + 45, y + W, z + 25, rect(4, 3, 12, 9, 'var(--w-dim)') + rect(2, 16, 17, 2, 'var(--m-cream-t)')) + onR(x + L, y + W, z + 25, rect(3, 3, 24, 10, 'var(--w-dim)') + rect(3, 17, 5, 3, 'var(--w-lamp)') + rect(22, 17, 5, 3, 'var(--w-lamp)'));
+    return `<g class="truck">${Iso.shade(x, y, L, W, 26)}${wheel(12)}${wheel(54)}${bed}${cab}${glass}${wheel(12)}${wheel(54)}</g>`;
+  }
+  return {defs, put, wire, truck};
+})();
+
+const Plates = (() => {
+  "use strict";
+  function fridge(cells) {
+    const of = (...k) => cells.filter(c => k.includes(c)), sold = of('sold'), miss = of('miss'), goods = of('jar', 'last');
+    const shown = goods.slice(0, Math.max(0, 60 - sold.length - miss.length));
+    return {list: [...sold, ...shown, ...miss], goods: goods.length, shown: shown.length, sold: sold.length, miss: miss.length, rest: goods.length - shown.length};
+  }
+  return {fridge};
+})();
+
+const Dairy = (() => {
+  "use strict";
+  const {times, f} = Art, {at, poly, box, m, onL, onR, rect, line, shade, pane, tree, bush, lamp, person, cat, bike, plate, can} = Iso;
+  const jar = (id, body, lid, tag = '') => `<g id="${id}"><ellipse cx="7" cy="1" rx="15" ry="6" fill="var(--g-shadow)"/><path d="M-12-19q-2 3-2 8v6q0 9 14 9t14-9v-6q0-5-2-8Z" fill="${m(body, 't')}"/><path d="M3-19h9q2 3 2 8v6q0 8-10 9 5-10-1-23Z" fill="${m(body, 'r')}" opacity=".55"/><path d="M-10-15q-1 5 0 11" stroke="var(--g-shine)" stroke-width="2.2" fill="none" stroke-linecap="round"/>${tag}<path d="M-12.5-24v5q0 6 12.5 6t12.5-6v-5Z" fill="${lid}"/><ellipse cy="-24" rx="12.5" ry="6" fill="${lid}"/><ellipse cy="-25" rx="10.5" ry="4.6" fill="#fff" opacity=".26"/><path d="M-12.5-21q5 6 12.5 6t12.5-6" stroke="var(--g-shadow)" stroke-width="1.4" fill="none"/></g>`;
+  const label = '<path d="M-9-10q9 4 18 0v8q-9 4-18 0Z" fill="var(--m-teal-t)" opacity=".85"/><path d="M-4-5q2-4 4 0t4 0" stroke="#fff" stroke-width="1.2" fill="none"/>';
+  const ghost = (id, c) => `<g id="${id}" fill="none" stroke="${c}" stroke-width="1.7" stroke-dasharray="3.6 2.6"><path d="M-12-19q-2 3-2 8v6q0 9 14 9t14-9v-6q0-5-2-8"/><ellipse cy="-24" rx="12.5" ry="6"/><path d="M-12.5-24v5q0 6 12.5 6t12.5-6v-5"/></g>`;
+  const BW = 36, BD = 26, BH = 17;
+  const box6 = (id, k) => `<g id="${id}">${poly([[0, 0, BH], [BW, 0, BH], [BW, BD, BH], [0, BD, BH]], 'var(--g-gap)')}${times(6, i => { const [a, b] = at(6.5 + i % 3 * 11.5, 7 + Math.floor(i / 3) * 12, BH + 3); return `<ellipse cx="${a}" cy="${b + 3}" rx="6.6" ry="4" fill="var(--m-cream-t)"/><ellipse cx="${a}" cy="${b}" rx="6.6" ry="4" fill="${m('teal', i % 2 ? 'l' : 't')}"/>`; })}${poly([[0, BD, BH + 1], [BW, BD, BH + 1], [BW, BD, 0], [0, BD, 0]], m(k, 'l'))}${poly([[BW, BD, BH + 1], [BW, 0, BH + 1], [BW, 0, 0], [BW, BD, 0]], m(k, 'r'))}<path d="${line([[0, BD, BH / 2], [BW, BD, BH / 2], [BW, 0, BH / 2]])}" stroke="var(--g-gap)" stroke-width="1" fill="none"/><path d="${line([[0, BD, BH + 1], [BW, BD, BH + 1], [BW, 0, BH + 1]])}" stroke="var(--m-wood-t)" stroke-width="2" fill="none"/></g>`;
+  const defs = `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>${jar('j-jar', 'cream', 'var(--m-teal-l)', label)}${ghost('j-sold', 'var(--p-ghost)')}${ghost('j-miss', 'var(--coral)')}${box6('b-real', 'wood')}</defs></svg>`;
+
+  function pile(n, x, y, kind, cols) {
+    const per = cols * 2, out = [];
+    for (let i = 0; i < n; i++) {
+      const c = i % per, l = Math.floor(i / per), px = x + (c % cols) * (BW + 3), py = y + Math.floor(c / cols) * (BD + 3);
+      out.push(kind === 'real' ? Goods.put('b-real', px, py, l * (BH + 2)) : Goods.wire(px, py, l * (BH + 2), kind, BW, BD, BH, kind === 'road' ? 'var(--go-mid)' : 'var(--go-soft)'));
+    }
+    return out.join('');
+  }
+  function steps(list, x, y) {
+    const n = list.length, cols = n <= 24 ? 6 : n <= 40 ? 8 : 12, rowsN = n <= 24 ? 4 : 5, W = 228, sp = W / cols, dep = 104 / rowsN, rise = 92 / rowsN, s = sp / 36;
+    let o = shade(x, y, W + 8, 112, 40);
+    for (let r = rowsN - 1; r >= 0; r--) {
+      const yy = y + (rowsN - 1 - r) * dep, z = 10 + r * rise;
+      o += box(x, yy, 0, W + 8, dep, z, 'teal') + poly([[x + 2, yy + 2, z], [x + W + 6, yy + 2, z], [x + W + 6, yy + dep, z], [x + 2, yy + dep, z]], m('cream', 't')) +
+        times(cols, c => { const k = list[r * cols + c]; if (!k) return ''; const [a, b] = at(x + 4 + (c + .5) * sp, yy + dep * .55, z); return `<use href="#j-${k}" transform="translate(${a} ${b}) scale(${f(s)})"/>`; });
+    }
+    return o;
+  }
+  const VIEW = {wide: [-640, -200, 1240, 560], tall: [-385, -144, 760, 558]};
+  function scene({cells, slots, narrow, phase = 'morning', plaqueHead, plaqueMain, plaqueTone = 'paper', ariaText}) {
+    const fr = Plates.fridge(cells), v = VIEW[narrow ? 'tall' : 'wide'], k = narrow ? 1.46 : 1, dusk = phase === 'dusk', RX = 300, RY = 200, WH = 146;
+    const ground = rect(v[0], v[1], v[2], v[3], 'var(--g-walk-far)') + poly([[-900, 214], [900, 214], [900, 262], [-900, 262]], 'var(--g-walk)') + poly([[-900, 262], [900, 262], [900, 372], [-900, 372]], 'var(--g-road)') + `<path d="${line([[-900, 262], [900, 262]])}${line([[-900, 372], [900, 372]])}" stroke="var(--g-curb)" stroke-width="4"/><path d="${times(26, i => line([[-880 + i * 66, 317], [-846 + i * 66, 317]]))}" stroke="var(--g-zebra)" stroke-width="4"/>` +
+      poly([[-900, 372], [900, 372], [900, 700], [-900, 700]], 'var(--g-walk-far)') + poly([[-640, -60], [-40, -60], [-40, 190], [-640, 190]], 'var(--g-grass)') + `<path d="${times(30, i => line([[-900 + i * 60, 214], [-900 + i * 60, 262]]))}" stroke="var(--g-curb)" stroke-width="1"/>`;
+    const floor = poly([[0, 0, 4], [RX, 0, 4], [RX, RY, 4], [0, RY, 4]], 'var(--m-cream-t)') + `<path d="${times(9, i => line([[i * 34, 0, 4], [i * 34, RY, 4]]))}${times(6, i => line([[0, i * 34, 4], [RX, i * 34, 4]]))}" stroke="var(--m-cream-l)" stroke-width="1.6"/>` + poly([[0, RY, 4], [RX, RY, 4], [RX, RY, 0], [0, RY, 0]], m('stone', 'l')) + poly([[RX, RY, 4], [RX, 0, 4], [RX, 0, 0], [RX, RY, 0]], m('stone', 'r'));
+    const wallA = poly([[0, 0, WH], [RX, 0, WH], [RX, 0, 4], [0, 0, 4]], m('sage', 't')) + onL(0, 0, WH, rect(0, 96, RX, 46, m('sage', 'l')) + `<path d="${times(20, i => `M${i * 15 + 7} 96v46`)}" stroke="${m('sage', 't')}" stroke-width="1"/>` + (narrow ? '' : rect(14, 12, 162, 34, 'var(--p-board)') + rect(17, 15, 156, 28, 'none', 'stroke="var(--m-ochre-l)" stroke-width="1"') + `<text x="98" y="38" text-anchor="middle" style="font:700 24px var(--serif);letter-spacing:7px" fill="#FFFDF9">槐荫小铺</text>`) + pane(226, 14, 54, 46, 1, 3)) +
+      poly([[-7, -7, WH], [RX, -7, WH], [RX, 0, WH], [0, 0, WH]], m('brick', 't')) + poly([[RX, 0, WH], [RX, -7, WH], [RX, -7, 0], [RX, 0, 0]], m('brick', 'r'));
+    const wallB = poly([[0, RY, WH], [0, 0, WH], [0, 0, 4], [0, RY, 4]], m('cream', 'l')) + onR(0, RY, WH, rect(0, 96, RY, 46, m('ochre', 'l')) + pane(28, 22, 60, 52, 1, 3) + `<circle cx="126" cy="34" r="13" fill="var(--m-ink-l)"/><circle cx="126" cy="34" r="10.5" fill="var(--m-cream-t)"/><path d="M126 34v-7M126 34l${dusk ? '-4 6' : '5 2'}" stroke="var(--m-ink-l)" stroke-width="1.6" stroke-linecap="round"/>` + rect(112, 60, 34, 3, 'var(--m-wood-r)') + rect(116, 48, 7, 12, 'var(--m-brick-l)') + rect(126, 51, 6, 9, 'var(--m-slate-l)') + rect(135, 46, 6, 14, 'var(--m-teal-t)')) +
+      poly([[-7, RY, WH], [-7, -7, WH], [0, 0, WH], [0, RY, WH]], m('brick', 't')) + poly([[-7, RY, WH], [0, RY, WH], [0, RY, 0], [-7, RY, 0]], m('brick', 'l'));
+    const desk = shade(14, 130, 34, 58, 34) + box(14, 130, 4, 34, 58, 32, 'wood') + box(12, 128, 36, 38, 62, 4, 'cream') + box(20, 150, 40, 18, 16, 10, 'ink') + onR(38, 166, 50, rect(3, 2, 10, 5, 'var(--w-lit)')) + can(26, 140, 40, 4, 12, 'rose');
+    const keeper = person(66, 150, 'var(--m-teal-l)', {z: 4, s: 1.5, reach: 1});
+    const outTree = tree(-46, 150, 3.1) + tree(-300, 96, 2.1, 'leafb') + tree(-206, 20, 2.3) + bush(-118, 196, 1.8) + bush(-140, 188, 1.4, 'leaf') + bike(-86, 226);
+    const beyond = [[60, -190, 120, 70, 90, 'far'], [220, -170, 90, 60, 60, 'far'], [350, -190, 130, 80, 104, 'far'], [352, -44, 84, 60, 92, 'rose'], [470, -60, 110, 74, 66, 'slate'], [600, -50, 90, 70, 84, 'far'], [356, 116, 78, 58, 48, 'ochre'], [470, 96, 96, 78, 74, 'plum'], [600, 110, 110, 70, 50, 'far']].map(([a, b, w, d, h, c]) => shade(a, b, w, d, h) + box(a, b, 0, w, d, h, c) + onL(a, b + d, h, times(Math.floor(w / 26), i => pane(9 + i * 25, 12, 13, 15, (i + a) % 2, 2))) + Iso.flat(a, b, h, w, d, 'stone')).join('');
+    const near = [[-560, 440, 96, 64, 46], [-420, 470, 80, 60, 34], [-300, 452, 110, 60, 52]].map(([a, b, w, d, h], i) => shade(a, b, w, d, h) + box(a, b, 0, w, d, h, 'far') + (i % 2 ? Iso.gable(a, b, h, w, d, 24, 'stone', 'far') : Iso.flat(a, b, h, w, d, 'far'))).join('') + tree(372, 206, 1.7) + tree(446, 200, 1.5, 'leafb') + tree(590, 206, 1.7);
+    const PX = narrow ? [186, 36, -114] : [186, -46, -278];
+    // 窄屏三块落货位立牌固定排在各自落货坪前下方马路空位，不随箱堆增高上移，避免互遮或挡货架与木箱
+    const NARROW_SIGNS = [[16, 406], [-196, 324], [-276, 236]];
+    const pads = slots.map((s, i) => {
+      const x = PX[i], y = 210, cols = !narrow && s.n > 12 ? 5 : 3, W = cols * (BW + 3), kind = s.here ? 'real' : s.now ? 'come' : 'road';
+      const [a, b] = !narrow ? at(x + 57, y + 114) : NARROW_SIGNS[i];
+      return {
+        ground: poly([[x - 4, y - 2], [x + W + 1, y - 2], [x + W + 1, y + 60], [x - 4, y + 60]], s.now ? 'var(--go-soft)' : 'none', `stroke="${s.now ? 'var(--go)' : 'var(--g-paint)'}" stroke-width="${s.now ? 3.5 : 3}" ${s.now ? 'stroke-dasharray="10 6"' : ''}`),
+        goods: (s.here && s.n ? shade(x, y, W - 3, 54, 18) : '') + pile(s.n, x, y, kind, cols),
+        sign: plate(a, b, {head: s.name, main: s.n ? `${s.n} 箱` : s.none, tone: s.tone || (s.now ? (s.n ? 'go' : 'wait') : 'paper'), k: k * .94, post: 10, edge: [v[0], v[0] + v[2]]})
+      };
+    });
+    const [sx, sy] = at(150, 30, 128);
+    const body = ground + beyond + outTree + floor + wallB + wallA + `<g class="stock">${steps(fr.list, 52, 8)}</g>` + desk + keeper + cat(286, 150, 4, .62) + pads.map(p => p.ground).join('') + pads.slice().reverse().map(p => p.goods).join('') + person(-112, 296, 'var(--m-plum-l)', {s: 1.3}) + Goods.truck(narrow ? -330 : -470, 276) + near + lamp(330, 250);
+    return `<svg class="dairy ${phase}" viewBox="${v.join(' ')}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${ariaText}">${body}${dusk ? `<rect class="veil" x="${v[0]}" y="${v[1]}" width="${v[2]}" height="${v[3]}"/><ellipse cx="${sx - 10}" cy="${sy + 90}" rx="250" ry="150" fill="url(#lampglow)" opacity=".55"/>` : ''}<rect x="${v[0]}" y="${v[1]}" width="${v[2]}" height="${narrow ? 0 : 176}" fill="url(#mist)"/>${plate(narrow ? 226 : 256, narrow ? 28 : 34, {head: plaqueHead, main: plaqueMain, tone: plaqueTone, k: k * 1.08, post: 8, edge: [v[0], v[0] + v[2]]})}${pads.map(p => p.sign).join('')}</svg>`;
+  }
+  return {defs, scene};
+})();
+
+// 注入 SVG 符号表
+document.body.insertAdjacentHTML('afterbegin', Art.defs + Goods.defs + Dairy.defs);
+
+// ── 酸奶店 H02 首单试玩逻辑（严格对齐 src/shop/engine.js，签单前零泄题，改判自动回锁） ──
+(() => {
+  "use strict";
+  const PAST7 = [8, 10, 8, 9, 12, 16, 15];
+  const OPEN_STOCK = 24, BOX = 6, PER_BOX = 36, PRICE = 10, VALUE = 2, CASH = 1000, CAP = 27;
+  const INITIAL_NET = CASH + OPEN_STOCK * VALUE; // 1048 元
+  // 仅在点击签单锁定后用于核对前 3 天走账（H02 真实前三天需求 12, 8, 14）
+  const H02_D1_D3 = [12, 8, 14];
+
+  const state = {
+    draftBoxes: null,   // null（零预选）或 0..27 整数
+    lockedBoxes: null,  // null（待签预览态）或 0..27（已签揭晓态）
+    error: "",
+    dirtyMsg: "",
+    tried: []           // 已实际签单看过的记录 [{boxes, sold3, miss3, left3, delta3}]
+  };
+
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  // 统一金额正负号：正数写 +，负数只写一个标准负号 −，零不写符号，严禁出现 +-
+  function fmtSignedYuan(n) {
+    const r = Math.round(n);
+    if (r > 0) return `+${r.toLocaleString('zh-CN')} 元`;
+    if (r < 0) return `−${Math.abs(r).toLocaleString('zh-CN')} 元`;
+    return '0 元';
+  }
+
+  // 按原引擎公式计算第 1 天签 boxes 箱、第 2-3 天未再新到货时的前 3 天精确账本
+  function simulateThreeDays(boxes) {
+    const d1Want = H02_D1_D3[0], d1Sold = Math.min(OPEN_STOCK, d1Want), d1Left = OPEN_STOCK - d1Sold;
+    const d2Want = H02_D1_D3[1], d2Sold = Math.min(d1Left, d2Want), d2Left = d1Left - d2Sold; // 4 瓶旧货留到后天
+    const arrived3 = boxes * BOX;
+    const open3 = d2Left + arrived3;
+    const d3Want = H02_D1_D3[2];
+    const sold3 = Math.min(open3, d3Want);
+    const miss3 = Math.max(0, d3Want - open3);
+    const left3 = Math.max(0, open3 - d3Want);
+    const cash3 = CASH + (d1Sold + d2Sold + sold3) * PRICE;
+    const payable3 = boxes * PER_BOX; // 第 4 天付款，第 3 天日末仍在应付
+    const delta3 = cash3 + left3 * VALUE - payable3 - INITIAL_NET;
+    return {
+      boxes, arrived3, d1Want, d1Sold, d1Left, d2Want, d2Sold, d2Left,
+      open3, d3Want, sold3, miss3, left3, cash3, payable3, delta3
+    };
+  }
+
+  function renderWeek(arriveBottles, isSet) {
+    const lids = n => Array.from({length: n}, () => '<svg aria-hidden="true"><use href="#lid" width="100%" height="100%"/></svg>').join('');
+    const tickText = isSet ? `${arriveBottles}` : '—';
+    return `<figure class="week">
+      <div class="week-head"><strong>近七天实售（共 78 瓶，日均 11.1 瓶）</strong><span>只数卖掉的，非需求</span></div>
+      <div class="days" role="img" aria-label="过去七天依次卖出 ${PAST7.join('、')} 瓶；今天和明天 0 瓶到货，后天早到 ${isSet ? arriveBottles + ' 瓶' : '待定'}">
+        ${PAST7.map(n => `<div class="day"><b>${n}</b><div class="stack">${lids(n)}</div></div>`).join('')}
+        <i class="now"></i>
+        <div class="day wait"><small>0</small></div>
+        <div class="day wait"><small>0</small></div>
+        <div class="day wait arrive ${isSet ? 'is-set' : ''}"><small>${tickText}</small></div>
+      </div>
+      <div class="axis" aria-hidden="true"><i>七天前</i><i></i><i></i><i></i><i></i><i></i><i>昨天</i><i></i><i>今天</i><i>明天</i><i>后天</i></div>
+      <figcaption>左起七列为过去七天实售；虚线右侧为今、明、后三天早上到货瓶数。</figcaption>
+    </figure>`;
+  }
+
+  // 原书 ShelfLedger 同款木架小图（每层 6 瓶，最多画 5 层 30 瓶，超出如实标注图外余量）
+  function renderMiniRack({title, cells, mainLabel, mainClass, sub1, sub2, isMine}) {
+    const shown = cells.slice(0, 30), extra = cells.length - shown.length;
+    const rows = Math.max(2, Math.ceil(Math.max(shown.length, 6) / 6));
+    const h = rows * 40, foot = h + 10;
+    let rails = '', jars = '';
+    for (let i = 0; i < rows; i++) {
+      const y = 8 + 40 * (i + 1);
+      rails += `<path d="M8 ${y}l4 -5h196l4 5Z" fill="var(--p-wood-l)"/><path d="M8 ${y}h204v4H8Z" fill="var(--p-wood)"/>`;
+    }
+    for (let i = 0; i < shown.length; i++) {
+      const kind = shown[i];
+      const x = 27 + (i % 6) * 33, y = 42 + Math.floor(i / 6) * 40;
+      if (kind === 'miss') {
+        jars += `<rect x="${x - 13}" y="${y - 30}" width="26" height="34" rx="8" fill="var(--coral)" opacity=".15"/><path d="M${x - 6} ${y - 2}l12 -13" stroke="var(--coral-ink)" stroke-width="2.6"/>`;
+      }
+      jars += `<use href="#j-${kind}" x="${x}" y="${y}"/>`;
+    }
+    return `<li class="${isMine ? 'is-mine' : ''}">
+      <h4>${esc(title)}</h4>
+      <svg viewBox="0 0 220 ${foot + 6}" aria-hidden="true" focusable="false">
+        <rect x="8" y="5" width="204" height="${h}" fill="var(--surface)"/>
+        <path d="M7 ${foot}V5H213V${foot}" fill="none" stroke="var(--p-wood-d)" stroke-width="6"/>
+        <path d="M3 2H217V8H3Z" fill="var(--p-wood)"/>${rails}${jars}
+      </svg>
+      <strong class="${mainClass || ''}">${esc(mainLabel)}</strong>
+      <small>${esc(sub1)}</small>
+      <small>${esc(extra > 0 ? `${sub2} · 图外另 ${extra} 瓶` : sub2)}</small>
+    </li>`;
+  }
+
+  function render() {
+    const hasDraft = Number.isInteger(state.draftBoxes);
+    const locked = Number.isInteger(state.lockedBoxes);
+    const b = hasDraft ? state.draftBoxes : 0;
+
+    // 1. 快捷按钮与输入框同步
+    document.querySelectorAll('[data-pick]').forEach(btn => {
+      const v = Number(btn.dataset.pick);
+      btn.setAttribute('aria-pressed', String(hasDraft && state.draftBoxes === v));
+    });
+    const input = $('qty-input');
+    if (document.activeElement !== input) {
+      input.value = hasDraft ? String(state.draftBoxes) : (input.value.trim() && state.error ? input.value : '');
+    }
+    if (state.error) input.setAttribute('aria-invalid', 'true');
+    else input.removeAttribute('aria-invalid');
+
+    // 2. 三行开单预览表
+    const rowArrive = $('row-arrive'), rowMoney = $('row-money');
+    if (!hasDraft) {
+      $('dd-arrive').innerHTML = `等你选箱数 <span class="op-sub">（第 3 天开门前上架）</span>`;
+      $('dd-money').innerHTML = `可用 <b>1,000 元</b> <span class="op-sub">（第 4 天早付款，每箱 36 元）</span>`;
+      rowArrive.classList.remove('is-active');
+      rowMoney.classList.remove('is-active');
+    } else if (b === 0) {
+      $('dd-arrive').innerHTML = `<b>不订货（0 瓶）</b> <span class="op-sub">（后天只靠卖剩的旧货）</span>`;
+      $('dd-money').innerHTML = `占额度 <b>0 元</b> <span class="op-sub">（仍余 1,000 元可用）</span>`;
+      rowArrive.classList.add('is-active');
+      rowMoney.classList.remove('is-active');
+    } else {
+      $('dd-arrive').innerHTML = `<b>${b} 箱（${b * BOX} 瓶）</b> <span class="op-sub">（后天早上架，可卖到第 7 天）</span>`;
+      $('dd-money').innerHTML = `货款 <b>${b * PER_BOX} 元</b> <span class="op-sub">（第 4 天付，余 ${(CASH - b * PER_BOX).toLocaleString('zh-CN')} 元额度）</span>`;
+      rowArrive.classList.add('is-active');
+      rowMoney.classList.add('is-active');
+    }
+
+    // 3. 近七天实售与到货刻度
+    $('week-slot').innerHTML = renderWeek(b * BOX, hasDraft);
+
+    // 4. 错误与改判回锁提示
+    const errEl = $('form-err');
+    if (state.error) {
+      errEl.textContent = state.error;
+      errEl.hidden = false;
+    } else {
+      errEl.textContent = '';
+      errEl.hidden = true;
+    }
+    const dirtyEl = $('dirty-note');
+    if (!locked && state.dirtyMsg) {
+      dirtyEl.textContent = state.dirtyMsg;
+      dirtyEl.hidden = false;
+    } else {
+      dirtyEl.textContent = '';
+      dirtyEl.hidden = true;
+    }
+
+    // 5. 舞台画面与揭晓区
+    const pill = $('phase-pill');
+    const titleEl = $('stage-title');
+    const ledeEl = $('stage-lede');
+    const submitBtn = $('submit-btn');
+    const revealSlot = $('reveal-slot');
+    const compareSlot = $('shelf-compare-slot');
+
+    if (!locked) {
+      // 签单前：第 1 天早上开卖前，零泄题
+      pill.textContent = hasDraft ? `第 1 天早上 · 拟订 ${b} 箱（未签）` : '第 1 天早上 · 开卖前';
+      pill.classList.remove('is-short');
+      titleEl.innerHTML = `<span class="clause">柜里有 24 瓶酸奶，</span><span class="clause">今天订几箱？</span>`;
+      ledeEl.innerHTML = `每箱 <b>6 瓶</b>（进价 36 元，每瓶卖 10 元），<b>两天交期</b>——今天订的货<b>后天早上</b>才到，今明两天只能靠现有的 <b>24 瓶</b>开卖。`;
+
+      const cells = Array(OPEN_STOCK).fill('jar');
+      const slots = [
+        {name: '今早', n: 0, here: true, none: '没有到货'},
+        {name: '明天', n: 0, none: '没有货到'},
+        {name: '后天', n: hasDraft ? b : 0, now: true, none: hasDraft ? '不订' : '等你签'}
+      ];
+      const aria = `槐荫小铺第 1 天早上开卖前：阶梯货架上有 24 瓶现货；今早和明天没有到货；后天落货位${hasDraft ? (b ? `预览 ${b} 箱虚线在途新货` : '设为不订') : '等待你选择箱数'}。`;
+      $('plate').innerHTML =
+        `<div class="wide">${Dairy.scene({cells, slots, narrow: false, phase: 'morning', plaqueHead: '现货', plaqueMain: '24 瓶', plaqueTone: 'paper', ariaText: aria})}</div>` +
+        `<div class="narrow">${Dairy.scene({cells, slots, narrow: true, phase: 'morning', plaqueHead: '现货', plaqueMain: '24 瓶', plaqueTone: 'paper', ariaText: aria})}</div>`;
+
+      submitBtn.textContent = state.tried.length ? '重新签单，看后天货架' : '签下首单，看后天货架';
+      submitBtn.classList.remove('is-secondary');
+      revealSlot.hidden = true;
+      revealSlot.innerHTML = '';
+      compareSlot.hidden = true;
+      compareSlot.innerHTML = '';
+      return;
+    }
+
+    // 签单揭晓态：第 3 天（后天）打烊真实货架
+    const res = simulateThreeDays(state.lockedBoxes);
+    const fr = Plates.fridge(Array(res.sold3).fill('sold').concat(Array(res.left3).fill('jar'), Array(res.miss3).fill('miss')));
+    const isShort = res.miss3 > 0;
+    pill.textContent = isShort
+      ? `第 3 天打烊 · 卖出 ${res.sold3} 瓶，缺货 ${res.miss3} 瓶`
+      : `第 3 天打烊 · 14 瓶全满足，剩 ${res.left3} 瓶`;
+    pill.classList.toggle('is-short', isShort);
+
+    let headline = '';
+    if (res.boxes === 0) headline = `今天没订货，后天卖光 4 瓶旧货，还有 10 瓶没买到`;
+    else if (isShort) headline = `首单订 ${res.boxes} 箱（到 ${res.arrived3} 瓶），后天卖出 ${res.sold3} 瓶，缺 ${res.miss3} 瓶`;
+    else if (res.left3 <= 4) headline = `首单订 ${res.boxes} 箱（到 ${res.arrived3} 瓶），后天 14 瓶全满足，打烊剩 ${res.left3} 瓶`;
+    else headline = `首单订 ${res.boxes} 箱（到 ${res.arrived3} 瓶），后天卖出 14 瓶，柜里压着 ${res.left3} 瓶`;
+
+    titleEl.innerHTML = headline.split(/(?<=，)/).map(s => `<span class="clause">${esc(s)}</span>`).join('');
+    ledeEl.innerHTML = `今明两天依次卖出 12 瓶、8 瓶，24 瓶旧货到后天开门只剩 <b>4 瓶</b>；加上你首单送到的 <b>${res.arrived3} 瓶</b>，后天共有 <b>${res.open3} 瓶</b>面对 <b>14 瓶</b>顾客需求。${fr.rest ? `（货架满 60 格，图上画了其中 ${fr.shown} 瓶余货，另有 ${fr.rest} 瓶在柜未画出。）` : ''}`;
+
+    const duskCells = Array(res.sold3).fill('sold').concat(Array(res.left3).fill('jar'), Array(res.miss3).fill('miss'));
+    const duskSlots = [
+      {name: '首单到', n: res.boxes, here: true, none: '0 箱', tone: res.boxes ? 'go' : 'paper'},
+      {name: '明天', n: 0, none: '待续签'},
+      {name: '后天', n: 0, none: '去挑战试'}
+    ];
+    const pHead = isShort ? '后天缺' : '后天剩';
+    const pMain = isShort ? `${res.miss3} 瓶` : `${res.left3} 瓶`;
+    const pTone = isShort ? 'short' : 'paper';
+    const duskAria = `槐荫小铺第 3 天打烊后：你第 1 天订的 ${res.boxes} 箱（${res.arrived3} 瓶）今早到店；货架卖出 ${res.sold3} 瓶，${isShort ? `缺货 ${res.miss3} 瓶` : `剩余 ${res.left3} 瓶`}。`;
+    $('plate').innerHTML =
+      `<div class="wide">${Dairy.scene({cells: duskCells, slots: duskSlots, narrow: false, phase: 'dusk', plaqueHead: pHead, plaqueMain: pMain, plaqueTone: pTone, ariaText: duskAria})}</div>` +
+      `<div class="narrow">${Dairy.scene({cells: duskCells, slots: duskSlots, narrow: true, phase: 'dusk', plaqueHead: pHead, plaqueMain: pMain, plaqueTone: pTone, ariaText: duskAria})}</div>`;
+
+    submitBtn.textContent = `已签 ${res.boxes} 箱（点上方其他箱数可改签对照）`;
+    submitBtn.classList.add('is-secondary');
+
+    // 左栏：木架三栏前后货架变化（开局 24 瓶 vs 你的后天 vs 对照办法）
+    const refBoxes = res.boxes === 1 ? 2 : 1;
+    const refRes = simulateThreeDays(refBoxes);
+    const refName = refBoxes === 1 ? '小树首单（1 箱）' : '均值首单（2 箱）';
+    compareSlot.hidden = false;
+    compareSlot.innerHTML = `<section class="shelf-compare" aria-label="前后货架瓶数对照">
+      <h3>货架怎么变的（一罐一瓶）</h3>
+      <p class="sub">对比第 1 天开门前、你签 ${res.boxes} 箱后的第 3 天打烊，以及书中${refBoxes === 1 ? '小型回归树' : '七日均值法'}首单。</p>
+      <ol class="racks">
+        ${renderMiniRack({
+          title: '第 1 天开门前',
+          cells: Array(OPEN_STOCK).fill('jar'),
+          mainLabel: '现货 24 瓶',
+          mainClass: '',
+          sub1: '今明 0 瓶到货',
+          sub2: '今明共卖掉 20 瓶',
+          isMine: false
+        })}
+        ${renderMiniRack({
+          title: `你的后天（订 ${res.boxes} 箱）`,
+          cells: duskCells,
+          mainLabel: res.miss3 ? `缺 ${res.miss3} 瓶` : res.left3 ? `剩 ${res.left3} 瓶` : '刚好卖完',
+          mainClass: res.miss3 ? 'neg' : (res.delta3 >= 0 ? 'pos' : ''),
+          sub1: `到货 ${res.arrived3} 瓶 · 卖 ${res.sold3} 瓶`,
+          sub2: `三天净增 ${fmtSignedYuan(res.delta3)}`,
+          isMine: true
+        })}
+        ${renderMiniRack({
+          title: refName,
+          cells: Array(refRes.sold3).fill('sold').concat(Array(refRes.left3).fill('jar'), Array(refRes.miss3).fill('miss')),
+          mainLabel: refRes.miss3 ? `缺 ${refRes.miss3} 瓶` : `剩 ${refRes.left3} 瓶`,
+          mainClass: refRes.miss3 ? 'neg' : '',
+          sub1: `到货 ${refRes.arrived3} 瓶 · 卖 ${refRes.sold3} 瓶`,
+          sub2: `三天净增 ${fmtSignedYuan(refRes.delta3)}`,
+          isMine: false
+        })}
+      </ol>
+    </section>`;
+
+    // 右栏：三天走账明细 + 反转启发 + 直达 index.html#lab-duel
+    const triedHtml = state.tried.length > 1
+      ? `<div class="tried-list"><strong>你已试过的首单：</strong>${state.tried.map(t =>
+          `订 ${t.boxes} 箱（后天${t.miss3 ? `缺 ${t.miss3} 瓶` : `剩 ${t.left3} 瓶`}，三天 ${fmtSignedYuan(t.delta3)}）`
+        ).join('　·　')}</div>`
+      : '';
+
+    revealSlot.hidden = false;
+    revealSlot.innerHTML = `<section class="reveal-box" aria-labelledby="reveal-heading">
+      <div class="reveal-head">
+        <h3 id="reveal-heading" tabindex="-1">三天走账：旧货剩 4 瓶，新货到 ${res.arrived3} 瓶</h3>
+        <span class="stamp-badge ${isShort ? 'is-short' : ''}">${isShort ? `后天缺 ${res.miss3} 瓶` : `后天剩 ${res.left3} 瓶`}</span>
+      </div>
+      <table class="grid">
+        <thead><tr><th>日子</th><th>早间可卖</th><th>想买</th><th>实售</th><th>打烊</th></tr></thead>
+        <tbody>
+          <tr><td>第 1 天</td><td>24 瓶</td><td>12 瓶</td><td>12 瓶</td><td>剩 12 瓶</td></tr>
+          <tr><td>第 2 天</td><td>12 瓶<span class="cell-sub">（到 0）</span></td><td>8 瓶</td><td>8 瓶</td><td>剩 4 瓶</td></tr>
+          <tr class="highlight-row ${isShort ? 'is-short' : ''}">
+            <td>第 3 天</td>
+            <td>${res.open3} 瓶<span class="cell-sub">（到 ${res.arrived3}）</span></td>
+            <td>14 瓶</td>
+            <td>${res.sold3} 瓶</td>
+            <td>${isShort ? `<span class="neg">缺 ${res.miss3} 瓶</span>` : `剩 ${res.left3} 瓶`}</td>
+          </tr>
+        </tbody>
+      </table>
+      ${triedHtml}
+      <p class="twist-note">
+        <b>只看这三天，订 2 箱（三天净增 +224 元）赢了只订 1 箱的小树（+216 元，少卖 4 瓶）。</b><br>
+        但酸奶只有 5 天保质期：把这一局连算 30 天，强行把小树首单改成 2 箱，月底净增反而从 <b>1,472 元</b>降到 <b>1,424 元</b>；换到另一些月份结果又会翻转。<b>靠一笔单子定不了优劣——去百月挑战定一套补货策略，用 12 个月练手、100 个新月份见真章。</b>
+      </p>
+      <div class="next-actions">
+        <a class="sign" id="go-duel" href="index.html#lab-duel">进百月挑战，定你的补货策略 →</a>
+        <p class="next-sub">直接打开完整离线书的「新手挑战」（无需联网，可随时切回 30 天逐日签单）。</p>
+        <div class="quiet-links">
+          <a href="index.html">从第 1 天完整玩 30 天对局</a>
+          <a href="START-HERE.md">查看新手与进阶学习路线</a>
+        </div>
+      </div>
+    </section>`;
+  }
+
+  // 选择/修改草稿箱数：若已处于揭晓态且改了不同箱数，立即执行“改判回锁”
+  function setDraft(n, fromInput = false) {
+    state.error = '';
+    if (Number.isInteger(state.lockedBoxes) && n !== state.lockedBoxes) {
+      state.lockedBoxes = null;
+      state.dirtyMsg = Number.isInteger(n)
+        ? `已改选为 ${n} 箱（门外虚线箱已更新），点下方按钮重新签单核对后天货架。`
+        : '已清空箱数，请重新选择后再签单。';
+    } else if (!Number.isInteger(state.lockedBoxes)) {
+      state.dirtyMsg = '';
+    }
+    state.draftBoxes = n;
+    if (!fromInput) $('qty-input').value = Number.isInteger(n) ? String(n) : '';
+    render();
+  }
+
+  function parseNormalizedBoxes(raw) {
+    // 只宽容“一个数”的写法：全角数字、首尾空格、开头一个正号、末尾一个“箱”。
+    // 绝不删掉中间字符再拼数字：1+2、1 2、1箱2 都要报错，不能变成 12。
+    const half = String(raw ?? '')
+      .replace(/[０-９＋－．]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
+      .replace(/−/g, '-')
+      .trim();
+    if (!half) return {empty: true};
+    const m = /^([+-]?)(\d+)(\.\d*)?\s*箱?$/.exec(half);
+    if (!m) return {error: `没看懂这个写法。请只填一个 0 到 ${CAP} 的整数，如 2 或 2 箱。`};
+    if (m[1] === '-' && Number(m[2] + (m[3] || '')) > 0) return {error: '箱数不能为负数；今天不进货请填 0。'};
+    if (m[3]) return {error: `箱数只能填 0 到 ${CAP} 的整数，供应商不拆箱。`};
+    const v = Number(m[2]);
+    if (v > CAP) return {error: `可用款 1,000 元（每箱 36 元），首单最多只能签 ${CAP} 箱。`};
+    return {value: v};
+  }
+
+  document.querySelectorAll('[data-pick]').forEach(btn => {
+    btn.addEventListener('click', () => setDraft(Number(btn.dataset.pick)));
+  });
+
+  $('btn-dec').addEventListener('click', () => {
+    const cur = Number.isInteger(state.draftBoxes) ? state.draftBoxes : 0;
+    setDraft(Math.max(0, cur - 1));
+  });
+
+  $('btn-inc').addEventListener('click', () => {
+    const cur = Number.isInteger(state.draftBoxes) ? state.draftBoxes : -1;
+    setDraft(Math.min(CAP, cur + 1));
+  });
+
+  const qtyInput = $('qty-input');
+  let composing = false;
+  qtyInput.addEventListener('compositionstart', () => { composing = true; });
+  qtyInput.addEventListener('compositionend', () => {
+    composing = false;
+    handleQtyInput();
+  });
+  function handleQtyInput() {
+    if (composing) return;
+    const p = parseNormalizedBoxes(qtyInput.value);
+    if (p.empty) {
+      setDraft(null, true);
+      return;
+    }
+    if (p.error) {
+      if (Number.isInteger(state.lockedBoxes)) state.lockedBoxes = null;
+      state.draftBoxes = null;
+      state.dirtyMsg = '';   // 不留“已改选为 N 箱”，免得和报错互相矛盾
+      state.error = p.error;
+      render();
+      return;
+    }
+    setDraft(p.value, true);
+  }
+  qtyInput.addEventListener('input', handleQtyInput);
+
+  // 中文 IME 组词回车保护：组词中按 Enter 绝不误提交表单
+  qtyInput.addEventListener('keydown', e => {
+    if (e.key !== 'Enter') return;
+    if (e.isComposing || composing || e.keyCode === 229) {
+      e.stopPropagation();
+      return;
+    }
+    e.preventDefault();
+    if (e.repeat) return;
+    $('order-form').requestSubmit();
+  });
+
+  $('order-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const p = parseNormalizedBoxes(qtyInput.value);
+    if (p.empty && !Number.isInteger(state.draftBoxes)) {
+      state.error = '请先点选或输入今天要订的箱数；不订货请选 0 箱。';
+      render();
+      qtyInput.focus();
+      return;
+    }
+    if (p.error) {
+      state.error = p.error;
+      render();
+      qtyInput.focus();
+      return;
+    }
+    const chosen = Number.isInteger(p.value) ? p.value : state.draftBoxes;
+    state.draftBoxes = chosen;
+    state.lockedBoxes = chosen;
+    qtyInput.value = String(chosen);   // 签下的数与框里显示的数一致
+    state.error = '';
+    state.dirtyMsg = '';
+    const r = simulateThreeDays(chosen);
+    if (!state.tried.some(t => t.boxes === chosen)) {
+      state.tried.push({boxes: chosen, sold3: r.sold3, miss3: r.miss3, left3: r.left3, delta3: r.delta3});
+    }
+    render();
+    // 焦点移至揭晓标题，避免连续按回车误触跳转
+    const heading = $('reveal-heading');
+    if (heading) heading.focus({preventScroll: true});
+  });
+
+  // 深浅色主题切换
+  const themeBtn = $('theme-toggle');
+  function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    const isDark = theme === 'dark';
+    themeBtn.textContent = isDark ? '浅色' : '深色';
+    themeBtn.setAttribute('aria-pressed', String(isDark));
+  }
+  if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    applyTheme('dark');
+  }
+  themeBtn.addEventListener('click', () => {
+    applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

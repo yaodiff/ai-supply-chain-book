@@ -1,0 +1,147 @@
+/* 车场签单区（bays 分区）。仅限定 .lot .ask，不动全局样式、其他场景或回单/日账。 */
+.bays-amt{white-space:nowrap;font-variant-numeric:tabular-nums lining-nums}
+
+/* 简短账行：可用款、旧车预留、车位工日与来车拆账 */
+.lot .ask .bays-bar{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);border-top:2px solid var(--ink);border-bottom:1px solid var(--line-strong);margin-bottom:16px}
+.lot .ask .bays-bar.has-offer{grid-template-columns:minmax(0,1fr) minmax(0,.8fr) minmax(0,1.5fr)}
+.lot .ask .bays-cell{min-width:0;padding:12px 16px;border-left:1px solid var(--line)}
+.lot .ask .bays-cell:first-child{border-left:0;padding-left:0}
+.lot .ask .bays-cell:last-child{padding-right:0}
+.lot .ask .bays-k{display:block;font:500 13px/1.4 var(--font-sans);color:var(--ink-2)}
+.lot .ask .bays-v{display:block;margin-top:4px;font:700 20px/1.25 var(--serif);color:var(--ink);font-variant-numeric:tabular-nums lining-nums}
+.lot .ask .bays-v.is-risk{color:var(--coral-ink)}
+.lot .ask .bays-sub{display:flex;flex-wrap:wrap;gap:0 12px;margin-top:4px;font:400 13px/1.55 var(--font-sans);color:var(--ink-2)}
+.lot .ask .bays-sub b{color:var(--ink);font-weight:600}
+.lot .ask .bays-seg{display:inline-block}
+.lot .ask .bays-offer-lines{display:block}
+.lot .ask .bays-offer-line{display:block}
+.lot .ask .bays-risk{color:var(--coral-ink);font-weight:600}
+
+/* 双车位对位槽与历史报价 */
+.lot .ask .bays-slots{margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.lot .ask .bays-slots-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 28px}
+.lot .ask .bays-slot{min-width:0;padding:4px 0 8px}
+.lot .ask .bays-slot.is-empty{color:var(--ink-3)}
+.lot .ask .bays-slot-head{display:flex;align-items:baseline;justify-content:space-between;gap:4px 12px;flex-wrap:wrap}
+.lot .ask .bays-slot-id{display:inline-flex;align-items:center;gap:8px;font:700 16px/1.4 var(--font-sans);color:var(--ink)}
+.lot .ask .bays-slot.is-empty .bays-slot-id{color:var(--ink-2)}
+.lot .ask .bays-no{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 4px;background:var(--p-board);color:var(--p-board-ink);font:700 13px/1 var(--serif);font-style:normal}
+[data-theme=dark] .lot .ask .bays-no{border:1px solid var(--line-strong)}
+.lot .ask .bays-tag{font:400 13px/1.45 var(--font-sans);color:var(--ink-2)}
+.lot .ask .bays-prog{height:4px;margin-top:8px;background:var(--surface-alt)}
+.lot .ask .bays-prog i{display:block;height:100%;background:var(--go-deep)}
+[data-theme=dark] .lot .ask .bays-prog i{background:var(--teal)}
+.lot .ask .bays-prog i.is-warn{background:var(--short)}
+.lot .ask .bays-meta{margin-top:8px;font:400 13px/1.6 var(--font-sans);color:var(--ink-2)}
+.lot .ask .bays-meta b{color:var(--ink);font-weight:600}
+.lot .ask .bays-chart{margin-top:8px;max-width:280px}
+.lot .ask .bays-chart svg{width:100%;height:auto}
+.lot .ask .bays-chart .ask{fill:none;stroke:var(--teal);stroke-width:2.4}
+.lot .ask .bays-chart circle{fill:var(--coral)}
+.lot .ask .bays-chart .ends{margin-top:4px}
+.lot .ask .bays-legend{margin-top:8px;font:400 13px/1.5 var(--font-sans);color:var(--ink-3)}
+
+/* 选项栏：长金额与单位同行不拆开 */
+.lot .ask .bays-choices .note-line{margin-top:4px;line-height:1.55}
+.lot .ask .bays-choices .bays-opt-line{display:block}
+.lot .ask .bays-choices label{min-height:44px}
+
+/* 无决策日：保留逐日记账与一键跳过无选项日子 */
+.lot .ask .bays-jump{min-height:48px;padding:0 16px;border:1px solid var(--teal-ink);border-radius:4px;background:transparent;color:var(--teal-ink);font:600 14px/1.3 var(--font-sans);white-space:nowrap;transition:background-color 140ms ease}
+.lot .ask .bays-jump:hover,.lot .ask .bays-jump:active{background:var(--teal-soft)}
+.lot .ask .bays-jump-note{flex:1 0 100%;margin-top:4px;font:400 13px/1.6 var(--font-sans);color:var(--ink-2)}
+
+/* 桌面（>=900px）：保留 A 稿双车位对应，账行→双车位→选项→理由+签单 */
+@media (min-width:900px){
+  .lot .ask .decide{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 32px;align-items:end}
+  .lot .ask .bays-bar{grid-column:1 / -1;grid-row:1}
+  .lot .ask .bays-slots{grid-column:1 / -1;grid-row:2}
+  .lot .ask .bays-choices,.lot .ask .single{grid-column:1 / -1;grid-row:3}
+  .lot .ask .decide .why{grid-column:1;grid-row:4;padding-top:12px}
+  .lot .ask .decide .deck{grid-column:2;grid-row:4;margin-top:12px;flex-wrap:wrap;justify-content:flex-end;gap:8px 16px}
+  .lot .ask .decide:not(:has(.why)) .deck{grid-column:1 / -1;justify-content:flex-start}
+  .lot .ask .decide:not(:has(.why)) .chosen{flex:0 1 auto;margin-right:auto}
+}
+
+/* 桌面窄窗口（900–1120px）：收紧四选项字体和内边距，避免折行拥挤 */
+@media (min-width:900px) and (max-width:1120px){
+  .lot .ask .bays-choices.is-four .way{font-size:20px}
+  .lot .ask .bays-choices.is-four label{padding:12px}
+  .lot .ask .bays-bar.has-offer{grid-template-columns:minmax(0,1fr) minmax(0,.85fr) minmax(0,1.4fr)}
+}
+
+/* 平板与手机（<=899px）：结合 B 顺序——简短账行→选择→随文签单（取消吸底遮挡）→理由→车位详情与报价 */
+@media (max-width:899px){
+  html:has(#book.lot.ask){scroll-padding-bottom:16px}
+  .lot .ask .desk{padding:8px 16px 0}
+  .lot .ask .bays-bar{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);margin-bottom:12px}
+  .lot .ask .bays-bar.has-offer{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+  .lot .ask .bays-cell{padding:8px 12px}
+  .lot .ask .bays-cell-offer{grid-column:1 / -1;border-left:0;border-top:1px solid var(--line);padding:8px 0}
+  .lot .ask .bays-seg{display:block;flex:1 0 100%}
+  .lot .ask .bays-v{font-size:20px}
+
+  /* 彻底取消小屏签单条吸底，杜绝遮挡档位与价牌 */
+  .lot .ask .desk .deck{position:static;margin:12px 0 0;padding:12px 0 calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--line-strong);border-bottom:1px solid var(--line);background:transparent;gap:8px 12px}
+  .lot .ask .desk .deck .chosen{min-width:0;font-size:16px;line-height:1.4}
+  .lot .ask .desk .deck .sign{min-height:48px}
+  .lot .ask .decide .why{margin-top:12px}
+
+  /* 手机上详细车位与历史报价放在签单与理由下方，且隐藏多余空位槽 */
+  .lot .ask .bays-slots{margin:16px 0 0;padding:12px 0 4px;border-top:1.5px solid var(--ink);border-bottom:0}
+  .lot .ask .bays-slots.is-single .bays-slot.is-empty{display:none}
+  .lot .ask .bays-slots.is-single .bays-slots-grid{grid-template-columns:1fr}
+  .lot .ask .bays-chart{max-width:320px}
+  .lot .ask .below{padding:16px 16px 20px}
+}
+
+/* 平板（680–899px）：保留横版车场配四列选项和宽敞边距 */
+@media (min-width:680px) and (max-width:899px){
+  .lot .ask .desk{padding:12px 24px 0}
+  .lot .ask .below{padding:16px 24px 24px}
+  .lot .ask .bays-seg{display:inline-block;flex:0 1 auto}
+  .lot .ask .bays-choices.is-four{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .lot .ask .bays-choices.is-four label{border-top:0;border-left:1px solid var(--line);padding:12px}
+  .lot .ask .bays-choices.is-four label:first-of-type{border-left:0}
+  .lot .ask .bays-choices.is-four .way{font-size:20px}
+}
+
+/* 手机竖屏（<=679px）：单列双车位明细，紧凑首屏间距 */
+@media (max-width:679px){
+  .lot .ask .over{padding:8px 16px 4px}
+  .lot .ask .bays-slots-grid{grid-template-columns:1fr;gap:0}
+  .lot .ask .bays-slot+.bays-slot{margin-top:8px;padding-top:12px;border-top:1px solid var(--line)}
+  .lot .ask .bays-choices label{padding:8px 8px 12px}
+  .lot .ask .bays-choices .way{font-size:20px;line-height:1.25}
+  .lot .ask .bays-choices .note-line{font-size:13px;line-height:1.5}
+  .lot .ask .single{margin-top:8px;font-size:16px}
+  .lot .ask .bays-jump{width:100%}
+}
+
+/* 320px 极窄屏：保证长金额不压字、按钮触控区 >= 44px、无横向溢出 */
+@media (max-width:360px){
+  .lot .ask .over{padding:8px 12px 4px}
+  .lot .ask .desk{padding:8px 12px 0}
+  .lot .ask .below{padding:12px 12px 16px}
+  .lot .ask .bays-bar,.lot .ask .bays-bar.has-offer{grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr)}
+  .lot .ask .bays-cell{padding:8px}
+  .lot .ask .bays-cell:first-child{padding-left:0}
+  .lot .ask .bays-cell:nth-child(2){padding-right:0}
+  .lot .ask .bays-v{font-size:20px}
+  .lot .ask .bays-choices.is-four{grid-template-columns:1fr 1fr}
+  .lot .ask .bays-choices .way{font-size:17px}
+  .lot .ask .bays-choices label{padding:8px 6px}
+  .lot .ask .bays-choices .note-line{font-size:13px}
+  .lot .ask .desk .deck .sign{padding:0 16px;font-size:17px}
+}
+
+/* 来车时，付款和预留各写一次。下面两种选择并排看剩余可用款。 */
+@media (max-width:679px){
+  .lot .ask .bays-cell-offer .bays-k{display:inline-block;margin-right:8px}
+  .lot .ask .bays-cell-offer .bays-v{display:inline-block;margin:0}
+  .lot .ask .bays-bar.has-offer{margin-bottom:8px}
+  .lot .ask .bays-bar.has-offer .bays-cell{padding-block:6px}
+  .lot .ask .bays-bar.has-offer .bays-sub{margin-top:2px}
+  .lot .ask .desk .decide:has(.bays-bar.has-offer) .deck{margin-top:4px;padding-top:6px;border-top:0}
+  .lot .ask .bays-bar.has-offer:has(+ .bays-choices:not(.is-four)) .bays-cell-offer:not(.is-blocked) .bays-offer-line:last-child{display:none}
+}

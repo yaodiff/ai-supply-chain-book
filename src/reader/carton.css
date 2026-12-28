@@ -1,0 +1,26 @@
+/* 第 03 章 · 对单和最后一箱 */
+#article .ct-jump,#article .ct-lab{margin:8px 0 16px;border-block:1px solid var(--line-strong);padding:4px 0;font:400 14px/1.6 var(--font-sans);font-variant-numeric:tabular-nums;color:var(--ink)}
+#article :is(.ct-jump,.ct-head,.ct-line){display:flex;justify-content:space-between;align-items:center;gap:4px;flex-wrap:wrap}
+#article :is(.ct-jump,.ct-lab) button{font:600 14px/1.4 var(--font-sans);padding:4px;min-height:44px;min-width:44px;color:var(--teal-ink);cursor:pointer;border:0;background:transparent}
+#article :is(.ct-jump,.ct-lab) button:focus-visible{outline:2px solid var(--teal-ink);outline-offset:-2px}
+#article .ct-lab{border-top:2px solid var(--ink);padding-bottom:12px}
+#article .ct-lab .ct-head strong{font:700 20px/1.4 var(--serif)}
+#article .ct-lab p{margin:8px 0 0}
+#article .ct-lab p:first-child,#article .ct-head+.ct-small{margin-top:0}
+#article .ct-lab .ct-small{font:400 13px/1.55 var(--font-sans);color:var(--ink-2)}
+#article .ct-lab .ct-question,#article .ct-lab>.ct-line{margin:12px 0 4px;font-weight:600}
+#article .ct-picks{display:flex;gap:4px;flex-wrap:wrap}
+#article .ct-picks button{flex:1 1 0;border:1px solid var(--line-strong);border-radius:4px;white-space:nowrap;color:var(--ink);background:var(--surface);padding-inline:0}
+#article .ct-picks button[aria-pressed=true]{background:var(--teal-soft);color:var(--teal-ink);border-color:var(--teal-ink);box-shadow:inset 0 -2px var(--teal-ink)}
+#article .ct-after{background:var(--surface-inset);border-left:3px solid var(--teal-ink);padding:12px;margin-top:12px}
+#article .ct-after b{white-space:nowrap}
+#article .ct-after .ct-line b:last-child{font-size:17px}
+#article .ct-box{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:8px 0}
+#article .ct-box i{height:24px;border:1px solid var(--line-strong);background:linear-gradient(to right,var(--teal-ink) var(--sold),var(--surface) var(--sold))}
+#article .ct-case{margin-top:8px;padding:8px 0;border-top:1px solid var(--line-strong)}
+#article .ct-after .ct-case .ct-box{margin:4px 0}
+#article .ct-case .ct-box i{height:12px}
+@media(max-width:365px){
+ #article .ct-lab .ct-head strong{font-size:17px}
+ #article .ct-picks button{font-size:13px}
+}

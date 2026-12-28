@@ -1,0 +1,1118 @@
+/* 槐荫小铺 · 两张两箱首单与百月 95% 服务合同练习（严格隔离在 #article #lab-shop 内，100% 复用 tokens.css） */
+#article #lab-shop{
+  margin:0 0 28px;
+  padding:0 0 20px;
+  border-bottom:2px solid var(--ink);
+  color:var(--ink);
+  font:400 15px/1.65 var(--font-sans);
+  font-variant-numeric:tabular-nums lining-nums;
+}
+#article #lab-shop *,
+#article #lab-shop *::before,
+#article #lab-shop *::after{
+  box-sizing:border-box;
+}
+#article #lab-shop small{
+  font-size:13px;
+}
+#article #lab-shop .ls-head{
+  margin:0 0 16px;
+  padding:0 0 14px;
+  border-bottom:2px solid var(--ink);
+}
+#article #lab-shop .ls-kicker{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:4px 12px;
+  margin:0 0 6px;
+  font:500 13px/1.45 var(--font-sans);
+  color:var(--ink-2);
+}
+#article #lab-shop .ls-kicker b{
+  font:700 14px/1.35 var(--serif);
+  color:var(--teal-ink);
+}
+#article #lab-shop h1{
+  margin:0 0 8px;
+  font:700 38px/1.25 var(--serif);
+  color:var(--ink);
+  text-wrap:balance;
+}
+#article #lab-shop .ls-lede{
+  margin:0;
+  font:400 17px/1.75 var(--serif);
+  color:var(--ink);
+}
+#article #lab-shop .ls-lede b{
+  border-bottom:2px solid var(--teal);
+  font-weight:700;
+  white-space:nowrap;
+}
+#article #lab-shop .ls-synth-note{
+  margin:6px 0 0;
+  font:400 13px/1.5 var(--font-sans);
+  color:var(--ink-3);
+}
+
+/* 微缩场景主舞台（随策略、关键日、百月选月、S01 反例实时变换） */
+#article #lab-shop .ls-stage-wrap{
+  margin:0 0 16px;
+  border-top:1px solid var(--line-strong);
+  border-bottom:1.5px solid var(--ink);
+  background:var(--surface);
+}
+#article #lab-shop .ls-stage-top{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:4px 12px;
+  padding:7px 10px;
+  border-bottom:1px solid var(--line);
+  background:var(--surface-inset);
+  font:500 13px/1.4 var(--font-sans);
+  color:var(--ink-2);
+}
+#article #lab-shop .ls-stage-focus{
+  color:var(--ink);
+  font-weight:700;
+}
+#article #lab-shop .ls-stage-svg-box{
+  position:relative;
+  width:100%;
+  overflow:hidden;
+  background:var(--g-walk-far);
+}
+#article #lab-shop .ls-stage-svg-box svg{
+  display:block;
+  width:100%;
+  height:auto;
+}
+/* 图中圆标与图下说明牌同号；牌面用 HTML 排字，不随插图缩小 */
+#article #lab-shop .ls-pin{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:none;
+  width:20px;
+  height:20px;
+  border:1px solid var(--p-board-ink);
+  border-radius:50%;
+  background:var(--p-board);
+  color:var(--p-board-ink);
+  font:700 13px/1 var(--font-sans);
+}
+#article #lab-shop .ls-stage-svg-box .ls-pin{
+  position:absolute;
+  transform:translate(-50%,-50%);
+}
+#article #lab-shop .ls-plates{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px;
+  margin:0;
+  padding:8px;
+  border-top:1px solid var(--line);
+  background:var(--surface-inset);
+  list-style:none;
+}
+#article #lab-shop .ls-plate{
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  margin:0;
+  padding:0;
+  border:2px solid var(--p-board);
+  background:var(--board-paper);
+  color:var(--board-ink);
+}
+#article #lab-shop .ls-plate::before,
+#article #lab-shop .ls-plate::marker{
+  content:none;
+}
+#article #lab-shop .ls-plate-head{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:4px 8px;
+  background:var(--p-board);
+  color:var(--p-board-ink);
+  font:700 14px/1.4 var(--serif);
+  word-break:keep-all;
+}
+#article #lab-shop .ls-plate-body{
+  display:flex;
+  flex:1;
+  flex-direction:column;
+  justify-content:center;
+  min-width:0;
+  padding:6px 10px 8px;
+}
+#article #lab-shop .ls-plate-body b{
+  font:700 18px/1.4 var(--font-sans);
+}
+#article #lab-shop .ls-plate-body small{
+  font:500 13px/1.5 var(--font-sans);
+  color:inherit;
+  word-break:keep-all;
+  overflow-wrap:anywhere;
+}
+#article #lab-shop .ls-plate.is-go{background:var(--go-deep);color:var(--p-board-ink)}
+#article #lab-shop .ls-plate.is-short{background:var(--short);color:var(--p-board-ink)}
+#article #lab-shop .ls-plate.is-wait{background:var(--g-walk);color:var(--teal-ink)}
+#article #lab-shop .ls-nb,
+#article #lab-shop .ls-par{
+  white-space:nowrap;
+}
+#article #lab-shop .ls-par i{
+  font-style:normal;
+}
+#article #lab-shop .ls-stage-legend{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:4px 14px;
+  padding:7px 10px;
+  border-top:1px solid var(--line);
+  background:var(--surface);
+  font:400 13px/1.45 var(--font-sans);
+  color:var(--ink-2);
+}
+#article #lab-shop .ls-leg-items{
+  display:flex;
+  flex-wrap:wrap;
+  gap:4px 12px;
+}
+#article #lab-shop .ls-leg{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  white-space:nowrap;
+}
+#article #lab-shop .ls-sw{
+  display:inline-block;
+  width:12px;
+  height:10px;
+  flex:none;
+}
+#article #lab-shop .ls-sw-jar{background:var(--m-teal-l);border:1px solid var(--p-line)}
+#article #lab-shop .ls-sw-plan{background:var(--go-soft);border:1.5px dashed var(--go)}
+#article #lab-shop .ls-sw-crate{background:var(--m-wood-l);border:1px solid var(--g-gap)}
+#article #lab-shop .ls-sw-miss{
+  background:repeating-linear-gradient(-45deg,var(--coral-soft) 0 3px,var(--surface) 3px 6px);
+  border:1.5px dashed var(--coral);
+}
+#article #lab-shop .ls-sw-waste{background:var(--short);border:1px solid var(--p-line)}
+
+/* 策略预览条（签前看三张单定义，签后看三本账） */
+#article #lab-shop .ls-sec-title{
+  margin:22px 0 8px;
+  font:700 20px/1.35 var(--serif);
+  color:var(--ink);
+}
+#article #lab-shop .ls-sec-title::before{
+  content:"";
+  display:block;
+  width:32px;
+  height:4px;
+  margin:0 0 8px;
+  background:var(--teal);
+}
+#article #lab-shop .ls-sub-note{
+  margin:0 0 10px;
+  font:400 15px/1.65 var(--serif);
+  color:var(--ink);
+}
+#article #lab-shop .ls-plan-strip{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  border-top:1.5px solid var(--ink);
+  border-bottom:1px solid var(--line-strong);
+  margin:0 0 12px;
+}
+#article #lab-shop .ls-plan-tab{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:4px;
+  min-height:68px;
+  padding:9px 10px;
+  border:0;
+  border-bottom:3px solid transparent;
+  background:transparent;
+  color:var(--ink);
+  text-align:left;
+  cursor:pointer;
+  transition:background-color 140ms ease,border-color 140ms ease;
+}
+#article #lab-shop .ls-plan-tab+.ls-plan-tab{
+  border-left:1px solid var(--line);
+}
+#article #lab-shop .ls-plan-tab:hover{
+  background:var(--surface-inset);
+}
+#article #lab-shop .ls-plan-tab[aria-pressed="true"]{
+  background:var(--teal-soft);
+  border-bottom-color:var(--teal);
+}
+#article #lab-shop .ls-plan-tag{
+  font:600 13px/1.3 var(--font-sans);
+  color:var(--ink-2);
+}
+#article #lab-shop .ls-plan-tab[aria-pressed="true"] .ls-plan-tag{
+  color:var(--teal-ink);
+}
+#article #lab-shop .ls-plan-name{
+  font:700 16px/1.3 var(--serif);
+  color:var(--ink);
+}
+#article #lab-shop .ls-plan-rule{
+  font:400 13px/1.4 var(--font-sans);
+  color:var(--ink-2);
+}
+#article #lab-shop .ls-plan-rule strong{
+  color:var(--ink);
+  font-weight:600;
+}
+
+/* 订货公式说明条（突出：目标余量先加进预测，再扣旧货与在途，按整箱向上取整） */
+#article #lab-shop .ls-formula-bar{
+  margin:0 0 14px;
+  padding:10px 12px;
+  background:var(--surface-inset);
+  border-left:3px solid var(--teal);
+  font:400 14px/1.6 var(--font-sans);
+  color:var(--ink);
+}
+#article #lab-shop .ls-formula-bar strong{
+  font-weight:700;
+  color:var(--ink);
+}
+#article #lab-shop .ls-formula-eq{
+  display:block;
+  margin:4px 0;
+  padding:5px 8px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  font:600 13px/1.5 var(--font-sans);
+  color:var(--ink);
+}
+/* 签前已知晨间单据（三列对照，零剧透） */
+#article #lab-shop .ls-table-wrap{
+  position:relative;
+  overflow-x:auto;
+  margin:0 0 14px;
+  -webkit-overflow-scrolling:touch;
+}
+#article #lab-shop table.ls-sheet{
+  width:100%;
+  min-width:0;
+  max-width:none;
+  table-layout:fixed;
+  border-collapse:collapse;
+  margin:0;
+  font:400 14px/1.5 var(--font-sans);
+  font-variant-numeric:tabular-nums;
+}
+#article #lab-shop table.ls-sheet th,
+#article #lab-shop table.ls-sheet td{
+  min-width:0;
+  max-width:none;
+  padding:7px 6px;
+  border:0;
+  border-bottom:1px solid var(--line);
+  text-align:right;
+  vertical-align:middle;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+#article #lab-shop table.ls-sheet thead th{
+  border-bottom:1.5px solid var(--ink);
+  font:600 13px/1.35 var(--font-sans);
+  color:var(--ink-2);
+}
+#article #lab-shop table.ls-sheet tr > :first-child{
+  width:31%;
+  padding-left:2px;
+  text-align:left;
+  font-weight:500;
+  color:var(--ink-2);
+}
+#article #lab-shop table.ls-sheet thead tr > :first-child{
+  color:var(--ink);
+  font-weight:700;
+}
+#article #lab-shop table.ls-sheet .is-focus-col{
+  background:var(--teal-soft);
+}
+#article #lab-shop table.ls-sheet .ls-strong-row th,
+#article #lab-shop table.ls-sheet .ls-strong-row td{
+  border-top:1px solid var(--line-strong);
+  border-bottom:1.5px solid var(--ink);
+  font-weight:700;
+  color:var(--ink);
+}
+#article #lab-shop table.ls-sheet .ls-big-num{
+  font:700 17px/1.2 var(--serif);
+}
+#article #lab-shop table.ls-sheet .ls-cell-sub{
+  display:block;
+  margin-top:2px;
+  color:var(--ink-2);
+}
+#article #lab-shop table.ls-sheet.ls-sheet-stack tr > :first-child{
+  width:22%;
+}
+
+/* 签前两步猜判面板 */
+#article #lab-shop .ls-gate{
+  padding:14px 0 4px;
+  border-top:2px solid var(--ink);
+}
+#article #lab-shop .ls-q{
+  border:0;
+  margin:0 0 14px;
+  padding:0;
+  min-width:0;
+}
+#article #lab-shop .ls-q legend{
+  display:block;
+  width:100%;
+  margin:0 0 8px;
+  padding:0;
+  font:700 15px/1.5 var(--serif);
+  color:var(--ink);
+}
+#article #lab-shop .ls-q-step{
+  display:inline-block;
+  margin-right:6px;
+  font:700 13px/1.3 var(--font-sans);
+  color:var(--teal-ink);
+}
+#article #lab-shop .ls-opts{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px;
+}
+#article #lab-shop .ls-opts.is-two{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+}
+#article #lab-shop .ls-opt{
+  position:relative;
+  display:flex;
+  align-items:flex-start;
+  gap:8px;
+  min-height:52px;
+  padding:9px 10px;
+  border:1px solid var(--line-strong);
+  border-radius:4px;
+  background:var(--surface);
+  color:var(--ink);
+  cursor:pointer;
+  transition:background-color 140ms ease,border-color 140ms ease;
+}
+#article #lab-shop .ls-opt:hover{
+  background:var(--surface-inset);
+}
+#article #lab-shop .ls-opt input[type="radio"]{
+  appearance:none;
+  flex:none;
+  width:18px;
+  height:18px;
+  margin:2px 0 0;
+  border:1.5px solid var(--ink-3);
+  border-radius:50%;
+  background:var(--surface);
+}
+#article #lab-shop .ls-opt input[type="radio"]:checked{
+  border:5.5px solid var(--teal);
+}
+#article #lab-shop .ls-opt.is-on{
+  background:var(--teal-soft);
+  border-color:var(--teal-ink);
+  box-shadow:inset 0 -2px 0 var(--teal-ink);
+}
+#article #lab-shop .ls-opt:has(:focus-visible){
+  outline:2px solid var(--teal-ink);
+  outline-offset:2px;
+}
+#article #lab-shop .ls-opt-text{
+  min-width:0;
+}
+#article #lab-shop .ls-opt-text b{
+  display:block;
+  font:700 14px/1.35 var(--font-sans);
+  color:var(--ink);
+}
+#article #lab-shop .ls-opt.is-on .ls-opt-text b{
+  color:var(--teal-ink);
+}
+#article #lab-shop .ls-opt-text small{
+  display:block;
+  margin-top:2px;
+  font:400 13px/1.4 var(--font-sans);
+  color:var(--ink-2);
+}
+#article #lab-shop .ls-err{
+  margin:0 0 10px;
+  padding:8px 10px;
+  background:var(--coral-soft);
+  border-left:3px solid var(--coral);
+  color:var(--coral-ink);
+  font:600 13px/1.5 var(--font-sans);
+}
+#article #lab-shop .ls-sign-bar{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px 16px;
+  padding:8px 0 2px;
+}
+#article #lab-shop .ls-sign-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:48px;
+  padding:0 22px;
+  border-radius:4px;
+  background:var(--teal);
+  color:var(--ink-inv);
+  font:700 16px/1.2 var(--serif);
+  letter-spacing:.04em;
+  white-space:nowrap;
+  transition:background-color 140ms ease;
+}
+#article #lab-shop .ls-sign-btn:hover{
+  background:var(--teal-hover);
+  color:var(--ink-inv);
+}
+#article #lab-shop .ls-sign-hint{
+  font:400 13px/1.5 var(--font-sans);
+  color:var(--ink-2);
+}
+
+/* 揭晓后：初判核对与改判/重来条 */
+#article #lab-shop .ls-verdict-box{
+  margin:0 0 18px;
+  padding:11px 13px;
+  background:var(--surface-inset);
+  border-top:2px solid var(--ink);
+  border-left:3px solid var(--teal);
+}
+#article #lab-shop .ls-verdict-box.is-mixed{
+  border-left-color:var(--coral);
+}
+#article #lab-shop .ls-verdict-head{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:4px 12px;
+  margin:0 0 6px;
+}
+#article #lab-shop .ls-verdict-head strong{
+  font:700 16px/1.35 var(--serif);
+  color:var(--ink);
+}
+#article #lab-shop .ls-verdict-acts{
+  display:flex;
+  flex-wrap:wrap;
+  gap:4px 12px;
+}
+#article #lab-shop .ls-link-btn{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  padding:0 6px;
+  background:transparent;
+  color:var(--teal-ink);
+  font:600 13px/1.35 var(--font-sans);
+  text-decoration:underline;
+  text-underline-offset:3px;
+  white-space:nowrap;
+}
+#article #lab-shop .ls-verdict-list{
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+#article #lab-shop .ls-verdict-list li{
+  margin:4px 0;
+  padding:0;
+  font:400 14px/1.6 var(--font-sans);
+  color:var(--ink-2);
+}
+#article #lab-shop .ls-verdict-list li b{
+  color:var(--ink);
+}
+
+/* H02 后续订单与关键日核单器 */
+#article #lab-shop .ls-day-inspector{
+  margin:12px 0 16px;
+  padding:12px 0 4px;
+  border-top:1.5px solid var(--ink);
+}
+#article #lab-shop .ls-day-bar{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px 10px;
+  margin:0 0 10px;
+}
+#article #lab-shop .ls-day-jumps{
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px;
+}
+#article #lab-shop .ls-chip{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:44px;
+  padding:0 10px;
+  border:1px solid var(--line-strong);
+  border-radius:4px;
+  background:var(--surface);
+  color:var(--ink-2);
+  font:500 13px/1.25 var(--font-sans);
+  white-space:nowrap;
+  transition:background-color 140ms ease,border-color 140ms ease;
+}
+#article #lab-shop .ls-chip:hover{
+  background:var(--surface-inset);
+  color:var(--ink);
+}
+#article #lab-shop .ls-chip[aria-pressed="true"]{
+  background:var(--teal-soft);
+  border-color:var(--teal-ink);
+  color:var(--teal-ink);
+  font-weight:700;
+  box-shadow:inset 0 -2px 0 var(--teal-ink);
+}
+#article #lab-shop .ls-day-step{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+}
+#article #lab-shop .ls-step-btn{
+  min-width:44px;
+  min-height:44px;
+  padding:0 8px;
+  border:1px solid var(--line-strong);
+  border-radius:4px;
+  background:var(--surface);
+  color:var(--teal-ink);
+  font:700 15px/1 var(--font-sans);
+}
+#article #lab-shop .ls-day-select{
+  min-height:44px;
+  padding:0 6px;
+  border:1px solid var(--line-strong);
+  border-radius:4px;
+  background:var(--surface);
+  color:var(--ink);
+  font:600 13px/1.3 var(--font-sans);
+}
+#article #lab-shop .ls-day-explain{
+  margin:0 0 10px;
+  padding:9px 11px;
+  background:var(--surface-inset);
+  border-left:3px solid var(--ink);
+  font:400 14px/1.6 var(--serif);
+  color:var(--ink);
+}
+#article #lab-shop .ls-day-explain strong{
+  font-family:var(--font-sans);
+  font-weight:700;
+}
+
+/* 100 个新合成月控制面板 */
+#article #lab-shop .ls-controls{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px 14px;
+  padding:10px 0 12px;
+  border-top:1.5px solid var(--ink);
+  border-bottom:1px solid var(--line-strong);
+  margin:0 0 12px;
+}
+#article #lab-shop .ls-ctrl-field{
+  border:0;
+  margin:0;
+  padding:0;
+  min-width:0;
+}
+#article #lab-shop .ls-ctrl-field legend{
+  display:block;
+  margin:0 0 5px;
+  padding:0;
+  font:600 13px/1.35 var(--font-sans);
+  color:var(--ink-2);
+}
+#article #lab-shop .ls-seg{
+  display:grid;
+  grid-auto-flow:column;
+  grid-auto-columns:minmax(0,1fr);
+  border-top:1px solid var(--line-strong);
+  border-bottom:1px solid var(--line-strong);
+}
+#article #lab-shop .ls-seg-btn{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  min-height:46px;
+  padding:4px 4px;
+  border:0;
+  border-bottom:3px solid transparent;
+  background:transparent;
+  color:var(--ink-2);
+  font:600 14px/1.25 var(--font-sans);
+  text-align:center;
+  transition:background-color 140ms ease,border-color 140ms ease;
+}
+#article #lab-shop .ls-seg-btn+.ls-seg-btn{
+  border-left:1px solid var(--line);
+}
+#article #lab-shop .ls-seg-btn:hover{
+  background:var(--surface-inset);
+  color:var(--ink);
+}
+#article #lab-shop .ls-seg-btn[aria-pressed="true"]{
+  background:var(--teal-soft);
+  border-bottom-color:var(--teal);
+  color:var(--ink);
+  font-weight:700;
+}
+#article #lab-shop .ls-seg-btn small{
+  font:400 13px/1.2 var(--font-sans);
+  color:var(--ink-3);
+}
+#article #lab-shop .ls-seg-btn[aria-pressed="true"] small{
+  color:var(--teal-ink);
+}
+
+/* 四组 100 月总览对照行（带内嵌 0–100% 满足率子弹刻度尺） */
+#article #lab-shop .ls-quad-board{
+  margin:0 0 14px;
+  border-top:1.5px solid var(--ink);
+}
+#article #lab-shop .ls-quad-row{
+  display:grid;
+  grid-template-columns:168px minmax(80px,1fr) 88px 98px 62px;
+  align-items:center;
+  gap:8px;
+  min-height:48px;
+  padding:7px 8px;
+  border-bottom:1px solid var(--line);
+  background:transparent;
+  color:var(--ink);
+  text-align:left;
+  width:100%;
+  transition:background-color 140ms ease;
+}
+#article #lab-shop .ls-quad-row.is-head{
+  min-height:34px;
+  padding:5px 8px;
+  border-bottom:1.5px solid var(--ink);
+  font:600 13px/1.35 var(--font-sans);
+  color:var(--ink-2);
+}
+#article #lab-shop button.ls-quad-row:hover{
+  background:var(--surface-inset);
+}
+#article #lab-shop button.ls-quad-row[aria-pressed="true"]{
+  background:var(--teal-soft);
+  box-shadow:inset 3px 0 0 var(--teal);
+}
+#article #lab-shop .ls-q-name b{
+  display:block;
+  font:700 14px/1.3 var(--serif);
+  color:var(--ink);
+}
+#article #lab-shop .ls-q-name small{
+  display:block;
+  font:400 13px/1.3 var(--font-sans);
+  color:var(--ink-2);
+}
+#article #lab-shop .ls-q-bullet{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  min-width:0;
+}
+#article #lab-shop .ls-b-track{
+  position:relative;
+  flex:1;
+  height:10px;
+  background:var(--surface-inset);
+  border:1px solid var(--line);
+}
+#article #lab-shop .ls-b-fill{
+  position:absolute;
+  left:0;
+  top:0;
+  bottom:0;
+  background:var(--teal);
+}
+#article #lab-shop .ls-b-fill.is-miss{
+  background:var(--coral);
+  opacity:.85;
+}
+#article #lab-shop .ls-b-ref{
+  position:absolute;
+  top:-4px;
+  bottom:-4px;
+  width:2px;
+  background:var(--ink);
+}
+#article #lab-shop .ls-b-pct{
+  flex:none;
+  min-width:52px;
+  text-align:right;
+  font:600 13px/1.2 var(--font-sans);
+}
+#article #lab-shop .ls-q-pass,
+#article #lab-shop .ls-q-net,
+#article #lab-shop .ls-q-waste{
+  text-align:right;
+  white-space:nowrap;
+}
+#article #lab-shop .ls-q-pass b{
+  font:700 16px/1.2 var(--serif);
+}
+#article #lab-shop .ls-q-net b{
+  font:700 15px/1.2 var(--serif);
+}
+#article #lab-shop .ls-pair-summary{
+  margin:0 0 14px;
+  padding:9px 11px;
+  background:var(--surface-inset);
+  border-left:3px solid var(--teal);
+  font:400 14px/1.6 var(--font-sans);
+  color:var(--ink-2);
+}
+#article #lab-shop .ls-pair-summary strong{
+  color:var(--ink);
+}
+
+/* 100 个独立新月 10×10 矩阵与追差瓶筛选栏 */
+#article #lab-shop .ls-matrix-bar{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px 12px;
+  margin:0 0 8px;
+}
+#article #lab-shop .ls-filters{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+}
+#article #lab-shop .ls-matrix-legend{
+  display:flex;
+  flex-wrap:wrap;
+  gap:4px 12px;
+  font:400 13px/1.4 var(--font-sans);
+  color:var(--ink-2);
+}
+#article #lab-shop .ls-months-grid{
+  display:grid;
+  grid-template-columns:repeat(10,minmax(0,1fr));
+  gap:4px;
+  margin:0 0 12px;
+}
+#article #lab-shop .ls-mcell{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  min-height:46px;
+  padding:3px 2px;
+  border:1px solid var(--line-strong);
+  background:var(--surface);
+  color:var(--ink);
+  font:500 13px/1.15 var(--font-sans);
+  text-align:center;
+  transition:background-color 140ms ease,border-color 140ms ease,opacity 140ms ease;
+}
+#article #lab-shop .ls-mcell.is-pass{
+  background:var(--teal-soft);
+  border-color:var(--teal);
+  color:var(--teal-ink);
+}
+#article #lab-shop .ls-mcell.is-miss{
+  background:repeating-linear-gradient(-45deg,var(--coral-soft) 0 3px,var(--surface) 3px 6px);
+  border:1.5px solid var(--coral);
+  color:var(--coral-ink);
+}
+#article #lab-shop .ls-mcell.is-dim{
+  opacity:.26;
+}
+#article #lab-shop .ls-mcell[aria-pressed="true"]{
+  outline:none;
+  border:2px solid var(--ink);
+  box-shadow:inset 0 -3px 0 var(--ink);
+  opacity:1;
+}
+#article #lab-shop .ls-mcell:focus-visible{
+  outline:2px solid var(--teal-ink);
+  outline-offset:2px;
+  z-index:2;
+}
+#article #lab-shop .ls-mcell b{
+  font:700 13px/1.15 var(--font-sans);
+}
+#article #lab-shop .ls-mcell span{
+  font:500 13px/1.15 var(--font-sans);
+}
+
+/* 单月核账详单 & S01/S02 压力反例专柜 */
+#article #lab-shop .ls-month-slip{
+  margin:0 0 18px;
+  padding:12px 0 4px;
+  border-top:1.5px solid var(--ink);
+}
+#article #lab-shop .ls-slip-head{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:4px 12px;
+  margin:0 0 8px;
+}
+#article #lab-shop .ls-slip-head h3{
+  margin:0;
+  font:700 18px/1.35 var(--serif);
+  color:var(--ink);
+}
+#article #lab-shop .ls-slip-meta{
+  font:500 13px/1.4 var(--font-sans);
+  color:var(--ink-2);
+}
+#article #lab-shop .ls-stress-tabs{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+  margin:0 0 10px;
+}
+#article #lab-shop .ls-stress-tab{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:2px;
+  min-height:56px;
+  padding:8px 10px;
+  border:1px solid var(--line-strong);
+  border-radius:4px;
+  background:var(--surface);
+  color:var(--ink);
+  text-align:left;
+}
+#article #lab-shop .ls-stress-tab[aria-pressed="true"]{
+  background:var(--coral-soft);
+  border-color:var(--coral);
+  box-shadow:inset 0 -2px 0 var(--coral);
+}
+#article #lab-shop .ls-stress-tab b{
+  font:700 15px/1.3 var(--serif);
+}
+#article #lab-shop .ls-stress-tab small{
+  font:400 13px/1.4 var(--font-sans);
+  color:var(--ink-2);
+}
+
+/* 同宽对照方案乙（桌面左图右单双栏并置 + 紧凑条带，用于同宽实拍比选） */
+#article #lab-shop.is-scheme-b .ls-top-deck{
+  display:grid;
+  grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);
+  gap:14px;
+  align-items:start;
+}
+#article #lab-shop.is-scheme-b .ls-plan-strip{
+  grid-template-columns:1fr;
+}
+#article #lab-shop.is-scheme-b .ls-plan-tab+.ls-plan-tab{
+  border-left:0;
+  border-top:1px solid var(--line);
+}
+#article #lab-shop.is-scheme-b .ls-months-grid{
+  grid-template-columns:repeat(5,minmax(0,1fr));
+}
+
+/* 响应式窄屏适配（650px / 390px / 320px 零横溢、零字号小于13px、满44px触控） */
+@media (max-width:740px){
+  #article #lab-shop h1{
+    font-size:27px;
+  }
+  #article #lab-shop .ls-lede{
+    font-size:16px;
+  }
+  #article #lab-shop .ls-plan-strip{
+    grid-template-columns:1fr;
+  }
+  #article #lab-shop .ls-plan-tab{
+    min-height:52px;
+    padding:8px 8px;
+  }
+  #article #lab-shop .ls-plan-tab+.ls-plan-tab{
+    border-left:0;
+    border-top:1px solid var(--line);
+  }
+  #article #lab-shop .ls-opts,
+  #article #lab-shop .ls-opts.is-two,
+  #article #lab-shop .ls-controls,
+  #article #lab-shop .ls-stress-tabs,
+  #article #lab-shop.is-scheme-b .ls-top-deck{
+    grid-template-columns:1fr;
+  }
+  #article #lab-shop .ls-quad-row.is-head{
+    display:none;
+  }
+  #article #lab-shop .ls-quad-row{
+    grid-template-columns:1fr auto;
+    gap:4px 10px;
+    padding:9px 6px;
+  }
+  #article #lab-shop .ls-q-bullet{
+    grid-column:1 / -1;
+    order:3;
+  }
+  #article #lab-shop .ls-q-pass{
+    order:2;
+  }
+  #article #lab-shop .ls-q-net,
+  #article #lab-shop .ls-q-waste{
+    order:4;
+    text-align:left;
+    font-size:13px;
+    color:var(--ink-2);
+  }
+  #article #lab-shop .ls-q-waste{
+    text-align:right;
+  }
+  #article #lab-shop .ls-months-grid,
+  #article #lab-shop.is-scheme-b .ls-months-grid{
+    grid-template-columns:repeat(5,minmax(0,1fr));
+    gap:5px;
+  }
+  #article #lab-shop table.ls-sheet th,
+  #article #lab-shop table.ls-sheet td{
+    padding:6px 3px;
+    font-size:13px;
+  }
+  #article #lab-shop table.ls-sheet tr > :first-child{
+    width:29%;
+  }
+  #article #lab-shop table.ls-sheet .ls-big-num{
+    font-size:15px;
+  }
+  /* 说明牌改为左题右数；三列窄表的括注另起一行并去掉括号 */
+  #article #lab-shop .ls-plates{
+    grid-template-columns:1fr;
+    gap:6px;
+    padding:6px;
+  }
+  #article #lab-shop .ls-plate{
+    flex-direction:row;
+  }
+  #article #lab-shop .ls-plate-head{
+    flex:none;
+    width:112px;
+  }
+  #article #lab-shop .ls-plate-body{
+    padding:5px 8px 6px;
+  }
+  #article #lab-shop table.ls-sheet:not(.ls-sheet-stack) .ls-par{
+    display:block;
+    white-space:normal;
+  }
+  #article #lab-shop table.ls-sheet:not(.ls-sheet-stack) .ls-par > i{
+    display:none;
+  }
+  #article #lab-shop table.ls-sheet.ls-sheet-stack thead{
+    display:none;
+  }
+  #article #lab-shop table.ls-sheet.ls-sheet-stack tbody tr{
+    display:grid;
+    grid-template-columns:1fr auto;
+    gap:3px 10px;
+    padding:8px 6px;
+    border-bottom:1px solid var(--line-strong);
+  }
+  #article #lab-shop table.ls-sheet.ls-sheet-stack tr > :first-child,
+  #article #lab-shop table.ls-sheet.ls-sheet-stack tbody th,
+  #article #lab-shop table.ls-sheet.ls-sheet-stack tbody td{
+    width:auto;
+    padding:1px 0;
+    border:0;
+    text-align:left;
+  }
+  #article #lab-shop table.ls-sheet.ls-sheet-stack tbody th{
+    grid-column:1;
+    grid-row:1;
+    font:700 14px/1.35 var(--serif);
+    color:var(--ink);
+  }
+  #article #lab-shop table.ls-sheet.ls-sheet-stack tbody td.ls-net-cell{
+    grid-column:2;
+    grid-row:1;
+    text-align:right;
+    white-space:nowrap;
+  }
+  #article #lab-shop table.ls-sheet.ls-sheet-stack tbody td:not(.ls-net-cell){
+    grid-column:1 / -1;
+  }
+  #article #lab-shop table.ls-sheet.ls-sheet-stack tbody td:not(.ls-net-cell)::before{
+    content:attr(data-ls-col) "：";
+    color:var(--ink-3);
+    font-weight:500;
+  }
+  #article #lab-shop table.ls-sheet.ls-sheet-stack .ls-cell-sub{
+    display:inline;
+    margin-left:6px;
+  }
+}
+
+@media (max-width:360px){
+  #article #lab-shop .ls-plate-head{
+    width:104px;
+    gap:6px;
+    padding:4px 6px;
+  }
+  #article #lab-shop h1{
+    font-size:24px;
+  }
+  #article #lab-shop .ls-months-grid,
+  #article #lab-shop.is-scheme-b .ls-months-grid{
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:4px;
+  }
+  #article #lab-shop .ls-stage-top,
+  #article #lab-shop .ls-stage-legend{
+    padding:6px 6px;
+  }
+  #article #lab-shop .ls-chip{
+    padding:0 7px;
+  }
+  #article #lab-shop .ls-sign-btn{
+    width:100%;
+  }
+}
+
+@media (prefers-reduced-motion:reduce){
+  #article #lab-shop *,
+  #article #lab-shop *::before,
+  #article #lab-shop *::after{
+    transition:none!important;
+    animation:none!important;
+  }
+}

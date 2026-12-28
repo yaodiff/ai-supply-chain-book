@@ -1,0 +1,54 @@
+/* 沿用阅读器的双色账本和微缩插图，所有比较在窄屏仍可横向对读。 */
+#article #lab-models{font:400 16px/1.75 var(--font-sans);font-variant-numeric:tabular-nums;color:var(--ink);container:models / inline-size}
+#lab-models .fm-head{display:grid;grid-template-columns:minmax(0,1fr) 24%;align-items:center;gap:8px;border-bottom:2px solid var(--ink);padding:0 0 12px}
+#article #lab-models h1{font:700 clamp(26px,5.6cqi,40px)/1.32 var(--serif);text-wrap:balance}
+#article #lab-models h2{font:700 clamp(21px,4cqi,28px)/1.38 var(--serif);margin:24px 0 12px;scroll-margin-block-start:6px}
+#article #lab-models h2::before{display:none}
+#article #lab-models p{margin:12px 0;text-wrap:pretty;line-height:1.75}
+#article #lab-models .fm-label{margin:0 0 7px;font:bold 14px/1.45 var(--font-sans);color:var(--teal-ink)}
+#article #lab-models :is(.fm-hint,details p){font-size:14px;color:var(--ink-2)}
+#article #lab-models details{margin:12px 0 20px}
+#article #lab-models summary{font:600 15px/1.65 var(--font-sans);min-height:44px;padding:10px 0}
+#article #lab-models table{table-layout:fixed;width:100%;font:500 16px/1.5 var(--font-sans);font-variant-numeric:tabular-nums;margin:10px 0 16px}
+#article #lab-models caption{font:500 14px/1.6 var(--font-sans);text-align:left;color:var(--ink-2);margin-bottom:6px}
+#article #lab-models .fm-scores caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#article #lab-models :is(td,th){padding:9px 6px;border-block:1px solid var(--line);white-space:nowrap;text-align:right;vertical-align:middle;background:transparent;color:var(--ink)}
+#article #lab-models tr>:first-child{text-align:left;width:39%}
+#article #lab-models .fm-scores tr>:first-child{width:32%}
+#article #lab-models .fm-scores tr>:nth-child(2){width:21%}
+#article #lab-models .fm-scores tr>:nth-child(3){width:29%}
+#article #lab-models thead th{background:var(--surface-inset);font-size:14px;color:var(--ink-2)}
+#article #lab-models small{display:block;color:inherit;font:500 13px/1.4 var(--font-sans)}
+#article #lab-models .fm-picked>*{background:var(--teal-soft);color:var(--teal-ink);font-weight:700}
+#article #lab-models .fm-call{padding:12px 14px;border-inline-start:3px solid var(--teal-ink);background:var(--teal-soft)}
+#article #lab-models legend{font:700 20px/1.6 var(--serif);margin-bottom:10px;padding:0}
+#lab-models .fm-options,#lab-models .fm-selects{display:grid;gap:8px}
+#lab-models .fm-options{grid-template-columns:repeat(4,minmax(0,1fr))}
+#lab-models .fm-selects{grid-template-columns:repeat(3,minmax(0,1fr));margin-block:12px}
+#lab-models label{display:flex;gap:6px;align-items:center;min-width:0;cursor:pointer;font:600 15px/1.4 var(--font-sans)}
+#lab-models .fm-options label,#lab-models select,#article #lab-models button{min-height:46px;background:var(--surface);border:1px solid var(--line-strong);border-radius:6px;padding:8px 10px}
+#lab-models input{width:18px;height:18px;accent-color:var(--teal-ink);margin:0;flex:none}
+#lab-models select{color:var(--ink);flex:1;min-width:0;max-width:100%;cursor:pointer;font-size:16px}
+#article #lab-models button{max-width:100%;font:600 15px/1.5 var(--font-sans);color:var(--teal-ink)}
+#article #lab-models :is(button:hover, label:has(input:checked)){border-color:var(--teal-ink);background:var(--teal-soft)}
+#article #lab-models button.fm-primary{background:var(--teal-ink);color:var(--ink-inv);border-color:var(--teal-ink);padding:11px 18px}
+#article #lab-models button.fm-primary:hover{background:var(--ink);border-color:var(--ink)}
+#lab-models .fm-downloads{display:flex;flex-wrap:wrap;gap:8px}
+#lab-models dl{margin:12px 0 20px}
+#lab-models dl div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:6px 0}
+#lab-models dl div:last-child{font-weight:700;border-top:1px solid var(--ink);color:var(--teal-ink)}
+#article #lab-models .labs-files nav{justify-content:start}
+@container models (max-width:590px){
+  #lab-models .fm-options{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #lab-models .fm-selects{grid-template-columns:1fr}
+  #lab-models select{flex:0 1 68%;margin-left:auto}
+  #lab-models .fm-head{grid-template-columns:minmax(0,1fr) 28%}
+  #article #lab-models .fm-primary{width:100%}
+  #article #lab-models :is(td,th){padding:8px 3px;font-size:15px}
+}
+@container models (max-width:348px){
+  #article #lab-models :is(td,th,thead th){font-size:14px;padding-inline:2px}
+  #lab-models .fm-options label{padding:8px 5px;font-size:14px}
+  #article #lab-models :is(.fm-label,small,thead th){font-size:13px}
+  #article #lab-models :is(p,dl){font-size:15px}
+}

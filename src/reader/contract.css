@@ -1,0 +1,62 @@
+/* 供货合同沿用阅读器的纸面、插图、等宽读数和签单键。 */
+#article #lab-contract{container:contract / inline-size;font:400 16px/1.7 var(--font-sans);font-variant-numeric:tabular-nums;color:var(--ink)}
+#lab-contract header{display:grid;grid-template-columns:minmax(0,1fr) 24%;align-items:center;gap:8px;border-bottom:2px solid var(--ink);padding-bottom:8px}
+#article #lab-contract h1{font:700 clamp(26px,5.6cqi,40px)/1.32 var(--serif);text-wrap:balance}
+#article #lab-contract h2{font:700 clamp(21px,4cqi,28px)/1.38 var(--serif);margin:26px 0 12px}
+#article #lab-contract h2::before{display:none}
+#article #lab-contract p{margin:12px 0;text-wrap:pretty;line-height:1.7}
+#article #lab-contract .ct-kicker{margin:0 0 6px;font:700 14px/1.4 var(--font-sans);color:var(--teal-ink)}
+#article #lab-contract :is(.ct-note,details p,#ct-range){font:400 14px/1.62 var(--font-sans);color:var(--ink-2)}
+#lab-contract :is(.ct-actions,nav,.ct-controls){display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#lab-contract .ct-controls{gap:8px 12px}
+#lab-contract fieldset{display:block;margin:16px 0 0;padding:0;min-width:0;border:0}
+#lab-contract legend{font:700 16px/1.5 var(--font-sans);margin:0 0 8px;padding:0}
+#lab-contract :is(.ct-model,.ct-extra){display:grid;gap:8px;grid-template-columns:repeat(4,minmax(0,1fr))}
+#lab-contract .ct-extra{grid-template-columns:repeat(3,minmax(0,1fr))}
+#lab-contract label{display:flex;align-items:center;gap:6px;min-height:44px;min-width:0;cursor:pointer;font:600 15px/1.45 var(--font-sans)}
+#article #lab-contract :is(fieldset label,button,input[type=text],select){font:600 15px/1.5 var(--font-sans);padding:8px 10px;min-height:46px;border:1px solid var(--line-strong);border-radius:4px;background:var(--surface);max-width:100%;color:var(--ink)}
+#article #lab-contract h1 span{display:inline-block;white-space:nowrap}
+#lab-contract input[type=radio]{height:18px;width:18px;flex:none;accent-color:var(--teal-ink);margin:0}
+#article #lab-contract #ct-fee{width:84px;text-align:center;font-size:17px;font-variant-numeric:tabular-nums}
+#article #lab-contract button{cursor:pointer;color:var(--teal-ink)}
+#article #lab-contract :is(button:hover,label:has(input:checked)){background:var(--teal-soft);border-color:var(--teal-ink)}
+#article #lab-contract button.ct-primary{background:var(--teal-ink);color:var(--ink-inv);border-color:var(--teal-ink);padding:10px 18px}
+#article #lab-contract button.ct-primary:hover{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+#lab-contract :is(button,select,input[type=text],input[type=range],summary):focus-visible,#lab-contract label:has(input[type=radio]:focus-visible){outline:2px solid var(--teal-ink);outline-offset:2px}
+#article #lab-contract #ct-error{color:var(--coral-ink);font-size:15px;font-weight:600}
+#article #lab-contract #ct-fee[aria-invalid=true]{border-color:var(--coral-ink)}
+#article #lab-contract :is(.ct-lead,output){display:block;padding:12px 14px;background:var(--teal-soft);border-left:3px solid var(--teal-ink)}
+#lab-contract .ct-lead b{color:var(--teal-ink);margin-inline:4px;white-space:nowrap}
+#lab-contract #ct-slider{display:block;cursor:pointer;accent-color:var(--teal-ink);width:100%;height:44px;margin:0 0 6px}
+#lab-contract .ct-month{gap:12px;margin-block:12px}
+#lab-contract select{flex:1;min-width:0;cursor:pointer}
+#article #lab-contract details{margin:16px 0}
+#article #lab-contract summary{font:600 15px/1.6 var(--font-sans);min-height:44px;padding:10px 0}
+#article #lab-contract table{table-layout:fixed;width:100%;font:500 16px/1.5 var(--font-sans);font-variant-numeric:tabular-nums;margin:8px 0 12px}
+#article #lab-contract caption{font:500 14px/1.5 var(--font-sans);text-align:left;color:var(--ink-2);margin-bottom:6px}
+#article #lab-contract :is(td,th){padding:8px 6px;border-block:1px solid var(--line);white-space:nowrap;text-align:right;vertical-align:middle;background:transparent;color:var(--ink)}
+#article #lab-contract tr>:first-child{text-align:left;width:42%}
+#article #lab-contract .ct-totals tr>:first-child{width:24%}
+#article #lab-contract .ct-totals tr>:nth-child(2){width:22%}
+#article #lab-contract thead th{background:var(--surface-inset);font-size:14px;color:var(--ink-2)}
+#article #lab-contract tbody tr:last-child>*{background:var(--teal-soft);color:var(--teal-ink);font-weight:700}
+#article #lab-contract small{display:block;font:500 13px/1.45 var(--font-sans);color:inherit}
+#lab-contract dl{margin:12px 0 20px}
+#lab-contract dl div{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:6px 0}
+#lab-contract dl :is(dt,dd){margin:0;padding:0}
+#lab-contract dl div:last-child{border-top:1px solid var(--ink);color:var(--teal-ink);font-weight:700}
+@container contract (max-width:590px){
+  #lab-contract .ct-model{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #lab-contract header{grid-template-columns:minmax(0,1fr) 28%}
+  #article #lab-contract button.ct-primary{width:100%}
+  #article #lab-contract :is(td,th){font-size:15px;padding-inline:3px}
+  #article #lab-contract #ct-range{flex-basis:100%}
+  #article #lab-contract .ct-controls{row-gap:2px}
+}
+@container contract (max-width:350px){
+  #article #lab-contract :is(.ct-kicker,.ct-totals td,.ct-totals th){font-size:13px}
+  #article #lab-contract :is(fieldset label,td,th){font-size:14px;padding-inline:3px}
+  #article #lab-contract :is(p,dl){font-size:15px}
+  #article #lab-contract .ct-totals :is(th,td){padding-inline:1px}
+  #article #lab-contract h1{font-size:25px}
+}

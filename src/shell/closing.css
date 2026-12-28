@@ -1,0 +1,14 @@
+/* 已展开的一天。未签日和收起的行不另占位置。 */
+table.book .closing-slip{max-width:34em;margin-top:8px;padding-top:8px;border-top:1px solid var(--line-strong);color:var(--ink);font-variant-numeric:tabular-nums}
+table.book .closing-slip dl,table.book .closing-slip dd,table.book .closing-slip p{margin:0}
+table.book .closing-slip dl>div{display:flex;justify-content:space-between;align-items:baseline;gap:8px;line-height:1.65}
+table.book .closing-slip dd{font-weight:600;white-space:nowrap}
+table.book .closing-slip dl>div:last-child{border-top:1px solid var(--line);padding-top:4px;margin-top:4px;font-weight:700}
+table.book .closing-slip p{display:flex;flex-wrap:wrap;gap:0 12px;font-size:14px;color:var(--ink-2);line-height:1.65}
+table.book .closing-slip p span{white-space:nowrap}
+table.book .closing-slip button,table.book button[data-toggle]{min-height:44px}
+table.book button[data-toggle]{min-width:44px}
+table.book .closing-slip button:focus-visible{outline:2px solid var(--teal-ink);outline-offset:-2px}
+@media(max-width:650px) and (max-height:720px){
+  #ledger-body:has(.closing-slip){max-height:76vh;max-height:76dvh}
+}

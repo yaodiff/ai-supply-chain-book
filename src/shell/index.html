@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>动手学 AI 供应链　经营挑战</title>
+</head>
+<body>
+<header class="bar">
+  <strong class="name">动手学 AI 供应链</strong>
+  <button type="button" id="show-book" aria-haspopup="dialog"><span class="only-wide">全书</span>目录</button>
+  <button type="button" id="show-labs" aria-label="经营实验室" aria-haspopup="dialog"><span class="only-wide">经营</span>实验<span class="only-wide">室</span></button>
+  <button type="button" id="open-progress" data-act="progress" aria-haspopup="dialog" aria-label="进度与试签">进度<span class="lesson-label">与试签</span></button>
+  <nav class="tabs" aria-label="选择场景">
+    <button type="button" data-scene="shop">酸奶店<small>30 天</small></button>
+    <button type="button" data-scene="chain">十店<small>90 天</small></button>
+    <button type="button" data-scene="lot">车场<small>180 天</small></button>
+  </nav>
+  <label class="case"><span class="only-wide">局号</span><select id="case-select" aria-label="选择局号"></select></label>
+  <button type="button" id="theme-toggle">深色</button>
+</header>
+<main>
+  <div class="spread" id="book"></div>
+  <section class="ledger" id="ledger" aria-labelledby="ledger-title" hidden></section>
+</main>
+<footer class="end-note">店名、客流、车辆和行情都是为练习编写的合成数据，不代表真实门店或车商的收益。算账只在这台设备上进行，不联网。刷新或关掉页面会清空对局，想改天接着签，先用页面上方的“进度”存成文件。</footer>
+<dialog id="progress" aria-labelledby="progress-title"><div id="progress-sheet"></div><input type="file" id="progress-file" accept=".json,application/json" hidden></dialog>
+<noscript>
+  <style>.bar,main,.end-note{display:none!important}</style>
+  <article class="quiet-shop">
+    <small>动手学 AI 供应链　/　酸奶店</small>
+    <h1>柜里有 24 瓶，<br>今天订几箱？</h1>
+    <p>今天订，后天早上到。假设今天和明天各卖 10 瓶，后天想卖 12 瓶。每箱 6 瓶，现货都能卖到后天。</p>
+    <details><summary>只求够卖，先算一次</summary>
+      <p>到货前还剩 4 瓶。要卖 12 瓶，缺 8 瓶。只能整箱订，签 2 箱。照着预测卖完会剩 4 瓶。</p></details>
+    <details><summary>想再留 6 瓶，改签几箱？</summary>
+      <p>目标变成 18 瓶。减去还剩的 4 瓶，缺 14 瓶，得订 3 箱。整箱进货会使实际余量超过目标。多出来的货能卖完吗？</p></details>
+    <p>这是开店前的假设题。要亲自训练和签单，请用允许 JavaScript 的浏览器打开保存的 HTML，在「实验」中选「新手挑战」。全程可断网。</p>
+  </article>
+</noscript>
+<!--ENGINES-->
+<!--APP-->
+</body>
+</html>

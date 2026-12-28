@@ -1,0 +1,1291 @@
+/* 槐荫小铺 · 新手首战与百月盲测对决（严格隔离于 #article #lab-duel / .ld-root，100% 复用 tokens.css 变量） */
+:is(#article #lab-duel, #lab-duel.ld-root){
+  margin:0 0 28px;
+  padding:0 0 20px;
+  border-bottom:2px solid var(--ink);
+  color:var(--ink);
+  font:400 15px/1.65 var(--font-sans);
+  font-variant-numeric:tabular-nums lining-nums;
+}
+:is(#article #lab-duel, #lab-duel.ld-root) *,
+:is(#article #lab-duel, #lab-duel.ld-root) *::before,
+:is(#article #lab-duel, #lab-duel.ld-root) *::after{
+  box-sizing:border-box;
+}
+:is(#article #lab-duel, #lab-duel.ld-root) small{
+  font-size:13px;
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-nb{
+  white-space:nowrap;
+}
+
+/* 章首 */
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-head{
+  margin:0 0 16px;
+  padding:0 0 14px;
+  border-bottom:2px solid var(--ink);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-kicker{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:4px 12px;
+  margin:0 0 6px;
+  font:500 13px/1.45 var(--font-sans);
+  color:var(--ink-2);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-kicker b{
+  font:700 14px/1.35 var(--serif);
+  color:var(--teal-ink);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) h1{
+  margin:0 0 8px;
+  font:700 38px/1.25 var(--serif);
+  color:var(--ink);
+  text-wrap:balance;
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-clause{
+  display:inline-block;
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-lede{
+  margin:0;
+  font:400 17px/1.75 var(--serif);
+  color:var(--ink);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-lede b{
+  border-bottom:2px solid var(--teal);
+  font-weight:700;
+  white-space:nowrap;
+}
+
+/* 等轴微缩货架与门外整箱舞台 */
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-stage-wrap{
+  margin:0 0 18px;
+  border-top:1px solid var(--line-strong);
+  border-bottom:1.5px solid var(--ink);
+  background:var(--surface);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-stage-top{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:4px 12px;
+  padding:8px 10px;
+  border-bottom:1px solid var(--line);
+  background:var(--surface-inset);
+  font:500 13px/1.4 var(--font-sans);
+  color:var(--ink-2);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-stage-focus{
+  color:var(--ink);
+  font-weight:700;
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-stage-switches{
+  display:flex;
+  flex-wrap:wrap;
+  gap:4px 8px;
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-mini-link{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  padding:0 6px;
+  background:transparent;
+  color:var(--teal-ink);
+  font:600 13px/1.3 var(--font-sans);
+  text-decoration:underline;
+  text-underline-offset:3px;
+  white-space:nowrap;
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-mini-link[aria-pressed="true"]{
+  color:var(--ink);
+  font-weight:700;
+  background:var(--teal-soft);
+  text-decoration:none;
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-stage-svg-box{
+  position:relative;
+  width:100%;
+  overflow:hidden;
+  background:var(--g-walk-far);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-stage-svg-box svg{
+  display:block;
+  width:100%;
+  height:auto;
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-pin{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:none;
+  width:20px;
+  height:20px;
+  border:1px solid var(--p-board-ink);
+  border-radius:50%;
+  background:var(--p-board);
+  color:var(--p-board-ink);
+  font:700 13px/1 var(--font-sans);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-stage-svg-box .ld-pin{
+  position:absolute;
+  transform:translate(-50%,-50%);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-plates{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px;
+  margin:0;
+  padding:8px;
+  border-top:1px solid var(--line);
+  background:var(--surface-inset);
+  list-style:none;
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-plate{
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  margin:0;
+  padding:0;
+  border:2px solid var(--p-board);
+  background:var(--board-paper);
+  color:var(--board-ink);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-plate::before,
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-plate::marker{
+  content:none;
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-plate-head{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  padding:4px 8px;
+  background:var(--p-board);
+  color:var(--p-board-ink);
+  font:700 14px/1.4 var(--serif);
+  white-space:nowrap;
+  word-break:keep-all;
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-plate-body{
+  display:flex;
+  flex:1;
+  flex-direction:column;
+  justify-content:center;
+  min-width:0;
+  padding:6px 10px 8px;
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-plate-body b{
+  font:700 18px/1.35 var(--font-sans);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-plate-body small{
+  font:500 13px/1.45 var(--font-sans);
+  color:inherit;
+  overflow-wrap:anywhere;
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-plate.is-go{
+  background:var(--go-deep);
+  color:var(--p-board-ink);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-plate.is-short{
+  background:var(--short);
+  color:var(--p-board-ink);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-plate.is-wait{
+  background:var(--g-walk);
+  color:var(--teal-ink);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-stage-legend{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:4px 14px;
+  padding:8px 10px;
+  border-top:1px solid var(--line);
+  background:var(--surface);
+  font:400 13px/1.45 var(--font-sans);
+  color:var(--ink-2);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-leg-items{
+  display:flex;
+  flex-wrap:wrap;
+  gap:4px 12px;
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-leg{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  white-space:nowrap;
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-sw{
+  display:inline-block;
+  width:12px;
+  height:10px;
+  flex:none;
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-sw-jar{background:var(--m-teal-l);border:1px solid var(--p-line)}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-sw-plan{background:var(--go-soft);border:1.5px dashed var(--go)}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-sw-crate{background:var(--m-wood-l);border:1px solid var(--g-gap)}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-sw-tie{background:var(--surface-alt);border:1px solid var(--line-strong)}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-sw-miss{
+  background:repeating-linear-gradient(-45deg,var(--coral-soft) 0 3px,var(--surface) 3px 6px);
+  border:1.5px dashed var(--coral);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-sw-waste{background:var(--short);border:1px solid var(--p-line)}
+
+/* 分步工作台区块 */
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-desk-box{
+  margin:0 0 22px;
+  padding:14px 0 4px;
+  border-top:2px solid var(--ink);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-step-head{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:4px 12px;
+  margin:0 0 12px;
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-sec-title{
+  margin:0;
+  font:700 20px/1.35 var(--serif);
+  color:var(--ink);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-sec-title::before{
+  content:"";
+  display:block;
+  width:32px;
+  height:4px;
+  margin:0 0 8px;
+  background:var(--teal);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-step-badge{
+  font:600 13px/1.4 var(--font-sans);
+  color:var(--teal-ink);
+}
+
+/* 第一步：先选目标 + 三种预测单选 + 0..12瓶余量步进滑尺 */
+#article #lab-duel .ld-rule{font:400 15px/1.6 var(--font-sans);color:var(--ink-2);margin:0 0 10px;text-wrap:pretty}
+#article #lab-duel .ld-shortcuts{display:flex;gap:0 14px;flex-wrap:wrap}
+#article #lab-duel .ld-shortcuts button{padding:0;min-height:44px;font:600 14px/1.4 var(--font-sans);text-decoration:underline;text-underline-offset:4px}
+#article #lab-duel .ld-verdict-title span{display:block}
+#article #lab-duel .ld-equation{display:flex;flex-wrap:wrap;gap:5px 16px;margin:10px 0 12px;padding:10px 0;border-block:1px solid var(--line-strong);font:500 15px/1.55 var(--font-sans)}
+#article #lab-duel .ld-equation b:first-child,#article #lab-duel .ld-equation small{flex-basis:100%}
+#article #lab-duel .ld-equation small{font:400 14px/1.6 var(--font-sans);color:var(--ink-2);text-wrap:pretty}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-field{
+  border:0;
+  margin:0 0 14px;
+  padding:0;
+  min-width:0;
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-field legend{
+  display:block;
+  width:100%;
+  margin:0 0 8px;
+  padding:0;
+  font:700 15px/1.5 var(--serif);
+  color:var(--ink);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-goal-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-model-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px;
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-model-opt{
+  position:relative;
+  display:flex;
+  align-items:flex-start;
+  gap:8px;
+  min-height:68px;
+  padding:10px 10px;
+  border:1px solid var(--line-strong);
+  border-radius:4px;
+  background:var(--surface);
+  color:var(--ink);
+  cursor:pointer;
+  transition:background-color 140ms ease,border-color 140ms ease;
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-goal-opt{
+  min-height:56px;
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-model-opt:hover{
+  background:var(--surface-inset);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-model-opt input[type="radio"]{
+  appearance:none;
+  flex:none;
+  width:18px;
+  height:18px;
+  margin:3px 0 0;
+  border:1.5px solid var(--ink-3);
+  border-radius:50%;
+  background:var(--surface);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-model-opt input[type="radio"]:checked{
+  border:5.5px solid var(--teal);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-model-opt.is-on{
+  background:var(--teal-soft);
+  border-color:var(--teal-ink);
+  box-shadow:inset 0 -2px 0 var(--teal-ink);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-model-opt:has(:focus-visible){
+  outline:2px solid var(--teal-ink);
+  outline-offset:2px;
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-model-body{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  min-width:0;
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-model-top{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:2px 8px;
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-model-top b{
+  font:700 15px/1.3 var(--serif);
+  color:var(--ink);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-model-opt.is-on .ld-model-top b{
+  color:var(--teal-ink);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-model-top small{
+  font:600 13px/1.3 var(--font-sans);
+  color:var(--ink-2);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-model-desc{
+  font:400 13px/1.45 var(--font-sans);
+  color:var(--ink-2);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-model-open{
+  font:500 13px/1.4 var(--font-sans);
+  color:var(--ink);
+}
+
+/* 余量步进与滑尺（独立成行，不叠刻度字） */
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-extra-row{
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr);
+  align-items:center;
+  gap:14px;
+  margin:0 0 8px;
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-stepper{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-step-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:44px;
+  min-height:44px;
+  padding:0 8px;
+  border:1px solid var(--line-strong);
+  border-radius:4px;
+  background:var(--surface);
+  color:var(--teal-ink);
+  font:700 18px/1 var(--font-sans);
+  transition:background-color 140ms ease,border-color 140ms ease;
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-step-btn:hover:not(:disabled){
+  background:var(--teal-soft);
+  border-color:var(--teal-ink);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-extra-readout{
+  min-width:68px;
+  text-align:center;
+  font:700 28px/1.1 var(--serif);
+  color:var(--ink);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-extra-readout span{
+  font:600 14px/1 var(--font-sans);
+  color:var(--ink-2);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-slider-box input[type="range"]{
+  display:block;
+  width:100%;
+  height:44px;
+  margin:0;
+  accent-color:var(--teal);
+  cursor:pointer;
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-quick-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-chip{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:44px;
+  padding:0 10px;
+  border:1px solid var(--line-strong);
+  border-radius:4px;
+  background:var(--surface);
+  color:var(--ink-2);
+  font:500 13px/1.25 var(--font-sans);
+  white-space:nowrap;
+  transition:background-color 140ms ease,border-color 140ms ease;
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-chip:hover{
+  background:var(--surface-inset);
+  color:var(--ink);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-chip[aria-pressed="true"]{
+  background:var(--teal-soft);
+  border-color:var(--teal-ink);
+  color:var(--teal-ink);
+  font-weight:700;
+  box-shadow:inset 0 -2px 0 var(--teal-ink);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-chip.is-accent{
+  border-color:var(--teal-ink);
+  color:var(--teal-ink);
+  font-weight:700;
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-chip.is-paradox{
+  color:var(--ink);
+  font-weight:600;
+}
+
+/* 算式预览、目标解读条与提示条 */
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-order-preview{
+  margin:0 0 12px;
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-formula-line{
+  padding:10px 12px;
+  background:var(--surface-inset);
+  border-left:3px solid var(--teal);
+  font:400 14px/1.6 var(--font-sans);
+  color:var(--ink);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-formula-line.is-wait{
+  border-left-color:var(--ink-3);
+  color:var(--ink-2);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-goal-verdict{
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  margin:0 0 12px;
+  padding:10px 12px;
+  background:var(--surface-inset);
+  border-left:3px solid var(--ink);
+  font:400 14px/1.6 var(--font-sans);
+  color:var(--ink);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-goal-verdict.is-win{
+  border-left-color:var(--teal);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-goal-verdict.is-loss{
+  border-left-color:var(--coral);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-goal-verdict strong{
+  font:700 15px/1.4 var(--serif);
+  color:var(--ink);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-goal-verdict.is-win strong{
+  color:var(--teal-ink);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-goal-verdict.is-loss strong{
+  color:var(--coral-ink);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-goal-mark{
+  display:inline-block;
+  margin-left:4px;
+  border-bottom:1.5px solid var(--teal);
+  font:600 13px/1.2 var(--font-sans);
+  font-style:normal;
+  color:var(--teal-ink);
+  white-space:nowrap;
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-notice{
+  margin:0 0 10px;
+  padding:8px 12px;
+  background:var(--surface-alt);
+  border-left:3px solid var(--ink);
+  font:500 13px/1.55 var(--font-sans);
+  color:var(--ink);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-err{
+  margin:0 0 10px;
+  padding:8px 12px;
+  background:var(--coral-soft);
+  border-left:3px solid var(--coral);
+  color:var(--coral-ink);
+  font:600 13px/1.55 var(--font-sans);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-train-bar{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px 16px;
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-primary-btn,
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-sign-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:48px;
+  padding:0 20px;
+  border-radius:4px;
+  background:var(--teal);
+  color:var(--ink-inv);
+  font:700 16px/1.25 var(--serif);
+  letter-spacing:.03em;
+  transition:background-color 140ms ease;
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-primary-btn:hover,
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-sign-btn:hover{
+  background:var(--teal-hover);
+  color:var(--ink-inv);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-ghost-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:48px;
+  padding:0 16px;
+  border:1px solid var(--line-strong);
+  border-radius:4px;
+  background:var(--surface);
+  color:var(--ink-2);
+  font:600 14px/1.25 var(--font-sans);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-ghost-btn:hover{
+  background:var(--surface-inset);
+  color:var(--ink);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-bar-hint{
+  font:400 13px/1.5 var(--font-sans);
+  color:var(--ink-2);
+}
+
+/* 对账单表格 */
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-table-wrap{
+  position:relative;
+  overflow-x:auto;
+  margin:0 0 14px;
+  -webkit-overflow-scrolling:touch;
+}
+:is(#article #lab-duel, #lab-duel.ld-root) table.ld-sheet{
+  width:100%;
+  min-width:0;
+  max-width:none;
+  table-layout:fixed;
+  border-collapse:collapse;
+  margin:0;
+  font:400 14px/1.5 var(--font-sans);
+  font-variant-numeric:tabular-nums;
+}
+:is(#article #lab-duel, #lab-duel.ld-root) table.ld-sheet th,
+:is(#article #lab-duel, #lab-duel.ld-root) table.ld-sheet td{
+  min-width:0;
+  max-width:none;
+  padding:8px 6px;
+  border:0;
+  border-bottom:1px solid var(--line);
+  text-align:right;
+  vertical-align:middle;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+:is(#article #lab-duel, #lab-duel.ld-root) table.ld-sheet thead th{
+  border-bottom:1.5px solid var(--ink);
+  font:600 13px/1.35 var(--font-sans);
+  color:var(--ink-2);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) table.ld-sheet tr > :first-child{
+  width:30%;
+  padding-left:2px;
+  text-align:left;
+  font-weight:500;
+  color:var(--ink-2);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) table.ld-sheet thead tr > :first-child{
+  color:var(--ink);
+  font-weight:700;
+}
+:is(#article #lab-duel, #lab-duel.ld-root) table.ld-sheet .is-focus-col{
+  background:var(--teal-soft);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) table.ld-sheet .ld-strong-row th,
+:is(#article #lab-duel, #lab-duel.ld-root) table.ld-sheet .ld-strong-row td{
+  border-top:1px solid var(--line-strong);
+  border-bottom:1.5px solid var(--ink);
+  font-weight:700;
+  color:var(--ink);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) table.ld-sheet .ld-big-num{
+  font:700 18px/1.2 var(--serif);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) table.ld-sheet .ld-sub{
+  display:block;
+  margin-top:2px;
+  font:400 13px/1.35 var(--font-sans);
+  color:var(--ink-2);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) table.ld-sheet td.ld-record-cell{
+  text-align:left;
+  padding-left:8px;
+}
+
+/* 练习期 12 月格与盲测 100 月格 */
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-sub-head{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:4px 12px;
+  margin:0 0 8px;
+  font:600 14px/1.45 var(--font-sans);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-prac-grid{
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  gap:6px;
+  margin:0 0 12px;
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-blind-grid{
+  display:grid;
+  grid-template-columns:repeat(10,minmax(0,1fr));
+  gap:4px;
+  margin:0 0 14px;
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-mcell{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:1px;
+  min-height:54px;
+  padding:4px 2px;
+  border:1px solid var(--line-strong);
+  background:var(--surface);
+  color:var(--ink);
+  font:500 13px/1.15 var(--font-sans);
+  text-align:center;
+  transition:background-color 140ms ease,border-color 140ms ease,opacity 140ms ease;
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-mcell.is-win{
+  background:var(--teal-soft);
+  border-color:var(--teal);
+  color:var(--teal-ink);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-mcell.is-tie{
+  background:var(--surface-alt);
+  color:var(--ink-2);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-mcell.is-loss{
+  background:var(--coral-soft);
+  border-color:var(--coral);
+  color:var(--coral-ink);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-mcell.is-unmet{
+  background:repeating-linear-gradient(-45deg,var(--coral-soft) 0 3px,var(--surface) 3px 6px);
+  border-style:dashed;
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-mcell.is-dim{
+  opacity:.25;
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-mcell[aria-pressed="true"]{
+  border:2px solid var(--ink);
+  box-shadow:inset 0 -3px 0 var(--ink);
+  opacity:1;
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-mcell b{
+  font:700 13px/1.15 var(--font-sans);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-mcell span{
+  font:600 13px/1.15 var(--font-sans);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-mcell small{
+  font:400 13px/1.1 var(--font-sans);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-prac-brief{
+  margin:0 0 14px;
+  padding:10px 12px;
+  background:var(--surface-inset);
+  border-left:3px solid var(--ink);
+  font:400 14px/1.6 var(--font-sans);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-inline-btn{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  padding:0 6px;
+  color:var(--teal-ink);
+  font:700 13px/1.3 var(--font-sans);
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+
+/* 明确签定盲测门禁 */
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-lock-gate{
+  margin:14px 0 0;
+  padding:14px 12px;
+  border-top:2px solid var(--ink);
+  background:var(--surface-inset);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-lock-head{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:4px 12px;
+  margin:0 0 10px;
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-lock-head strong{
+  font:700 16px/1.4 var(--serif);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-batch-seen-tag{
+  font:500 13px/1.4 var(--font-sans);
+  color:var(--ink-2);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-batch-row{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px 12px;
+  margin:0 0 10px;
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-batch-label{
+  font:600 14px/1.4 var(--font-sans);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-batch-ctrl{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:6px;
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-batch-input{
+  width:72px;
+  min-height:44px;
+  padding:0 6px;
+  border:1px solid var(--line-strong);
+  border-bottom:2px solid var(--ink);
+  background:var(--surface);
+  text-align:center;
+  font:700 16px/1.2 var(--font-sans);
+  color:var(--ink);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-batch-input[aria-invalid="true"]{
+  border-color:var(--coral);
+  background:var(--coral-soft);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-old-batch-warn{
+  margin:0 0 12px;
+  padding:9px 11px;
+  background:var(--coral-soft);
+  border-left:3px solid var(--coral);
+  color:var(--coral-ink);
+  font:500 13px/1.55 var(--font-sans);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-fresh-batch-note{
+  margin:0 0 12px;
+  font:400 13px/1.55 var(--font-sans);
+  color:var(--ink-2);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-lock-actions{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px 12px;
+}
+
+/* 盲测揭晓横幅、首签留档条与矛盾月挑选 */
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-verdict-banner{
+  margin:0 0 12px;
+  padding:12px 12px;
+  background:var(--surface-inset);
+  border-left:4px solid var(--teal);
+  border-bottom:1px solid var(--line-strong);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-verdict-banner.is-retest{
+  border-left-color:var(--coral);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-verdict-top{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:8px 12px;
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-verdict-kicker{
+  display:block;
+  font:700 13px/1.4 var(--font-sans);
+  color:var(--teal-ink);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-verdict-banner.is-retest .ld-verdict-kicker{
+  color:var(--coral-ink);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-verdict-title{
+  margin:2px 0 0;
+  font:700 19px/1.35 var(--serif);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-verdict-title::before{
+  display:none;
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-verdict-btns{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-first-sign-bar{
+  margin:10px 0 0;
+  padding:8px 0 0;
+  border-top:1px dashed var(--line-strong);
+  font:400 13px/1.55 var(--font-sans);
+  color:var(--ink-2);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-first-sign-bar strong,
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-first-sign-bar b{
+  color:var(--ink);
+}
+
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-paradox-box{
+  margin:0 0 12px;
+  padding:10px 12px;
+  background:var(--surface-inset);
+  border-top:1px solid var(--line-strong);
+  border-bottom:1px solid var(--line-strong);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-paradox-head{
+  margin:0 0 6px;
+  font:600 14px/1.5 var(--serif);
+  color:var(--ink);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-paradox-box[data-ld-paradox-box="all_tie"] .ld-paradox-head{
+  margin:0;
+  font:400 14px/1.55 var(--font-sans);
+  color:var(--ink-2);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-chase-Shortcuts{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:6px 8px;
+  margin:0;
+  font:600 13px/1.4 var(--font-sans);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-matrix-bar{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px 12px;
+  margin:0 0 8px;
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-filters{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-matrix-legend{
+  display:flex;
+  flex-wrap:wrap;
+  gap:4px 12px;
+  font:400 13px/1.4 var(--font-sans);
+  color:var(--ink-2);
+}
+
+/* 单月差额自查与 30 天逐日下钻抽屉 */
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-drill-box{
+  margin:12px 0 0;
+  padding:12px 0 0;
+  border-top:1.5px solid var(--ink);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-drill-head h3{
+  margin:0 0 4px;
+  font:700 18px/1.35 var(--serif);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-paradox-callout{
+  margin:0 0 6px;
+  font:600 14px/1.5 var(--font-sans);
+  color:var(--teal-ink);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-drill-sub{
+  margin:0 0 8px;
+  font:400 13px/1.55 var(--font-sans);
+  color:var(--ink-2);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-drill-sub b{
+  color:var(--ink);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-selfcheck-box{
+  margin:8px 0 12px;
+  padding:10px 12px;
+  background:var(--surface-inset);
+  border-left:3px solid var(--teal);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-selfcheck-q{
+  margin:0 0 8px;
+  font:600 14px/1.5 var(--serif);
+  color:var(--ink);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-selfcheck-opts{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px 8px;
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-selfcheck-feedback{
+  margin:10px 0 2px;
+  font:600 14px/1.55 var(--font-sans);
+  color:var(--ink);
+}
+
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-chart-box{
+  margin:0 0 10px;
+  padding:8px 10px;
+  background:var(--surface-inset);
+  border:1px solid var(--line);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-chart-caption{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  gap:4px 12px;
+  margin:0 0 4px;
+  font:500 13px/1.4 var(--font-sans);
+  color:var(--ink-2);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-gap-svg{
+  display:block;
+  width:100%;
+  height:110px;
+  cursor:pointer;
+}
+#article #lab-duel .ld-trend{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:center;gap:0 6px;font:500 13px/1.2 var(--font-sans);font-variant-numeric:tabular-nums;color:var(--ink-2)}
+#article #lab-duel .ld-values{height:106px;display:flex;flex-direction:column;justify-content:space-between;text-align:right}
+#article #lab-duel .ld-dates{grid-column:2;display:flex;justify-content:space-between}
+#article #lab-duel .ld-chart-caption>span{max-width:100%;text-wrap:pretty}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-day-bar{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px 10px;
+  margin:0 0 10px;
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-day-jumps{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-day-nav{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-day-select{
+  min-height:44px;
+  padding:0 6px;
+  border:1px solid var(--line-strong);
+  border-radius:4px;
+  background:var(--surface);
+  color:var(--ink);
+  font:600 13px/1.3 var(--font-sans);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-day-focus-card{
+  margin:0 0 12px;
+  padding:10px 12px;
+  background:var(--surface-inset);
+  border-left:3px solid var(--teal);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-day-focus-top{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  gap:4px 12px;
+  margin:0 0 8px;
+  padding:0 0 6px;
+  border-bottom:1px solid var(--line);
+  font:600 14px/1.45 var(--font-sans);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-focus-duo{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px 16px;
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-duo-col{
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  font:400 13px/1.5 var(--font-sans);
+  color:var(--ink-2);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-duo-col b,
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-duo-col strong{
+  color:var(--ink);
+}
+
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-daily-scroll{
+  border-top:1px solid var(--line-strong);
+  border-bottom:1px solid var(--line-strong);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) table.ld-daily-sheet thead th{
+  position:sticky;
+  top:0;
+  z-index:1;
+  background:var(--surface);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) table.ld-daily-sheet tr > :first-child{
+  width:11%;
+}
+:is(#article #lab-duel, #lab-duel.ld-root) table.ld-daily-sheet tr.is-cur-day{
+  background:var(--teal-soft);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-day-row-btn{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  padding:0 4px;
+  color:var(--teal-ink);
+  font:700 13px/1.2 var(--font-sans);
+  white-space:nowrap;
+}
+
+/* 页尾跳转 */
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-foot{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px 16px;
+  padding:10px 0 0;
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-foot-note{
+  margin:0;
+  font:400 13px/1.5 var(--font-sans);
+  color:var(--ink-3);
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-foot-links{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px 14px;
+}
+:is(#article #lab-duel, #lab-duel.ld-root) .ld-link-btn{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  padding:0 6px;
+  color:var(--teal-ink);
+  font:600 14px/1.35 var(--font-sans);
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+
+/* 同宽局部操作稿乙（左店右签双栏并置驾驶舱 + 双栏复盘，用于 1280 同宽实拍比选） */
+:is(#article #lab-duel, #lab-duel.ld-root).is-scheme-b .ld-top-deck{
+  display:grid;
+  grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);
+  gap:14px;
+  align-items:start;
+}
+:is(#article #lab-duel, #lab-duel.ld-root).is-scheme-b .ld-top-deck .ld-desk-box{
+  border-top:1px solid var(--line-strong);
+  padding-top:8px;
+}
+:is(#article #lab-duel, #lab-duel.ld-root).is-scheme-b .ld-plates,
+:is(#article #lab-duel, #lab-duel.ld-root).is-scheme-b .ld-goal-grid,
+:is(#article #lab-duel, #lab-duel.ld-root).is-scheme-b .ld-model-grid{
+  grid-template-columns:1fr;
+}
+:is(#article #lab-duel, #lab-duel.ld-root).is-scheme-b .ld-plate{
+  flex-direction:row;
+}
+:is(#article #lab-duel, #lab-duel.ld-root).is-scheme-b .ld-plate-head{
+  flex:none;
+  width:116px;
+}
+:is(#article #lab-duel, #lab-duel.ld-root).is-scheme-b .ld-paradox-box{
+  display:grid;
+  grid-template-columns:210px minmax(0,1fr);
+  gap:10px;
+  align-items:start;
+}
+
+/* 响应式窄屏适配：740px / 390px / 320px 零横溢、零叠字、触控 ≥ 44px */
+@media (max-width:740px){
+  :is(#article #lab-duel, #lab-duel.ld-root) h1{
+    font-size:28px;
+  }
+  :is(#article #lab-duel, #lab-duel.ld-root) .ld-lede{
+    font-size:16px;
+  }
+  :is(#article #lab-duel, #lab-duel.ld-root).is-scheme-b .ld-top-deck,
+  :is(#article #lab-duel, #lab-duel.ld-root).is-scheme-b .ld-paradox-box,
+  :is(#article #lab-duel, #lab-duel.ld-root) .ld-goal-grid,
+  :is(#article #lab-duel, #lab-duel.ld-root) .ld-model-grid,
+  :is(#article #lab-duel, #lab-duel.ld-root) .ld-focus-duo,
+  :is(#article #lab-duel, #lab-duel.ld-root) .ld-extra-row{
+    grid-template-columns:1fr;
+  }
+  :is(#article #lab-duel, #lab-duel.ld-root) .ld-plates{
+    grid-template-columns:1fr;
+    gap:6px;
+    padding:6px;
+  }
+  :is(#article #lab-duel, #lab-duel.ld-root) .ld-plate{
+    flex-direction:row;
+  }
+  :is(#article #lab-duel, #lab-duel.ld-root) .ld-plate-head{
+    flex:none;
+    width:108px;
+  }
+  :is(#article #lab-duel, #lab-duel.ld-root) .ld-prac-grid{
+    grid-template-columns:repeat(4,minmax(0,1fr));
+  }
+  :is(#article #lab-duel, #lab-duel.ld-root) .ld-blind-grid{
+    grid-template-columns:repeat(5,minmax(0,1fr));
+  }
+  :is(#article #lab-duel, #lab-duel.ld-root) .ld-paradox-box .ld-chip,
+  :is(#article #lab-duel, #lab-duel.ld-root) .ld-selfcheck-opts .ld-chip{
+    white-space:normal;
+    text-align:left;
+    justify-content:flex-start;
+    padding:6px 10px;
+  }
+
+  /* 窄屏四维总账表与 30 天逐日表均转为无横溢卡片堆叠行 */
+  :is(#article #lab-duel, #lab-duel.ld-root) table.ld-summary-sheet th,
+  :is(#article #lab-duel, #lab-duel.ld-root) table.ld-summary-sheet td{
+    padding:6px 4px;
+    font-size:13px;
+  }
+  :is(#article #lab-duel, #lab-duel.ld-root) table.ld-summary-sheet .ld-big-num{
+    font-size:15px;
+  }
+  :is(#article #lab-duel, #lab-duel.ld-root) table.ld-daily-sheet thead{
+    display:none;
+  }
+  :is(#article #lab-duel, #lab-duel.ld-root) table.ld-daily-sheet tbody tr{
+    display:grid;
+    grid-template-columns:1fr auto;
+    gap:2px 8px;
+    padding:8px 6px;
+    border-bottom:1px solid var(--line-strong);
+  }
+  :is(#article #lab-duel, #lab-duel.ld-root) table.ld-daily-sheet tr > :first-child,
+  :is(#article #lab-duel, #lab-duel.ld-root) table.ld-daily-sheet tbody th,
+  :is(#article #lab-duel, #lab-duel.ld-root) table.ld-daily-sheet tbody td{
+    width:auto;
+    padding:1px 0;
+    border:0;
+    text-align:left;
+  }
+  :is(#article #lab-duel, #lab-duel.ld-root) table.ld-daily-sheet tbody th{
+    grid-column:1;
+    grid-row:1;
+  }
+  :is(#article #lab-duel, #lab-duel.ld-root) table.ld-daily-sheet tbody td.ld-net-td{
+    grid-column:2;
+    grid-row:1;
+    align-self:center;
+    text-align:right;
+  }
+  :is(#article #lab-duel, #lab-duel.ld-root) table.ld-daily-sheet tbody td:not(.ld-net-td){
+    grid-column:1 / -1;
+    font-size:13px;
+  }
+  :is(#article #lab-duel, #lab-duel.ld-root) table.ld-daily-sheet tbody td:not(.ld-net-td)::before{
+    content:attr(data-ld-col) "：";
+    color:var(--ink-3);
+    font-weight:500;
+  }
+}
+
+@media (max-width:420px){
+  :is(#article #lab-duel, #lab-duel.ld-root) h1{
+    font-size:24px;
+  }
+  :is(#article #lab-duel, #lab-duel.ld-root) .ld-plate-head{
+    width:102px;
+    gap:5px;
+    padding:4px 6px;
+    font-size:13px;
+  }
+  :is(#article #lab-duel, #lab-duel.ld-root) .ld-plate-body b{
+    font-size:16px;
+  }
+  :is(#article #lab-duel, #lab-duel.ld-root) .ld-prac-grid{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+  :is(#article #lab-duel, #lab-duel.ld-root) .ld-blind-grid{
+    grid-template-columns:repeat(4,minmax(0,1fr));
+  }
+  :is(#article #lab-duel, #lab-duel.ld-root) .ld-primary-btn,
+  :is(#article #lab-duel, #lab-duel.ld-root) .ld-sign-btn{
+    width:100%;
+    padding:0 12px;
+    font-size:15px;
+    text-align:center;
+    white-space:normal;
+  }
+  :is(#article #lab-duel, #lab-duel.ld-root) table.ld-summary-sheet thead{
+    display:none;
+  }
+  :is(#article #lab-duel, #lab-duel.ld-root) table.ld-summary-sheet tbody tr{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:3px;
+    padding:8px 4px;
+    border-bottom:1px solid var(--line-strong);
+  }
+  :is(#article #lab-duel, #lab-duel.ld-root) table.ld-summary-sheet tr > :first-child,
+  :is(#article #lab-duel, #lab-duel.ld-root) table.ld-summary-sheet tbody th,
+  :is(#article #lab-duel, #lab-duel.ld-root) table.ld-summary-sheet tbody td{
+    width:auto;
+    padding:2px 4px;
+    border:0;
+    text-align:left;
+  }
+  :is(#article #lab-duel, #lab-duel.ld-root) table.ld-summary-sheet tbody th{
+    font:700 14px/1.35 var(--serif);
+    color:var(--ink);
+  }
+  :is(#article #lab-duel, #lab-duel.ld-root) table.ld-summary-sheet tbody td:nth-child(2)::before{
+    content:"你的方案：";
+    font-weight:600;
+    color:var(--teal-ink);
+  }
+  :is(#article #lab-duel, #lab-duel.ld-root) table.ld-summary-sheet tbody td:nth-child(3)::before{
+    content:"对手(三层+6)：";
+    font-weight:600;
+    color:var(--ink-2);
+  }
+  :is(#article #lab-duel, #lab-duel.ld-root) table.ld-summary-sheet tbody td:nth-child(4)::before{
+    content:"差额(你−对手)：";
+    font-weight:600;
+    color:var(--ink-2);
+  }
+  :is(#article #lab-duel, #lab-duel.ld-root) table.ld-summary-sheet tbody td.ld-record-cell::before{
+    content:"";
+  }
+}
+
+@media (prefers-reduced-motion:reduce){
+  :is(#article #lab-duel, #lab-duel.ld-root) *,
+  :is(#article #lab-duel, #lab-duel.ld-root) *::before,
+  :is(#article #lab-duel, #lab-duel.ld-root) *::after{
+    transition:none!important;
+    animation:none!important;
+  }
+}

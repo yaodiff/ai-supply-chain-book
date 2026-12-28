@@ -1,0 +1,155 @@
+/* === 车场签后回单「假如换个办法签」（仅限 .pb- 前缀，复用全书 tokens.css） === */
+.pb-root{margin-top:4px;font:400 13px/1.6 var(--font-sans);color:var(--ink-2)}
+.pb-num{white-space:nowrap;font-variant-numeric:tabular-nums lining-nums}
+.pb-lead{margin:0;font:400 13px/1.6 var(--font-sans);color:var(--ink-2)}
+.pb-lead b{color:var(--ink);font-weight:600}
+
+/* 三方决定紧凑对照 */
+.pb-trio{margin-top:8px;border-top:1.5px solid var(--ink);border-bottom:1px solid var(--line-strong)}
+.pb-trio li{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:2px 8px;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--line)}
+.pb-trio li:last-child{border-bottom:0}
+.pb-mark{display:inline-block;width:9px;height:9px;align-self:center}
+.pb-mark.is-me{border-radius:50%;background:var(--teal)}
+.pb-mark.is-ai{background:var(--coral);transform:rotate(45deg) scale(.84)}
+.pb-mark.is-base{border-radius:50%;border:2px solid var(--ink-2);background:var(--surface)}
+.pb-who{font:500 14px/1.4 var(--font-sans);color:var(--ink-2);min-width:0}
+.pb-act{font:700 17px/1.25 var(--serif);color:var(--ink);white-space:nowrap;text-align:right}
+.pb-act.neg{color:var(--coral-ink)}
+.pb-sub{grid-column:2/-1;font:400 13px/1.5 var(--font-sans);color:var(--ink-3)}
+
+/* 结论条（一句直白规则结论，无卡片堆砌） */
+.pb-verdict{margin-top:10px;padding:8px 10px;border-left:3px solid var(--teal);background:var(--surface-inset);font:400 14px/1.6 var(--font-sans);color:var(--ink)}
+.pb-verdict.is-fast{border-left-color:var(--coral)}
+.pb-verdict b{font-weight:700}
+.pb-offer-note{display:block;margin-top:2px;font-size:13px;color:var(--ink-2)}
+
+/* 无挂牌 / 全部同价精简说明 */
+.pb-brief-note{margin-top:10px;padding:8px 10px;border-left:2px solid var(--line-strong);background:var(--surface-inset);font:400 13px/1.6 var(--font-sans);color:var(--ink-2)}
+.pb-same-only{margin-top:10px;padding:10px 12px;border-left:3px solid var(--line-strong);background:var(--surface-inset);font:400 13px/1.6 var(--font-sans);color:var(--ink-2)}
+.pb-same-only b{display:block;margin-bottom:2px;color:var(--ink);font-weight:600}
+.pb-same-only p{margin:0}
+
+/* 一车一行：有价差车辆核对区 */
+.pb-cars{margin-top:12px;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)}
+.pb-car{padding:11px 0 12px;border-bottom:1px solid var(--line)}
+.pb-car:last-child{border-bottom:0}
+.pb-car.is-simulated{background:var(--surface-inset);padding:11px 10px 12px;margin:0 -10px;border-left:3px solid var(--teal)}
+.pb-car-top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 10px}
+.pb-car-name{font:700 17px/1.3 var(--serif);color:var(--ink);white-space:nowrap}
+.pb-car-name small{margin-left:6px;font:500 13px/1 var(--font-sans);color:var(--ink-2)}
+.pb-car-prices{font:400 13px/1.45 var(--font-sans);color:var(--ink-2)}
+.pb-car-prices b{color:var(--ink);font-weight:600}
+.pb-car-prices small{font-size:13px;color:var(--ink-3)}
+
+/* 价格落点尺：上层留给「假设 / ×N」微标签，下层放轴线、价差带与报价圆点，避免碰框 */
+.pb-ruler-wrap{margin-top:8px}
+.pb-ruler-cap{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:2px 10px;margin-bottom:4px;font:400 13px/1.35 var(--font-sans);color:var(--ink-3)}
+.pb-ruler-cap b{color:var(--ink);font-weight:600}
+.pb-key-ticks{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
+.pb-key-ticks>span{display:inline-flex;align-items:center;gap:4px}
+.pb-key-line{display:inline-block;width:2px;height:11px;flex:none}
+.pb-key-line.is-fast{background:var(--teal)}
+.pb-key-line.is-slow{background:var(--ink)}
+
+.pb-ruler{position:relative;height:46px;background:var(--surface-inset);border:1px solid var(--line-strong)}
+.pb-car.is-simulated .pb-ruler{background:var(--surface)}
+.pb-axis-line{position:absolute;left:5%;right:5%;top:30px;height:2px;margin-top:-1px;background:var(--line-strong)}
+.pb-cut-band{position:absolute;top:22px;height:16px;background:var(--teal-soft);border-top:1px solid var(--teal-soft-strong);border-bottom:1px solid var(--teal-soft-strong)}
+.pb-tick-fast{position:absolute;top:21px;height:18px;width:2px;background:var(--teal);transform:translateX(-1px)}
+.pb-tick-slow{position:absolute;top:18px;height:23px;width:2px;background:var(--ink);transform:translateX(-1px)}
+.pb-dot{position:absolute;top:30px;width:12px;height:12px;border-radius:50%;transform:translate(-50%,-50%);box-sizing:border-box}
+.pb-dot.is-miss{background:var(--surface);border:2.5px solid var(--coral)}
+.pb-dot.is-hit{background:var(--teal);border:2px solid var(--surface);box-shadow:0 0 0 1px var(--teal)}
+.pb-dot.is-sim{width:14px;height:14px;background:var(--surface);border:2px dashed var(--teal);z-index:2}
+.pb-dot.is-sim.is-sim-miss{border-color:var(--coral)}
+.pb-dot-cnt{position:absolute;left:50%;bottom:13px;transform:translateX(-50%);font:600 13px/1 var(--font-sans);color:var(--ink);white-space:nowrap}
+.pb-sim-tag{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);font:600 13px/1 var(--font-sans);color:var(--teal-ink);white-space:nowrap}
+.pb-dot.is-sim-miss .pb-sim-tag{color:var(--coral-ink)}
+
+.pb-ruler-legend{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin-top:5px;font:400 13px/1.55 var(--font-sans);color:var(--ink-2)}
+.pb-bid-item{display:inline-flex;align-items:center;gap:5px}
+.pb-bid-item.is-sim-txt{color:var(--ink);font-weight:500}
+.pb-mini-dot{display:inline-block;width:9px;height:9px;border-radius:50%;flex:none;box-sizing:border-box}
+.pb-mini-dot.is-miss{background:var(--surface);border:2px solid var(--coral)}
+.pb-mini-dot.is-hit{background:var(--teal)}
+.pb-mini-dot.is-sim{width:10px;height:10px;background:var(--surface);border:1.5px dashed var(--teal)}
+.pb-mini-dot.is-sim-miss{border-color:var(--coral)}
+.pb-bid-more{flex:1 0 100%;margin-top:2px}
+.pb-bid-more summary{min-height:44px;line-height:44px;font-size:13px}
+.pb-bid-more p{margin:2px 0 0;font-size:13px;line-height:1.55;color:var(--ink-2)}
+
+/* 无历史报价（0 笔）时只展示价差带与空样本说明，不画空散点图 */
+.pb-empty-bids{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 10px;margin-top:8px;padding:8px 10px;background:var(--surface-inset);border:1px solid var(--line)}
+.pb-gap-strip{font:500 13px/1.5 var(--font-sans);color:var(--ink)}
+.pb-gap-strip i{font-style:normal;color:var(--ink-3);margin:0 4px}
+.pb-empty-tag{font:500 13px/1.4 var(--font-sans);color:var(--ink-2)}
+
+/* 40% 门槛概率条 */
+.pb-prob{margin-top:9px}
+.pb-prob-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:2px 10px;font:400 13px/1.5 var(--font-sans);color:var(--ink-2)}
+.pb-prob-txt b{font-weight:700}
+.pb-status{font-weight:700;white-space:nowrap}
+.pb-bar{position:relative;height:14px;margin-top:4px;background:var(--surface);border:1px solid var(--line-strong)}
+.pb-bar-fill{position:absolute;top:0;bottom:0;left:0;transition:width 140ms ease,background-color 140ms ease}
+.pb-bar-fill.is-low{background:var(--coral-soft);box-shadow:inset 0 0 0 1.5px var(--coral)}
+.pb-bar-fill.is-ok{background:var(--teal-soft-strong);box-shadow:inset 0 0 0 1.5px var(--teal)}
+.pb-bar-fill.is-sim{background:repeating-linear-gradient(-45deg,var(--teal-soft-strong) 0 5px,var(--teal-soft) 5px 10px)}
+.pb-bar-fill.is-low.is-sim{background:repeating-linear-gradient(-45deg,var(--coral-soft) 0 5px,transparent 5px 10px)}
+.pb-bar-prev{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink-3);transform:translateX(-1px)}
+.pb-thresh{position:absolute;top:-3px;bottom:-3px;left:40%;width:2px;background:var(--ink);transform:translateX(-1px)}
+.pb-bar-scale{position:relative;height:18px;margin-top:2px;font:400 13px/18px var(--font-sans);color:var(--ink-3)}
+.pb-bar-scale span{position:absolute;top:0;white-space:nowrap}
+.pb-bar-scale .s0{left:0}
+.pb-bar-scale .s40{left:40%;transform:translateX(-50%);color:var(--ink);font-weight:600}
+.pb-bar-scale .s100{right:0}
+.pb-formula{margin:4px 0 0;font:400 13px/1.55 var(--font-sans);color:var(--ink-2)}
+
+/* 另不参与测算的同价车说明 */
+.pb-same-note{margin-top:10px;padding:7px 10px;background:var(--surface-inset);border-left:2px solid var(--line-strong);font:400 13px/1.55 var(--font-sans);color:var(--ink-2)}
+.pb-same-note b{color:var(--ink);font-weight:600}
+
+/* 教学假设：试加一笔假想历史报价 */
+.pb-whatif{margin-top:12px;padding:11px 12px;border:1.5px dashed var(--line-strong);background:var(--surface-inset);transition:border-color 140ms ease,background-color 140ms ease}
+.pb-whatif.is-active{border-color:var(--teal);background:var(--surface)}
+.pb-whatif-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 10px}
+.pb-whatif-head h3{margin:0;font:700 15px/1.35 var(--serif);color:var(--ink)}
+.pb-whatif-badge{font:600 13px/1.3 var(--font-sans);color:var(--teal-ink);white-space:nowrap}
+.pb-whatif-prompt{margin:4px 0 0;font:400 13px/1.55 var(--font-sans);color:var(--ink-2)}
+
+.pb-car-pick{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
+.pb-pick-lbl{font:500 13px/1.4 var(--font-sans);color:var(--ink-2)}
+.pb-pick-btn{min-height:44px;padding:0 12px;border:1px solid var(--line-strong);border-radius:4px;background:var(--surface);font:500 13px/1.3 var(--font-sans);color:var(--ink);transition:background-color 140ms ease,border-color 140ms ease}
+.pb-pick-btn:hover{border-color:var(--teal);background:var(--teal-soft)}
+.pb-pick-btn.is-on{border-color:var(--teal);background:var(--teal-soft);color:var(--teal-ink);font-weight:700}
+
+.pb-whatif-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.pb-btn{min-height:44px;padding:6px 12px;border:1px solid var(--line-strong);border-radius:4px;background:var(--surface);font:500 13px/1.4 var(--font-sans);color:var(--ink);text-align:left;transition:background-color 140ms ease,border-color 140ms ease}
+.pb-btn:hover{border-color:var(--teal);background:var(--teal-soft)}
+.pb-btn.is-on{border-color:var(--teal);background:var(--teal-soft);color:var(--teal-ink);font-weight:700}
+
+.pb-sim-result{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line-strong)}
+.pb-sim-head{margin:0;font:600 13px/1.45 var(--font-sans);color:var(--teal-ink)}
+.pb-sim-line,.pb-sim-action{margin:4px 0 0;font:400 13px/1.6 var(--font-sans);color:var(--ink)}
+.pb-sim-line b,.pb-sim-action b{font-weight:700}
+.pb-sim-warn{margin:6px 0 0;font:400 13px/1.55 var(--font-sans);color:var(--ink-3)}
+.pb-reset{margin-top:8px;min-height:44px;padding:0 14px;border:1px solid var(--teal-ink);border-radius:4px;background:var(--surface);font:600 13px/1.3 var(--font-sans);color:var(--teal-ink);transition:background-color 140ms ease}
+.pb-reset:hover{background:var(--teal-soft)}
+
+.pb-foot{margin:10px 0 0;font:400 13px/1.6 var(--font-sans);color:var(--ink-3)}
+.pb-foot b{color:var(--ink-2);font-weight:600}
+
+@media (max-width:899px){
+  .pb-car.is-simulated{margin:0 -6px;padding:10px 6px 11px}
+  .pb-whatif-btns{flex-direction:column}
+  .pb-btn{width:100%}
+  .pb-reset{width:100%}
+  /* 手机端优先收紧重复解释，保留完整数字与区分 */
+  .pb-lead{display:none}
+  .pb-verdict{margin-top:8px;padding:7px 9px;font-size:13px;line-height:1.55}
+}
+@media (max-width:350px){
+  .pb-whatif{padding:10px 8px}
+  .pb-car-name{font-size:16px}
+  .pb-act{font-size:16px}
+  .pb-bar-scale .s40{left:43%}
+}

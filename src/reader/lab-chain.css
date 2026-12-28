@@ -1,0 +1,1000 @@
+/* 十店调拨两次签字练习（作用域严格限定在 #lab-chain 内，仅引用 tokens.css 变量） */
+#lab-chain {
+  color: var(--ink);
+  font: 400 15px/1.65 var(--font-sans);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* 章首：延续阅读器左题右微缩模型与 2px 墨线地平线 */
+#lab-chain .lc-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 196px;
+  gap: 0 24px;
+  align-items: end;
+  margin: 0 0 20px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--ink);
+}
+#lab-chain .lc-kicker {
+  margin: 0 0 8px;
+  font: 600 13px/1.45 var(--font-sans);
+  color: var(--teal-ink);
+}
+#lab-chain .lc-head h1 {
+  margin: 0;
+  font: 700 38px/1.26 var(--serif);
+  color: var(--ink);
+}
+#lab-chain .lc-head .clause {
+  display: inline-block;
+  white-space: nowrap;
+}
+#lab-chain .lc-mini {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  align-self: end;
+}
+#lab-chain .lc-mini svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  display: block;
+}
+#lab-chain .lc-lede {
+  margin: 0 0 16px;
+  font: 400 17px/1.85 var(--serif);
+  color: var(--ink);
+}
+
+/* 动态等轴微缩街景主图 */
+#lab-chain .lc-stage {
+  margin: 0 0 22px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+}
+#lab-chain .lc-stage-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-inset);
+}
+#lab-chain .lc-stage-title {
+  font: 700 15px/1.4 var(--serif);
+  color: var(--ink);
+}
+#lab-chain .lc-stage-tag {
+  font: 400 13px/1.4 var(--font-sans);
+  color: var(--ink-2);
+}
+#lab-chain .lc-stage-canvas {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+#lab-chain .lc-stage-canvas svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  user-select: none;
+}
+#lab-chain .lc-stage-canvas svg.lc-svg-narrow {
+  display: none;
+}
+#lab-chain .lc-stage-canvas [data-lc-spot] {
+  cursor: pointer;
+}
+#lab-chain .lc-stage-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding: 7px 12px;
+  border-top: 1px solid var(--line);
+  font: 400 13px/1.5 var(--font-sans);
+  color: var(--ink-2);
+}
+
+/* 分节纸页单据 */
+#lab-chain .lc-section {
+  margin: 0 0 24px;
+  padding: 18px 0 4px;
+  border-top: 2px solid var(--ink);
+}
+#lab-chain .lc-sec-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 0 0 10px;
+}
+#lab-chain .lc-sec-head h2 {
+  margin: 0;
+  font: 700 22px/1.35 var(--serif);
+  color: var(--ink);
+}
+#lab-chain .lc-sec-head h2::before {
+  display: none;
+}
+#lab-chain .lc-sec-note {
+  font: 400 13px/1.45 var(--font-sans);
+  color: var(--ink-3);
+}
+#lab-chain .lc-desc {
+  margin: 0 0 12px;
+  font: 400 15px/1.7 var(--serif);
+  color: var(--ink);
+}
+
+/* 覆盖 #article table 的默认宽表横滑规则，确保三列表在 320px 零溢出 */
+#lab-chain .lc-table-wrap {
+  position: relative;
+  margin: 0 0 14px;
+}
+#lab-chain table.lc-table {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin: 0;
+  font: 400 14px/1.5 var(--font-sans);
+}
+#lab-chain table.lc-table th,
+#lab-chain table.lc-table td {
+  min-width: 0;
+  max-width: none;
+  padding: 8px 8px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+  vertical-align: middle;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#lab-chain table.lc-table thead th {
+  border-bottom: 1.5px solid var(--ink);
+  font: 700 15px/1.35 var(--serif);
+  color: var(--ink);
+}
+#lab-chain table.lc-table th:first-child,
+#lab-chain table.lc-table td:first-child {
+  width: 36%;
+  padding-left: 2px;
+  text-align: left;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+#lab-chain table.lc-table thead th:first-child {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+#lab-chain .lc-num {
+  display: inline-block;
+  white-space: nowrap;
+  font-weight: 600;
+  color: var(--ink);
+}
+#lab-chain .lc-delta-note {
+  display: inline-block;
+  white-space: nowrap;
+  font-size: 13px;
+  color: var(--ink-2);
+  margin-left: 3px;
+}
+
+/* 时刻表式单选栏（无默认选中） */
+#lab-chain .lc-fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0 0 12px;
+  min-width: 0;
+}
+#lab-chain .lc-legend {
+  display: block;
+  width: 100%;
+  padding: 0 0 8px;
+  font: 600 14px/1.45 var(--font-sans);
+  color: var(--ink);
+}
+#lab-chain .lc-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--line-strong);
+}
+#lab-chain .lc-choices.is-four {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#lab-chain .lc-choice {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  min-height: 64px;
+  padding: 11px 14px;
+  border-left: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+#lab-chain .lc-choices:not(.is-four) .lc-choice {
+  border-bottom: 0;
+}
+#lab-chain .lc-choice:nth-child(2n + 1) {
+  border-left: 0;
+}
+#lab-chain .lc-choices.is-four .lc-choice:nth-child(n + 3) {
+  border-bottom: 0;
+}
+#lab-chain .lc-choice input[type="radio"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+#lab-chain .lc-choice-title {
+  display: block;
+  font: 700 18px/1.3 var(--serif);
+  color: var(--ink);
+}
+#lab-chain .lc-choice-sub {
+  display: block;
+  font: 400 13px/1.45 var(--font-sans);
+  color: var(--ink-2);
+}
+#lab-chain .lc-choice:hover {
+  background: var(--surface-inset);
+}
+#lab-chain .lc-choice:has(:checked) {
+  background: var(--go-deep);
+  color: var(--ink-inv);
+}
+#lab-chain .lc-choice:has(:checked) .lc-choice-title,
+#lab-chain .lc-choice:has(:checked) .lc-choice-sub {
+  color: var(--ink-inv);
+}
+[data-theme="dark"] #lab-chain .lc-choice:has(:checked) {
+  background: var(--teal);
+  color: var(--ink-inv);
+}
+[data-theme="dark"] #lab-chain .lc-choice:has(:checked) .lc-choice-title,
+[data-theme="dark"] #lab-chain .lc-choice:has(:checked) .lc-choice-sub {
+  color: var(--ink-inv);
+}
+#lab-chain .lc-choice:has(:focus-visible) {
+  outline: 2px solid var(--teal);
+  outline-offset: -2px;
+  z-index: 1;
+}
+
+/* 操作行与按钮（最小高度 44px，按钮 4px 圆角） */
+#lab-chain .lc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+#lab-chain .lc-btn-primary {
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: 4px;
+  background: var(--teal);
+  color: var(--ink-inv);
+  font: 700 16px/1.2 var(--serif);
+  letter-spacing: .04em;
+  transition: background-color 140ms ease;
+}
+[data-theme="dark"] #lab-chain .lc-btn-primary {
+  color: var(--ink-inv);
+}
+#lab-chain .lc-btn-primary:hover {
+  background: var(--teal-hover);
+}
+#lab-chain .lc-btn-secondary {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--teal-ink);
+  font: 600 13px/1.2 var(--font-sans);
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+#lab-chain .lc-btn-secondary:hover {
+  background: var(--teal-soft);
+  border-color: var(--teal-ink);
+}
+#lab-chain .lc-action-hint {
+  font: 400 13px/1.5 var(--font-sans);
+  color: var(--ink-2);
+}
+#lab-chain .lc-error {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border-left: 3px solid var(--coral);
+  background: var(--coral-soft);
+  color: var(--coral-ink);
+  font: 600 14px/1.5 var(--font-sans);
+}
+#lab-chain .lc-gate-box {
+  margin: 16px 0 0;
+  padding: 12px 14px;
+  background: var(--surface-inset);
+  border-top: 1px solid var(--line-strong);
+  font: 400 14px/1.6 var(--font-sans);
+  color: var(--ink-2);
+}
+
+/* 首签保留存根与裁定条 */
+#lab-chain .lc-receipt-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  padding: 10px 14px;
+  margin: 0 0 14px;
+  background: var(--surface-inset);
+  border-left: 3px solid var(--teal);
+}
+#lab-chain .lc-receipt-text {
+  font: 400 14px/1.55 var(--font-sans);
+  color: var(--ink);
+}
+#lab-chain .lc-receipt-badge {
+  display: inline-block;
+  padding: 1px 8px;
+  margin-right: 6px;
+  border: 1.5px solid var(--teal);
+  color: var(--teal-ink);
+  font: 700 13px/1.4 var(--font-sans);
+  white-space: nowrap;
+}
+#lab-chain .lc-verdict {
+  padding: 12px 14px;
+  margin: 0 0 14px;
+  background: var(--surface-inset);
+  border-left: 3px solid var(--teal);
+}
+#lab-chain .lc-verdict.is-warn {
+  border-left-color: var(--coral);
+}
+#lab-chain .lc-verdict-title {
+  margin: 0 0 4px;
+  font: 700 18px/1.4 var(--serif);
+  color: var(--ink);
+}
+#lab-chain .lc-verdict-body {
+  margin: 0;
+  font: 400 14px/1.6 var(--font-sans);
+  color: var(--ink-2);
+}
+
+/* 四项损益逐项拆解（零轴正负条 + 算式核对） */
+#lab-chain .lc-ledger-box {
+  padding: 12px 0 14px;
+  border-top: 1.5px solid var(--ink);
+  border-bottom: 1px solid var(--line-strong);
+  margin: 0 0 14px;
+}
+#lab-chain .lc-ledger-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-bottom: 10px;
+}
+#lab-chain .lc-ledger-top h3 {
+  margin: 0;
+  font: 700 17px/1.35 var(--serif);
+  color: var(--ink);
+}
+#lab-chain .lc-pair-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+#lab-chain .lc-pair-btn {
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--ink-2);
+  font: 500 13px/1.2 var(--font-sans);
+}
+#lab-chain .lc-pair-btn[aria-pressed="true"] {
+  background: var(--teal-soft);
+  border-color: var(--teal-ink);
+  color: var(--teal-ink);
+  font-weight: 700;
+}
+#lab-chain .lc-axis-note {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: 400 13px/1.35 var(--font-sans);
+  color: var(--ink-3);
+  margin-bottom: 8px;
+}
+#lab-chain .lc-bars {
+  display: grid;
+  gap: 9px;
+}
+#lab-chain .lc-bar-row {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr) 92px;
+  gap: 10px;
+  align-items: center;
+}
+#lab-chain .lc-bar-row.is-total {
+  padding-top: 8px;
+  margin-top: 2px;
+  border-top: 1px dashed var(--line-strong);
+}
+#lab-chain .lc-bar-label {
+  min-width: 0;
+}
+#lab-chain .lc-bar-label b {
+  display: block;
+  font: 600 14px/1.35 var(--font-sans);
+  color: var(--ink);
+}
+#lab-chain .lc-bar-label small {
+  display: block;
+  font: 400 13px/1.35 var(--font-sans);
+  color: var(--ink-2);
+}
+#lab-chain .lc-bar-track {
+  position: relative;
+  height: 14px;
+  background: var(--surface-inset);
+}
+#lab-chain .lc-bar-zero {
+  position: absolute;
+  left: 50%;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  background: var(--ink);
+  z-index: 2;
+}
+#lab-chain .lc-bar-fill {
+  position: absolute;
+  top: 1px;
+  bottom: 1px;
+}
+#lab-chain .lc-bar-fill.is-pos {
+  background: var(--teal);
+}
+#lab-chain .lc-bar-fill.is-neg {
+  background: var(--coral);
+}
+#lab-chain .lc-bar-val {
+  text-align: right;
+  font: 700 14px/1.25 var(--font-sans);
+  white-space: nowrap;
+}
+#lab-chain .lc-bar-row.is-total .lc-bar-val {
+  font: 700 17px/1.25 var(--serif);
+}
+#lab-chain .lc-formula {
+  margin: 12px 0 0;
+  padding: 9px 12px;
+  background: var(--surface-inset);
+  font: 500 14px/1.6 var(--font-sans);
+  color: var(--ink);
+}
+#lab-chain .lc-formula code {
+  font: 600 13px/1.5 var(--font-mono);
+  background: var(--surface);
+  padding: 2px 6px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+}
+
+/* 第二次签字：最差店服务线档位与三方案资格标尺 */
+#lab-chain .lc-floor-panel {
+  margin: 0 0 14px;
+}
+#lab-chain .lc-floor-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-bottom: 6px;
+}
+#lab-chain .lc-floor-label {
+  font: 600 14px/1.4 var(--font-sans);
+  color: var(--ink);
+}
+#lab-chain .lc-floor-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+#lab-chain .lc-step-btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--teal-ink);
+  font: 700 13px/1 var(--font-sans);
+  white-space: nowrap;
+  touch-action: manipulation;
+}
+#lab-chain .lc-step-btn:hover:not(:disabled) {
+  background: var(--teal-soft);
+  border-color: var(--teal-ink);
+}
+#lab-chain .lc-floor-curr {
+  min-width: 72px;
+  text-align: center;
+  font: 700 15px/1.2 var(--serif);
+  color: var(--ink);
+}
+#lab-chain .lc-floor-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border-top: 1px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
+}
+#lab-chain .lc-floor-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 52px;
+  padding: 6px 4px;
+  border-left: 1px solid var(--line);
+  border-bottom: 3px solid transparent;
+  background: var(--surface);
+  color: var(--ink-2);
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+#lab-chain .lc-floor-btn:first-child {
+  border-left: 0;
+}
+#lab-chain .lc-floor-btn b {
+  font: 700 15px/1.2 var(--font-sans);
+  color: var(--ink);
+}
+#lab-chain .lc-floor-btn small {
+  font: 400 13px/1.2 var(--font-sans);
+  color: var(--ink-3);
+}
+#lab-chain .lc-floor-btn:hover {
+  background: var(--surface-inset);
+}
+#lab-chain .lc-floor-btn[aria-pressed="true"] {
+  background: var(--teal-soft);
+  border-bottom-color: var(--teal);
+}
+#lab-chain .lc-floor-btn[aria-pressed="true"] b,
+#lab-chain .lc-floor-btn[aria-pressed="true"] small {
+  color: var(--teal-ink);
+  font-weight: 700;
+}
+
+/* 三种方法同台比较卡片行（纸面水平标尺，非等距小卡堆） */
+#lab-chain .lc-candidates {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 14px;
+}
+#lab-chain .lc-cand {
+  padding: 11px 12px;
+  border: 1px solid var(--line-strong);
+  border-left: 3px solid var(--line-strong);
+  background: var(--surface);
+}
+#lab-chain .lc-cand.is-pass {
+  border-left-color: var(--teal);
+}
+#lab-chain .lc-cand.is-fail {
+  border-left-color: var(--coral);
+  background: var(--surface-inset);
+}
+#lab-chain .lc-cand.is-winner {
+  background: var(--teal-soft);
+  border-color: var(--teal);
+  border-left-width: 4px;
+}
+#lab-chain .lc-cand-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-bottom: 6px;
+}
+#lab-chain .lc-cand-name {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+#lab-chain .lc-cand-name b {
+  font: 700 17px/1.3 var(--serif);
+  color: var(--ink);
+}
+#lab-chain .lc-cand-status {
+  font: 600 13px/1.3 var(--font-sans);
+}
+#lab-chain .lc-cand-net {
+  font: 700 18px/1.2 var(--serif);
+  color: var(--ink);
+  white-space: nowrap;
+}
+#lab-chain .lc-cand-ruler {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) 68px;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+#lab-chain .lc-ruler-track {
+  position: relative;
+  height: 11px;
+  background: var(--surface-alt);
+}
+#lab-chain .lc-ruler-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+}
+#lab-chain .lc-ruler-fill.is-pass {
+  background: var(--teal);
+}
+#lab-chain .lc-ruler-fill.is-neutral {
+  background: var(--ink-2);
+  opacity: .55;
+}
+#lab-chain .lc-ruler-fill.is-fail {
+  background: var(--coral);
+  opacity: .78;
+}
+#lab-chain .lc-ruler-line {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 2px;
+  background: var(--ink);
+  z-index: 2;
+}
+#lab-chain .lc-cand-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+  font: 400 13px/1.45 var(--font-sans);
+  color: var(--ink-2);
+}
+#lab-chain .lc-cand-facts span {
+  white-space: nowrap;
+}
+
+/* 三档服务线转折对照表 */
+#lab-chain .lc-shift-box {
+  margin: 12px 0 0;
+  padding: 12px;
+  background: var(--surface-inset);
+  border-top: 1.5px solid var(--ink);
+}
+#lab-chain .lc-shift-box h3 {
+  margin: 0 0 8px;
+  font: 700 16px/1.35 var(--serif);
+  color: var(--ink);
+}
+#lab-chain table.lc-shift-table th,
+#lab-chain table.lc-shift-table td {
+  text-align: left;
+  vertical-align: top;
+}
+#lab-chain table.lc-shift-table th:first-child,
+#lab-chain table.lc-shift-table td:first-child {
+  width: 24%;
+}
+#lab-chain table.lc-shift-table th:nth-child(2),
+#lab-chain table.lc-shift-table td:nth-child(2) {
+  width: 24%;
+}
+
+/* 第三联：100 局对照与换局反例 */
+#lab-chain .lc-hundred-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 20px;
+  padding: 12px 0;
+  border-top: 1.5px solid var(--ink);
+  border-bottom: 1px solid var(--line-strong);
+  margin: 0 0 14px;
+}
+#lab-chain .lc-hcol {
+  min-width: 0;
+}
+#lab-chain .lc-hcol + .lc-hcol {
+  border-left: 1px solid var(--line);
+  padding-left: 20px;
+}
+#lab-chain .lc-hcol h3 {
+  margin: 0 0 6px;
+  font: 700 16px/1.35 var(--serif);
+  color: var(--ink);
+}
+#lab-chain .lc-hbig {
+  margin: 0 0 6px;
+  font: 700 24px/1.2 var(--serif);
+}
+#lab-chain .lc-hlist {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 4px;
+  font: 400 13px/1.5 var(--font-sans);
+  color: var(--ink-2);
+}
+#lab-chain .lc-hlist li {
+  margin: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px dotted var(--line);
+  padding-bottom: 3px;
+}
+#lab-chain .lc-hlist li:last-child {
+  border-bottom: 0;
+}
+#lab-chain .lc-hlist strong {
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+#lab-chain .lc-floor-dist {
+  padding: 10px 12px;
+  margin: 0 0 14px;
+  background: var(--surface-inset);
+  border-left: 3px solid var(--ink);
+  font: 400 13px/1.55 var(--font-sans);
+}
+#lab-chain .lc-dist-bar {
+  display: flex;
+  height: 12px;
+  margin: 7px 0;
+  background: var(--surface-alt);
+  overflow: hidden;
+}
+#lab-chain .lc-dist-seg.is-base { background: var(--m-stone-r); }
+#lab-chain .lc-dist-seg.is-book { background: var(--m-ochre-l); }
+#lab-chain .lc-dist-seg.is-auto { background: var(--teal); }
+#lab-chain .lc-dist-seg.is-none { background: var(--coral); opacity: .75; }
+#lab-chain .lc-dist-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  color: var(--ink-2);
+}
+
+/* 反例筛选与换局器 */
+#lab-chain .lc-explorer {
+  padding: 12px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  margin: 0 0 12px;
+}
+#lab-chain .lc-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+#lab-chain .lc-filter-btn {
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--ink);
+  font: 500 13px/1.3 var(--font-sans);
+  text-align: left;
+}
+#lab-chain .lc-filter-btn:hover {
+  background: var(--teal-soft);
+  border-color: var(--teal-ink);
+}
+#lab-chain .lc-filter-btn[aria-pressed="true"] {
+  background: var(--teal-soft);
+  border-color: var(--teal-ink);
+  color: var(--teal-ink);
+  font-weight: 700;
+}
+#lab-chain .lc-picker-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+#lab-chain .lc-picker-row label {
+  font: 600 13px/1.4 var(--font-sans);
+  color: var(--ink-2);
+}
+#lab-chain .lc-case-select {
+  min-height: 44px;
+  min-width: 128px;
+  padding: 0 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--ink);
+  font: 600 14px/1.3 var(--font-sans);
+}
+#lab-chain .lc-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+#lab-chain .lc-case-chip {
+  min-height: 44px;
+  min-width: 58px;
+  padding: 0 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: var(--surface-inset);
+  color: var(--ink);
+  font: 600 13px/1 var(--font-sans);
+}
+#lab-chain .lc-case-chip[aria-pressed="true"] {
+  background: var(--go-deep);
+  border-color: var(--go-deep);
+  color: var(--ink-inv);
+}
+[data-theme="dark"] #lab-chain .lc-case-chip[aria-pressed="true"] {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: var(--ink-inv);
+}
+
+#lab-chain .lc-footnote {
+  margin: 14px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font: 400 13px/1.6 var(--font-sans);
+  color: var(--ink-3);
+}
+
+/* 窄屏适配：390px 与 320px 零横溢、零遮挡 */
+@media (max-width: 650px) {
+  #lab-chain .lc-head {
+    grid-template-columns: minmax(0, 1fr) 96px;
+    align-items: center;
+    gap: 4px 10px;
+  }
+  #lab-chain .lc-mini {
+    grid-row: 1;
+  }
+  #lab-chain .lc-head h1 {
+    grid-column: 1 / -1;
+    margin-top: 4px;
+    font-size: 26px;
+  }
+  #lab-chain .lc-lede {
+    font-size: 16px;
+  }
+  #lab-chain .lc-stage-canvas svg.lc-svg-wide {
+    display: none;
+  }
+  #lab-chain .lc-stage-canvas svg.lc-svg-narrow {
+    display: block;
+  }
+  #lab-chain .lc-choices,
+  #lab-chain .lc-choices.is-four {
+    grid-template-columns: 1fr;
+  }
+  #lab-chain .lc-choice,
+  #lab-chain .lc-choices:not(.is-four) .lc-choice,
+  #lab-chain .lc-choices.is-four .lc-choice:nth-child(n + 3) {
+    border-left: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  #lab-chain .lc-choice:last-child {
+    border-bottom: 0 !important;
+  }
+  #lab-chain .lc-bar-row {
+    grid-template-columns: 1fr auto;
+    gap: 4px 8px;
+  }
+  #lab-chain .lc-bar-track {
+    grid-column: 1 / -1;
+    order: 3;
+  }
+  #lab-chain .lc-floor-tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #lab-chain .lc-floor-btn:nth-child(4) {
+    border-left: 0;
+  }
+  #lab-chain .lc-floor-btn:nth-child(-n + 3) {
+    border-bottom: 1px solid var(--line);
+  }
+  #lab-chain .lc-floor-btn[aria-pressed="true"] {
+    box-shadow: inset 0 -3px 0 var(--teal);
+  }
+  #lab-chain .lc-cand-ruler {
+    grid-template-columns: 82px minmax(0, 1fr) 58px;
+    gap: 6px;
+  }
+  #lab-chain .lc-hundred-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  #lab-chain .lc-hcol + .lc-hcol {
+    border-left: 0;
+    padding-left: 0;
+    border-top: 1px solid var(--line);
+    padding-top: 12px;
+  }
+  #lab-chain table.lc-table th,
+  #lab-chain table.lc-table td {
+    padding: 7px 4px;
+    font-size: 13px;
+  }
+  #lab-chain table.lc-table thead th {
+    font-size: 14px;
+  }
+  #lab-chain table.lc-table th:first-child,
+  #lab-chain table.lc-table td:first-child {
+    width: 34%;
+  }
+}
+
+@media (max-width: 359px) {
+  #lab-chain .lc-floor-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #lab-chain .lc-floor-btn {
+    border-left: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  #lab-chain .lc-floor-btn:nth-child(2n + 1) {
+    border-left: 0;
+  }
+  #lab-chain .lc-pair-switch {
+    width: 100%;
+  }
+  #lab-chain .lc-pair-btn {
+    flex: 1 1 auto;
+    padding: 0 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #lab-chain .lc-choice,
+  #lab-chain .lc-btn-primary,
+  #lab-chain .lc-btn-secondary,
+  #lab-chain .lc-floor-btn {
+    transition: none;
+  }
+}

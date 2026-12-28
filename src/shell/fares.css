@@ -1,0 +1,746 @@
+/* === 十店 C01 第 1 天回单可选加练：司机加一元，还发吗？（仅限 .fl- 前缀，零全局覆盖） === */
+
+.fl-section{
+  margin-top:26px;
+  padding-top:18px;
+  border-top:2px solid var(--ink);
+  font-variant-numeric:tabular-nums lining-nums;
+}
+
+.fl-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  flex-wrap:wrap;
+  gap:8px 16px;
+}
+.fl-header-main{min-width:0}
+.fl-kicker{
+  display:block;
+  font:600 13px/1.45 var(--font-sans);
+  color:var(--teal-ink);
+}
+.fl-title{
+  margin-top:2px;
+  font:700 24px/1.3 var(--serif);
+  color:var(--ink);
+}
+.fl-reset-all{
+  min-height:44px;
+  padding:0 12px;
+  border:1px solid var(--line-strong);
+  border-radius:4px;
+  background:var(--surface);
+  font:500 13px/1.3 var(--font-sans);
+  color:var(--ink-2);
+  white-space:nowrap;
+  transition:background-color 140ms ease,border-color 140ms ease;
+}
+.fl-reset-all:hover{border-color:var(--teal);background:var(--teal-soft);color:var(--ink)}
+
+/* 原签实账与换价假设严格分开 */
+.fl-origin{
+  margin-top:10px;
+  padding:10px 14px;
+  background:var(--surface-inset);
+  border-left:3px solid var(--ink-2);
+  font:400 13px/1.65 var(--font-sans);
+  color:var(--ink-2);
+}
+.fl-origin b{color:var(--ink);font-weight:600}
+.fl-origin .fl-tag-sep{color:var(--ink-3);margin:0 6px}
+
+.fl-facts{
+  display:flex;
+  flex-wrap:wrap;
+  gap:4px 18px;
+  margin-top:10px;
+  padding-bottom:10px;
+  border-bottom:1px solid var(--line);
+  font:400 13px/1.65 var(--font-sans);
+  color:var(--ink-2);
+}
+.fl-facts b{color:var(--ink);font-weight:600}
+.fl-num{white-space:nowrap}
+
+/* === 同尺运费标尺（0 – 32 元真实比例，24 与 25 上下分轨防撞，32 元贴齐右端） === */
+.fl-ruler-card{
+  margin-top:14px;
+  padding:14px 16px 12px;
+  background:var(--surface-inset);
+  border:1px solid var(--line-strong);
+}
+.fl-ruler-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  flex-wrap:wrap;
+  gap:4px 14px;
+  font:500 13px/1.5 var(--font-sans);
+  color:var(--ink-2);
+}
+.fl-ruler-head b{color:var(--ink);font-weight:700}
+
+.fl-ruler-stage{margin-top:10px}
+
+/* 上轨：报价一（24 元）与自定义运费标签，靠左/居中避让 */
+.fl-lane-top{
+  position:relative;
+  height:24px;
+  font:600 13px/1.2 var(--font-sans);
+}
+.fl-lbl-top{
+  position:absolute;
+  bottom:3px;
+  white-space:nowrap;
+  color:var(--ink);
+  transform:translateX(-100%);
+  padding-right:6px;
+}
+.fl-lbl-top.is-go{color:var(--teal-ink)}
+.fl-lbl-top.is-stop{color:var(--coral-ink)}
+.fl-lbl-custom{
+  position:absolute;
+  bottom:3px;
+  white-space:nowrap;
+  font:600 13px/1.2 var(--font-sans);
+  color:var(--ink);
+}
+.fl-lbl-custom.is-left{left:0}
+.fl-lbl-custom.is-right{right:0}
+.fl-lbl-custom.is-mid{transform:translateX(-50%)}
+
+/* 真实线性数轴轨道（0 – 32 元） */
+.fl-track{
+  position:relative;
+  height:28px;
+  background:var(--surface);
+  border:1px solid var(--line-strong);
+}
+.fl-tick{
+  position:absolute;
+  top:0;
+  bottom:0;
+  width:1px;
+  background:var(--line);
+  pointer-events:none;
+}
+.fl-zone-go{
+  position:absolute;
+  top:2px;
+  bottom:2px;
+  left:0;
+  background:var(--teal);
+  opacity:.24;
+  pointer-events:none;
+}
+.fl-zone-stop{
+  position:absolute;
+  top:2px;
+  bottom:2px;
+  right:0;
+  background:repeating-linear-gradient(-45deg,var(--coral-soft) 0 4px,transparent 4px 8px);
+  border-left:1px solid var(--coral);
+  pointer-events:none;
+}
+.fl-be-pin{
+  position:absolute;
+  top:-5px;
+  bottom:-5px;
+  width:3px;
+  background:var(--ink);
+  transform:translateX(-1.5px);
+  z-index:3;
+  pointer-events:none;
+}
+.fl-stem-up{
+  position:absolute;
+  top:-8px;
+  height:14px;
+  width:1.5px;
+  background:var(--ink-2);
+  transform:translateX(-.75px);
+  z-index:2;
+  pointer-events:none;
+}
+.fl-stem-up.is-go{background:var(--teal)}
+.fl-stem-up.is-stop{background:var(--coral)}
+.fl-stem-down{
+  position:absolute;
+  bottom:-8px;
+  height:14px;
+  width:1.5px;
+  background:var(--ink-2);
+  transform:translateX(-.75px);
+  z-index:2;
+  pointer-events:none;
+}
+.fl-stem-down.is-go{background:var(--teal)}
+.fl-stem-down.is-stop{background:var(--coral)}
+
+/* 24 元居轨道上半、25 元居轨道下半：真实比例下在 320px 也绝不重叠 */
+.fl-dot{
+  position:absolute;
+  width:10px;
+  height:10px;
+  border:2px solid var(--surface);
+  z-index:4;
+  pointer-events:none;
+}
+.fl-dot-q1{
+  top:28%;
+  border-radius:50%;
+  background:var(--ink);
+  transform:translate(-50%,-50%);
+}
+.fl-dot-q1.is-go{background:var(--teal)}
+.fl-dot-q1.is-stop{background:var(--coral)}
+.fl-dot-q2{
+  top:72%;
+  width:9px;
+  height:9px;
+  background:var(--ink-2);
+  transform:translate(-50%,-50%) rotate(45deg);
+}
+.fl-dot-q2.is-go{background:var(--teal)}
+.fl-dot-q2.is-stop{background:var(--coral)}
+
+.fl-dot-custom{
+  top:50%;
+  width:11px;
+  height:11px;
+  background:var(--surface);
+  border:2.5px solid var(--ink);
+  transform:translate(-50%,-50%);
+  z-index:5;
+  pointer-events:none;
+}
+.fl-dot-custom.is-go{border-color:var(--teal)}
+.fl-dot-custom.is-stop{border-color:var(--coral)}
+
+/* 下轨：桌面紧贴 25 元垂线右侧，窄屏自动贴右内收，永远不越界也不撞 24 元 */
+.fl-lane-bottom{
+  position:relative;
+  height:24px;
+  font:600 13px/1.2 var(--font-sans);
+}
+.fl-lbl-bottom{
+  position:absolute;
+  top:4px;
+  left:78.125%;
+  padding-left:6px;
+  white-space:nowrap;
+  color:var(--ink);
+}
+.fl-lbl-bottom.is-go{color:var(--teal-ink)}
+.fl-lbl-bottom.is-stop{color:var(--coral-ink)}
+@media (max-width:519px){
+  .fl-lbl-bottom{left:auto;right:0;padding-left:0}
+}
+
+/* 刻度轴：严格三等列，0 元贴左端，16 元居中，32 元贴齐右端 */
+.fl-axis{
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  align-items:baseline;
+  margin-top:2px;
+  padding-top:4px;
+  border-top:1px solid var(--line);
+  font:400 13px/1.35 var(--font-sans);
+  color:var(--ink-3);
+}
+.fl-axis-l{text-align:left;white-space:nowrap}
+.fl-axis-m{text-align:center;white-space:nowrap}
+.fl-axis-r{text-align:right;white-space:nowrap}
+
+.fl-ruler-foot{
+  margin-top:8px;
+  padding-top:8px;
+  border-top:1px dashed var(--line-strong);
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  flex-wrap:wrap;
+  gap:4px 14px;
+  font:400 13px/1.55 var(--font-sans);
+  color:var(--ink-2);
+}
+.fl-ruler-foot b{color:var(--ink);font-weight:700}
+.fl-ruler-foot .pos{color:var(--teal-ink)}
+.fl-ruler-foot .neg{color:var(--coral-ink)}
+
+/* === 两张司机报价单（先判再核算，允许改判） === */
+.fl-step-head{
+  margin-top:16px;
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  flex-wrap:wrap;
+  gap:4px 12px;
+}
+.fl-step-head h3{
+  font:700 18px/1.4 var(--serif);
+  color:var(--ink);
+}
+.fl-step-note{
+  font:400 13px/1.5 var(--font-sans);
+  color:var(--ink-3);
+}
+
+.fl-slips{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+  margin-top:10px;
+}
+.fl-slip{
+  padding:12px 14px;
+  background:var(--surface);
+  border:1px solid var(--line-strong);
+  border-top:2px solid var(--ink-2);
+}
+.fl-slip.is-go{border-top-color:var(--teal)}
+.fl-slip.is-stop{border-top-color:var(--coral)}
+.fl-slip-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.fl-slip-price{
+  font:700 20px/1.25 var(--serif);
+  color:var(--ink);
+  white-space:nowrap;
+}
+.fl-slip-shape{
+  display:inline-block;
+  width:8px;
+  height:8px;
+  margin-right:6px;
+  vertical-align:middle;
+  background:var(--ink-2);
+}
+.fl-slip-shape.is-circle{border-radius:50%}
+.fl-slip-shape.is-diamond{transform:rotate(45deg) scale(.85)}
+.fl-slip-shape.is-go{background:var(--teal)}
+.fl-slip-shape.is-stop{background:var(--coral)}
+
+.fl-slip-delta{
+  font:700 18px/1.25 var(--serif);
+  white-space:nowrap;
+}
+.fl-slip-delta.is-pending{
+  font:500 13px/1.4 var(--font-sans);
+  color:var(--ink-3);
+}
+.fl-slip-sub{
+  margin-top:4px;
+  font:400 13px/1.55 var(--font-sans);
+  color:var(--ink-2);
+}
+.fl-slip-sub b{color:var(--ink);font-weight:600}
+.fl-slip-sub .pos{color:var(--teal-ink)}
+.fl-slip-sub .neg{color:var(--coral-ink)}
+
+.fl-choice-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin-top:10px;
+}
+.fl-choice{
+  min-height:44px;
+  padding:0 10px;
+  border:1px solid var(--line-strong);
+  border-radius:4px;
+  background:var(--surface);
+  font:600 14px/1.25 var(--font-sans);
+  color:var(--ink);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  transition:background-color 140ms ease,border-color 140ms ease;
+}
+.fl-choice:hover{border-color:var(--teal);background:var(--teal-soft)}
+.fl-choice[aria-pressed="true"].is-go-btn{
+  border-color:var(--teal);
+  background:var(--teal-soft-strong);
+  color:var(--teal-ink);
+  font-weight:700;
+}
+.fl-choice[aria-pressed="true"].is-stop-btn{
+  border-color:var(--coral);
+  background:var(--coral-soft);
+  color:var(--coral-ink);
+  font-weight:700;
+}
+
+.fl-actions{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px 14px;
+  margin-top:12px;
+}
+.fl-primary{
+  min-height:44px;
+  padding:0 20px;
+  border-radius:4px;
+  background:var(--teal);
+  color:var(--ink-inv);
+  font:700 15px/1.2 var(--serif);
+  transition:background-color 140ms ease;
+}
+.fl-primary:hover{background:var(--teal-hover)}
+.fl-link-btn{
+  min-height:44px;
+  padding:0 4px;
+  font:500 13px/1.4 var(--font-sans);
+  color:var(--teal-ink);
+  text-decoration:underline;
+  text-underline-offset:.25em;
+}
+.fl-err{
+  margin-top:8px;
+  font:600 13px/1.55 var(--font-sans);
+  color:var(--coral-ink);
+}
+.fl-err:empty{display:none}
+
+.fl-hint-box{
+  margin-top:8px;
+  padding:9px 12px;
+  background:var(--surface-inset);
+  border-left:3px solid var(--teal);
+  font:400 13px/1.6 var(--font-sans);
+  color:var(--ink-2);
+}
+.fl-hint-box b{color:var(--ink);font-weight:600}
+
+/* 核算结果与算式拆解 */
+.fl-feedback{
+  margin-top:12px;
+  padding:12px 14px;
+  background:var(--surface-inset);
+  border:1px solid var(--line);
+  border-left:3px solid var(--teal);
+  font:400 13px/1.68 var(--font-sans);
+  color:var(--ink-2);
+}
+.fl-feedback.is-mismatch{border-left-color:var(--coral)}
+.fl-feedback p+p{margin-top:6px}
+.fl-feedback b{color:var(--ink);font-weight:600}
+.fl-feedback .pos{color:var(--teal-ink)}
+.fl-feedback .neg{color:var(--coral-ink)}
+.fl-formula{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px 14px;
+  margin-top:10px;
+  padding-top:10px;
+  border-top:1px solid var(--line);
+}
+.fl-formula div{min-width:0}
+.fl-formula dt{font:400 13px/1.4 var(--font-sans);color:var(--ink-3)}
+.fl-formula dd{margin-top:2px;font:700 15px/1.35 var(--font-sans);color:var(--ink)}
+
+/* === 第二步：取消晚到费再试 25 元 === */
+.fl-stage2{
+  margin-top:18px;
+  padding:14px 16px;
+  background:var(--surface);
+  border:1px solid var(--line-strong);
+  border-top:2px solid var(--ink);
+}
+.fl-stage2 h3{font:700 18px/1.4 var(--serif);color:var(--ink)}
+.fl-stage2-lead{
+  margin-top:6px;
+  font:400 14px/1.65 var(--font-sans);
+  color:var(--ink-2);
+}
+.fl-stage2-lead b{color:var(--ink);font-weight:600}
+.fl-stage2-choices{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  max-width:440px;
+  margin-top:10px;
+}
+
+/* === 第三步：自由试算（改准时率 / 自定义运费 / 晚到费开关） === */
+.fl-explorer{
+  margin-top:18px;
+  padding:14px 16px;
+  background:var(--surface-inset);
+  border:1px solid var(--line-strong);
+}
+.fl-explorer-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  flex-wrap:wrap;
+  gap:6px 14px;
+}
+.fl-explorer-head h3{font:700 18px/1.4 var(--serif);color:var(--ink)}
+.fl-exp-grid{
+  display:grid;
+  grid-template-columns:1.25fr 1fr;
+  gap:14px 20px;
+  margin-top:12px;
+  align-items:start;
+}
+.fl-ctrl-group{min-width:0}
+.fl-ctrl-label{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:8px;
+  font:500 13px/1.45 var(--font-sans);
+  color:var(--ink-2);
+}
+.fl-ctrl-label b{font:700 18px/1.2 var(--serif);color:var(--ink);white-space:nowrap}
+
+.fl-slider-row{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-top:6px;
+}
+.fl-step-btn{
+  flex:none;
+  min-width:44px;
+  min-height:44px;
+  padding:0 8px;
+  border:1px solid var(--line-strong);
+  border-radius:4px;
+  background:var(--surface);
+  font:600 13px/1 var(--font-sans);
+  color:var(--ink);
+  white-space:nowrap;
+  transition:background-color 140ms ease,border-color 140ms ease;
+}
+.fl-step-btn:hover:not(:disabled){border-color:var(--teal);background:var(--teal-soft)}
+.fl-range{
+  -webkit-appearance:none;
+  appearance:none;
+  flex:1;
+  min-width:0;
+  height:28px;
+  margin:0;
+  background:transparent;
+  cursor:pointer;
+  touch-action:pan-y;
+}
+.fl-range::-webkit-slider-runnable-track{height:6px;background:var(--line-strong);border-radius:3px}
+.fl-range::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:22px;height:22px;margin-top:-8px;border-radius:50%;background:var(--teal);border:2px solid var(--surface);box-shadow:0 0 0 1px var(--teal)}
+.fl-range::-moz-range-track{height:6px;background:var(--line-strong);border-radius:3px}
+.fl-range::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--teal);border:2px solid var(--surface);box-shadow:0 0 0 1px var(--teal)}
+
+.fl-presets{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:8px;
+}
+.fl-pre{
+  min-height:44px;
+  padding:0 10px;
+  border:1px solid var(--line-strong);
+  border-radius:4px;
+  background:var(--surface);
+  font:500 13px/1.3 var(--font-sans);
+  color:var(--teal-ink);
+  white-space:nowrap;
+  transition:background-color 140ms ease,border-color 140ms ease;
+}
+.fl-pre:hover:not(:disabled){border-color:var(--teal);background:var(--teal-soft)}
+.fl-pre[aria-pressed="true"]{
+  border-color:var(--teal);
+  background:var(--teal-soft);
+  color:var(--ink);
+  font-weight:700;
+}
+
+.fl-fare-input-row{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-top:6px;
+}
+.fl-fare-input{
+  width:110px;
+  min-height:44px;
+  padding:0 10px;
+  border:1px solid var(--line-strong);
+  border-bottom:1.5px solid var(--ink);
+  border-radius:0;
+  background:var(--surface);
+  font:700 17px/1.2 var(--font-sans);
+  color:var(--ink);
+}
+.fl-fare-input[aria-invalid="true"]{border-color:var(--coral)}
+.fl-fare-unit{font:500 14px/1.4 var(--font-sans);color:var(--ink-2)}
+
+.fl-fee-toggle{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:10px;
+}
+.fl-fee-note{
+  margin-top:6px;
+  font:400 13px/1.5 var(--font-sans);
+  color:var(--ink-3);
+}
+
+.fl-exp-summary{
+  margin-top:12px;
+  padding:10px 12px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px 14px;
+  font:400 13px/1.55 var(--font-sans);
+}
+.fl-exp-summary dt{color:var(--ink-3)}
+.fl-exp-summary dd{margin-top:2px;font:700 16px/1.35 var(--serif);color:var(--ink)}
+.fl-exp-summary dd.pos{color:var(--teal-ink)}
+.fl-exp-summary dd.neg{color:var(--coral-ink)}
+.fl-exp-detail{
+  margin-top:8px;
+  font:400 13px/1.6 var(--font-sans);
+  color:var(--ink-2);
+}
+.fl-exp-detail b{color:var(--ink);font-weight:600}
+
+/* === 书里两份条款对照、先验来源与第 07 章入口 === */
+.fl-clauses{
+  margin-top:18px;
+  padding-top:14px;
+  border-top:1px solid var(--line-strong);
+}
+.fl-clauses h3{font:700 18px/1.4 var(--serif);color:var(--ink)}
+.fl-clauses-lead{
+  margin-top:4px;
+  font:400 13px/1.6 var(--font-sans);
+  color:var(--ink-2);
+}
+.fl-table-wrap{
+  margin-top:10px;
+  overflow-x:auto;
+  border-top:1.5px solid var(--ink);
+  border-bottom:1.5px solid var(--ink);
+}
+.fl-table{
+  width:100%;
+  border-collapse:collapse;
+  font:400 13px/1.55 var(--font-sans);
+  text-align:right;
+  background:var(--surface);
+}
+.fl-table th,.fl-table td{
+  padding:8px 10px;
+  border-bottom:1px solid var(--line);
+  vertical-align:baseline;
+}
+.fl-table tr:last-child td,.fl-table tr:last-child th{border-bottom:0}
+.fl-table thead th{
+  font-weight:600;
+  color:var(--ink-2);
+  background:var(--surface-inset);
+  white-space:nowrap;
+}
+.fl-table th:first-child,.fl-table td:first-child{text-align:left}
+.fl-table tbody th{font-weight:600;color:var(--ink)}
+.fl-table .pos{color:var(--teal-ink);font-weight:700;white-space:nowrap}
+.fl-table .neg{color:var(--coral-ink);font-weight:700;white-space:nowrap}
+
+.fl-prior-note{
+  margin-top:10px;
+  padding:10px 12px;
+  background:var(--surface-inset);
+  border-left:3px solid var(--ink-2);
+  font:400 13px/1.65 var(--font-sans);
+  color:var(--ink-2);
+}
+.fl-prior-note b{color:var(--ink);font-weight:600}
+
+.fl-study-row{
+  margin-top:12px;
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px 14px;
+}
+.fl-study-btn{
+  min-height:44px;
+  padding:0 14px;
+  border:1px solid var(--teal-ink);
+  border-radius:4px;
+  background:var(--surface);
+  font:600 14px/1.3 var(--font-sans);
+  color:var(--teal-ink);
+  transition:background-color 140ms ease;
+}
+.fl-study-btn:hover{background:var(--teal-soft)}
+.fl-study-hint{
+  font:400 13px/1.5 var(--font-sans);
+  color:var(--ink-3);
+}
+
+@media (max-width:640px){
+  .fl-table-wrap{overflow-x:visible}
+  .fl-table thead{display:none}
+  .fl-table,.fl-table tbody,.fl-table tr{display:block;width:100%}
+  .fl-table tr{
+    padding:10px 10px 8px;
+    border-bottom:1px solid var(--line-strong);
+  }
+  .fl-table tr:last-child{border-bottom:0}
+  .fl-table tbody th{
+    display:block;
+    padding:0 0 6px;
+    border:0;
+    text-align:left;
+    font:700 14px/1.45 var(--serif);
+    color:var(--ink);
+  }
+  .fl-table tbody td{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:10px;
+    padding:3px 0;
+    border:0;
+    text-align:right;
+  }
+  .fl-table tbody td::before{
+    content:attr(data-col);
+    color:var(--ink-3);
+    font-weight:400;
+    text-align:left;
+    white-space:nowrap;
+  }
+}
+
+@media (max-width:899px){
+  .fl-section{margin-top:22px;padding-top:14px}
+  .fl-title{font-size:22px}
+  .fl-ruler-card{padding:12px 12px 10px}
+  .fl-slips,.fl-exp-grid{grid-template-columns:1fr;gap:10px}
+  .fl-formula,.fl-exp-summary{grid-template-columns:1fr;gap:6px}
+  .fl-stage2{padding:12px}
+  .fl-explorer{padding:12px}
+  .fl-stage2-choices{max-width:none}
+}
+
+@media (max-width:350px){
+  .fl-ruler-card{padding:10px 8px}
+  .fl-slip{padding:10px}
+  .fl-slip-price{font-size:18px}
+  .fl-step-btn{padding:0 6px}
+  .fl-pre{padding:0 8px}
+  .fl-table th,.fl-table td{padding:7px 6px}
+}

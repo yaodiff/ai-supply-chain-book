@@ -1,0 +1,65 @@
+/* 第 04 章的原单和改单。每行是一对可单独下载的日账。 */
+#article[data-page=ch04] table.ledger-pairs tbody :is(th,td){
+  padding-block:4px;
+  border-bottom:1px solid var(--line);
+  white-space:nowrap;
+  font-weight:400
+}
+#article[data-page=ch04] .ledger-pairs a,
+#article[data-page=ch04] a[data-file="ledger/cash.py"]{
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  min-width:44px;
+  white-space:nowrap;
+  font-family:var(--font-sans)
+}
+#article[data-page=ch04] .ledger-pairs a:focus-visible,
+#article[data-page=ch04] a[data-file="ledger/cash.py"]:focus-visible{
+  outline:2px solid var(--teal-ink);
+  outline-offset:2px
+}
+
+/* 十店回单到同日成对回放。左右共用零线与尺度。 */
+.chapters button.c07-trail{min-height:44px}
+#article .trail{font:15px/1.65 var(--font-sans);font-variant-numeric:tabular-nums;margin-block:16px 24px}
+#article .trail button{font:inherit;min-height:44px;color:var(--teal-ink);padding:4px}
+#article .trail :is(button,input,.tr-verdict):focus-visible,
+#article .trail-reading a:focus-visible{outline:2px solid var(--teal-ink);outline-offset:2px}
+#article .trail :is(.tr-policies,.tr-picks){display:grid;grid-template-columns:1fr 1fr;border-block:1px solid var(--line-strong)}
+#article .trail .tr-picks{grid-template-columns:repeat(3,1fr)}
+#article .trail :is(.tr-picks,.tr-policies) button+button{border-inline-start:1px solid var(--line)}
+#article .trail .tr-policies button[aria-pressed=true]{background:var(--teal-soft);box-shadow:inset 0 -2px var(--teal-ink);font-weight:600}
+#article .trail button:hover{background:var(--teal-soft)}
+#article .trail .tr-caption{font-size:14px;color:var(--ink-2);padding-block:8px}
+#article .trail .tr-question{padding-block:12px}
+#article .trail .tr-verdict{display:flex;align-items:center;justify-content:space-between;color:var(--ink-2);font-size:14px}
+#article .trail .tr-result{font:17px/1.5 var(--serif);text-wrap:pretty}
+#article .trail .tr-result b{white-space:nowrap}
+#article .trail .tr-chart{border-top:1px solid var(--line-strong)}
+#article .trail .tr-chart button{display:grid;grid-template-columns:64px 1fr 56px;gap:8px;align-items:center;text-align:left;width:100%;border-bottom:1px solid var(--line);padding-inline:8px}
+#article .trail .tr-chart [aria-pressed=true]{background:var(--teal-soft);box-shadow:inset 3px 0 var(--teal-ink)}
+#article .trail .tr-chart b{text-align:right;color:var(--ink)}
+#article .trail .tr-chart i{position:relative;height:24px}
+#article .trail .tr-chart i::before{content:"";position:absolute;inset:0 auto 0 50%;border-left:1px solid var(--ink-3)}
+#article .trail .tr-chart i span{display:block;position:absolute;top:6px;height:12px;background:var(--teal-ink);left:50%}
+#article .trail .tr-chart .loss i span{background:var(--coral-ink);right:50%;left:auto}
+#article .trail :is(.tr-chart .loss b,b.loss){color:var(--coral-ink)}
+#article .trail :is(.tr-chart .gain b,b.gain){color:var(--teal-ink)}
+#article .trail .tr-dates{display:flex;align-items:center;gap:12px;min-height:52px;font-size:14px}
+#article .trail input{min-width:44px;flex:1;width:0;height:44px;margin:0;accent-color:var(--teal-ink)}
+#article .trail output{min-width:60px;text-align:right}
+#article .trail .tr-note{border-block-start:2px solid var(--ink);padding-block:12px;font:16px/1.75 var(--serif)}
+#article .trail .tr-note div{font:600 15px/1.6 var(--font-sans);margin-bottom:8px;text-wrap:balance}
+#article .trail .tr-note b{white-space:nowrap}
+#article .trail-reading .trail-files :is(th,td){padding:4px;text-align:center;white-space:nowrap;font-size:14px}
+#article .trail-reading .trail-files tbody th{font-weight:400}
+#article .trail-reading .trail-files :is(th,td):first-child{text-align:left}
+#article .trail-reading a[data-go]{display:inline-flex;align-items:center;min-height:44px}
+#article .trail [data-pick]{font-weight:600}
+#article .trail-reading a[data-file]{display:inline-flex;align-items:center;min-height:44px}
+@media (max-width:360px){
+  #article .trail .tr-result{font-size:16px}
+  #article .trail .tr-note div{font-size:14px}
+  #article .trail .tr-policies button{font-size:14px}
+}
