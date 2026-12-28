@@ -1,0 +1,573 @@
+{
+  "synthetic": true,
+  "demand": [
+    2,
+    3,
+    3,
+    2,
+    0
+  ],
+  "price": 15,
+  "cost": 9,
+  "fee": 1,
+  "reverse": {
+    "lots": {
+      "A": [
+        1,
+        4,
+        6
+      ],
+      "B": [
+        2,
+        2,
+        4
+      ]
+    },
+    "FIFO": {
+      "days": [
+        {
+          "day": 1,
+          "demand": 2,
+          "short": 0,
+          "rows": {
+            "A": {
+              "opening": 0,
+              "received": 6,
+              "sold": 2,
+              "wasted": 0,
+              "sequence": 1,
+              "closing": 4
+            }
+          }
+        },
+        {
+          "day": 2,
+          "demand": 3,
+          "short": 0,
+          "rows": {
+            "A": {
+              "opening": 4,
+              "received": 0,
+              "sold": 3,
+              "wasted": 0,
+              "sequence": 1,
+              "closing": 1
+            },
+            "B": {
+              "opening": 0,
+              "received": 4,
+              "sold": 0,
+              "wasted": 4,
+              "sequence": 0,
+              "closing": 0
+            }
+          }
+        },
+        {
+          "day": 3,
+          "demand": 3,
+          "short": 2,
+          "rows": {
+            "A": {
+              "opening": 1,
+              "received": 0,
+              "sold": 1,
+              "wasted": 0,
+              "sequence": 1,
+              "closing": 0
+            },
+            "B": {
+              "opening": 0,
+              "received": 0,
+              "sold": 0,
+              "wasted": 0,
+              "sequence": 0,
+              "closing": 0
+            }
+          }
+        },
+        {
+          "day": 4,
+          "demand": 2,
+          "short": 2,
+          "rows": {
+            "A": {
+              "opening": 0,
+              "received": 0,
+              "sold": 0,
+              "wasted": 0,
+              "sequence": 0,
+              "closing": 0
+            },
+            "B": {
+              "opening": 0,
+              "received": 0,
+              "sold": 0,
+              "wasted": 0,
+              "sequence": 0,
+              "closing": 0
+            }
+          }
+        },
+        {
+          "day": 5,
+          "demand": 0,
+          "short": 0,
+          "rows": {
+            "A": {
+              "opening": 0,
+              "received": 0,
+              "sold": 0,
+              "wasted": 0,
+              "sequence": 0,
+              "closing": 0
+            },
+            "B": {
+              "opening": 0,
+              "received": 0,
+              "sold": 0,
+              "wasted": 0,
+              "sequence": 0,
+              "closing": 0
+            }
+          }
+        }
+      ],
+      "ledger": {
+        "A": {
+          "received": 6,
+          "sold": 6,
+          "wasted": 0,
+          "closing": 0
+        },
+        "B": {
+          "received": 4,
+          "sold": 0,
+          "wasted": 4,
+          "closing": 0
+        }
+      },
+      "totals": {
+        "received": 10,
+        "sold": 6,
+        "wasted": 4,
+        "closing": 0,
+        "short": 4,
+        "net": -4
+      }
+    },
+    "FEFO": {
+      "days": [
+        {
+          "day": 1,
+          "demand": 2,
+          "short": 0,
+          "rows": {
+            "A": {
+              "opening": 0,
+              "received": 6,
+              "sold": 2,
+              "wasted": 0,
+              "sequence": 1,
+              "closing": 4
+            }
+          }
+        },
+        {
+          "day": 2,
+          "demand": 3,
+          "short": 0,
+          "rows": {
+            "A": {
+              "opening": 4,
+              "received": 0,
+              "sold": 0,
+              "wasted": 0,
+              "sequence": 0,
+              "closing": 4
+            },
+            "B": {
+              "opening": 0,
+              "received": 4,
+              "sold": 3,
+              "wasted": 1,
+              "sequence": 1,
+              "closing": 0
+            }
+          }
+        },
+        {
+          "day": 3,
+          "demand": 3,
+          "short": 0,
+          "rows": {
+            "A": {
+              "opening": 4,
+              "received": 0,
+              "sold": 3,
+              "wasted": 0,
+              "sequence": 1,
+              "closing": 1
+            },
+            "B": {
+              "opening": 0,
+              "received": 0,
+              "sold": 0,
+              "wasted": 0,
+              "sequence": 0,
+              "closing": 0
+            }
+          }
+        },
+        {
+          "day": 4,
+          "demand": 2,
+          "short": 1,
+          "rows": {
+            "A": {
+              "opening": 1,
+              "received": 0,
+              "sold": 1,
+              "wasted": 0,
+              "sequence": 1,
+              "closing": 0
+            },
+            "B": {
+              "opening": 0,
+              "received": 0,
+              "sold": 0,
+              "wasted": 0,
+              "sequence": 0,
+              "closing": 0
+            }
+          }
+        },
+        {
+          "day": 5,
+          "demand": 0,
+          "short": 0,
+          "rows": {
+            "A": {
+              "opening": 0,
+              "received": 0,
+              "sold": 0,
+              "wasted": 0,
+              "sequence": 0,
+              "closing": 0
+            },
+            "B": {
+              "opening": 0,
+              "received": 0,
+              "sold": 0,
+              "wasted": 0,
+              "sequence": 0,
+              "closing": 0
+            }
+          }
+        }
+      ],
+      "ledger": {
+        "A": {
+          "received": 6,
+          "sold": 6,
+          "wasted": 0,
+          "closing": 0
+        },
+        "B": {
+          "received": 4,
+          "sold": 3,
+          "wasted": 1,
+          "closing": 0
+        }
+      },
+      "totals": {
+        "received": 10,
+        "sold": 9,
+        "wasted": 1,
+        "closing": 0,
+        "short": 1,
+        "net": 44
+      }
+    }
+  },
+  "aligned": {
+    "lots": {
+      "A": [
+        1,
+        4,
+        6
+      ],
+      "B": [
+        2,
+        5,
+        4
+      ]
+    },
+    "FIFO": {
+      "days": [
+        {
+          "day": 1,
+          "demand": 2,
+          "short": 0,
+          "rows": {
+            "A": {
+              "opening": 0,
+              "received": 6,
+              "sold": 2,
+              "wasted": 0,
+              "sequence": 1,
+              "closing": 4
+            }
+          }
+        },
+        {
+          "day": 2,
+          "demand": 3,
+          "short": 0,
+          "rows": {
+            "A": {
+              "opening": 4,
+              "received": 0,
+              "sold": 3,
+              "wasted": 0,
+              "sequence": 1,
+              "closing": 1
+            },
+            "B": {
+              "opening": 0,
+              "received": 4,
+              "sold": 0,
+              "wasted": 0,
+              "sequence": 0,
+              "closing": 4
+            }
+          }
+        },
+        {
+          "day": 3,
+          "demand": 3,
+          "short": 0,
+          "rows": {
+            "A": {
+              "opening": 1,
+              "received": 0,
+              "sold": 1,
+              "wasted": 0,
+              "sequence": 1,
+              "closing": 0
+            },
+            "B": {
+              "opening": 4,
+              "received": 0,
+              "sold": 2,
+              "wasted": 0,
+              "sequence": 2,
+              "closing": 2
+            }
+          }
+        },
+        {
+          "day": 4,
+          "demand": 2,
+          "short": 0,
+          "rows": {
+            "A": {
+              "opening": 0,
+              "received": 0,
+              "sold": 0,
+              "wasted": 0,
+              "sequence": 0,
+              "closing": 0
+            },
+            "B": {
+              "opening": 2,
+              "received": 0,
+              "sold": 2,
+              "wasted": 0,
+              "sequence": 1,
+              "closing": 0
+            }
+          }
+        },
+        {
+          "day": 5,
+          "demand": 0,
+          "short": 0,
+          "rows": {
+            "A": {
+              "opening": 0,
+              "received": 0,
+              "sold": 0,
+              "wasted": 0,
+              "sequence": 0,
+              "closing": 0
+            },
+            "B": {
+              "opening": 0,
+              "received": 0,
+              "sold": 0,
+              "wasted": 0,
+              "sequence": 0,
+              "closing": 0
+            }
+          }
+        }
+      ],
+      "ledger": {
+        "A": {
+          "received": 6,
+          "sold": 6,
+          "wasted": 0,
+          "closing": 0
+        },
+        "B": {
+          "received": 4,
+          "sold": 4,
+          "wasted": 0,
+          "closing": 0
+        }
+      },
+      "totals": {
+        "received": 10,
+        "sold": 10,
+        "wasted": 0,
+        "closing": 0,
+        "short": 0,
+        "net": 60
+      }
+    },
+    "FEFO": {
+      "days": [
+        {
+          "day": 1,
+          "demand": 2,
+          "short": 0,
+          "rows": {
+            "A": {
+              "opening": 0,
+              "received": 6,
+              "sold": 2,
+              "wasted": 0,
+              "sequence": 1,
+              "closing": 4
+            }
+          }
+        },
+        {
+          "day": 2,
+          "demand": 3,
+          "short": 0,
+          "rows": {
+            "A": {
+              "opening": 4,
+              "received": 0,
+              "sold": 3,
+              "wasted": 0,
+              "sequence": 1,
+              "closing": 1
+            },
+            "B": {
+              "opening": 0,
+              "received": 4,
+              "sold": 0,
+              "wasted": 0,
+              "sequence": 0,
+              "closing": 4
+            }
+          }
+        },
+        {
+          "day": 3,
+          "demand": 3,
+          "short": 0,
+          "rows": {
+            "A": {
+              "opening": 1,
+              "received": 0,
+              "sold": 1,
+              "wasted": 0,
+              "sequence": 1,
+              "closing": 0
+            },
+            "B": {
+              "opening": 4,
+              "received": 0,
+              "sold": 2,
+              "wasted": 0,
+              "sequence": 2,
+              "closing": 2
+            }
+          }
+        },
+        {
+          "day": 4,
+          "demand": 2,
+          "short": 0,
+          "rows": {
+            "A": {
+              "opening": 0,
+              "received": 0,
+              "sold": 0,
+              "wasted": 0,
+              "sequence": 0,
+              "closing": 0
+            },
+            "B": {
+              "opening": 2,
+              "received": 0,
+              "sold": 2,
+              "wasted": 0,
+              "sequence": 1,
+              "closing": 0
+            }
+          }
+        },
+        {
+          "day": 5,
+          "demand": 0,
+          "short": 0,
+          "rows": {
+            "A": {
+              "opening": 0,
+              "received": 0,
+              "sold": 0,
+              "wasted": 0,
+              "sequence": 0,
+              "closing": 0
+            },
+            "B": {
+              "opening": 0,
+              "received": 0,
+              "sold": 0,
+              "wasted": 0,
+              "sequence": 0,
+              "closing": 0
+            }
+          }
+        }
+      ],
+      "ledger": {
+        "A": {
+          "received": 6,
+          "sold": 6,
+          "wasted": 0,
+          "closing": 0
+        },
+        "B": {
+          "received": 4,
+          "sold": 4,
+          "wasted": 0,
+          "closing": 0
+        }
+      },
+      "totals": {
+        "received": 10,
+        "sold": 10,
+        "wasted": 0,
+        "closing": 0,
+        "short": 0,
+        "net": 60
+      }
+    }
+  }
+}

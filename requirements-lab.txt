@@ -1,0 +1,8 @@
+# Python 3.11。离线书和试玩页无需安装这些包。
+jupyterlab>=4.3,<5
+ipykernel>=6.29,<8
+nbclient>=0.10,<1
+nbformat>=5.10,<6
+lightgbm==4.6.0
+numpy==2.4.6
+scipy==1.17.1

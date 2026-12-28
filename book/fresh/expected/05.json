@@ -1,0 +1,1281 @@
+{
+  "synthetic": true,
+  "start": "2026-03-02",
+  "price": 10,
+  "cost": 4,
+  "salvage": 1,
+  "warmup": [
+    [
+      8,
+      12,
+      10,
+      11,
+      14,
+      20,
+      18
+    ],
+    [
+      10,
+      9,
+      12,
+      14,
+      15,
+      22,
+      20
+    ],
+    [
+      12,
+      11,
+      9,
+      13,
+      18,
+      25,
+      17
+    ],
+    [
+      16,
+      10,
+      14,
+      15,
+      20,
+      24,
+      24
+    ],
+    [
+      19,
+      13,
+      15,
+      12,
+      16,
+      26,
+      21
+    ]
+  ],
+  "days": [
+    {
+      "date": "2026-04-06",
+      "sample": [
+        8,
+        10,
+        12,
+        16,
+        19
+      ],
+      "predictions": {
+        "mean": 13,
+        "median": 12
+      },
+      "plans": {
+        "0": {
+          "q": "2/3",
+          "rank": 4,
+          "mean": 13,
+          "quantile": 16
+        },
+        "5": {
+          "q": "3/7",
+          "rank": 3,
+          "mean": 13,
+          "quantile": 12
+        }
+      },
+      "demand": 15,
+      "outcomes": {
+        "0": {
+          "mean": {
+            "baked": 13,
+            "sold": 13,
+            "left": 0,
+            "short": 2,
+            "revenue": 130,
+            "materials": 52,
+            "recovery": 0,
+            "disposal": 0,
+            "net": 78,
+            "loss": 12
+          },
+          "quantile": {
+            "baked": 16,
+            "sold": 15,
+            "left": 1,
+            "short": 0,
+            "revenue": 150,
+            "materials": 64,
+            "recovery": 1,
+            "disposal": 0,
+            "net": 87,
+            "loss": 3
+          }
+        },
+        "5": {
+          "mean": {
+            "baked": 13,
+            "sold": 13,
+            "left": 0,
+            "short": 2,
+            "revenue": 130,
+            "materials": 52,
+            "recovery": 0,
+            "disposal": 0,
+            "net": 78,
+            "loss": 12
+          },
+          "quantile": {
+            "baked": 12,
+            "sold": 12,
+            "left": 0,
+            "short": 3,
+            "revenue": 120,
+            "materials": 48,
+            "recovery": 0,
+            "disposal": 0,
+            "net": 72,
+            "loss": 18
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-04-07",
+      "sample": [
+        12,
+        9,
+        11,
+        10,
+        13
+      ],
+      "predictions": {
+        "mean": 11,
+        "median": 11
+      },
+      "plans": {
+        "0": {
+          "q": "2/3",
+          "rank": 4,
+          "mean": 11,
+          "quantile": 12
+        },
+        "5": {
+          "q": "3/7",
+          "rank": 3,
+          "mean": 11,
+          "quantile": 11
+        }
+      },
+      "demand": 10,
+      "outcomes": {
+        "0": {
+          "mean": {
+            "baked": 11,
+            "sold": 10,
+            "left": 1,
+            "short": 0,
+            "revenue": 100,
+            "materials": 44,
+            "recovery": 1,
+            "disposal": 0,
+            "net": 57,
+            "loss": 3
+          },
+          "quantile": {
+            "baked": 12,
+            "sold": 10,
+            "left": 2,
+            "short": 0,
+            "revenue": 100,
+            "materials": 48,
+            "recovery": 2,
+            "disposal": 0,
+            "net": 54,
+            "loss": 6
+          }
+        },
+        "5": {
+          "mean": {
+            "baked": 11,
+            "sold": 10,
+            "left": 1,
+            "short": 0,
+            "revenue": 100,
+            "materials": 44,
+            "recovery": 1,
+            "disposal": 5,
+            "net": 52,
+            "loss": 8
+          },
+          "quantile": {
+            "baked": 11,
+            "sold": 10,
+            "left": 1,
+            "short": 0,
+            "revenue": 100,
+            "materials": 44,
+            "recovery": 1,
+            "disposal": 5,
+            "net": 52,
+            "loss": 8
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-04-08",
+      "sample": [
+        10,
+        12,
+        9,
+        14,
+        15
+      ],
+      "predictions": {
+        "mean": 12,
+        "median": 12
+      },
+      "plans": {
+        "0": {
+          "q": "2/3",
+          "rank": 4,
+          "mean": 12,
+          "quantile": 14
+        },
+        "5": {
+          "q": "3/7",
+          "rank": 3,
+          "mean": 12,
+          "quantile": 12
+        }
+      },
+      "demand": 13,
+      "outcomes": {
+        "0": {
+          "mean": {
+            "baked": 12,
+            "sold": 12,
+            "left": 0,
+            "short": 1,
+            "revenue": 120,
+            "materials": 48,
+            "recovery": 0,
+            "disposal": 0,
+            "net": 72,
+            "loss": 6
+          },
+          "quantile": {
+            "baked": 14,
+            "sold": 13,
+            "left": 1,
+            "short": 0,
+            "revenue": 130,
+            "materials": 56,
+            "recovery": 1,
+            "disposal": 0,
+            "net": 75,
+            "loss": 3
+          }
+        },
+        "5": {
+          "mean": {
+            "baked": 12,
+            "sold": 12,
+            "left": 0,
+            "short": 1,
+            "revenue": 120,
+            "materials": 48,
+            "recovery": 0,
+            "disposal": 0,
+            "net": 72,
+            "loss": 6
+          },
+          "quantile": {
+            "baked": 12,
+            "sold": 12,
+            "left": 0,
+            "short": 1,
+            "revenue": 120,
+            "materials": 48,
+            "recovery": 0,
+            "disposal": 0,
+            "net": 72,
+            "loss": 6
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-04-09",
+      "sample": [
+        11,
+        14,
+        13,
+        15,
+        12
+      ],
+      "predictions": {
+        "mean": 13,
+        "median": 13
+      },
+      "plans": {
+        "0": {
+          "q": "2/3",
+          "rank": 4,
+          "mean": 13,
+          "quantile": 14
+        },
+        "5": {
+          "q": "3/7",
+          "rank": 3,
+          "mean": 13,
+          "quantile": 13
+        }
+      },
+      "demand": 10,
+      "outcomes": {
+        "0": {
+          "mean": {
+            "baked": 13,
+            "sold": 10,
+            "left": 3,
+            "short": 0,
+            "revenue": 100,
+            "materials": 52,
+            "recovery": 3,
+            "disposal": 0,
+            "net": 51,
+            "loss": 9
+          },
+          "quantile": {
+            "baked": 14,
+            "sold": 10,
+            "left": 4,
+            "short": 0,
+            "revenue": 100,
+            "materials": 56,
+            "recovery": 4,
+            "disposal": 0,
+            "net": 48,
+            "loss": 12
+          }
+        },
+        "5": {
+          "mean": {
+            "baked": 13,
+            "sold": 10,
+            "left": 3,
+            "short": 0,
+            "revenue": 100,
+            "materials": 52,
+            "recovery": 3,
+            "disposal": 15,
+            "net": 36,
+            "loss": 24
+          },
+          "quantile": {
+            "baked": 13,
+            "sold": 10,
+            "left": 3,
+            "short": 0,
+            "revenue": 100,
+            "materials": 52,
+            "recovery": 3,
+            "disposal": 15,
+            "net": 36,
+            "loss": 24
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-04-10",
+      "sample": [
+        14,
+        15,
+        18,
+        20,
+        16
+      ],
+      "predictions": {
+        "mean": 17,
+        "median": 16
+      },
+      "plans": {
+        "0": {
+          "q": "2/3",
+          "rank": 4,
+          "mean": 17,
+          "quantile": 18
+        },
+        "5": {
+          "q": "3/7",
+          "rank": 3,
+          "mean": 17,
+          "quantile": 16
+        }
+      },
+      "demand": 18,
+      "outcomes": {
+        "0": {
+          "mean": {
+            "baked": 17,
+            "sold": 17,
+            "left": 0,
+            "short": 1,
+            "revenue": 170,
+            "materials": 68,
+            "recovery": 0,
+            "disposal": 0,
+            "net": 102,
+            "loss": 6
+          },
+          "quantile": {
+            "baked": 18,
+            "sold": 18,
+            "left": 0,
+            "short": 0,
+            "revenue": 180,
+            "materials": 72,
+            "recovery": 0,
+            "disposal": 0,
+            "net": 108,
+            "loss": 0
+          }
+        },
+        "5": {
+          "mean": {
+            "baked": 17,
+            "sold": 17,
+            "left": 0,
+            "short": 1,
+            "revenue": 170,
+            "materials": 68,
+            "recovery": 0,
+            "disposal": 0,
+            "net": 102,
+            "loss": 6
+          },
+          "quantile": {
+            "baked": 16,
+            "sold": 16,
+            "left": 0,
+            "short": 2,
+            "revenue": 160,
+            "materials": 64,
+            "recovery": 0,
+            "disposal": 0,
+            "net": 96,
+            "loss": 12
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-04-11",
+      "sample": [
+        20,
+        22,
+        25,
+        24,
+        26
+      ],
+      "predictions": {
+        "mean": 23,
+        "median": 24
+      },
+      "plans": {
+        "0": {
+          "q": "2/3",
+          "rank": 4,
+          "mean": 23,
+          "quantile": 25
+        },
+        "5": {
+          "q": "3/7",
+          "rank": 3,
+          "mean": 23,
+          "quantile": 24
+        }
+      },
+      "demand": 26,
+      "outcomes": {
+        "0": {
+          "mean": {
+            "baked": 23,
+            "sold": 23,
+            "left": 0,
+            "short": 3,
+            "revenue": 230,
+            "materials": 92,
+            "recovery": 0,
+            "disposal": 0,
+            "net": 138,
+            "loss": 18
+          },
+          "quantile": {
+            "baked": 25,
+            "sold": 25,
+            "left": 0,
+            "short": 1,
+            "revenue": 250,
+            "materials": 100,
+            "recovery": 0,
+            "disposal": 0,
+            "net": 150,
+            "loss": 6
+          }
+        },
+        "5": {
+          "mean": {
+            "baked": 23,
+            "sold": 23,
+            "left": 0,
+            "short": 3,
+            "revenue": 230,
+            "materials": 92,
+            "recovery": 0,
+            "disposal": 0,
+            "net": 138,
+            "loss": 18
+          },
+          "quantile": {
+            "baked": 24,
+            "sold": 24,
+            "left": 0,
+            "short": 2,
+            "revenue": 240,
+            "materials": 96,
+            "recovery": 0,
+            "disposal": 0,
+            "net": 144,
+            "loss": 12
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-04-12",
+      "sample": [
+        18,
+        20,
+        17,
+        24,
+        21
+      ],
+      "predictions": {
+        "mean": 20,
+        "median": 20
+      },
+      "plans": {
+        "0": {
+          "q": "2/3",
+          "rank": 4,
+          "mean": 20,
+          "quantile": 21
+        },
+        "5": {
+          "q": "3/7",
+          "rank": 3,
+          "mean": 20,
+          "quantile": 20
+        }
+      },
+      "demand": 20,
+      "outcomes": {
+        "0": {
+          "mean": {
+            "baked": 20,
+            "sold": 20,
+            "left": 0,
+            "short": 0,
+            "revenue": 200,
+            "materials": 80,
+            "recovery": 0,
+            "disposal": 0,
+            "net": 120,
+            "loss": 0
+          },
+          "quantile": {
+            "baked": 21,
+            "sold": 20,
+            "left": 1,
+            "short": 0,
+            "revenue": 200,
+            "materials": 84,
+            "recovery": 1,
+            "disposal": 0,
+            "net": 117,
+            "loss": 3
+          }
+        },
+        "5": {
+          "mean": {
+            "baked": 20,
+            "sold": 20,
+            "left": 0,
+            "short": 0,
+            "revenue": 200,
+            "materials": 80,
+            "recovery": 0,
+            "disposal": 0,
+            "net": 120,
+            "loss": 0
+          },
+          "quantile": {
+            "baked": 20,
+            "sold": 20,
+            "left": 0,
+            "short": 0,
+            "revenue": 200,
+            "materials": 80,
+            "recovery": 0,
+            "disposal": 0,
+            "net": 120,
+            "loss": 0
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-04-13",
+      "sample": [
+        10,
+        12,
+        16,
+        19,
+        15
+      ],
+      "predictions": {
+        "mean": 14,
+        "median": 15
+      },
+      "plans": {
+        "0": {
+          "q": "2/3",
+          "rank": 4,
+          "mean": 14,
+          "quantile": 16
+        },
+        "5": {
+          "q": "3/7",
+          "rank": 3,
+          "mean": 14,
+          "quantile": 15
+        }
+      },
+      "demand": 10,
+      "outcomes": {
+        "0": {
+          "mean": {
+            "baked": 14,
+            "sold": 10,
+            "left": 4,
+            "short": 0,
+            "revenue": 100,
+            "materials": 56,
+            "recovery": 4,
+            "disposal": 0,
+            "net": 48,
+            "loss": 12
+          },
+          "quantile": {
+            "baked": 16,
+            "sold": 10,
+            "left": 6,
+            "short": 0,
+            "revenue": 100,
+            "materials": 64,
+            "recovery": 6,
+            "disposal": 0,
+            "net": 42,
+            "loss": 18
+          }
+        },
+        "5": {
+          "mean": {
+            "baked": 14,
+            "sold": 10,
+            "left": 4,
+            "short": 0,
+            "revenue": 100,
+            "materials": 56,
+            "recovery": 4,
+            "disposal": 20,
+            "net": 28,
+            "loss": 32
+          },
+          "quantile": {
+            "baked": 15,
+            "sold": 10,
+            "left": 5,
+            "short": 0,
+            "revenue": 100,
+            "materials": 60,
+            "recovery": 5,
+            "disposal": 25,
+            "net": 20,
+            "loss": 40
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-04-14",
+      "sample": [
+        9,
+        11,
+        10,
+        13,
+        10
+      ],
+      "predictions": {
+        "mean": 11,
+        "median": 10
+      },
+      "plans": {
+        "0": {
+          "q": "2/3",
+          "rank": 4,
+          "mean": 11,
+          "quantile": 11
+        },
+        "5": {
+          "q": "3/7",
+          "rank": 3,
+          "mean": 11,
+          "quantile": 10
+        }
+      },
+      "demand": 14,
+      "outcomes": {
+        "0": {
+          "mean": {
+            "baked": 11,
+            "sold": 11,
+            "left": 0,
+            "short": 3,
+            "revenue": 110,
+            "materials": 44,
+            "recovery": 0,
+            "disposal": 0,
+            "net": 66,
+            "loss": 18
+          },
+          "quantile": {
+            "baked": 11,
+            "sold": 11,
+            "left": 0,
+            "short": 3,
+            "revenue": 110,
+            "materials": 44,
+            "recovery": 0,
+            "disposal": 0,
+            "net": 66,
+            "loss": 18
+          }
+        },
+        "5": {
+          "mean": {
+            "baked": 11,
+            "sold": 11,
+            "left": 0,
+            "short": 3,
+            "revenue": 110,
+            "materials": 44,
+            "recovery": 0,
+            "disposal": 0,
+            "net": 66,
+            "loss": 18
+          },
+          "quantile": {
+            "baked": 10,
+            "sold": 10,
+            "left": 0,
+            "short": 4,
+            "revenue": 100,
+            "materials": 40,
+            "recovery": 0,
+            "disposal": 0,
+            "net": 60,
+            "loss": 24
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-04-15",
+      "sample": [
+        12,
+        9,
+        14,
+        15,
+        13
+      ],
+      "predictions": {
+        "mean": 13,
+        "median": 13
+      },
+      "plans": {
+        "0": {
+          "q": "2/3",
+          "rank": 4,
+          "mean": 13,
+          "quantile": 14
+        },
+        "5": {
+          "q": "3/7",
+          "rank": 3,
+          "mean": 13,
+          "quantile": 13
+        }
+      },
+      "demand": 11,
+      "outcomes": {
+        "0": {
+          "mean": {
+            "baked": 13,
+            "sold": 11,
+            "left": 2,
+            "short": 0,
+            "revenue": 110,
+            "materials": 52,
+            "recovery": 2,
+            "disposal": 0,
+            "net": 60,
+            "loss": 6
+          },
+          "quantile": {
+            "baked": 14,
+            "sold": 11,
+            "left": 3,
+            "short": 0,
+            "revenue": 110,
+            "materials": 56,
+            "recovery": 3,
+            "disposal": 0,
+            "net": 57,
+            "loss": 9
+          }
+        },
+        "5": {
+          "mean": {
+            "baked": 13,
+            "sold": 11,
+            "left": 2,
+            "short": 0,
+            "revenue": 110,
+            "materials": 52,
+            "recovery": 2,
+            "disposal": 10,
+            "net": 50,
+            "loss": 16
+          },
+          "quantile": {
+            "baked": 13,
+            "sold": 11,
+            "left": 2,
+            "short": 0,
+            "revenue": 110,
+            "materials": 52,
+            "recovery": 2,
+            "disposal": 10,
+            "net": 50,
+            "loss": 16
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-04-16",
+      "sample": [
+        14,
+        13,
+        15,
+        12,
+        10
+      ],
+      "predictions": {
+        "mean": 13,
+        "median": 13
+      },
+      "plans": {
+        "0": {
+          "q": "2/3",
+          "rank": 4,
+          "mean": 13,
+          "quantile": 14
+        },
+        "5": {
+          "q": "3/7",
+          "rank": 3,
+          "mean": 13,
+          "quantile": 13
+        }
+      },
+      "demand": 16,
+      "outcomes": {
+        "0": {
+          "mean": {
+            "baked": 13,
+            "sold": 13,
+            "left": 0,
+            "short": 3,
+            "revenue": 130,
+            "materials": 52,
+            "recovery": 0,
+            "disposal": 0,
+            "net": 78,
+            "loss": 18
+          },
+          "quantile": {
+            "baked": 14,
+            "sold": 14,
+            "left": 0,
+            "short": 2,
+            "revenue": 140,
+            "materials": 56,
+            "recovery": 0,
+            "disposal": 0,
+            "net": 84,
+            "loss": 12
+          }
+        },
+        "5": {
+          "mean": {
+            "baked": 13,
+            "sold": 13,
+            "left": 0,
+            "short": 3,
+            "revenue": 130,
+            "materials": 52,
+            "recovery": 0,
+            "disposal": 0,
+            "net": 78,
+            "loss": 18
+          },
+          "quantile": {
+            "baked": 13,
+            "sold": 13,
+            "left": 0,
+            "short": 3,
+            "revenue": 130,
+            "materials": 52,
+            "recovery": 0,
+            "disposal": 0,
+            "net": 78,
+            "loss": 18
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-04-17",
+      "sample": [
+        15,
+        18,
+        20,
+        16,
+        18
+      ],
+      "predictions": {
+        "mean": 17,
+        "median": 18
+      },
+      "plans": {
+        "0": {
+          "q": "2/3",
+          "rank": 4,
+          "mean": 17,
+          "quantile": 18
+        },
+        "5": {
+          "q": "3/7",
+          "rank": 3,
+          "mean": 17,
+          "quantile": 18
+        }
+      },
+      "demand": 15,
+      "outcomes": {
+        "0": {
+          "mean": {
+            "baked": 17,
+            "sold": 15,
+            "left": 2,
+            "short": 0,
+            "revenue": 150,
+            "materials": 68,
+            "recovery": 2,
+            "disposal": 0,
+            "net": 84,
+            "loss": 6
+          },
+          "quantile": {
+            "baked": 18,
+            "sold": 15,
+            "left": 3,
+            "short": 0,
+            "revenue": 150,
+            "materials": 72,
+            "recovery": 3,
+            "disposal": 0,
+            "net": 81,
+            "loss": 9
+          }
+        },
+        "5": {
+          "mean": {
+            "baked": 17,
+            "sold": 15,
+            "left": 2,
+            "short": 0,
+            "revenue": 150,
+            "materials": 68,
+            "recovery": 2,
+            "disposal": 10,
+            "net": 74,
+            "loss": 16
+          },
+          "quantile": {
+            "baked": 18,
+            "sold": 15,
+            "left": 3,
+            "short": 0,
+            "revenue": 150,
+            "materials": 72,
+            "recovery": 3,
+            "disposal": 15,
+            "net": 66,
+            "loss": 24
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-04-18",
+      "sample": [
+        22,
+        25,
+        24,
+        26,
+        26
+      ],
+      "predictions": {
+        "mean": 25,
+        "median": 25
+      },
+      "plans": {
+        "0": {
+          "q": "2/3",
+          "rank": 4,
+          "mean": 25,
+          "quantile": 26
+        },
+        "5": {
+          "q": "3/7",
+          "rank": 3,
+          "mean": 25,
+          "quantile": 25
+        }
+      },
+      "demand": 22,
+      "outcomes": {
+        "0": {
+          "mean": {
+            "baked": 25,
+            "sold": 22,
+            "left": 3,
+            "short": 0,
+            "revenue": 220,
+            "materials": 100,
+            "recovery": 3,
+            "disposal": 0,
+            "net": 123,
+            "loss": 9
+          },
+          "quantile": {
+            "baked": 26,
+            "sold": 22,
+            "left": 4,
+            "short": 0,
+            "revenue": 220,
+            "materials": 104,
+            "recovery": 4,
+            "disposal": 0,
+            "net": 120,
+            "loss": 12
+          }
+        },
+        "5": {
+          "mean": {
+            "baked": 25,
+            "sold": 22,
+            "left": 3,
+            "short": 0,
+            "revenue": 220,
+            "materials": 100,
+            "recovery": 3,
+            "disposal": 15,
+            "net": 108,
+            "loss": 24
+          },
+          "quantile": {
+            "baked": 25,
+            "sold": 22,
+            "left": 3,
+            "short": 0,
+            "revenue": 220,
+            "materials": 100,
+            "recovery": 3,
+            "disposal": 15,
+            "net": 108,
+            "loss": 24
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-04-19",
+      "sample": [
+        20,
+        17,
+        24,
+        21,
+        20
+      ],
+      "predictions": {
+        "mean": 20,
+        "median": 20
+      },
+      "plans": {
+        "0": {
+          "q": "2/3",
+          "rank": 4,
+          "mean": 20,
+          "quantile": 21
+        },
+        "5": {
+          "q": "3/7",
+          "rank": 3,
+          "mean": 20,
+          "quantile": 20
+        }
+      },
+      "demand": 29,
+      "outcomes": {
+        "0": {
+          "mean": {
+            "baked": 20,
+            "sold": 20,
+            "left": 0,
+            "short": 9,
+            "revenue": 200,
+            "materials": 80,
+            "recovery": 0,
+            "disposal": 0,
+            "net": 120,
+            "loss": 54
+          },
+          "quantile": {
+            "baked": 21,
+            "sold": 21,
+            "left": 0,
+            "short": 8,
+            "revenue": 210,
+            "materials": 84,
+            "recovery": 0,
+            "disposal": 0,
+            "net": 126,
+            "loss": 48
+          }
+        },
+        "5": {
+          "mean": {
+            "baked": 20,
+            "sold": 20,
+            "left": 0,
+            "short": 9,
+            "revenue": 200,
+            "materials": 80,
+            "recovery": 0,
+            "disposal": 0,
+            "net": 120,
+            "loss": 54
+          },
+          "quantile": {
+            "baked": 20,
+            "sold": 20,
+            "left": 0,
+            "short": 9,
+            "revenue": 200,
+            "materials": 80,
+            "recovery": 0,
+            "disposal": 0,
+            "net": 120,
+            "loss": 54
+          }
+        }
+      }
+    }
+  ],
+  "demand": 229,
+  "absolute_error": {
+    "mean": 37,
+    "median": 41
+  },
+  "mae": {
+    "mean": 2.6429,
+    "median": 2.9286
+  },
+  "totals": {
+    "0": {
+      "mean": {
+        "baked": 222,
+        "sold": 207,
+        "left": 15,
+        "short": 22,
+        "revenue": 2070,
+        "materials": 888,
+        "recovery": 15,
+        "disposal": 0,
+        "net": 1197,
+        "loss": 177
+      },
+      "quantile": {
+        "baked": 240,
+        "sold": 215,
+        "left": 25,
+        "short": 14,
+        "revenue": 2150,
+        "materials": 960,
+        "recovery": 25,
+        "disposal": 0,
+        "net": 1215,
+        "loss": 159
+      }
+    },
+    "5": {
+      "mean": {
+        "baked": 222,
+        "sold": 207,
+        "left": 15,
+        "short": 22,
+        "revenue": 2070,
+        "materials": 888,
+        "recovery": 15,
+        "disposal": 75,
+        "net": 1122,
+        "loss": 252
+      },
+      "quantile": {
+        "baked": 222,
+        "sold": 205,
+        "left": 17,
+        "short": 24,
+        "revenue": 2050,
+        "materials": 888,
+        "recovery": 17,
+        "disposal": 85,
+        "net": 1094,
+        "loss": 280
+      }
+    }
+  }
+}
