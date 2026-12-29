@@ -2,8 +2,8 @@
 import posixpath
 import re
 from html import escape
-from urllib.parse import unquote, urlsplit
-from build import ROOT, render_lesson, source
+from urllib.parse import quote, unquote, urlsplit
+from build import KIT, ROOT, render_lesson, source
 
 BOOK = 'Hands-On AI for Supply Chains'
 # 章号、目录里的一句话
@@ -83,7 +83,7 @@ def build():
     for i, (no, (title, doc)) in enumerate(made.items()):
         turn = f'<a href="{order[i-1]}.html">← Chapter {int(order[i-1])}</a>' if i else '<a href="index.html">← Contents</a>'
         turn += f'<a href="{order[i+1]}.html">Chapter {int(order[i+1])} →</a>' if i+1 < len(order) else '<a href="index.html">Back to contents</a>'
-        (ROOT/'en'/f'{no}.html').write_text(page(f'{title} · {BOOK}', f'{doc}\n<nav class="next" aria-label="Chapters">{turn}</nav>', 'index.html'), encoding='utf-8')
+        (ROOT/'en'/f'{no}.html').write_text(page(f'{title} · {BOOK}', f'{doc}\n<p class="note">Forms, ledgers and programs for every chapter: <a href="../downloads/{quote(KIT)}" download>download the lab pack</a> (0.9 MB). File contents are in Chinese.</p>\n<nav class="next" aria-label="Chapters">{turn}</nav>', 'index.html'), encoding='utf-8')
     items = ''.join(f'<li><a href="{no}.html"><b>{no}</b><strong>{escape(bare(made[no][0]))}</strong><span>{escape(line)}</span></a></li>' for no, line in CHAPTERS)
     body = f'''<h1>{BOOK}</h1>
 <p>You run a small shop. There are 24 bottles of yogurt on the shelf, and anything you order today arrives the morning after tomorrow. How many cases do you order?</p>
