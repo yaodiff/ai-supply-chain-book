@@ -86,7 +86,7 @@ python3 demo.py --day 1 --boxes 2
 python3 demo.py --case H02 --day 1 --boxes 2
 ```
 
-想自己出题，可以把 `--case` 换成 `H01` 至 `H20` 中任意一个编号，或用 `S01`、`S02` 看极端需求。加上 `--valuation cost`，库存就改按进价估值。改动只在内存生效，不写入门店系统。
+想自己出题，可以把 `--case` 后面的局号换成 `H01` 至 `H20` 中任意一个编号，或用 `S01`、`S02` 看极端需求。加上 `--valuation cost`，库存就改按进价估值。改动只在内存生效，不写入门店系统。
 
 ### 从第一张回单开始核账
 
@@ -133,6 +133,6 @@ python3 -B -m lot180 --case 5 --detail
 
 ## 这些数字可以说明什么
 
-第 01 章取自叮咚的 [FreshRetailNet-50K](https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-50K) 公开数据。销量指数经过缩放，不能拿来直接算钱。其他门店、车辆和订单是教学情景，模型与规则在这些条件下的表现不代表真实门店的利润。第 12、13、30、31 章用离线回放或纸笔推演展示怎样读单、复核、拦截和撤回，没有向在线大语言模型发送单据，也未测量真实调用质量、费用或延迟。
+第 01 章和跨店分时预测实验取自叮咚的 [FreshRetailNet-50K](https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-50K) 公开数据。销量指数经过缩放，不能拿来直接算钱。其他门店、车辆和订单是教学情景，模型与规则在这些条件下的表现不代表真实门店的利润。第 12、13、30、31 章用离线回放或纸笔推演展示怎样读单、复核、拦截和撤回，没有向在线大语言模型发送单据，也未测量真实调用质量、费用或延迟。
 
 [全书合订 Markdown](动手学AI供应链.md) · [数据、核算与复现说明](SOURCES.md) · [怎样补充一个案例](CONTRIBUTING.md)
