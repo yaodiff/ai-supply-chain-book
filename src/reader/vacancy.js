@@ -253,7 +253,7 @@
             ? "left:calc(100% - 2px)"
             : `left:calc(${threshPos.toFixed(4)}% - 1px)`;
       const threshLabel = res.reachable
-        ? `回本线：至少提前 ${res.threshold} 天（第 ${R - res.threshold} 天前售出）`
+        ? `回本线：至少提前 ${res.threshold} 天（最晚第 ${R - res.threshold} 天售出）`
         : res.threshold === null
           ? "当前日抵回额不大于 0，不可回本"
           : `期内不可回本：最快需提前 ${res.threshold} 天（已超原余 ${R} 天）`;
@@ -615,7 +615,8 @@
 
     function applyPreset(name) {
       if (name === "zero") {
-        st.d = 0; st.dRaw = "0";
+        st.d = 0; st.dRaw = "0"; st.w = 0; st.wRaw = "0";
+        st.R = cfg.remaining; st.RRaw = String(cfg.remaining);
       } else if (name === "immed14") {
         st.mode = "confirmed"; st.R = cfg.remaining; st.RRaw = String(cfg.remaining);
         st.d = 14; st.dRaw = "14"; st.w = 0; st.wRaw = "0";

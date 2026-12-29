@@ -19,6 +19,8 @@
 
   function fmtYuanRaw(cents, fixed2) {
     const abs = Math.abs(cents);
+    // 摊到八次时会出现半分钱，多留一位，免得 0.005 显示成 0.01。
+    if (!Number.isInteger(cents)) return (abs / 100).toFixed(3);
     if (!fixed2 && abs % 100 === 0) return String(abs / 100);
     return (abs / 100).toFixed(2);
   }
@@ -660,22 +662,27 @@
       renderB(focusKey || "b-fare-apply");
     }
 
-    function resetAll(focusKey) {
-      const fresh = defaultState();
-      for (const k of Object.keys(fresh)) state[k] = fresh[k];
-      renderA(focusKey === "reset-a" ? "reset-a" : null);
-      renderB(focusKey === "reset-b" ? "reset-b" : null);
+    function resetBatch(focusKey) {
+      // 两批各自重来，另一批的作答留着。
+      const batch = focusKey === "reset-a" ? "a" : "b";
+      for (const [k, v] of Object.entries(defaultState())) if (k[0] === batch) state[k] = v;
+      if (batch === "a") renderA(focusKey); else renderB(focusKey);
+    }
+
+    function clearAlert(box, key) {
+      state[key] = "";
+      box.querySelector(".ms-gate .ms-alert")?.remove();
     }
 
     boxA.addEventListener("change", e => {
       const el = e.target;
       if (el.name === "ms-a-q1") {
         state.aQ1 = el.value;
-        state.aError = "";
+        clearAlert(boxA, "aError");
         if (state.aUnlocked) renderA(el.dataset.msFocus);
       } else if (el.name === "ms-a-q2") {
         state.aQ2 = el.value;
-        state.aError = "";
+        clearAlert(boxA, "aError");
         if (state.aUnlocked) renderA(el.dataset.msFocus);
       }
     });
@@ -701,7 +708,7 @@
         state.aK = Number(btn.dataset.msK);
         renderA(btn.dataset.msFocus);
       } else if (act === "reset-all") {
-        resetAll("reset-a");
+        resetBatch("reset-a");
       }
     });
 
@@ -709,7 +716,7 @@
       const el = e.target;
       if (el.name === "ms-b-div") {
         state.bDivPick = el.value;
-        state.bError = "";
+        clearAlert(boxB, "bError");
         if (state.bOpened) renderB(el.dataset.msFocus);
       }
     });
@@ -776,7 +783,7 @@
         state.bFareError = "";
         renderB("b-fare-reset");
       } else if (act === "reset-all") {
-        resetAll("reset-b");
+        resetBatch("reset-b");
       }
     });
 
