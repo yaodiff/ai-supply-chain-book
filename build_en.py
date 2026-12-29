@@ -23,7 +23,7 @@ main{box-sizing:border-box;max-width:800px;margin:0 auto;padding:36px 40px 72px;
 a{color:var(--teal-ink);text-underline-offset:.19em}a:focus-visible,summary:focus-visible,.tab-wrap:focus-visible{outline:2px solid var(--teal-ink);outline-offset:2px}
 h1{margin:0 0 24px;padding-bottom:18px;border-bottom:2px solid var(--ink);font-size:40px;line-height:1.2;text-wrap:balance}
 h2{margin:1.9em 0 .6em;font-size:1.45em;line-height:1.3;text-wrap:balance}h2::before{content:"";display:block;width:34px;height:4px;margin-bottom:12px;background:var(--teal)}h3{margin:1.5em 0 .5em;font-size:1.12em;line-height:1.4}
-p,ul,ol,pre,blockquote{margin:0 0 1em}ul,ol{padding-inline-start:1.5em}li{margin:.35em 0}
+p,ul,ol,pre,blockquote{margin:0 0 1em}ul{padding-inline-start:1.4em;list-style:disc}ol{padding-inline-start:1.6em;list-style:decimal}li{margin:.35em 0}
 blockquote{padding:14px 22px;border-top:2px solid var(--teal);background:var(--surface-inset)}blockquote p:last-child{margin:0}
 details{margin:1.2em 0;border-block:1px solid var(--line-strong)}summary{padding:.75em 0;color:var(--teal-ink);font:600 16px/1.5 system-ui,sans-serif;cursor:pointer}
 code{padding:2px 4px;background:var(--surface-alt);font:.86em/1.6 var(--font-mono);overflow-wrap:anywhere}pre{overflow:auto;padding:14px 18px;background:var(--surface-alt)}pre code{padding:0;overflow-wrap:normal}
@@ -31,7 +31,7 @@ code{padding:2px 4px;background:var(--surface-alt);font:.86em/1.6 var(--font-mon
 .play{display:inline-block;padding:12px 20px;background:var(--teal-ink);color:var(--ink-inv);font:600 17px/1.4 system-ui,sans-serif;text-decoration:none}
 .list{padding:0;list-style:none}.list li{margin:0;border-bottom:1px solid var(--line)}.list a{display:grid;grid-template-columns:2.4em 1fr;padding:14px 0;text-decoration:none}.list b{color:var(--teal-ink);font-size:21px}.list strong{color:var(--ink);font-size:19px;line-height:1.4}.list span{grid-column:2;color:var(--ink-2);font-size:16px}
 .next{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;margin-top:40px;padding-top:12px;border-top:1px solid var(--line-strong);font:500 16px/1.4 system-ui,sans-serif}.note{color:var(--ink-2);font-size:16px}
-@media(max-width:650px){body{font-size:17px}main{padding:22px 18px 48px}.top{padding:4px 18px}h1{font-size:29px}th,td{padding:7px 8px}table{font-size:14px}}
+@media(max-width:650px){body{font-size:17px}main{padding:22px 18px 48px}.top{padding:4px 18px}h1{font-size:29px}th,td{padding:7px 6px}table{font-size:13px}}
 '''
 
 def page(title, body, home):
@@ -45,7 +45,7 @@ def page(title, body, home):
 <style>{source('shell/tokens.css')}{CSS}</style>
 </head>
 <body>
-<nav class="top" aria-label="Site"><a href="{home}">{BOOK}</a><a href="try.html">Play</a><a href="../index.html" lang="zh-CN">中文全书</a></nav>
+<nav class="top" aria-label="Site"><a href="{home}">{BOOK}</a><a href="try.html">Play</a><a href="../index.html" lang="zh-CN">中文</a></nav>
 <main>
 {body}
 </main>
