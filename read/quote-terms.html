@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 12 章盲填材料计算约定 · 动手学 AI 供应链</title>
+<script>if(matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.dataset.theme='dark'</script>
+<style>/* 颜色、字体和间距的唯一来源，角色说明见 design/MASTER.md。插图只用 --p- 开头的变量。 */
+:root{
+  --serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","Noto Serif SC","STSong","SimSun",serif;
+  --font-sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+  --font-mono:ui-monospace,"SFMono-Regular","Menlo","Consolas",monospace;
+  --desk:#E9E1D2;--surface:#FFFDF9;--surface-alt:#EFE9DE;--surface-inset:#F4EFE5;
+  --ink:#172126;--ink-2:#425057;--ink-3:#5F6C74;--ink-inv:#FFFDF9;
+  --line:rgba(23,33,38,.12);--line-strong:rgba(23,33,38,.3);
+  --teal:#0B8770;--teal-hover:#086E5B;--teal-ink:#076957;--teal-soft:rgba(11,135,112,.12);--teal-soft-strong:rgba(11,135,112,.2);
+  --coral:#D95326;--coral-ink:#B33C15;--coral-soft:rgba(217,83,38,.1);
+  --gutter:rgba(23,33,38,.13);
+  /* 第一课两店的橱窗与店牌 */
+  --p-board-ink:#FFFDF9;--p-glass:#DDEFE9;--p-plaster:#F3ECDF;--p-tile:#56646A;--p-wood:#C79A6B;--p-wood-d:#9A6E43;--p-wood-l:#DDB98F;
+  --p-jar:#FBF6EA;--p-line:#26343B;
+  --p-cap:#0B8770;--p-cap-d:#076957;--p-cap-l:#3FA891;
+  --p-board:#1C282E;--p-ghost:#66747C;--p-text:#26343B;
+  /* 街区材质：每种颜色依次是顶面、受光面、背光面，由 design/tones.py 从底色推出 */
+  --g-road:#C3D8D6;--g-walk:#FBF2DF;--g-curb:#DCCDAE;--g-paint:#FFFDF6;--g-grass:#C3D6A2;--g-water:#9CCBD2;--g-shadow:rgba(52,66,112,.17);--g-gap:#6B4A1D;--g-shine:rgba(255,250,230,.75);--g-walk-far:#F1E8D5;--g-zebra:#EFF4EE;--w-far:#CDBFA4;--short:#CF4520;--board-paper:#FFFDF6;--board-ink:#172126;
+  --w-lit:#FFE3A0;--w-dim:#8FA9B1;--w-shine:rgba(255,255,255,.3);--w-lamp:#FFE9B0;--w-glow:0;--skin:#E3B48F;--go:#0B8770;--go-deep:#076957;--go-soft:rgba(11,135,112,.2);--go-mid:rgba(11,135,112,.55);
+  --m-cream-t:#F4E9D1;--m-cream-l:#EBDDC1;--m-cream-r:#B4B0A7;
+  --m-brick-t:#E0BAA4;--m-brick-l:#C78A70;--m-brick-r:#9B766E;
+  --m-rose-t:#ECD0BF;--m-rose-l:#DDB0A0;--m-rose-r:#AA9090;
+  --m-ochre-t:#EAD6AE;--m-ochre-l:#D9BC82;--m-ochre-r:#A7997B;
+  --m-sage-t:#CFD7BE;--m-sage-l:#A9BD9F;--m-sage-r:#86998F;
+  --m-slate-t:#BFC8C7;--m-slate-l:#8DA3AF;--m-slate-r:#72879A;
+  --m-plum-t:#CBBDBC;--m-plum-l:#A38E9B;--m-plum-r:#81788C;
+  --m-stone-t:#E6E0D1;--m-stone-l:#D3CEC1;--m-stone-r:#A3A5A7;
+  --m-tile-t:#7D8A8F;--m-tile-l:#5C6F79;--m-tile-r:#506374;
+  --m-teal-t:#42A08B;--m-teal-l:#138A74;--m-teal-r:#1D7671;
+  --m-ink-t:#556063;--m-ink-l:#2B3A42;--m-ink-r:#2D3E4E;
+  --m-wood-t:#F1C886;--m-wood-l:#E6A33A;--m-wood-r:#B08748;
+  --m-far-t:#F3E9D5;--m-far-l:#E9DEC8;--m-far-r:#D1C4B0;
+  --m-leaf-t:#65A48A;--m-leaf-l:#3F8F73;--m-leaf-r:#3B7970;
+  --m-leafb-t:#B7CFB3;--m-leafb-l:#7FAE8B;--m-leafb-r:#688F81;
+  --m-trunk-t:#C0A88F;--m-trunk-l:#8E6A4B;--m-trunk-r:#735F54;
+  /* 街区材质完 */
+}
+[data-theme=dark]{
+  --desk:#0E1315;--surface:#1B2328;--surface-alt:#26313A;--surface-inset:#222B31;
+  --ink:#F1EEE8;--ink-2:#C3CCD1;--ink-3:#9AA7AF;--ink-inv:#0B1916;
+  --line:rgba(241,238,232,.14);--line-strong:rgba(241,238,232,.34);
+  --teal:#1FB296;--teal-hover:#2BC7A9;--teal-ink:#4BD6BA;--teal-soft:rgba(31,178,150,.16);--teal-soft-strong:rgba(31,178,150,.26);
+  --coral:#F07246;--coral-ink:#FF9470;--coral-soft:rgba(240,114,70,.14);--gutter:rgba(0,0,0,.3);
+  /* 第一课两店的橱窗与店牌 */
+  --p-board-ink:#F5F2EB;--p-glass:#2C5A56;--p-plaster:#1D272D;--p-tile:#2A363D;--p-wood:#8F6844;--p-wood-d:#6B4A2C;--p-wood-l:#A9805A;
+  --p-jar:#E9E2D2;--p-line:#0D1418;
+  --p-cap:#1A9E84;--p-cap-d:#0F5F50;--p-cap-l:#5CC9B2;
+  --p-board:#0C1317;--p-ghost:#A9BDB9;--p-text:#E7E3DA;
+  /* 街区材质：每种颜色依次是顶面、受光面、背光面，由 design/tones.py 从底色推出 */
+  --g-road:#1D282F;--g-walk:#2A363D;--g-curb:#35434B;--g-paint:#8C9A9C;--g-grass:#26383A;--g-water:#1C3540;--g-shadow:rgba(2,7,11,.42);--g-gap:#2B1D09;--g-shine:rgba(255,236,190,.4);--g-walk-far:#222D34;--g-zebra:#34424A;--w-far:#4C5558;--short:#CB4420;--board-paper:#E9DFC9;--board-ink:#172126;
+  --w-lit:#FFD27A;--w-dim:#34505B;--w-shine:rgba(255,255,255,.12);--w-lamp:#FFD98C;--w-glow:1;--skin:#A98367;--go:#35D0B0;--go-deep:#0B7A66;--go-soft:rgba(53,208,176,.2);--go-mid:rgba(53,208,176,.5);
+  --m-cream-t:#656D6D;--m-cream-l:#5C615F;--m-cream-r:#383D3E;
+  --m-brick-t:#5A5555;--m-brick-l:#504543;--m-brick-r:#312C2E;
+  --m-rose-t:#616064;--m-rose-l:#585253;--m-rose-r:#353438;
+  --m-ochre-t:#60645B;--m-ochre-l:#565649;--m-ochre-r:#343632;
+  --m-sage-t:#526463;--m-sage-l:#465653;--m-sage-r:#2B3737;
+  --m-slate-t:#495C68;--m-slate-l:#3C4D59;--m-slate-r:#25313A;
+  --m-plum-t:#505662;--m-plum-l:#444652;--m-plum-r:#2A2D37;
+  --m-stone-t:#5E696D;--m-stone-l:#545C5F;--m-stone-r:#333A3E;
+  --m-tile-t:#3B4D58;--m-tile-l:#2C3C46;--m-tile-r:#1C2730;
+  --m-teal-t:#25766D;--m-teal-l:#136A5E;--m-teal-r:#0D423E;
+  --m-ink-t:#2C3D48;--m-ink-l:#1B2A33;--m-ink-r:#121D25;
+  --m-wood-t:#B8904B;--m-wood-l:#BC8937;--m-wood-r:#6F5427;
+  --m-far-t:#656E6F;--m-far-l:#5C6161;--m-far-r:#373D3F;
+  --m-leaf-t:#345A59;--m-leaf-l:#244B47;--m-leaf-r:#173030;
+  --m-leafb-t:#455F5D;--m-leafb-l:#38514C;--m-leafb-r:#223433;
+  --m-trunk-t:#4A4B4A;--m-trunk-l:#3D3A37;--m-trunk-r:#252627;
+  /* 街区材质完 */
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--desk);-webkit-text-size-adjust:100%;scroll-padding:72px 0 90px;color-scheme:light}
+[data-theme=dark]{color-scheme:dark}
+body{margin:0;color:var(--ink);background:var(--desk);font:400 16px/1.75 var(--serif);font-variant-numeric:tabular-nums lining-nums;overflow-wrap:anywhere}
+h1,h2,h3,h4,p,ol,ul,dl,dd,figure,fieldset,table{margin:0;padding:0}
+fieldset{border:0;min-width:0}ol,ul{list-style:none}
+h1,h2,h3{font-weight:700;text-wrap:balance}
+svg{display:block;max-width:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+button:disabled{cursor:not-allowed;opacity:.45}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:3px}
+[tabindex="-1"]:focus{outline:0}
+.pos{color:var(--teal-ink)}.neg{color:var(--coral-ink)}
+.noscript{max-width:40em;margin:20vh auto;padding:0 20px}
+
+body{margin:0;background:var(--desk);color:var(--ink);font:18px/1.7 Georgia,"Iowan Old Style","Times New Roman",serif}
+.top{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;padding:8px 24px;background:var(--surface);border-bottom:1px solid var(--line-strong);font:500 15px/1.4 system-ui,sans-serif}
+.top a,.next a{display:inline-flex;align-items:center;min-height:44px}.top a:first-child{margin-right:auto;font-weight:700}
+main{box-sizing:border-box;max-width:800px;margin:0 auto;padding:36px 40px 72px;background:var(--surface);overflow-wrap:break-word}
+a{color:var(--teal-ink);text-underline-offset:.19em}a:focus-visible,summary:focus-visible,.tab-wrap:focus-visible{outline:2px solid var(--teal-ink);outline-offset:2px}
+h1{margin:0 0 24px;padding-bottom:18px;border-bottom:2px solid var(--ink);font-size:40px;line-height:1.2;text-wrap:balance}
+h2{margin:1.9em 0 .6em;font-size:1.45em;line-height:1.3;text-wrap:balance}h2::before{content:"";display:block;width:34px;height:4px;margin-bottom:12px;background:var(--teal)}h3{margin:1.5em 0 .5em;font-size:1.12em;line-height:1.4}
+p,ul,ol,pre,blockquote{margin:0 0 1em}ul{padding-inline-start:1.4em;list-style:disc}ol{padding-inline-start:1.6em;list-style:decimal}li{margin:.35em 0}
+blockquote{padding:14px 22px;border-top:2px solid var(--teal);background:var(--surface-inset)}blockquote p:last-child{margin:0}
+details{margin:1.2em 0;border-block:1px solid var(--line-strong)}summary{padding:.75em 0;color:var(--teal-ink);font:600 16px/1.5 system-ui,sans-serif;cursor:pointer}
+code{padding:2px 4px;background:var(--surface-alt);font:.86em/1.6 var(--font-mono);overflow-wrap:anywhere}pre{overflow:auto;padding:14px 18px;background:var(--surface-alt)}pre code{padding:0;overflow-wrap:normal}
+.tab-wrap{overflow-x:auto;margin:1em 0}table{min-width:100%;border-collapse:collapse;font:15px/1.5 system-ui,sans-serif;overflow-wrap:normal}th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{border-bottom:1.5px solid var(--ink)}
+.play{display:inline-block;padding:12px 20px;background:var(--teal-ink);color:var(--ink-inv);font:600 17px/1.4 system-ui,sans-serif;text-decoration:none}
+.list{padding:0;list-style:none}.list li{margin:0;border-bottom:1px solid var(--line)}.list a{display:grid;grid-template-columns:2.4em 1fr;padding:14px 0;text-decoration:none}.list b{color:var(--teal-ink);font-size:21px}.list strong{color:var(--ink);font-size:19px;line-height:1.4}.list span{grid-column:2;color:var(--ink-2);font-size:16px}
+.next{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;margin-top:40px;padding-top:12px;border-top:1px solid var(--line-strong);font:500 16px/1.4 system-ui,sans-serif}.note{color:var(--ink-2);font-size:16px}
+@media(max-width:650px){body{font-size:17px}main{padding:22px 18px 48px}.top{gap:4px 14px;padding:4px 18px;font-size:14px}@media(max-width:389px){.top{gap:4px 10px;padding:4px 12px;font-size:12.5px}}h1{font-size:29px}th,td{padding:7px 6px}table{font-size:13px}}
+
+body{font-family:var(--serif);line-height:1.9}h1{line-height:1.3}
+.command-flag{display:inline-block;max-width:100%}.lab{padding:12px 16px;background:var(--surface-inset);border-left:3px solid var(--teal);font:500 16px/1.7 var(--font-sans)}
+.list b{font-size:19px}.list strong{font-weight:400}.list li a{padding:11px 0}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="全站"><a href="index.html">动手学 AI 供应链</a><a href="../try.html">试玩</a><a href="../index.html">互动版</a></nav>
+<main>
+<h1>第 12 章盲填材料计算约定</h1>
+<p>本说明随<a download="" href="../book/quotes/blind.json" title="保存 quotes/blind.json">纯原文 <code>blind.json</code></a>与<a download="" href="../book/quotes/forms/12-blank.csv" title="保存 quotes/forms/12-blank.csv">空白比价单 <code>12-blank.csv</code></a>一起发放；目标件数与日赶工费来自车间，不在供应商来信里。填完封存后再看正文与示例。</p>
+<ul>
+<li>目标：<strong>1,000 件合格品</strong>，每家单独供整批，不能混买。</li>
+<li>晚到：每晚一天另付赶工费 <strong>80 元</strong>（本题正文取值；敏感性练习另算）。</li>
+<li>箱数：先算满足需求所需箱数 <code>ROUNDUP(1000 / (每箱件数 × (1 − 次品率)), 0)</code>，再与“起订箱”取大。</li>
+<li>合格件：到件件数乘合格率后<strong>舍去尾数</strong>（向下取整），余货不抵钱、不转用。</li>
+<li>税：整单货款另加税，税额<strong>四舍五入到分</strong>；运费含税，每票只收一次。</li>
+<li>来信中缺失的金额或字段<strong>留空</strong>，在“建议或补证”列写明要补什么，不要按包邮、零费用或常识补数；同一字段有两个冲突出处时，两个行号都列出（用 <code>+</code> 连接），不能自行选一个。</li>
+<li>单位：CSV 中单价、运费以<strong>元</strong>填写；回放 JSON 输入只把单价换算为<strong>分</strong>（1 元 = 100 分），运费仍为元。</li>
+<li>出处列：B–I 各字段后按表序记录对应行号（1–3），重复引用同一行照写；J 列八格依次为八个字段的出处。</li>
+</ul>
+
+<nav class="next" aria-label="翻页"><a href="start.html">← 上一篇</a><a href="index.html">目录</a></nav>
+</main>
+</body>
+</html>

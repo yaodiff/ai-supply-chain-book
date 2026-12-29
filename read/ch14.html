@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>14　赚到的钱来自预测，还是订货方法？ · 动手学 AI 供应链</title>
+<script>if(matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.dataset.theme='dark'</script>
+<style>/* 颜色、字体和间距的唯一来源，角色说明见 design/MASTER.md。插图只用 --p- 开头的变量。 */
+:root{
+  --serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","Noto Serif SC","STSong","SimSun",serif;
+  --font-sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+  --font-mono:ui-monospace,"SFMono-Regular","Menlo","Consolas",monospace;
+  --desk:#E9E1D2;--surface:#FFFDF9;--surface-alt:#EFE9DE;--surface-inset:#F4EFE5;
+  --ink:#172126;--ink-2:#425057;--ink-3:#5F6C74;--ink-inv:#FFFDF9;
+  --line:rgba(23,33,38,.12);--line-strong:rgba(23,33,38,.3);
+  --teal:#0B8770;--teal-hover:#086E5B;--teal-ink:#076957;--teal-soft:rgba(11,135,112,.12);--teal-soft-strong:rgba(11,135,112,.2);
+  --coral:#D95326;--coral-ink:#B33C15;--coral-soft:rgba(217,83,38,.1);
+  --gutter:rgba(23,33,38,.13);
+  /* 第一课两店的橱窗与店牌 */
+  --p-board-ink:#FFFDF9;--p-glass:#DDEFE9;--p-plaster:#F3ECDF;--p-tile:#56646A;--p-wood:#C79A6B;--p-wood-d:#9A6E43;--p-wood-l:#DDB98F;
+  --p-jar:#FBF6EA;--p-line:#26343B;
+  --p-cap:#0B8770;--p-cap-d:#076957;--p-cap-l:#3FA891;
+  --p-board:#1C282E;--p-ghost:#66747C;--p-text:#26343B;
+  /* 街区材质：每种颜色依次是顶面、受光面、背光面，由 design/tones.py 从底色推出 */
+  --g-road:#C3D8D6;--g-walk:#FBF2DF;--g-curb:#DCCDAE;--g-paint:#FFFDF6;--g-grass:#C3D6A2;--g-water:#9CCBD2;--g-shadow:rgba(52,66,112,.17);--g-gap:#6B4A1D;--g-shine:rgba(255,250,230,.75);--g-walk-far:#F1E8D5;--g-zebra:#EFF4EE;--w-far:#CDBFA4;--short:#CF4520;--board-paper:#FFFDF6;--board-ink:#172126;
+  --w-lit:#FFE3A0;--w-dim:#8FA9B1;--w-shine:rgba(255,255,255,.3);--w-lamp:#FFE9B0;--w-glow:0;--skin:#E3B48F;--go:#0B8770;--go-deep:#076957;--go-soft:rgba(11,135,112,.2);--go-mid:rgba(11,135,112,.55);
+  --m-cream-t:#F4E9D1;--m-cream-l:#EBDDC1;--m-cream-r:#B4B0A7;
+  --m-brick-t:#E0BAA4;--m-brick-l:#C78A70;--m-brick-r:#9B766E;
+  --m-rose-t:#ECD0BF;--m-rose-l:#DDB0A0;--m-rose-r:#AA9090;
+  --m-ochre-t:#EAD6AE;--m-ochre-l:#D9BC82;--m-ochre-r:#A7997B;
+  --m-sage-t:#CFD7BE;--m-sage-l:#A9BD9F;--m-sage-r:#86998F;
+  --m-slate-t:#BFC8C7;--m-slate-l:#8DA3AF;--m-slate-r:#72879A;
+  --m-plum-t:#CBBDBC;--m-plum-l:#A38E9B;--m-plum-r:#81788C;
+  --m-stone-t:#E6E0D1;--m-stone-l:#D3CEC1;--m-stone-r:#A3A5A7;
+  --m-tile-t:#7D8A8F;--m-tile-l:#5C6F79;--m-tile-r:#506374;
+  --m-teal-t:#42A08B;--m-teal-l:#138A74;--m-teal-r:#1D7671;
+  --m-ink-t:#556063;--m-ink-l:#2B3A42;--m-ink-r:#2D3E4E;
+  --m-wood-t:#F1C886;--m-wood-l:#E6A33A;--m-wood-r:#B08748;
+  --m-far-t:#F3E9D5;--m-far-l:#E9DEC8;--m-far-r:#D1C4B0;
+  --m-leaf-t:#65A48A;--m-leaf-l:#3F8F73;--m-leaf-r:#3B7970;
+  --m-leafb-t:#B7CFB3;--m-leafb-l:#7FAE8B;--m-leafb-r:#688F81;
+  --m-trunk-t:#C0A88F;--m-trunk-l:#8E6A4B;--m-trunk-r:#735F54;
+  /* 街区材质完 */
+}
+[data-theme=dark]{
+  --desk:#0E1315;--surface:#1B2328;--surface-alt:#26313A;--surface-inset:#222B31;
+  --ink:#F1EEE8;--ink-2:#C3CCD1;--ink-3:#9AA7AF;--ink-inv:#0B1916;
+  --line:rgba(241,238,232,.14);--line-strong:rgba(241,238,232,.34);
+  --teal:#1FB296;--teal-hover:#2BC7A9;--teal-ink:#4BD6BA;--teal-soft:rgba(31,178,150,.16);--teal-soft-strong:rgba(31,178,150,.26);
+  --coral:#F07246;--coral-ink:#FF9470;--coral-soft:rgba(240,114,70,.14);--gutter:rgba(0,0,0,.3);
+  /* 第一课两店的橱窗与店牌 */
+  --p-board-ink:#F5F2EB;--p-glass:#2C5A56;--p-plaster:#1D272D;--p-tile:#2A363D;--p-wood:#8F6844;--p-wood-d:#6B4A2C;--p-wood-l:#A9805A;
+  --p-jar:#E9E2D2;--p-line:#0D1418;
+  --p-cap:#1A9E84;--p-cap-d:#0F5F50;--p-cap-l:#5CC9B2;
+  --p-board:#0C1317;--p-ghost:#A9BDB9;--p-text:#E7E3DA;
+  /* 街区材质：每种颜色依次是顶面、受光面、背光面，由 design/tones.py 从底色推出 */
+  --g-road:#1D282F;--g-walk:#2A363D;--g-curb:#35434B;--g-paint:#8C9A9C;--g-grass:#26383A;--g-water:#1C3540;--g-shadow:rgba(2,7,11,.42);--g-gap:#2B1D09;--g-shine:rgba(255,236,190,.4);--g-walk-far:#222D34;--g-zebra:#34424A;--w-far:#4C5558;--short:#CB4420;--board-paper:#E9DFC9;--board-ink:#172126;
+  --w-lit:#FFD27A;--w-dim:#34505B;--w-shine:rgba(255,255,255,.12);--w-lamp:#FFD98C;--w-glow:1;--skin:#A98367;--go:#35D0B0;--go-deep:#0B7A66;--go-soft:rgba(53,208,176,.2);--go-mid:rgba(53,208,176,.5);
+  --m-cream-t:#656D6D;--m-cream-l:#5C615F;--m-cream-r:#383D3E;
+  --m-brick-t:#5A5555;--m-brick-l:#504543;--m-brick-r:#312C2E;
+  --m-rose-t:#616064;--m-rose-l:#585253;--m-rose-r:#353438;
+  --m-ochre-t:#60645B;--m-ochre-l:#565649;--m-ochre-r:#343632;
+  --m-sage-t:#526463;--m-sage-l:#465653;--m-sage-r:#2B3737;
+  --m-slate-t:#495C68;--m-slate-l:#3C4D59;--m-slate-r:#25313A;
+  --m-plum-t:#505662;--m-plum-l:#444652;--m-plum-r:#2A2D37;
+  --m-stone-t:#5E696D;--m-stone-l:#545C5F;--m-stone-r:#333A3E;
+  --m-tile-t:#3B4D58;--m-tile-l:#2C3C46;--m-tile-r:#1C2730;
+  --m-teal-t:#25766D;--m-teal-l:#136A5E;--m-teal-r:#0D423E;
+  --m-ink-t:#2C3D48;--m-ink-l:#1B2A33;--m-ink-r:#121D25;
+  --m-wood-t:#B8904B;--m-wood-l:#BC8937;--m-wood-r:#6F5427;
+  --m-far-t:#656E6F;--m-far-l:#5C6161;--m-far-r:#373D3F;
+  --m-leaf-t:#345A59;--m-leaf-l:#244B47;--m-leaf-r:#173030;
+  --m-leafb-t:#455F5D;--m-leafb-l:#38514C;--m-leafb-r:#223433;
+  --m-trunk-t:#4A4B4A;--m-trunk-l:#3D3A37;--m-trunk-r:#252627;
+  /* 街区材质完 */
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--desk);-webkit-text-size-adjust:100%;scroll-padding:72px 0 90px;color-scheme:light}
+[data-theme=dark]{color-scheme:dark}
+body{margin:0;color:var(--ink);background:var(--desk);font:400 16px/1.75 var(--serif);font-variant-numeric:tabular-nums lining-nums;overflow-wrap:anywhere}
+h1,h2,h3,h4,p,ol,ul,dl,dd,figure,fieldset,table{margin:0;padding:0}
+fieldset{border:0;min-width:0}ol,ul{list-style:none}
+h1,h2,h3{font-weight:700;text-wrap:balance}
+svg{display:block;max-width:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+button:disabled{cursor:not-allowed;opacity:.45}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:3px}
+[tabindex="-1"]:focus{outline:0}
+.pos{color:var(--teal-ink)}.neg{color:var(--coral-ink)}
+.noscript{max-width:40em;margin:20vh auto;padding:0 20px}
+
+body{margin:0;background:var(--desk);color:var(--ink);font:18px/1.7 Georgia,"Iowan Old Style","Times New Roman",serif}
+.top{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;padding:8px 24px;background:var(--surface);border-bottom:1px solid var(--line-strong);font:500 15px/1.4 system-ui,sans-serif}
+.top a,.next a{display:inline-flex;align-items:center;min-height:44px}.top a:first-child{margin-right:auto;font-weight:700}
+main{box-sizing:border-box;max-width:800px;margin:0 auto;padding:36px 40px 72px;background:var(--surface);overflow-wrap:break-word}
+a{color:var(--teal-ink);text-underline-offset:.19em}a:focus-visible,summary:focus-visible,.tab-wrap:focus-visible{outline:2px solid var(--teal-ink);outline-offset:2px}
+h1{margin:0 0 24px;padding-bottom:18px;border-bottom:2px solid var(--ink);font-size:40px;line-height:1.2;text-wrap:balance}
+h2{margin:1.9em 0 .6em;font-size:1.45em;line-height:1.3;text-wrap:balance}h2::before{content:"";display:block;width:34px;height:4px;margin-bottom:12px;background:var(--teal)}h3{margin:1.5em 0 .5em;font-size:1.12em;line-height:1.4}
+p,ul,ol,pre,blockquote{margin:0 0 1em}ul{padding-inline-start:1.4em;list-style:disc}ol{padding-inline-start:1.6em;list-style:decimal}li{margin:.35em 0}
+blockquote{padding:14px 22px;border-top:2px solid var(--teal);background:var(--surface-inset)}blockquote p:last-child{margin:0}
+details{margin:1.2em 0;border-block:1px solid var(--line-strong)}summary{padding:.75em 0;color:var(--teal-ink);font:600 16px/1.5 system-ui,sans-serif;cursor:pointer}
+code{padding:2px 4px;background:var(--surface-alt);font:.86em/1.6 var(--font-mono);overflow-wrap:anywhere}pre{overflow:auto;padding:14px 18px;background:var(--surface-alt)}pre code{padding:0;overflow-wrap:normal}
+.tab-wrap{overflow-x:auto;margin:1em 0}table{min-width:100%;border-collapse:collapse;font:15px/1.5 system-ui,sans-serif;overflow-wrap:normal}th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{border-bottom:1.5px solid var(--ink)}
+.play{display:inline-block;padding:12px 20px;background:var(--teal-ink);color:var(--ink-inv);font:600 17px/1.4 system-ui,sans-serif;text-decoration:none}
+.list{padding:0;list-style:none}.list li{margin:0;border-bottom:1px solid var(--line)}.list a{display:grid;grid-template-columns:2.4em 1fr;padding:14px 0;text-decoration:none}.list b{color:var(--teal-ink);font-size:21px}.list strong{color:var(--ink);font-size:19px;line-height:1.4}.list span{grid-column:2;color:var(--ink-2);font-size:16px}
+.next{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;margin-top:40px;padding-top:12px;border-top:1px solid var(--line-strong);font:500 16px/1.4 system-ui,sans-serif}.note{color:var(--ink-2);font-size:16px}
+@media(max-width:650px){body{font-size:17px}main{padding:22px 18px 48px}.top{gap:4px 14px;padding:4px 18px;font-size:14px}@media(max-width:389px){.top{gap:4px 10px;padding:4px 12px;font-size:12.5px}}h1{font-size:29px}th,td{padding:7px 6px}table{font-size:13px}}
+
+body{font-family:var(--serif);line-height:1.9}h1{line-height:1.3}
+.command-flag{display:inline-block;max-width:100%}.lab{padding:12px 16px;background:var(--surface-inset);border-left:3px solid var(--teal);font:500 16px/1.7 var(--font-sans)}
+.list b{font-size:19px}.list strong{font-weight:400}.list li a{padding:11px 0}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="全站"><a href="index.html">动手学 AI 供应链</a><a href="../try.html">试玩</a><a href="../index.html">互动版</a></nav>
+<main>
+<h1>14　赚到的钱来自预测，还是订货方法？</h1><p class="lab">这一章有能动手操作的练习，正文里说“在网页上”点的，也都在<a href="../index.html#ch14">互动版的这一章</a>。这一页只有文字，打开更快。</p>
+<p>槐荫小铺换了 AI 来预测销量，订货的方法也一起换了。二十个月算下来，平均每月反而少赚 38 元。</p>
+<p>店长怪 AI 猜不准，采购怪新订法太保守。<strong>这笔账该算在谁头上？</strong></p>
+<p>只比“换之前”和“换之后”，分不出来，因为两样东西一起变了。得一次只换一样。</p>
+<h2>先签四张单</h2>
+<p>开门前，柜里有 24 瓶酸奶，都能卖到第五天打烊。现金 1,000 元，路上没有货，也不欠钱。过去七天卖了 8、10、8、9、12、16、15 瓶。今天订，第三天早上到，第四天付款。一箱 6 瓶，每瓶进价 6 元，卖 10 元。</p>
+<p>两种预测：</p>
+<ul>
+<li><strong>七日均值</strong>：每天约 11.14 瓶。</li>
+<li><strong>回归树</strong>：今天 7.75 瓶，明天 9 瓶，后天 9 瓶。它是一种简单的 AI，会从旧销量里找跟今天最像的几天，取平均。</li>
+</ul>
+<p>两种订法：</p>
+<ul>
+<li><strong>补整箱</strong>：算出后天缺几瓶，不满一箱也补满。</li>
+<li><strong>逐箱算收益</strong>：一箱一箱往上加，只看到货那天能不能赚钱，不赚就停。没卖掉的每瓶按 2 元算。</li>
+</ul>
+<p>两两搭配，一共四张单。<strong>第一天各订几箱？</strong></p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>第一天订几箱</th>
+<th style="text-align:right">补整箱</th>
+<th style="text-align:right">逐箱算收益</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>七日均值</td>
+<td style="text-align:right">A　＿＿</td>
+<td style="text-align:right">C　＿＿</td>
+</tr>
+<tr>
+<td>回归树</td>
+<td style="text-align:right">B　＿＿</td>
+<td style="text-align:right">D　＿＿</td>
+</tr>
+</tbody>
+</table></div>
+<p>想留完整的单子，填<a download="" href="../book/match/forms/14-blank.csv" title="保存 match/forms/14-blank.csv">四组成绩空表</a>的前九列。情景写 H02，截止日 30，估值 2，决策日 1。</p>
+<h2>一张单，拆开两个决定</h2>
+<details><summary>四张单都签好了，核对箱数和货款</summary>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>第一天</th>
+<th style="text-align:right">补整箱</th>
+<th style="text-align:right">逐箱算收益</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>七日均值</td>
+<td style="text-align:right">A　2 箱，72 元</td>
+<td style="text-align:right">C　2 箱，72 元</td>
+</tr>
+<tr>
+<td>回归树</td>
+<td style="text-align:right">B　1 箱，36 元</td>
+<td style="text-align:right">D　0 箱，0 元</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>补整箱，看缺几瓶。</strong> 均值猜每天 11.14 瓶，后天开门只剩 1.71 瓶，缺 9.43 瓶，订 2 箱。树猜得少，还剩 7.25 瓶，只缺 1.75 瓶，订 1 箱。</p>
+<p><strong>逐箱算收益，看最后一箱值不值。</strong> 一箱 36 元，卖一瓶收 10 元，剩一瓶算 2 元，至少要卖 3 瓶才不亏，正好 3 瓶也不加。C 的第二箱能卖 3.43 瓶，加上。D 的第一箱只能卖 1.75 瓶，要亏 10 元，不订。</p>
+<p>D 只看了后天一天。没卖掉的，大后天还能卖，它没有算进去。记住这一点，后面会用到。</p>
+<p>每组整月的成绩在<a download="" href="../book/match/forms/14-example.csv" title="保存 match/forms/14-example.csv">填好的成绩单</a>里。</p>
+</details>
+<p>以后每天早上都重算一次，只能用到昨天为止的销量。有一点要留心：昨天只有 10 瓶，卖光了，AI 看到的就是 10 瓶。<strong>没买到就走的人，它看不见。</strong></p>
+<h2>三个预测数从哪来？</h2>
+<p>先用一个最土的办法猜：<strong>上周同一天卖几瓶，这次就猜几瓶。</strong> 下面是过去四周，今天是新一周的位置 0。</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>历史周</th>
+<th style="text-align:right">0</th>
+<th style="text-align:right">1</th>
+<th style="text-align:right">2</th>
+<th style="text-align:right">3</th>
+<th style="text-align:right">4</th>
+<th style="text-align:right">5</th>
+<th style="text-align:right">6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第一周</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">15</td>
+</tr>
+<tr>
+<td>第二周</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">14</td>
+</tr>
+<tr>
+<td>第三周</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">17</td>
+<td style="text-align:right">16</td>
+</tr>
+<tr>
+<td>第四周</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">15</td>
+</tr>
+</tbody>
+</table></div>
+<p>今天、明天、后天各猜几瓶？按补整箱，订几箱？</p>
+<details><summary>对一对，再看树是怎么猜的</summary>
+<p>猜 8、10、8 瓶。后天开门剩 6 瓶，缺 2 瓶，订 <strong>1 箱</strong>。</p>
+<p>树猜的是 7.75、9、9 瓶，缺 1.75 瓶，也订 <strong>1 箱</strong>。<strong>猜得不一样，订单可以一样。</strong></p>
+<p>树是这样猜的：把过去的日子一次次分成两堆，让每一堆里的销量尽量接近。最多分三次。今天落在哪一堆，就取那一堆的平均数。</p>
+<ul>
+<li>猜今天，最后剩下 4 天，卖了 8、7、8、8 瓶，平均 <strong>7.75 瓶</strong>。</li>
+<li>猜明天和后天，都剩下同样的 9 天，一共卖了 81 瓶，平均 <strong>9 瓶</strong>。</li>
+</ul>
+</details>
+<details><summary>想亲手分一遍，规则在这里</summary>
+<p>把 28 天从 1 编到 28。第一周只当参照，后面 21 天是练习题。猜几天以后，就用这三样东西去分：</p>
+<ul>
+<li>那天在一周里的位置</li>
+<li>签单那天早上，能看到的最近一天卖了几瓶</li>
+<li>上周同一天卖了几瓶</li>
+</ul>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>要猜哪天</th>
+<th style="text-align:right">位置</th>
+<th style="text-align:right">最近一天</th>
+<th style="text-align:right">上周同一天</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>今天</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">8</td>
+</tr>
+<tr>
+<td>明天</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">10</td>
+</tr>
+<tr>
+<td>后天</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">8</td>
+</tr>
+</tbody>
+</table></div>
+<p>每次试遍所有分法，挑让两堆“误差平方和”降得最多的。每堆至少 3 天。一样好时，先看靠前的列，再看小的分界。猜今天、明天、后天，各学一棵树。</p>
+<p>猜今天的那棵：位置不超过 4，剩 15 天。不超过 3，剩 12 天。最近一天卖了 9 瓶以上，剩 4 天。</p>
+<p>练习题不能偷看。练“猜明天”时，第 10 天那道题，只能用第 8 天和更早的数。</p>
+<p>代码在<a download="" href="../book/orders/policies.py" title="保存 orders/policies.py">预测代码</a>和<a download="" href="../book/match/grow.py" title="保存 match/grow.py">完整训练程序</a>里，平手怎么办见<a download="" href="../book/match/grow.md" title="保存 match/grow.md">分组与平手规则</a>。在 <code>book</code> 目录运行，可以看到每一次怎么分：</p>
+<p class="aux-text">只有这一页？<a download="" href="../downloads/%E5%8A%A8%E6%89%8B%E5%AD%A6AI%E4%BE%9B%E5%BA%94%E9%93%BE-%E9%9A%8F%E4%B9%A6%E5%AE%9E%E9%AA%8C.zip">下载随书实验包</a>，解压后进入 <code>book</code> 文件夹再运行命令。</p><pre class="single-command"><code class="language-sh">python3 <span class="command-flag">-B</span> <span class="command-flag">-m</span> match.grow <span class="command-flag">--depth</span> 3 <span class="command-flag">--case</span> H02 <span class="command-flag">--distance</span> 3
+</code></pre>
+</details>
+<p><strong>树比土办法强在哪？</strong> 它会自己找出哪些旧日子像今天，还能告诉你它看中了什么。它的短处也很清楚：哪天卖光了，它只学到卖出的数。</p>
+<h2>少订一箱，月底多赚还是少赚？</h2>
+<p>开两家一样的店，第一天一家订一箱，一家订两箱。第二天起，两家用同样的办法。<strong>先都用均值，再都用树。哪家月底赚得多？</strong></p>
+<details><summary>对照 H02 的四本账，查少订一箱的影响</summary>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>第 2 天起</th>
+<th style="text-align:right">首单两箱</th>
+<th style="text-align:right">首单一箱</th>
+<th style="text-align:right">差额</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>七日均值</td>
+<td style="text-align:right">1,512 元</td>
+<td style="text-align:right">1,392 元</td>
+<td style="text-align:right"><strong>−120 元</strong></td>
+</tr>
+<tr>
+<td>三层树</td>
+<td style="text-align:right">1,424 元</td>
+<td style="text-align:right">1,472 元</td>
+<td style="text-align:right"><strong>+48 元</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>都跟均值，少订一箱亏 120 元：整月少卖 30 瓶，少收 300 元，少进 5 箱，省 180 元。</p>
+<p>都跟树，少订一箱反而多赚 48 元：多卖 6 瓶，多收 60 元，月底少剩 6 瓶，少算 12 元。</p>
+<p><strong>同一个决定，值多少钱，要看后面怎么接。</strong> 只说“第一天该订一箱”，没有意义。</p>
+<p>如果拿右下角减左上角，得到 −40 元，那是整个月都换了办法，不能算在第一天头上。</p>
+</details>
+<details><summary>改一行代码，自己试</summary>
+<p><a download="" href="../book/match/first_tree.ipynb" title="保存 match/first_tree.ipynb">下载笔记本</a>　<a download="" href="../book/match/first_tree.py" title="保存 match/first_tree.py">下载 Python 脚本</a></p>
+<p>用 Jupyter 一格一格运行，或者用 Python 3.11 运行 <code>python3 <span class="command-flag">-B</span> first_tree.py</code>。把 <code>DEPTH = 1</code> 改成 3，从头再跑，先看第 3 步的箱数，再看第 6 步的月底成绩。把 <code>MONTH</code> 换成 <code>"H01"</code>，看看正负号会不会变。</p>
+</details>
+<h2>怎么用一行表对平一个月</h2>
+<p>月底的“多赚多少”，就是期末的家底减去开局的家底。家底 = 现金 + 剩下的货（每瓶按 2 元算）− 还没付的货款。</p>
+<p>A 组月底有现金 2,722 元，架上和路上的货值 54 元，还欠 216 元。它这个月多赚了多少？开局的 24 瓶也按 2 元算。</p>
+<details><summary>对一对 A 组</summary>
+<p>期末 2,722 + 54 − 216 = 2,560 元。开局 1,000 + 48 = 1,048 元。多赚 <strong>1,512 元</strong>。</p>
+<p>换一条路再算：卖了 381 瓶，每瓶赚 4 元，1,524 元。月底比开局多压 3 瓶货，每瓶少算 4 元，减 12 元。也是 1,512 元。</p>
+<p>有 25 个人没买到，本来能多赚约 100 元。这笔钱没进来过，不能再扣一次。</p>
+</details>
+<details><summary>成绩单每一列怎么填</summary>
+<p>第一行数据在第 2 行。</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>要填的列</th>
+<th>怎么算</th>
+<th style="text-align:right">H02 的 A</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G 货款</td>
+<td>F2 × 6 × 6</td>
+<td style="text-align:right">72</td>
+</tr>
+<tr>
+<td>L 缺货天</td>
+<td>有人没买到的天数</td>
+<td style="text-align:right">8</td>
+</tr>
+<tr>
+<td>S 期初净资产</td>
+<td>1000 + 24 × C2</td>
+<td style="text-align:right">1,048</td>
+</tr>
+<tr>
+<td>T 期末净资产</td>
+<td>O2 + (P2 + Q2) × C2 − R2</td>
+<td style="text-align:right">2,560</td>
+</tr>
+<tr>
+<td>U 增量</td>
+<td>T2 − S2</td>
+<td style="text-align:right">1,512</td>
+</tr>
+<tr>
+<td>V 较 A 差</td>
+<td>U2 − $U$2</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>W 满足率</td>
+<td>K2 ÷ J2，需求为零就空着</td>
+<td style="text-align:right">93.84%</td>
+</tr>
+</tbody>
+</table></div>
+<p>还欠的 216 元，在第 31、32、33 天各付 108、72、36 元。路上的 18 瓶，第 31 天到 12 瓶，第 32 天到 6 瓶。</p>
+<p>对不上时，先查路上的货漏了没有，再查过期的货是不是还算着钱。</p>
+</details>
+<h2>同样的客流，先过服务线</h2>
+<p>总店给你两份合同。甲要求把二十个月的实售合起来，满足至少九成需求。乙要求<strong>每个月</strong>都满足九成。回归树按缺口补整箱的 B 组能签哪份？</p>
+<p>这次看 H01 到 H20，二十个从没用来调过方法的月份。四组开局一样，来的客人也一样，各自经营 30 天。二十个月一共来了 6,660 瓶的需求。</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>组别</th>
+<th style="text-align:right">实售瓶数</th>
+<th style="text-align:right">合计满足率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td style="text-align:right">5,590</td>
+<td style="text-align:right">83.93%</td>
+</tr>
+<tr>
+<td>B</td>
+<td style="text-align:right">6,134</td>
+<td style="text-align:right">92.10%</td>
+</tr>
+<tr>
+<td>C</td>
+<td style="text-align:right">4,636</td>
+<td style="text-align:right">69.61%</td>
+</tr>
+<tr>
+<td>D</td>
+<td style="text-align:right">5,228</td>
+<td style="text-align:right">78.50%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>先查 B 的两个月。</strong> H16 来了 360 瓶的需求，卖了 324 瓶。H18 来了 388 瓶，卖了 348 瓶。九成各要卖几瓶？</p>
+<details><summary>查二十个月，换一条服务线再决定</summary>
+<p>自己选一条服务线，再点月份查。也可以下载<a download="" href="../book/match/expected/14.json" title="保存 match/expected/14.json">二十个月的原账</a>。</p>
+<p><strong>B 能签甲，不能签乙。</strong> 合起来卖了 6,134 瓶，超过九成的 5,994 瓶。可是 H18 至少要卖 350 瓶，差 2 瓶，乙合同就不行了。没过线的一共有五个月：H01、H09、H10、H11、H18。</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>服务线</th>
+<th style="text-align:right">B 达标几个月</th>
+<th>另外三组</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>90%</td>
+<td style="text-align:right">15／20</td>
+<td>A、D 各 1，C 为 0</td>
+</tr>
+<tr>
+<td>95%</td>
+<td style="text-align:right">7／20</td>
+<td>全部为 0</td>
+</tr>
+<tr>
+<td>98%</td>
+<td style="text-align:right">2／20</td>
+<td>全部为 0</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>合计达标，不代表每个月都达标。</strong> 签合同前，先看清楚是哪一种。</p>
+<p>还有一个常见的错：只挑 B 达标的 7 个月，去跟 A 的二十个月比谁赚得多。挑出来的那几个月，客人本来就不一样，比出来的不是办法的好坏。</p>
+</details>
+<details><summary>达标怎么判，缺货天怎么数</summary>
+<p>卖出 × 100 和需求 × 门槛百分数相比，相等也算达标。一整月没人来，不评。</p>
+<p>二十个月里，A、B、C、D 分别有 217、163、368、323 天缺过货。只有 B 扔过 1 瓶。</p>
+<p>超出预算的单会被拦下，当天起停止订货，旧单照收照付。没达标的月份也要算进平均，不能删掉。</p>
+</details>
+<h2>分清平均收益和倒霉月份</h2>
+<p>现在可以回答开头的问题了。二十个月平均下来，每组每月多赚：</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>平均每月多赚（元）</th>
+<th style="text-align:right">补整箱</th>
+<th style="text-align:right">逐箱算收益</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>七日均值</td>
+<td style="text-align:right">A　1,133.20</td>
+<td style="text-align:right">C　972.40</td>
+</tr>
+<tr>
+<td>回归树</td>
+<td style="text-align:right">B　1,242.70</td>
+<td style="text-align:right">D　1,095.20</td>
+</tr>
+</tbody>
+</table></div>
+<p>竖着看，是只换预测。横着看，是只换订法。<strong>哪个帮了忙，哪个帮了倒忙？</strong></p>
+<details><summary>把功劳分开记</summary>
+<p><strong>换成 AI 预测，多赚。</strong> 补整箱时多 109.50 元，逐箱算收益时多 122.80 元。</p>
+<p><strong>换成逐箱算收益，少赚。</strong> 用均值时少 160.80 元，用树时少 147.50 元。它只看到货那一天，不知道明天还能接着卖，把好订单也挡掉了。</p>
+<p>两样一起换，从 A 到 D，少赚 38 元。<strong>AI 立了功，又被订法赔了进去。</strong> 店长只看到少赚 38 元，就冤枉了 AI。</p>
+<p>还有一点：换预测值多少钱，要看配哪种订法，109.50 元和 122.80 元不一样。所以不能把两样单独的效果直接加起来。</p>
+</details>
+<p>平均赚得多，也可能有几个月特别惨。</p>
+<details><summary>看最差的几个月</summary>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>组</th>
+<th style="text-align:right">平均</th>
+<th style="text-align:right">中位</th>
+<th style="text-align:right">最差五个</th>
+<th>最差的月</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td style="text-align:right">1,133.20</td>
+<td style="text-align:right">1,148</td>
+<td style="text-align:right">902.40</td>
+<td>H17，856</td>
+</tr>
+<tr>
+<td>B</td>
+<td style="text-align:right">1,242.70</td>
+<td style="text-align:right">1,260</td>
+<td style="text-align:right">1,081.20</td>
+<td>H09，1,008</td>
+</tr>
+<tr>
+<td>C</td>
+<td style="text-align:right">972.40</td>
+<td style="text-align:right">968</td>
+<td style="text-align:right">795.20</td>
+<td>H17，744</td>
+</tr>
+<tr>
+<td>D</td>
+<td style="text-align:right">1,095.20</td>
+<td style="text-align:right">1,096</td>
+<td style="text-align:right">992.00</td>
+<td>H09，904</td>
+</tr>
+</tbody>
+</table></div>
+<p>“最差五个”，是把二十个月从低到高排，取前五个平均。要比两组，还得同一个月放在一起减，因为它们最差的月份可能不同。</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>比较</th>
+<th style="text-align:right">平均</th>
+<th style="text-align:right">中位</th>
+<th style="text-align:right">最差五个</th>
+<th>赢／平／输</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B − A</td>
+<td style="text-align:right">109.50</td>
+<td style="text-align:right">112</td>
+<td style="text-align:right">20.80</td>
+<td>19／0／1</td>
+</tr>
+<tr>
+<td>D − C</td>
+<td style="text-align:right">122.80</td>
+<td style="text-align:right">148</td>
+<td style="text-align:right">−72</td>
+<td>16／1／3</td>
+</tr>
+<tr>
+<td>C − A</td>
+<td style="text-align:right">−160.80</td>
+<td style="text-align:right">−144</td>
+<td style="text-align:right">−254.40</td>
+<td>0／0／20</td>
+</tr>
+<tr>
+<td>D − B</td>
+<td style="text-align:right">−147.50</td>
+<td style="text-align:right">−120</td>
+<td style="text-align:right">−256</td>
+<td>0／0／20</td>
+</tr>
+<tr>
+<td>D − A</td>
+<td style="text-align:right">−38</td>
+<td style="text-align:right">−8</td>
+<td style="text-align:right">−214.40</td>
+<td>9／1／10</td>
+</tr>
+</tbody>
+</table></div>
+<p>树比均值，二十个月里赢了 19 个，只输了 1 个（H02，少 40 元）。逐箱算收益，二十个月全输。</p>
+</details>
+<h2>只改一个条件，判断还稳吗？</h2>
+<p>剩货按 2 元算，还是按进价 6 元算？30 天关账，还是 24 天？换了这些，B 还比 A 强吗？</p>
+<details><summary>四种关账办法放在一起</summary>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>关账和估值</th>
+<th style="text-align:right">A</th>
+<th style="text-align:right">B</th>
+<th style="text-align:right">C</th>
+<th style="text-align:right">D</th>
+<th style="text-align:right">B − A</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>30 日，清算 2 元</td>
+<td style="text-align:right">1,133.20</td>
+<td style="text-align:right">1,242.70</td>
+<td style="text-align:right">972.40</td>
+<td style="text-align:right">1,095.20</td>
+<td style="text-align:right">109.50</td>
+</tr>
+<tr>
+<td>30 日，成本 6 元</td>
+<td style="text-align:right">1,118</td>
+<td style="text-align:right">1,226.50</td>
+<td style="text-align:right">927.20</td>
+<td style="text-align:right">1,045.60</td>
+<td style="text-align:right">108.50</td>
+</tr>
+<tr>
+<td>24 日，清算 2 元</td>
+<td style="text-align:right">909.20</td>
+<td style="text-align:right">983.90</td>
+<td style="text-align:right">820.40</td>
+<td style="text-align:right">883.20</td>
+<td style="text-align:right">74.70</td>
+</tr>
+<tr>
+<td>24 日，成本 6 元</td>
+<td style="text-align:right">900.40</td>
+<td style="text-align:right">978.90</td>
+<td style="text-align:right">775</td>
+<td style="text-align:right">844.80</td>
+<td style="text-align:right">78.50</td>
+</tr>
+</tbody>
+</table></div>
+<p>平均都是 B 最多，C 最少，次序没变。单看某个月，仍可能反过来。24 天少营业六天，总额不能跟 30 天直接比。</p>
+<p>换一种极端的客流就会翻：先每天 10 瓶，突然连着八天每天 28 瓶，再一下跌到 2 瓶。B 多卖了 12 瓶，却扔掉 28 瓶，只赚 760 元，不如 A 的 784 元。旺季追得越紧，散场时剩得越多。</p>
+</details>
+<p><strong>再试一次，只把期初旧货的可售期缩到两天。</strong> 预测和新货效期都不动。第三天开门时旧货已经下架。先写 A、B、C、D 的首单箱数，再算 D 的第二箱能多带来几元。</p>
+<details><summary>核对第二箱和整张订单</summary>
+<p>按均值还缺约 11.14 瓶，A、C 仍订 2 箱。树预测缺 9 瓶，按缺口补货的 B 从 1 箱改为 2 箱。D 要逐箱算净额。</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>订几箱</th>
+<th style="text-align:right">预计卖出</th>
+<th style="text-align:right">剩余</th>
+<th style="text-align:right">整单预计净额</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td style="text-align:right">0 瓶</td>
+<td style="text-align:right">0 瓶</td>
+<td style="text-align:right">0 元</td>
+</tr>
+<tr>
+<td>1</td>
+<td style="text-align:right">6 瓶</td>
+<td style="text-align:right">0 瓶</td>
+<td style="text-align:right">60 − 36 = 24 元</td>
+</tr>
+<tr>
+<td>2</td>
+<td style="text-align:right">9 瓶</td>
+<td style="text-align:right">3 瓶</td>
+<td style="text-align:right">90 + 6 − 72 = 24 元</td>
+</tr>
+</tbody>
+</table></div>
+<p>第一箱贡献 24 元。第二箱只能多卖 3 瓶，另 3 瓶按每瓶 2 元回收，新增 30 + 6 − 36 = <strong>0 元</strong>。两张订单总额打平，按少订优先，D 从 0 箱改成 1 箱。这里只换了第一天的旧货批次，后面的月账仍用原来的五天效期。</p>
+</details>
+<h2>失败回放，H02 首日少签的那一箱</h2>
+<p>二十个月里，树只在 H02 输给了均值，少赚 40 元。第一天，均值订 2 箱，树只订 1 箱。</p>
+<p><strong>是第一天少订的那一箱害的吗？</strong> 如果只让第一天照均值多订一箱，后面还用树，能救回来吗？</p>
+<details><summary>救不回来，反而更差</summary>
+<p>只补第一天那一箱，月底赚 1,424 元，比原来的 1,472 元还少 48 元。</p>
+<p>第一天多订了一箱，第二天的树看到路上有货，就少订了一箱。第四天反而不够卖。<strong>改一张单，后面的单都会跟着变。</strong> 所以不能把整个月的差额，都算在第一天头上。</p>
+</details>
+<details><summary>想逐天查这笔账</summary>
+<p>A 用均值，B 用树，都补整箱。</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align:right">天</th>
+<th style="text-align:right">来了几瓶</th>
+<th style="text-align:right">A 卖出</th>
+<th style="text-align:right">B 卖出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">12</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">8</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td style="text-align:right">14</td>
+<td style="text-align:right"><strong>14</strong></td>
+<td style="text-align:right">10</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right"><strong>14</strong></td>
+<td style="text-align:right">12</td>
+</tr>
+</tbody>
+</table></div>
+<p>第 3 天，A 到了 12 瓶，B 只到 6 瓶。到第 4 天，A 一共多卖 6 瓶，多收 60 元，多花 36 元进货。那一箱赚了 <strong>24 元</strong>。</p>
+<p>如果第 4 天打烊就关账，A 领先 <strong>48 元</strong>：现金多 24 元，欠款少 36 元，路上的货少值 12 元。</p>
+<p>到月底，A 卖了 381 瓶，B 卖了 367 瓶。少卖 14 瓶，少赚 56 元，少压 4 瓶货，省回 16 元，B 最后少 <strong>40 元</strong>。</p>
+<p>只补 B 第一天那一箱，第 3 天能卖 14 瓶，第 4 天却只卖得出 8 瓶。月底卖 361 瓶，还剩 29 瓶货。</p>
+</details>
+<h2>动手换预测，第二天还会签一样的单吗？</h2>
+<p>重新开店，换一个叫 DEV 的月份。两边都用补整箱，<strong>只换预测</strong>：X 用上周同一天，B 用树。</p>
+<p>第 1 天，两家都订了一箱，都卖了 9 瓶。现在是第 2 天早上，要签第 4 天到的货：</p>
+<ul>
+<li>柜里有 15 瓶，能卖到第 5 天。</li>
+<li>明天早上到 6 瓶。</li>
+<li>现金 1,090 元，还欠 36 元。</li>
+</ul>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>第 2 天早上</th>
+<th style="text-align:right">X 上周同日</th>
+<th style="text-align:right">B 树</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>今天猜几瓶</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">9.125</td>
+</tr>
+<tr>
+<td>明天猜几瓶</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">8.4</td>
+</tr>
+<tr>
+<td>后天猜几瓶</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">9.667</td>
+</tr>
+<tr>
+<td>后天开门剩</td>
+<td style="text-align:right">＿＿</td>
+<td style="text-align:right">＿＿</td>
+</tr>
+<tr>
+<td>缺几瓶</td>
+<td style="text-align:right">＿＿</td>
+<td style="text-align:right">＿＿</td>
+</tr>
+<tr>
+<td>订几箱</td>
+<td style="text-align:right">＿＿</td>
+<td style="text-align:right">＿＿</td>
+</tr>
+</tbody>
+</table></div>
+<p>小数留到最后再凑整箱。也可以填<a download="" href="../book/match/forms/14-day2-blank.csv" title="保存 match/forms/14-day2-blank.csv">第二天的两张单</a>。</p>
+<details><summary>签完再看，哪一笔跨过了整箱门槛？</summary>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>第 2 天早上</th>
+<th style="text-align:right">X 上周同日</th>
+<th style="text-align:right">B 树</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>后天开门剩</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">3.475</td>
+</tr>
+<tr>
+<td>缺几瓶</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">6.192</td>
+</tr>
+<tr>
+<td>订几箱</td>
+<td style="text-align:right"><strong>1</strong></td>
+<td style="text-align:right"><strong>2</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>X 正好缺 6 瓶，一箱刚好。B 多缺了 0.192 瓶，就得多订一整箱。</p>
+<p><strong>猜的数只差一点点，订单差了一倍。</strong> 因为货是整箱卖的。先把 6.192 四舍五入成 6，就会漏订这一箱。</p>
+<p><a download="" href="../book/match/forms/14-day2-example.csv" title="保存 match/forms/14-day2-example.csv">填好的两张单</a>在这里。也可以在 <code>book</code> 目录运行，2 是签单日，能换成 1 到 30：</p>
+<pre class="single-command"><code class="language-sh">python3 <span class="command-flag">-B</span> <span class="command-flag">-m</span> match.pair DEV XB 2 <span class="command-flag">--check</span>
+</code></pre>
+<p>去掉 <code><span class="command-flag">--check</span></code>，就只看题面，不看答案。</p>
+</details>
+<h3>再换订法，先把两家店的货摆齐</h3>
+<p>这回两家都用树来猜，B 补整箱，D 逐箱算收益。第 1 天，B 订了一箱，D 没订。</p>
+<p>第 2 天早上，两家都签了 2 箱。<strong>能不能说，两种订法没有区别？</strong></p>
+<details><summary>核对两家店各自的订单，再放到同一家店比较</summary>
+<p>不能。两家手里的货不一样。B 明天还有 6 瓶到，D 什么都没有，所以 D 更缺货。</p>
+<p>让 D 也站到 B 的位置上，路上同样有 6 瓶，再签一次：<strong>B 签 2 箱，D 只签 1 箱。</strong> 第二箱预计只能多卖 0.192 瓶，要亏 22.47 元，D 不肯订。</p>
+<p><strong>比两种办法，要先让它们从同样的家底出发。</strong> 只看各自的订单，会以为一样。</p>
+<p>订法还会反过来影响预测。第 3 天有 10 个人来，B 卖了 10 瓶，D 只有 7 瓶可卖。第 4 天，同一棵树学到的“昨天销量”，一个是 10，一个是 7，猜出来的数也不同了。</p>
+<pre class="single-command"><code class="language-sh">python3 <span class="command-flag">-B</span> <span class="command-flag">-m</span> match.pair DEV BD 2 <span class="command-flag">--check</span>
+</code></pre>
+</details>
+<h3>关账再问，误差小的店赚得多吗？</h3>
+<p>回到 X 和 B，走完 DEV 整个月。树每天平均猜偏 0.845 瓶，上周同日猜偏 1.107 瓶。<strong>树赚得更多吗？</strong></p>
+<details><summary>查两个月的成绩，追到卖得不一样的三天</summary>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>DEV</th>
+<th style="text-align:right">猜偏</th>
+<th style="text-align:right">卖出</th>
+<th style="text-align:right">买到</th>
+<th style="text-align:right">多赚</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>X 上周同日</td>
+<td style="text-align:right">1.107</td>
+<td style="text-align:right">335</td>
+<td style="text-align:right">98.53%</td>
+<td style="text-align:right"><strong>1,360</strong></td>
+</tr>
+<tr>
+<td>B 树</td>
+<td style="text-align:right"><strong>0.845</strong></td>
+<td style="text-align:right">333</td>
+<td style="text-align:right">97.94%</td>
+<td style="text-align:right">1,344</td>
+</tr>
+<tr>
+<td>A 均值</td>
+<td style="text-align:right">3.026</td>
+<td style="text-align:right">299</td>
+<td style="text-align:right">87.94%</td>
+<td style="text-align:right">1,192</td>
+</tr>
+</tbody>
+</table></div>
+<p>没有。“猜偏”是平均每天差几瓶。树猜得最准，却比最土的办法少赚 <strong>16 元</strong>。它少卖 2 瓶，少赚 8 元，月底多剩 2 瓶，又少算 8 元。</p>
+<p>差别出在三天：</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>日子和需求</th>
+<th style="text-align:right">X 卖出</th>
+<th style="text-align:right">B 卖出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20 日，18 瓶</td>
+<td style="text-align:right">18</td>
+<td style="text-align:right">14</td>
+</tr>
+<tr>
+<td>21 日，17 瓶</td>
+<td style="text-align:right">14</td>
+<td style="text-align:right">17</td>
+</tr>
+<tr>
+<td>22 日，8 瓶</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">7</td>
+</tr>
+</tbody>
+</table></div>
+<p>根子在第 18 天签的单。X 猜得多，第 20 天到了 18 瓶。B 猜得少，只到了 12 瓶，正好碰上人多的一天。</p>
+<p><strong>平均猜得准，不等于最要紧的那天猜得准。</strong></p>
+<p>换一个月 H02，也是一样：</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>H02</th>
+<th style="text-align:right">猜偏</th>
+<th style="text-align:right">卖出</th>
+<th style="text-align:right">买到</th>
+<th style="text-align:right">多赚</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>X 上周同日</td>
+<td style="text-align:right"><strong>1.929</strong></td>
+<td style="text-align:right">376</td>
+<td style="text-align:right">92.61%</td>
+<td style="text-align:right">1,496</td>
+</tr>
+<tr>
+<td>B 树</td>
+<td style="text-align:right">2.602</td>
+<td style="text-align:right">367</td>
+<td style="text-align:right">90.39%</td>
+<td style="text-align:right">1,472</td>
+</tr>
+<tr>
+<td>A 均值</td>
+<td style="text-align:right">2.173</td>
+<td style="text-align:right">381</td>
+<td style="text-align:right">93.84%</td>
+<td style="text-align:right"><strong>1,512</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>这次上周同日猜得最准，均值赚得最多。不过三家都没到 95%，如果合同要求 95%，一家都不能签。</p>
+<p>自己查账，把 DEV 换成 H02，也可以在末尾加 <code><span class="command-flag">--floor</span> 90</code>，换一条服务线：</p>
+<pre class="single-command"><code class="language-sh">python3 <span class="command-flag">-B</span> <span class="command-flag">-m</span> match.pair DEV XB 2 <span class="command-flag">--close</span>
+</code></pre>
+<p>结果对照<a download="" href="../book/match/expected/pair.txt" title="保存 match/expected/pair.txt">关账记录</a>。猜偏多少，数的是第 1 到 28 天签的单，拿猜的数跟到货那天真正的需求比。</p>
+</details>
+<details><summary>想换自己的预测，怎么先做一次核对？</summary>
+<p>打开 <a download="" href="../book/match/swap.py" title="保存 match/swap.py">match/swap.py</a>，只改 <code>forecast</code> 这个函数。先让它返回均值，确认程序没接错：</p>
+<pre><code class="language-python">def forecast(history):
+    return mean7(history)
+</code></pre>
+<pre class="single-command"><code class="language-sh">python3 <span class="command-flag">-B</span> <span class="command-flag">-m</span> match.pair DEV XA 2 <span class="command-flag">--close</span>
+</code></pre>
+<p>这时 X 和 A 是同一种办法，每天订的箱数应该完全一样，月底差 0 元。<strong>先确认“一样的会得出一样”，再去比“不一样的”。</strong></p>
+<p>然后换成你自己的。原来的上周同日是这样写的：</p>
+<pre><code class="language-python">def forecast(history):
+    return history[-7:-4]
+</code></pre>
+<p><code>history</code> 里是到昨天为止的销量，昨天是 <code>-1</code>。返回今天、明天、后天三个数。它看不到月份，也看不到未来。</p>
+<p>最后运行 <code>python3 <span class="command-flag">-B</span> <span class="command-flag">-m</span> match.swap</code>，对照<a download="" href="../book/match/expected/swap.txt" title="保存 match/expected/swap.txt">运行记录</a>。它会偷偷把第 15 天的需求从 8 改成 0，前 15 天的订单应该一点不变。变了，就是你的预测偷看了未来。</p>
+<p><a download="" href="../book/match/pair.py" title="保存 match/pair.py">对照程序</a>里，<code>AB</code>、<code>CD</code> 只换预测，<code>AC</code>、<code>BD</code> 只换订法，<code>XA</code>、<code>XB</code> 拿你的预测去比均值和树。</p>
+<p>DEV 和 H02 是练习用的。看着它们的成绩改过代码，就要换没见过的月份来考。</p>
+</details>
+<h2>练习与答案</h2>
+<ol>
+<li>H02 来了 406 瓶的需求，A、B、C、D 分别卖了 381、367、345、282 瓶。要求九成，谁达标？要求九成五呢？</li>
+<li>树每月要多花 120 元维护。二十个月平均，它比均值每月多赚 109.50 元。要不要推广到所有店？</li>
+</ol>
+<details><summary>展开核对</summary>
+<p><strong>第 1 题。</strong> 九成要卖 366 瓶，A 和 B 达标。九成五要卖 386 瓶，一个都不达标，A 还差 5 瓶。</p>
+<p><strong>第 2 题。</strong> 不推广。109.50 − 120 = <strong>−10.50 元</strong>，倒贴。</p>
+<p>维护费降下来，或者有办法让它在忙的那天少缺货，再重新算。也别忘了，这二十个月是同一个办法编出来的，真实的店要用自己的数据再试。</p>
+</details>
+<h2>按编号查账</h2>
+<p>在解压后的 <code>book</code> 目录运行，只需要 Python 3.11：</p>
+<p class="aux-text">只有这一页？<a download="" href="../downloads/%E5%8A%A8%E6%89%8B%E5%AD%A6AI%E4%BE%9B%E5%BA%94%E9%93%BE-%E9%9A%8F%E4%B9%A6%E5%AE%9E%E9%AA%8C.zip">下载随书实验包</a>，解压后进入 <code>book</code> 文件夹再运行命令。</p><pre class="single-command"><code class="language-sh">python3 <span class="command-flag">-m</span> match 14
+</code></pre>
+<details><summary>单查某个月、换关账日、检查结果</summary>
+<p>只看 H02，再试一次“只改第一天”：</p>
+<pre class="single-command"><code class="language-sh">python3 <span class="command-flag">-m</span> match 14 H02 <span class="command-flag">--first-from-a</span>
+</code></pre>
+<p>H08 在第 24 天关账，剩货按进价算：</p>
+<pre class="single-command"><code class="language-sh">python3 <span class="command-flag">-m</span> match 14 H08 <span class="command-flag">--days</span> 24 <span class="command-flag">--valuation</span> cost
+</code></pre>
+<p>检查你跑出来的结果，和书里是不是一样：</p>
+<pre class="single-command"><code class="language-sh">python3 <span class="command-flag">-m</span> match 14 | python3 <span class="command-flag">-m</span> match.check
+</code></pre>
+<p>想直接看结果，下载<a download="" href="../book/match/expected/14.json" title="保存 match/expected/14.json">完整成绩和每天的记录</a>。主要的成绩在 <code>tests → 30_liquidation</code>，同一个月的差额看 <code>paired_cents</code>，每天的账在 <code>runs → H02 → B → daily</code>，依次是日、订箱、需求、卖出、报废、柜里、路上、现金、欠款。金额以分为单位。</p>
+<p>二十个月的需求<a download="" href="../book/match/demand.json" title="保存 match/demand.json">事先编好、不再改动</a>，编法在<a download="" href="../book/match/freeze.py" title="保存 match/freeze.py">生成规则</a>里。程序还包括<a download="" href="../book/common.py" title="保存 common.py">店铺设定</a>、<a download="" href="../book/orders/policies.py" title="保存 orders/policies.py">订货算法</a>、<a download="" href="../book/ledger/engine.py" title="保存 ledger/engine.py">账本</a>和<a download="" href="../book/match/score.py" title="保存 match/score.py">评分</a>。</p>
+</details>
+
+<nav class="next" aria-label="翻页"><a href="ch13.html">← 上一篇</a><a href="index.html">目录</a><a href="ch15.html">下一篇 →</a></nav>
+</main>
+</body>
+</html>

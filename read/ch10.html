@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10　标价十万元，最多出多少钱收？ · 动手学 AI 供应链</title>
+<script>if(matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.dataset.theme='dark'</script>
+<style>/* 颜色、字体和间距的唯一来源，角色说明见 design/MASTER.md。插图只用 --p- 开头的变量。 */
+:root{
+  --serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","Noto Serif SC","STSong","SimSun",serif;
+  --font-sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+  --font-mono:ui-monospace,"SFMono-Regular","Menlo","Consolas",monospace;
+  --desk:#E9E1D2;--surface:#FFFDF9;--surface-alt:#EFE9DE;--surface-inset:#F4EFE5;
+  --ink:#172126;--ink-2:#425057;--ink-3:#5F6C74;--ink-inv:#FFFDF9;
+  --line:rgba(23,33,38,.12);--line-strong:rgba(23,33,38,.3);
+  --teal:#0B8770;--teal-hover:#086E5B;--teal-ink:#076957;--teal-soft:rgba(11,135,112,.12);--teal-soft-strong:rgba(11,135,112,.2);
+  --coral:#D95326;--coral-ink:#B33C15;--coral-soft:rgba(217,83,38,.1);
+  --gutter:rgba(23,33,38,.13);
+  /* 第一课两店的橱窗与店牌 */
+  --p-board-ink:#FFFDF9;--p-glass:#DDEFE9;--p-plaster:#F3ECDF;--p-tile:#56646A;--p-wood:#C79A6B;--p-wood-d:#9A6E43;--p-wood-l:#DDB98F;
+  --p-jar:#FBF6EA;--p-line:#26343B;
+  --p-cap:#0B8770;--p-cap-d:#076957;--p-cap-l:#3FA891;
+  --p-board:#1C282E;--p-ghost:#66747C;--p-text:#26343B;
+  /* 街区材质：每种颜色依次是顶面、受光面、背光面，由 design/tones.py 从底色推出 */
+  --g-road:#C3D8D6;--g-walk:#FBF2DF;--g-curb:#DCCDAE;--g-paint:#FFFDF6;--g-grass:#C3D6A2;--g-water:#9CCBD2;--g-shadow:rgba(52,66,112,.17);--g-gap:#6B4A1D;--g-shine:rgba(255,250,230,.75);--g-walk-far:#F1E8D5;--g-zebra:#EFF4EE;--w-far:#CDBFA4;--short:#CF4520;--board-paper:#FFFDF6;--board-ink:#172126;
+  --w-lit:#FFE3A0;--w-dim:#8FA9B1;--w-shine:rgba(255,255,255,.3);--w-lamp:#FFE9B0;--w-glow:0;--skin:#E3B48F;--go:#0B8770;--go-deep:#076957;--go-soft:rgba(11,135,112,.2);--go-mid:rgba(11,135,112,.55);
+  --m-cream-t:#F4E9D1;--m-cream-l:#EBDDC1;--m-cream-r:#B4B0A7;
+  --m-brick-t:#E0BAA4;--m-brick-l:#C78A70;--m-brick-r:#9B766E;
+  --m-rose-t:#ECD0BF;--m-rose-l:#DDB0A0;--m-rose-r:#AA9090;
+  --m-ochre-t:#EAD6AE;--m-ochre-l:#D9BC82;--m-ochre-r:#A7997B;
+  --m-sage-t:#CFD7BE;--m-sage-l:#A9BD9F;--m-sage-r:#86998F;
+  --m-slate-t:#BFC8C7;--m-slate-l:#8DA3AF;--m-slate-r:#72879A;
+  --m-plum-t:#CBBDBC;--m-plum-l:#A38E9B;--m-plum-r:#81788C;
+  --m-stone-t:#E6E0D1;--m-stone-l:#D3CEC1;--m-stone-r:#A3A5A7;
+  --m-tile-t:#7D8A8F;--m-tile-l:#5C6F79;--m-tile-r:#506374;
+  --m-teal-t:#42A08B;--m-teal-l:#138A74;--m-teal-r:#1D7671;
+  --m-ink-t:#556063;--m-ink-l:#2B3A42;--m-ink-r:#2D3E4E;
+  --m-wood-t:#F1C886;--m-wood-l:#E6A33A;--m-wood-r:#B08748;
+  --m-far-t:#F3E9D5;--m-far-l:#E9DEC8;--m-far-r:#D1C4B0;
+  --m-leaf-t:#65A48A;--m-leaf-l:#3F8F73;--m-leaf-r:#3B7970;
+  --m-leafb-t:#B7CFB3;--m-leafb-l:#7FAE8B;--m-leafb-r:#688F81;
+  --m-trunk-t:#C0A88F;--m-trunk-l:#8E6A4B;--m-trunk-r:#735F54;
+  /* 街区材质完 */
+}
+[data-theme=dark]{
+  --desk:#0E1315;--surface:#1B2328;--surface-alt:#26313A;--surface-inset:#222B31;
+  --ink:#F1EEE8;--ink-2:#C3CCD1;--ink-3:#9AA7AF;--ink-inv:#0B1916;
+  --line:rgba(241,238,232,.14);--line-strong:rgba(241,238,232,.34);
+  --teal:#1FB296;--teal-hover:#2BC7A9;--teal-ink:#4BD6BA;--teal-soft:rgba(31,178,150,.16);--teal-soft-strong:rgba(31,178,150,.26);
+  --coral:#F07246;--coral-ink:#FF9470;--coral-soft:rgba(240,114,70,.14);--gutter:rgba(0,0,0,.3);
+  /* 第一课两店的橱窗与店牌 */
+  --p-board-ink:#F5F2EB;--p-glass:#2C5A56;--p-plaster:#1D272D;--p-tile:#2A363D;--p-wood:#8F6844;--p-wood-d:#6B4A2C;--p-wood-l:#A9805A;
+  --p-jar:#E9E2D2;--p-line:#0D1418;
+  --p-cap:#1A9E84;--p-cap-d:#0F5F50;--p-cap-l:#5CC9B2;
+  --p-board:#0C1317;--p-ghost:#A9BDB9;--p-text:#E7E3DA;
+  /* 街区材质：每种颜色依次是顶面、受光面、背光面，由 design/tones.py 从底色推出 */
+  --g-road:#1D282F;--g-walk:#2A363D;--g-curb:#35434B;--g-paint:#8C9A9C;--g-grass:#26383A;--g-water:#1C3540;--g-shadow:rgba(2,7,11,.42);--g-gap:#2B1D09;--g-shine:rgba(255,236,190,.4);--g-walk-far:#222D34;--g-zebra:#34424A;--w-far:#4C5558;--short:#CB4420;--board-paper:#E9DFC9;--board-ink:#172126;
+  --w-lit:#FFD27A;--w-dim:#34505B;--w-shine:rgba(255,255,255,.12);--w-lamp:#FFD98C;--w-glow:1;--skin:#A98367;--go:#35D0B0;--go-deep:#0B7A66;--go-soft:rgba(53,208,176,.2);--go-mid:rgba(53,208,176,.5);
+  --m-cream-t:#656D6D;--m-cream-l:#5C615F;--m-cream-r:#383D3E;
+  --m-brick-t:#5A5555;--m-brick-l:#504543;--m-brick-r:#312C2E;
+  --m-rose-t:#616064;--m-rose-l:#585253;--m-rose-r:#353438;
+  --m-ochre-t:#60645B;--m-ochre-l:#565649;--m-ochre-r:#343632;
+  --m-sage-t:#526463;--m-sage-l:#465653;--m-sage-r:#2B3737;
+  --m-slate-t:#495C68;--m-slate-l:#3C4D59;--m-slate-r:#25313A;
+  --m-plum-t:#505662;--m-plum-l:#444652;--m-plum-r:#2A2D37;
+  --m-stone-t:#5E696D;--m-stone-l:#545C5F;--m-stone-r:#333A3E;
+  --m-tile-t:#3B4D58;--m-tile-l:#2C3C46;--m-tile-r:#1C2730;
+  --m-teal-t:#25766D;--m-teal-l:#136A5E;--m-teal-r:#0D423E;
+  --m-ink-t:#2C3D48;--m-ink-l:#1B2A33;--m-ink-r:#121D25;
+  --m-wood-t:#B8904B;--m-wood-l:#BC8937;--m-wood-r:#6F5427;
+  --m-far-t:#656E6F;--m-far-l:#5C6161;--m-far-r:#373D3F;
+  --m-leaf-t:#345A59;--m-leaf-l:#244B47;--m-leaf-r:#173030;
+  --m-leafb-t:#455F5D;--m-leafb-l:#38514C;--m-leafb-r:#223433;
+  --m-trunk-t:#4A4B4A;--m-trunk-l:#3D3A37;--m-trunk-r:#252627;
+  /* 街区材质完 */
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--desk);-webkit-text-size-adjust:100%;scroll-padding:72px 0 90px;color-scheme:light}
+[data-theme=dark]{color-scheme:dark}
+body{margin:0;color:var(--ink);background:var(--desk);font:400 16px/1.75 var(--serif);font-variant-numeric:tabular-nums lining-nums;overflow-wrap:anywhere}
+h1,h2,h3,h4,p,ol,ul,dl,dd,figure,fieldset,table{margin:0;padding:0}
+fieldset{border:0;min-width:0}ol,ul{list-style:none}
+h1,h2,h3{font-weight:700;text-wrap:balance}
+svg{display:block;max-width:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+button:disabled{cursor:not-allowed;opacity:.45}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:3px}
+[tabindex="-1"]:focus{outline:0}
+.pos{color:var(--teal-ink)}.neg{color:var(--coral-ink)}
+.noscript{max-width:40em;margin:20vh auto;padding:0 20px}
+
+body{margin:0;background:var(--desk);color:var(--ink);font:18px/1.7 Georgia,"Iowan Old Style","Times New Roman",serif}
+.top{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;padding:8px 24px;background:var(--surface);border-bottom:1px solid var(--line-strong);font:500 15px/1.4 system-ui,sans-serif}
+.top a,.next a{display:inline-flex;align-items:center;min-height:44px}.top a:first-child{margin-right:auto;font-weight:700}
+main{box-sizing:border-box;max-width:800px;margin:0 auto;padding:36px 40px 72px;background:var(--surface);overflow-wrap:break-word}
+a{color:var(--teal-ink);text-underline-offset:.19em}a:focus-visible,summary:focus-visible,.tab-wrap:focus-visible{outline:2px solid var(--teal-ink);outline-offset:2px}
+h1{margin:0 0 24px;padding-bottom:18px;border-bottom:2px solid var(--ink);font-size:40px;line-height:1.2;text-wrap:balance}
+h2{margin:1.9em 0 .6em;font-size:1.45em;line-height:1.3;text-wrap:balance}h2::before{content:"";display:block;width:34px;height:4px;margin-bottom:12px;background:var(--teal)}h3{margin:1.5em 0 .5em;font-size:1.12em;line-height:1.4}
+p,ul,ol,pre,blockquote{margin:0 0 1em}ul{padding-inline-start:1.4em;list-style:disc}ol{padding-inline-start:1.6em;list-style:decimal}li{margin:.35em 0}
+blockquote{padding:14px 22px;border-top:2px solid var(--teal);background:var(--surface-inset)}blockquote p:last-child{margin:0}
+details{margin:1.2em 0;border-block:1px solid var(--line-strong)}summary{padding:.75em 0;color:var(--teal-ink);font:600 16px/1.5 system-ui,sans-serif;cursor:pointer}
+code{padding:2px 4px;background:var(--surface-alt);font:.86em/1.6 var(--font-mono);overflow-wrap:anywhere}pre{overflow:auto;padding:14px 18px;background:var(--surface-alt)}pre code{padding:0;overflow-wrap:normal}
+.tab-wrap{overflow-x:auto;margin:1em 0}table{min-width:100%;border-collapse:collapse;font:15px/1.5 system-ui,sans-serif;overflow-wrap:normal}th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{border-bottom:1.5px solid var(--ink)}
+.play{display:inline-block;padding:12px 20px;background:var(--teal-ink);color:var(--ink-inv);font:600 17px/1.4 system-ui,sans-serif;text-decoration:none}
+.list{padding:0;list-style:none}.list li{margin:0;border-bottom:1px solid var(--line)}.list a{display:grid;grid-template-columns:2.4em 1fr;padding:14px 0;text-decoration:none}.list b{color:var(--teal-ink);font-size:21px}.list strong{color:var(--ink);font-size:19px;line-height:1.4}.list span{grid-column:2;color:var(--ink-2);font-size:16px}
+.next{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;margin-top:40px;padding-top:12px;border-top:1px solid var(--line-strong);font:500 16px/1.4 system-ui,sans-serif}.note{color:var(--ink-2);font-size:16px}
+@media(max-width:650px){body{font-size:17px}main{padding:22px 18px 48px}.top{gap:4px 14px;padding:4px 18px;font-size:14px}@media(max-width:389px){.top{gap:4px 10px;padding:4px 12px;font-size:12.5px}}h1{font-size:29px}th,td{padding:7px 6px}table{font-size:13px}}
+
+body{font-family:var(--serif);line-height:1.9}h1{line-height:1.3}
+.command-flag{display:inline-block;max-width:100%}.lab{padding:12px 16px;background:var(--surface-inset);border-left:3px solid var(--teal);font:500 16px/1.7 var(--font-sans)}
+.list b{font-size:19px}.list strong{font-weight:400}.list li a{padding:11px 0}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="全站"><a href="index.html">动手学 AI 供应链</a><a href="../try.html">试玩</a><a href="../index.html">互动版</a></nav>
+<main>
+<h1>10　标价十万元，最多出多少钱收？</h1>
+<p>周一上午九点，车主把车开到店里，开价 83,000 元，中午前要答复。</p>
+<p>收车员翻出几条广告：“同款都挂十万！收了准赚。”</p>
+<p>店里要求，每台车扣完费用，至少赚 5,000 元。<strong>你最多让他出多少？</strong></p>
+<h2>广告上的十万，能信吗？</h2>
+<p>目标车是 2022 款桥1舒适，跑了 5 万公里，检测乙级。收车员找到八条广告：</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>车</th>
+<th>配置</th>
+<th style="text-align:right">年款</th>
+<th style="text-align:right">公里</th>
+<th>检测</th>
+<th style="text-align:right">挂价</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>舒适</td>
+<td style="text-align:right">2022</td>
+<td style="text-align:right">49,000</td>
+<td>乙</td>
+<td style="text-align:right">98,000</td>
+</tr>
+<tr>
+<td>A</td>
+<td>舒适</td>
+<td style="text-align:right">2022</td>
+<td style="text-align:right">49,000</td>
+<td>乙</td>
+<td style="text-align:right">98,000</td>
+</tr>
+<tr>
+<td>B</td>
+<td>舒适</td>
+<td style="text-align:right">2022</td>
+<td style="text-align:right">52,000</td>
+<td>乙</td>
+<td style="text-align:right">100,000</td>
+</tr>
+<tr>
+<td>C</td>
+<td>舒适</td>
+<td style="text-align:right">2022</td>
+<td style="text-align:right">55,000</td>
+<td>乙</td>
+<td style="text-align:right">102,000</td>
+</tr>
+<tr>
+<td>D</td>
+<td>豪华</td>
+<td style="text-align:right">2022</td>
+<td style="text-align:right">51,000</td>
+<td>乙</td>
+<td style="text-align:right">108,000</td>
+</tr>
+<tr>
+<td>E</td>
+<td>舒适</td>
+<td style="text-align:right">2021</td>
+<td style="text-align:right">51,000</td>
+<td>乙</td>
+<td style="text-align:right">96,000</td>
+</tr>
+<tr>
+<td>F</td>
+<td>舒适</td>
+<td style="text-align:right">2022</td>
+<td style="text-align:right">66,000</td>
+<td>乙</td>
+<td style="text-align:right">93,000</td>
+</tr>
+<tr>
+<td>G</td>
+<td>舒适</td>
+<td style="text-align:right">2022</td>
+<td style="text-align:right">50,000</td>
+<td>没检</td>
+<td style="text-align:right">95,000</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>哪几条能拿来比？</strong> 配置、年款、检测要一样，公里数差 5,000 以内。至少要有三辆。</p>
+<details><summary>剩下几辆</summary>
+<p>只剩 <strong>A、B、C 三辆</strong>，中间那辆挂 100,000 元。A 登了两次，只能算一辆。</p>
+<p>十万没有算错，可它只是<strong>卖家想要的价</strong>。买家最后付了多少，广告上没有。</p>
+</details>
+<h2>倒着算，最多能出多少</h2>
+<p>店里自己估计，30 天能以 94,000 元卖掉。整备要花 3,000 元，其他费用 2,000 元。</p>
+<p>从卖价往回减，留下 5,000 元利润，<strong>最多能出多少钱收？</strong> 收车员用十万去减，又会得多少？</p>
+<details><summary>算一算</summary>
+<p>94,000 − 3,000 − 2,000 − 5,000 = <strong>84,000 元</strong>。车主要 83,000 元，能收，赚 6,000 元。</p>
+<p>用挂价十万去减，会得到 90,000 元。真按这个价收，30 天卖掉，<strong>亏 1,000 元</strong>。</p>
+<p><strong>用成交价来算，别用挂价。</strong></p>
+</details>
+<h2>要是三个月才卖掉呢？</h2>
+<p>卖得慢，有两笔损失：</p>
+<ul>
+<li>每多 30 天，卖价少 940 元。90 天只能卖 92,120 元。</li>
+<li>收车和整备的钱压着，从第 31 天起，每年按 12% 算利息。</li>
+</ul>
+<p><strong>83,000 元收，90 天卖掉，还能赚 5,000 元吗？</strong></p>
+<details><summary>算一算</summary>
+<p>压着的钱是 83,000 + 3,000 = 86,000 元，60 天的利息是 86,000 × 12% × 60 ÷ 365，约 1,696 元。</p>
+<p>92,120 − 2,000 − 86,000 − 1,696，约赚 <strong>2,424 元</strong>。不到 5,000 元，不能收。</p>
+<p>90 天也要赚 5,000 元的话，最多只能出 <strong>80,473 元</strong>。</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align:right">多少天卖掉</th>
+<th style="text-align:right">最多出多少</th>
+<th style="text-align:right">83,000 元收，赚</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">30</td>
+<td style="text-align:right">84,000</td>
+<td style="text-align:right">6,000</td>
+</tr>
+<tr>
+<td style="text-align:right">90</td>
+<td style="text-align:right">80,473</td>
+<td style="text-align:right">2,424</td>
+</tr>
+</tbody>
+</table></div>
+<p>同一台车，同一个价，能不能收，看你信它多久能卖掉。</p>
+</details>
+<h2>给收车员的答复</h2>
+<p><strong>你按 30 天算，还是按 90 天算？</strong> 写下你的选择和理由。</p>
+<details><summary>本店这样回</summary>
+<blockquote>
+<p>83,000 元先不收。没有证据说明 30 天能卖掉，按 90 天算，最多出 80,473 元。前提是整备能锁在 3,000 元以内。</p>
+</blockquote>
+<p>另一家店愿意赌快卖，也可以收 83,000 元。但要在单子上写清楚：<strong>按 30 天卖掉算的，卖慢了自己担着。</strong></p>
+<p>最忌讳的是，用快卖的价去收，出了事又说没想到会卖慢。</p>
+<p>过了利润这一关，还要看两件事：今天账上拿得出钱吗？院子里停得下三个月吗？</p>
+</details>
+<h2>整备费多出 2,000 元</h2>
+<p>修理厂又说，可能要换部件，整备变成 5,000 元。</p>
+<details><summary>四种情况放在一起</summary>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align:right">天</th>
+<th style="text-align:right">整备</th>
+<th style="text-align:right">最多出</th>
+<th style="text-align:right">不亏价</th>
+<th style="text-align:right">赚</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">30</td>
+<td style="text-align:right">3,000</td>
+<td style="text-align:right">84,000</td>
+<td style="text-align:right">89,000</td>
+<td style="text-align:right">6,000</td>
+</tr>
+<tr>
+<td style="text-align:right">90</td>
+<td style="text-align:right">3,000</td>
+<td style="text-align:right">80,473</td>
+<td style="text-align:right">85,376</td>
+<td style="text-align:right">2,424</td>
+</tr>
+<tr>
+<td style="text-align:right">30</td>
+<td style="text-align:right">5,000</td>
+<td style="text-align:right">82,000</td>
+<td style="text-align:right">87,000</td>
+<td style="text-align:right">4,000</td>
+</tr>
+<tr>
+<td style="text-align:right">90</td>
+<td style="text-align:right">5,000</td>
+<td style="text-align:right">78,473</td>
+<td style="text-align:right">83,376</td>
+<td style="text-align:right">384</td>
+</tr>
+</tbody>
+</table></div>
+<p>“最多出”要留下 5,000 元利润，“不亏价”一分不赚，“赚”是按 83,000 元收的结果。</p>
+<p>整备多花 2,000 元，能出的价就少 2,000 元。83,000 元只有第一行能过。</p>
+<p>第三行离目标差 1,000 元。所以报价前，先要修理厂给一张写明上限的单子。</p>
+</details>
+<h2>填收车报价单</h2>
+<p>打开<a download="" href="../book/cars/forms/10-blank.csv" title="保存 cars/forms/10-blank.csv">收车报价空表</a>，四种情况各一行。原报价填 84,000 元，那是收车员已经口头说出去的，看看它会赚多少。填好的在<a download="" href="../book/cars/forms/10-example.csv" title="保存 cars/forms/10-example.csv">示例</a>里。</p>
+<details><summary>公式和取整</summary>
+<p>设收车款是 P，整备是 R，其他费用是 F，卖价是 S，要赚 G，利息系数是 k = 12% ×（天数 − 30）÷ 365。</p>
+<ul>
+<li>利润 = S − F −（P + R）×（1 + k）</li>
+<li>最多出 P =（S − F − G）÷（1 + k）− R。要算不亏的价，把 G 换成 0。</li>
+</ul>
+<p>第 2 行可以这样写，R 列放辅助数：</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>格</th>
+<th>写法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R2</td>
+<td><code>=G2/100*MAX(C2-30,0)/365</code></td>
+</tr>
+<tr>
+<td>I2</td>
+<td><code>=(D2-F2-H2)/(1+R2)-E2</code></td>
+</tr>
+<tr>
+<td>J2</td>
+<td><code>=(D2-F2)/(1+R2)-E2</code></td>
+</tr>
+<tr>
+<td>K2</td>
+<td><code>=INT(I2)</code></td>
+</tr>
+<tr>
+<td>N2</td>
+<td><code>=D2-F2-L2-E2-(L2+E2)*R2</code></td>
+</tr>
+<tr>
+<td>P2</td>
+<td><code>=D2-F2-(O2+E2)*(1+R2)</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>G 列填数字 12。练习簿里存成百分比，填 0.12。</p>
+<p><strong>要往下取整，而且只在最后取。</strong> 算出 80,493.995 元，先显示成 80,494.00 再报出去，就会赚不够 5,000 元。差不到一分钱，结论也会翻。</p>
+<p>收车款改了，利息也要重新算。拿 84,000 元的利息去算新报价，会得到 80,403.84 元，偏低。</p>
+<p>84,000 元收，90 天卖掉，赚 1,403.84 元。整备再多 2,000 元，就亏 635.62 元。</p>
+</details>
+<h2>“平均 25 天就能卖掉”</h2>
+<p>销售交来两张单子，一台 20 天卖掉，一台 30 天卖掉。“平均 25 天。”</p>
+<p>你去院子里一看，跟它们同一天进来的还有一台，停了 80 天，还没卖。<strong>平均是几天？</strong></p>
+<details><summary>答案</summary>
+<p>至少是 (20 + 30 + 80) ÷ 3 = <strong>43.33 天</strong>，而且还会更长，因为第三台还在停着。</p>
+<p><strong>只数卖掉的车，慢的那台就不见了。</strong> 要证明卖得快，得把同一批还没卖的车也带上。<a href="ch27.html">第 27 章</a>专门讲这件事。</p>
+</details>
+<h2>练习与核对</h2>
+<ol>
+<li>车主降到 81,000 元，整备 3,000 元，按 90 天卖。不亏吗？能签吗？</li>
+<li>只看 30 天，83,000 元收，整备最多能花多少？修理厂口头说“大概四千”，怎么办？</li>
+<li>按 83,000 元收，90 天卖掉，至少要卖多少钱，才能赚 5,000 元？</li>
+</ol>
+<details><summary>答案与依据</summary>
+<p><strong>第 1 题。</strong> 不亏，赚 4,463 元。但不到 5,000 元，不能签。</p>
+<p><strong>第 2 题。</strong> 94,000 − 2,000 − 5,000 − 83,000 = 4,000 元，刚好卡住。要书面的明细和上限，拿不到就不收。</p>
+<p><strong>第 3 题。</strong> 至少 <strong>94,697 元</strong>，比 30 天的估价还高。拿这个数去问销售：“三个月后还能卖到这个价吗？”比问“能不能卖个好价”有用。</p>
+</details>
+<p>在解压后的 <code>book</code> 目录运行 <code>python3 <span class="command-flag">-m</span> cars 10</code>，对照<a download="" href="../book/cars/expected/10.json" title="保存 cars/expected/10.json">预期结果</a>，算法在<a download="" href="../book/cars/__main__.py" title="保存 cars/__main__.py">程序</a>里。车和价格都是编出来的，没有算税。已经收进来的车要不要降价，看<a href="ch11.html">第 11 章</a>。</p>
+
+<nav class="next" aria-label="翻页"><a href="ch09.html">← 上一篇</a><a href="index.html">目录</a><a href="ch11.html">下一篇 →</a></nav>
+</main>
+</body>
+</html>

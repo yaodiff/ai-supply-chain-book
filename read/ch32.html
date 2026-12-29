@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>32　换个城市还能照抄吗？ · 动手学 AI 供应链</title>
+<script>if(matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.dataset.theme='dark'</script>
+<style>/* 颜色、字体和间距的唯一来源，角色说明见 design/MASTER.md。插图只用 --p- 开头的变量。 */
+:root{
+  --serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","Noto Serif SC","STSong","SimSun",serif;
+  --font-sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+  --font-mono:ui-monospace,"SFMono-Regular","Menlo","Consolas",monospace;
+  --desk:#E9E1D2;--surface:#FFFDF9;--surface-alt:#EFE9DE;--surface-inset:#F4EFE5;
+  --ink:#172126;--ink-2:#425057;--ink-3:#5F6C74;--ink-inv:#FFFDF9;
+  --line:rgba(23,33,38,.12);--line-strong:rgba(23,33,38,.3);
+  --teal:#0B8770;--teal-hover:#086E5B;--teal-ink:#076957;--teal-soft:rgba(11,135,112,.12);--teal-soft-strong:rgba(11,135,112,.2);
+  --coral:#D95326;--coral-ink:#B33C15;--coral-soft:rgba(217,83,38,.1);
+  --gutter:rgba(23,33,38,.13);
+  /* 第一课两店的橱窗与店牌 */
+  --p-board-ink:#FFFDF9;--p-glass:#DDEFE9;--p-plaster:#F3ECDF;--p-tile:#56646A;--p-wood:#C79A6B;--p-wood-d:#9A6E43;--p-wood-l:#DDB98F;
+  --p-jar:#FBF6EA;--p-line:#26343B;
+  --p-cap:#0B8770;--p-cap-d:#076957;--p-cap-l:#3FA891;
+  --p-board:#1C282E;--p-ghost:#66747C;--p-text:#26343B;
+  /* 街区材质：每种颜色依次是顶面、受光面、背光面，由 design/tones.py 从底色推出 */
+  --g-road:#C3D8D6;--g-walk:#FBF2DF;--g-curb:#DCCDAE;--g-paint:#FFFDF6;--g-grass:#C3D6A2;--g-water:#9CCBD2;--g-shadow:rgba(52,66,112,.17);--g-gap:#6B4A1D;--g-shine:rgba(255,250,230,.75);--g-walk-far:#F1E8D5;--g-zebra:#EFF4EE;--w-far:#CDBFA4;--short:#CF4520;--board-paper:#FFFDF6;--board-ink:#172126;
+  --w-lit:#FFE3A0;--w-dim:#8FA9B1;--w-shine:rgba(255,255,255,.3);--w-lamp:#FFE9B0;--w-glow:0;--skin:#E3B48F;--go:#0B8770;--go-deep:#076957;--go-soft:rgba(11,135,112,.2);--go-mid:rgba(11,135,112,.55);
+  --m-cream-t:#F4E9D1;--m-cream-l:#EBDDC1;--m-cream-r:#B4B0A7;
+  --m-brick-t:#E0BAA4;--m-brick-l:#C78A70;--m-brick-r:#9B766E;
+  --m-rose-t:#ECD0BF;--m-rose-l:#DDB0A0;--m-rose-r:#AA9090;
+  --m-ochre-t:#EAD6AE;--m-ochre-l:#D9BC82;--m-ochre-r:#A7997B;
+  --m-sage-t:#CFD7BE;--m-sage-l:#A9BD9F;--m-sage-r:#86998F;
+  --m-slate-t:#BFC8C7;--m-slate-l:#8DA3AF;--m-slate-r:#72879A;
+  --m-plum-t:#CBBDBC;--m-plum-l:#A38E9B;--m-plum-r:#81788C;
+  --m-stone-t:#E6E0D1;--m-stone-l:#D3CEC1;--m-stone-r:#A3A5A7;
+  --m-tile-t:#7D8A8F;--m-tile-l:#5C6F79;--m-tile-r:#506374;
+  --m-teal-t:#42A08B;--m-teal-l:#138A74;--m-teal-r:#1D7671;
+  --m-ink-t:#556063;--m-ink-l:#2B3A42;--m-ink-r:#2D3E4E;
+  --m-wood-t:#F1C886;--m-wood-l:#E6A33A;--m-wood-r:#B08748;
+  --m-far-t:#F3E9D5;--m-far-l:#E9DEC8;--m-far-r:#D1C4B0;
+  --m-leaf-t:#65A48A;--m-leaf-l:#3F8F73;--m-leaf-r:#3B7970;
+  --m-leafb-t:#B7CFB3;--m-leafb-l:#7FAE8B;--m-leafb-r:#688F81;
+  --m-trunk-t:#C0A88F;--m-trunk-l:#8E6A4B;--m-trunk-r:#735F54;
+  /* 街区材质完 */
+}
+[data-theme=dark]{
+  --desk:#0E1315;--surface:#1B2328;--surface-alt:#26313A;--surface-inset:#222B31;
+  --ink:#F1EEE8;--ink-2:#C3CCD1;--ink-3:#9AA7AF;--ink-inv:#0B1916;
+  --line:rgba(241,238,232,.14);--line-strong:rgba(241,238,232,.34);
+  --teal:#1FB296;--teal-hover:#2BC7A9;--teal-ink:#4BD6BA;--teal-soft:rgba(31,178,150,.16);--teal-soft-strong:rgba(31,178,150,.26);
+  --coral:#F07246;--coral-ink:#FF9470;--coral-soft:rgba(240,114,70,.14);--gutter:rgba(0,0,0,.3);
+  /* 第一课两店的橱窗与店牌 */
+  --p-board-ink:#F5F2EB;--p-glass:#2C5A56;--p-plaster:#1D272D;--p-tile:#2A363D;--p-wood:#8F6844;--p-wood-d:#6B4A2C;--p-wood-l:#A9805A;
+  --p-jar:#E9E2D2;--p-line:#0D1418;
+  --p-cap:#1A9E84;--p-cap-d:#0F5F50;--p-cap-l:#5CC9B2;
+  --p-board:#0C1317;--p-ghost:#A9BDB9;--p-text:#E7E3DA;
+  /* 街区材质：每种颜色依次是顶面、受光面、背光面，由 design/tones.py 从底色推出 */
+  --g-road:#1D282F;--g-walk:#2A363D;--g-curb:#35434B;--g-paint:#8C9A9C;--g-grass:#26383A;--g-water:#1C3540;--g-shadow:rgba(2,7,11,.42);--g-gap:#2B1D09;--g-shine:rgba(255,236,190,.4);--g-walk-far:#222D34;--g-zebra:#34424A;--w-far:#4C5558;--short:#CB4420;--board-paper:#E9DFC9;--board-ink:#172126;
+  --w-lit:#FFD27A;--w-dim:#34505B;--w-shine:rgba(255,255,255,.12);--w-lamp:#FFD98C;--w-glow:1;--skin:#A98367;--go:#35D0B0;--go-deep:#0B7A66;--go-soft:rgba(53,208,176,.2);--go-mid:rgba(53,208,176,.5);
+  --m-cream-t:#656D6D;--m-cream-l:#5C615F;--m-cream-r:#383D3E;
+  --m-brick-t:#5A5555;--m-brick-l:#504543;--m-brick-r:#312C2E;
+  --m-rose-t:#616064;--m-rose-l:#585253;--m-rose-r:#353438;
+  --m-ochre-t:#60645B;--m-ochre-l:#565649;--m-ochre-r:#343632;
+  --m-sage-t:#526463;--m-sage-l:#465653;--m-sage-r:#2B3737;
+  --m-slate-t:#495C68;--m-slate-l:#3C4D59;--m-slate-r:#25313A;
+  --m-plum-t:#505662;--m-plum-l:#444652;--m-plum-r:#2A2D37;
+  --m-stone-t:#5E696D;--m-stone-l:#545C5F;--m-stone-r:#333A3E;
+  --m-tile-t:#3B4D58;--m-tile-l:#2C3C46;--m-tile-r:#1C2730;
+  --m-teal-t:#25766D;--m-teal-l:#136A5E;--m-teal-r:#0D423E;
+  --m-ink-t:#2C3D48;--m-ink-l:#1B2A33;--m-ink-r:#121D25;
+  --m-wood-t:#B8904B;--m-wood-l:#BC8937;--m-wood-r:#6F5427;
+  --m-far-t:#656E6F;--m-far-l:#5C6161;--m-far-r:#373D3F;
+  --m-leaf-t:#345A59;--m-leaf-l:#244B47;--m-leaf-r:#173030;
+  --m-leafb-t:#455F5D;--m-leafb-l:#38514C;--m-leafb-r:#223433;
+  --m-trunk-t:#4A4B4A;--m-trunk-l:#3D3A37;--m-trunk-r:#252627;
+  /* 街区材质完 */
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--desk);-webkit-text-size-adjust:100%;scroll-padding:72px 0 90px;color-scheme:light}
+[data-theme=dark]{color-scheme:dark}
+body{margin:0;color:var(--ink);background:var(--desk);font:400 16px/1.75 var(--serif);font-variant-numeric:tabular-nums lining-nums;overflow-wrap:anywhere}
+h1,h2,h3,h4,p,ol,ul,dl,dd,figure,fieldset,table{margin:0;padding:0}
+fieldset{border:0;min-width:0}ol,ul{list-style:none}
+h1,h2,h3{font-weight:700;text-wrap:balance}
+svg{display:block;max-width:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+button:disabled{cursor:not-allowed;opacity:.45}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:3px}
+[tabindex="-1"]:focus{outline:0}
+.pos{color:var(--teal-ink)}.neg{color:var(--coral-ink)}
+.noscript{max-width:40em;margin:20vh auto;padding:0 20px}
+
+body{margin:0;background:var(--desk);color:var(--ink);font:18px/1.7 Georgia,"Iowan Old Style","Times New Roman",serif}
+.top{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;padding:8px 24px;background:var(--surface);border-bottom:1px solid var(--line-strong);font:500 15px/1.4 system-ui,sans-serif}
+.top a,.next a{display:inline-flex;align-items:center;min-height:44px}.top a:first-child{margin-right:auto;font-weight:700}
+main{box-sizing:border-box;max-width:800px;margin:0 auto;padding:36px 40px 72px;background:var(--surface);overflow-wrap:break-word}
+a{color:var(--teal-ink);text-underline-offset:.19em}a:focus-visible,summary:focus-visible,.tab-wrap:focus-visible{outline:2px solid var(--teal-ink);outline-offset:2px}
+h1{margin:0 0 24px;padding-bottom:18px;border-bottom:2px solid var(--ink);font-size:40px;line-height:1.2;text-wrap:balance}
+h2{margin:1.9em 0 .6em;font-size:1.45em;line-height:1.3;text-wrap:balance}h2::before{content:"";display:block;width:34px;height:4px;margin-bottom:12px;background:var(--teal)}h3{margin:1.5em 0 .5em;font-size:1.12em;line-height:1.4}
+p,ul,ol,pre,blockquote{margin:0 0 1em}ul{padding-inline-start:1.4em;list-style:disc}ol{padding-inline-start:1.6em;list-style:decimal}li{margin:.35em 0}
+blockquote{padding:14px 22px;border-top:2px solid var(--teal);background:var(--surface-inset)}blockquote p:last-child{margin:0}
+details{margin:1.2em 0;border-block:1px solid var(--line-strong)}summary{padding:.75em 0;color:var(--teal-ink);font:600 16px/1.5 system-ui,sans-serif;cursor:pointer}
+code{padding:2px 4px;background:var(--surface-alt);font:.86em/1.6 var(--font-mono);overflow-wrap:anywhere}pre{overflow:auto;padding:14px 18px;background:var(--surface-alt)}pre code{padding:0;overflow-wrap:normal}
+.tab-wrap{overflow-x:auto;margin:1em 0}table{min-width:100%;border-collapse:collapse;font:15px/1.5 system-ui,sans-serif;overflow-wrap:normal}th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{border-bottom:1.5px solid var(--ink)}
+.play{display:inline-block;padding:12px 20px;background:var(--teal-ink);color:var(--ink-inv);font:600 17px/1.4 system-ui,sans-serif;text-decoration:none}
+.list{padding:0;list-style:none}.list li{margin:0;border-bottom:1px solid var(--line)}.list a{display:grid;grid-template-columns:2.4em 1fr;padding:14px 0;text-decoration:none}.list b{color:var(--teal-ink);font-size:21px}.list strong{color:var(--ink);font-size:19px;line-height:1.4}.list span{grid-column:2;color:var(--ink-2);font-size:16px}
+.next{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;margin-top:40px;padding-top:12px;border-top:1px solid var(--line-strong);font:500 16px/1.4 system-ui,sans-serif}.note{color:var(--ink-2);font-size:16px}
+@media(max-width:650px){body{font-size:17px}main{padding:22px 18px 48px}.top{gap:4px 14px;padding:4px 18px;font-size:14px}@media(max-width:389px){.top{gap:4px 10px;padding:4px 12px;font-size:12.5px}}h1{font-size:29px}th,td{padding:7px 6px}table{font-size:13px}}
+
+body{font-family:var(--serif);line-height:1.9}h1{line-height:1.3}
+.command-flag{display:inline-block;max-width:100%}.lab{padding:12px 16px;background:var(--surface-inset);border-left:3px solid var(--teal);font:500 16px/1.7 var(--font-sans)}
+.list b{font-size:19px}.list strong{font-weight:400}.list li a{padding:11px 0}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="全站"><a href="index.html">动手学 AI 供应链</a><a href="../try.html">试玩</a><a href="../index.html">互动版</a></nav>
+<main>
+<h1>32　换个城市还能照抄吗？</h1><p class="lab">这一章有能动手操作的练习，正文里说“在网页上”点的，也都在<a href="../index.html#ch32">互动版的这一章</a>。这一页只有文字，打开更快。</p>
+<p>早上九点，桥东新店的海盐饼干卖空了，十一点有一班学生要来。司机在等你的电话。</p>
+<p>老城的调度员发来上次的记录：“从丙店调一箱，多赚了 6 元。”屏幕上也推荐丙店。</p>
+<p><strong>今天，还照抄吗？</strong></p>
+<h2>先按住发车键</h2>
+<p>这是<a href="ch07.html">第 07 章</a>的第二次签字。规矩一样：只有甲店缺货，乙和丙各能让出一箱，8 件。司机只跑一趟，发车就付车费，晚了也不退。</p>
+<p>两座城，早上能查到的：</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>早上九点已核的信息</th>
+<th style="text-align:right">老城</th>
+<th style="text-align:right">新城</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>甲今天高峰预计能卖的件数</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">6</td>
+</tr>
+<tr>
+<td>乙现货件数 / 乙高峰预计需求</td>
+<td style="text-align:right">13 / 8</td>
+<td style="text-align:right">13 / 5</td>
+</tr>
+<tr>
+<td>丙现货件数 / 丙高峰预计需求</td>
+<td style="text-align:right">16 / 8</td>
+<td style="text-align:right">16 / 10</td>
+</tr>
+<tr>
+<td>每件零售价 / 进价，元</td>
+<td style="text-align:right">10 / 6</td>
+<td style="text-align:right">10 / 7</td>
+</tr>
+<tr>
+<td>乙到甲车费 / 丙到甲车费，元</td>
+<td style="text-align:right">22 / 26</td>
+<td style="text-align:right">10 / 17</td>
+</tr>
+<tr>
+<td>乙线最近四次同类配送准时几次</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">4</td>
+</tr>
+<tr>
+<td>丙线最近四次同类配送准时几次</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">3</td>
+</tr>
+</tbody>
+</table></div>
+<p>车来晚了，这箱货今天就卖不掉。没卖掉的，按进价留着，不算亏。没买到的客人直接走。</p>
+<p>打开<a download="" href="../book/migration/forms/32-blank.csv" title="保存 migration/forms/32-blank.csv">迁移判断单</a>，先填老城的两行，再填新城的两行。<strong>新城派乙、派丙，还是不派？</strong></p>
+<details><summary>老城丙赢，新城乙赢</summary>
+<p>先按准时到来算：</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th style="text-align:right">甲多卖</th>
+<th style="text-align:right">对方少卖</th>
+<th style="text-align:right">每件赚</th>
+<th style="text-align:right">车费</th>
+<th style="text-align:right">多赚</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>老城，乙</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">22</td>
+<td style="text-align:right">−2</td>
+</tr>
+<tr>
+<td>老城，丙</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">26</td>
+<td style="text-align:right"><strong>+6</strong></td>
+</tr>
+<tr>
+<td>新城，乙</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right"><strong>+8</strong></td>
+</tr>
+<tr>
+<td>新城，丙</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">17</td>
+<td style="text-align:right">−5</td>
+</tr>
+</tbody>
+</table></div>
+<p>新城的丙店，自己要卖 10 件，搬走一箱只剩 8 件，会少卖 2 件。准时都亏，晚到更亏，亏 23 元。</p>
+<p>乙店自己只要 5 件，搬走一箱正好剩 5 件，一件都不少卖。</p>
+<p><strong>照抄丙店，比派乙店少赚十几元。</strong></p>
+</details>
+<h2>到底是哪一项变了</h2>
+<p>从老城的 6 元，一步一步换成新城的条件，看看是哪一步把它推翻的。</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>换掉什么</th>
+<th style="text-align:right">多赚</th>
+<th style="text-align:right">比上一步</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>老城，丙店</td>
+<td style="text-align:right">6 元</td>
+<td style="text-align:right"></td>
+</tr>
+<tr>
+<td>进价从 6 元涨到 7 元</td>
+<td style="text-align:right">−2 元</td>
+<td style="text-align:right">−8</td>
+</tr>
+<tr>
+<td>车费降到 17 元，四趟只有三趟准时</td>
+<td style="text-align:right">1 元</td>
+<td style="text-align:right">+3</td>
+</tr>
+<tr>
+<td>甲只要 6 件，丙自己要 10 件</td>
+<td style="text-align:right">−9.50 元</td>
+<td style="text-align:right">−10.50</td>
+</tr>
+</tbody>
+</table></div>
+<p>后两行按“四趟里三趟准时”算平均：四次有三次准时，一次晚到。</p>
+<p><strong>最大的一步是客人变了</strong>，不是车费。只跟经理说“新城车费便宜 9 元”，就漏掉了最要紧的事。</p>
+<details><summary>每一步怎么算的</summary>
+<ul>
+<li>涨进价：每件只赚 3 元，8 × 3 − 26 = −2 元。</li>
+<li>换车：8 × 3 × 3/4 − 17 = 1 元。车费省了 9 元，准时变差亏了 6 元，合起来只好 3 元。</li>
+<li>换客人：甲少 2 件，少赚 2 × 3 × 3/4 = 4.50 元。丙少卖 2 件，少赚 6 元。</li>
+</ul>
+<p>先换哪一步，每一步的数会变，头和尾不会变。所以别把其中一步说成“真正的原因”。</p>
+<p>表格里这样写：</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>列</th>
+<th>写法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L 甲能多卖</td>
+<td><code>=MIN(C2,F2)</code></td>
+</tr>
+<tr>
+<td>M 对方少卖</td>
+<td><code>=MIN(D2,E2)-MIN(D2-F2,E2)</code></td>
+</tr>
+<tr>
+<td>N 每件赚</td>
+<td><code>=G2-H2</code></td>
+</tr>
+<tr>
+<td>O 平均多赚</td>
+<td><code>=(J2/K2*L2-M2)*N2-I2</code></td>
+</tr>
+<tr>
+<td>P 派不派</td>
+<td><code>=IF(O2&gt;0,"可选","不发")</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>对方少卖的，不用乘准时率。货一搬走就少了，车晚到也不会变回去。填好的见<a download="" href="../book/migration/forms/32-example.csv" title="保存 migration/forms/32-example.csv">示例</a>。</p>
+</details>
+<h2>给调度员的一页建议</h2>
+<p>抄店名没有用，<strong>要抄的是算法</strong>。写一段十秒钟能读完的话，说清楚找谁，什么情况就停。</p>
+<details><summary>可以这样写</summary>
+<blockquote>
+<p>今天只问乙店的车。乙剩 5 件，正好够自己卖。准时能多赚 8 元。</p>
+<p>发车前问两件事：乙店有没有新的预订？司机赶不赶得上？乙要是多了 3 件预订，或者司机赶不上，就不派。丙店今天不划算，也别派。</p>
+</blockquote>
+<p>乙自己要卖的，从 5 件变成 7 件，还能多赚 2 元。变成 8 件，就亏 1 元。</p>
+<p>准时赚 8 元，晚到亏 10 元，准时的把握要超过 5/9，大约 56%，才值得派。最近四趟都准时，也不能保证这趟一定准。</p>
+</details>
+<h2>让推荐系统也交一张单</h2>
+<p>如果推荐是 AI 给的，<strong>它为什么会推荐丙？</strong> 因为它记住的是“上次丙赢了”，没有重新算。</p>
+<p>让它先在旁边出建议，签字的还是店长。每次都记下：它当时看到了什么，推荐了谁，店长听没听，最后货几点到、卖了几件。</p>
+<details><summary>只看被店长否决的建议，够不够</summary>
+<p>不够。店长否决的，可能特别离谱，也可能碰巧都是好的。只看这些，AI 会显得比实际更差，或者更好，都有可能。</p>
+<p>店长听了的，也要抽一些来查。查不清对错的，单独放一边，不能算它对。</p>
+<p>还有一样永远看不到：派了车的早上，不知道不派会怎样。</p>
+</details>
+<h2>留给下一座城市的三道题</h2>
+<ol>
+<li>新城，乙店自己要 7 件，四趟里三趟准时。还派吗？</li>
+<li>新城，丙店的车费降到 7 元。能派丙吗？</li>
+<li>甲店连着三天都卖 6 件，每天中午就卖光。能说明天最多卖 6 件吗？</li>
+</ol>
+<details><summary>展开核对与适用范围</summary>
+<p><strong>第 1 题。</strong> 不派。(6 × 3/4 − 2) × 3 − 10 = −2.50 元。</p>
+<p><strong>第 2 题。</strong> 能多赚 0.50 元，可以考虑，但还是不如乙的 8 元。</p>
+<p><strong>第 3 题。</strong> 不能。中午卖光，只说明至少有 6 个人要。下午来的人没有记下来，看<a href="ch01.html">第 01 章</a>。</p>
+<p>这里只算了一天。调走的货会不会影响明天，去看<a href="chain90.html">十店九十天</a>。</p>
+</details>
+<h2>需求只给区间时，派车门槛怎么变</h2>
+<p>实际上，店长常常说不准。甲说：“学生还没点清，<strong>4 到 7 个</strong>吧。”</p>
+<p>还是新城的乙店，车费 10 元，乙自己要 5 件。<strong>甲至少要确认几件，你才敢派？</strong> 取个中间数 5.5 件，行不行？</p>
+<p>如果乙也说不准，“5 到 7 件”，最坏的情况还能派吗？</p>
+<p>打开<a download="" href="../book/migration/forms/32-range-blank.csv" title="保存 migration/forms/32-range-blank.csv">需求区间门槛练习单</a>，六行都填上。</p>
+<details><summary>展开区间门槛核对与适用边界</summary>
+<p>乙要 5 件时：</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align:right">甲要</th>
+<th style="text-align:right">准时赚</th>
+<th style="text-align:right">把握至少</th>
+<th style="text-align:right">平均</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">4</td>
+<td style="text-align:right">2 元</td>
+<td style="text-align:right">83%</td>
+<td style="text-align:right"><strong>−1.00 元</strong></td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td style="text-align:right">5 元</td>
+<td style="text-align:right">67%</td>
+<td style="text-align:right">+1.25 元</td>
+</tr>
+<tr>
+<td style="text-align:right">6</td>
+<td style="text-align:right">8 元</td>
+<td style="text-align:right">56%</td>
+<td style="text-align:right">+3.50 元</td>
+</tr>
+<tr>
+<td style="text-align:right">7</td>
+<td style="text-align:right">11 元</td>
+<td style="text-align:right">48%</td>
+<td style="text-align:right">+5.75 元</td>
+</tr>
+</tbody>
+</table></div>
+<p>“平均”按四趟里三趟准时算。<strong>甲至少要确认 5 件。</strong> 取中间数 5.5 件，看着赚钱，可真来了 4 个人就亏。</p>
+<p>乙也说不准时：</p>
+<ul>
+<li>最坏，甲 4 件、乙 7 件：准时也亏 4 元，<strong>别派</strong>。</li>
+<li>甲 5 件、乙 6 件：四趟三准时，平均亏 1.75 元，也别派。</li>
+</ul>
+<p>所以发车前打两个电话：问甲，“<strong>至少 5 个，定了吗？</strong>”问乙，“<strong>不会超过 5 件吧？</strong>”乙要是 6 件，甲就得至少 6 件，平均才多赚 0.50 元。</p>
+<p>填好的在<a download="" href="../book/migration/forms/32-range-example.csv" title="保存 migration/forms/32-range-example.csv">示例</a>里。</p>
+</details>
+<details><summary>别把三处的派车公式弄混</summary>
+<p>书里有三个地方都在调海盐饼干：这一章的新城，第 07 章的老城，十店对局 C01。合同不一样：</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th>新城</th>
+<th>老城</th>
+<th>C01</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>每件赚</td>
+<td>3 元</td>
+<td>4 元</td>
+<td>4 元</td>
+</tr>
+<tr>
+<td>车费</td>
+<td>乙 10，丙 17</td>
+<td>乙 22，丙 26</td>
+<td>12 元</td>
+</tr>
+<tr>
+<td>晚到再罚</td>
+<td>不罚</td>
+<td>不罚</td>
+<td>6 元</td>
+</tr>
+<tr>
+<td>剩货怎么算</td>
+<td>按进价</td>
+<td>按进价</td>
+<td>每件 3 元</td>
+</tr>
+</tbody>
+</table></div>
+<p>换了合同，就要重新算门槛。</p>
+</details>
+<p>做完可以挑一张单，圈出哪个条件一变就该改签，用<a href="contribute.html">案例模板</a>写下来，留给下一个人。这一章的城市、预订和配送记录都是编出来的。</p>
+
+<nav class="next" aria-label="翻页"><a href="ch31.html">← 上一篇</a><a href="index.html">目录</a><a href="ch33.html">下一篇 →</a></nav>
+</main>
+</body>
+</html>

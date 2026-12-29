@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>29　零食和车的压货风险差在哪？ · 动手学 AI 供应链</title>
+<script>if(matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.dataset.theme='dark'</script>
+<style>/* 颜色、字体和间距的唯一来源，角色说明见 design/MASTER.md。插图只用 --p- 开头的变量。 */
+:root{
+  --serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","Noto Serif SC","STSong","SimSun",serif;
+  --font-sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+  --font-mono:ui-monospace,"SFMono-Regular","Menlo","Consolas",monospace;
+  --desk:#E9E1D2;--surface:#FFFDF9;--surface-alt:#EFE9DE;--surface-inset:#F4EFE5;
+  --ink:#172126;--ink-2:#425057;--ink-3:#5F6C74;--ink-inv:#FFFDF9;
+  --line:rgba(23,33,38,.12);--line-strong:rgba(23,33,38,.3);
+  --teal:#0B8770;--teal-hover:#086E5B;--teal-ink:#076957;--teal-soft:rgba(11,135,112,.12);--teal-soft-strong:rgba(11,135,112,.2);
+  --coral:#D95326;--coral-ink:#B33C15;--coral-soft:rgba(217,83,38,.1);
+  --gutter:rgba(23,33,38,.13);
+  /* 第一课两店的橱窗与店牌 */
+  --p-board-ink:#FFFDF9;--p-glass:#DDEFE9;--p-plaster:#F3ECDF;--p-tile:#56646A;--p-wood:#C79A6B;--p-wood-d:#9A6E43;--p-wood-l:#DDB98F;
+  --p-jar:#FBF6EA;--p-line:#26343B;
+  --p-cap:#0B8770;--p-cap-d:#076957;--p-cap-l:#3FA891;
+  --p-board:#1C282E;--p-ghost:#66747C;--p-text:#26343B;
+  /* 街区材质：每种颜色依次是顶面、受光面、背光面，由 design/tones.py 从底色推出 */
+  --g-road:#C3D8D6;--g-walk:#FBF2DF;--g-curb:#DCCDAE;--g-paint:#FFFDF6;--g-grass:#C3D6A2;--g-water:#9CCBD2;--g-shadow:rgba(52,66,112,.17);--g-gap:#6B4A1D;--g-shine:rgba(255,250,230,.75);--g-walk-far:#F1E8D5;--g-zebra:#EFF4EE;--w-far:#CDBFA4;--short:#CF4520;--board-paper:#FFFDF6;--board-ink:#172126;
+  --w-lit:#FFE3A0;--w-dim:#8FA9B1;--w-shine:rgba(255,255,255,.3);--w-lamp:#FFE9B0;--w-glow:0;--skin:#E3B48F;--go:#0B8770;--go-deep:#076957;--go-soft:rgba(11,135,112,.2);--go-mid:rgba(11,135,112,.55);
+  --m-cream-t:#F4E9D1;--m-cream-l:#EBDDC1;--m-cream-r:#B4B0A7;
+  --m-brick-t:#E0BAA4;--m-brick-l:#C78A70;--m-brick-r:#9B766E;
+  --m-rose-t:#ECD0BF;--m-rose-l:#DDB0A0;--m-rose-r:#AA9090;
+  --m-ochre-t:#EAD6AE;--m-ochre-l:#D9BC82;--m-ochre-r:#A7997B;
+  --m-sage-t:#CFD7BE;--m-sage-l:#A9BD9F;--m-sage-r:#86998F;
+  --m-slate-t:#BFC8C7;--m-slate-l:#8DA3AF;--m-slate-r:#72879A;
+  --m-plum-t:#CBBDBC;--m-plum-l:#A38E9B;--m-plum-r:#81788C;
+  --m-stone-t:#E6E0D1;--m-stone-l:#D3CEC1;--m-stone-r:#A3A5A7;
+  --m-tile-t:#7D8A8F;--m-tile-l:#5C6F79;--m-tile-r:#506374;
+  --m-teal-t:#42A08B;--m-teal-l:#138A74;--m-teal-r:#1D7671;
+  --m-ink-t:#556063;--m-ink-l:#2B3A42;--m-ink-r:#2D3E4E;
+  --m-wood-t:#F1C886;--m-wood-l:#E6A33A;--m-wood-r:#B08748;
+  --m-far-t:#F3E9D5;--m-far-l:#E9DEC8;--m-far-r:#D1C4B0;
+  --m-leaf-t:#65A48A;--m-leaf-l:#3F8F73;--m-leaf-r:#3B7970;
+  --m-leafb-t:#B7CFB3;--m-leafb-l:#7FAE8B;--m-leafb-r:#688F81;
+  --m-trunk-t:#C0A88F;--m-trunk-l:#8E6A4B;--m-trunk-r:#735F54;
+  /* 街区材质完 */
+}
+[data-theme=dark]{
+  --desk:#0E1315;--surface:#1B2328;--surface-alt:#26313A;--surface-inset:#222B31;
+  --ink:#F1EEE8;--ink-2:#C3CCD1;--ink-3:#9AA7AF;--ink-inv:#0B1916;
+  --line:rgba(241,238,232,.14);--line-strong:rgba(241,238,232,.34);
+  --teal:#1FB296;--teal-hover:#2BC7A9;--teal-ink:#4BD6BA;--teal-soft:rgba(31,178,150,.16);--teal-soft-strong:rgba(31,178,150,.26);
+  --coral:#F07246;--coral-ink:#FF9470;--coral-soft:rgba(240,114,70,.14);--gutter:rgba(0,0,0,.3);
+  /* 第一课两店的橱窗与店牌 */
+  --p-board-ink:#F5F2EB;--p-glass:#2C5A56;--p-plaster:#1D272D;--p-tile:#2A363D;--p-wood:#8F6844;--p-wood-d:#6B4A2C;--p-wood-l:#A9805A;
+  --p-jar:#E9E2D2;--p-line:#0D1418;
+  --p-cap:#1A9E84;--p-cap-d:#0F5F50;--p-cap-l:#5CC9B2;
+  --p-board:#0C1317;--p-ghost:#A9BDB9;--p-text:#E7E3DA;
+  /* 街区材质：每种颜色依次是顶面、受光面、背光面，由 design/tones.py 从底色推出 */
+  --g-road:#1D282F;--g-walk:#2A363D;--g-curb:#35434B;--g-paint:#8C9A9C;--g-grass:#26383A;--g-water:#1C3540;--g-shadow:rgba(2,7,11,.42);--g-gap:#2B1D09;--g-shine:rgba(255,236,190,.4);--g-walk-far:#222D34;--g-zebra:#34424A;--w-far:#4C5558;--short:#CB4420;--board-paper:#E9DFC9;--board-ink:#172126;
+  --w-lit:#FFD27A;--w-dim:#34505B;--w-shine:rgba(255,255,255,.12);--w-lamp:#FFD98C;--w-glow:1;--skin:#A98367;--go:#35D0B0;--go-deep:#0B7A66;--go-soft:rgba(53,208,176,.2);--go-mid:rgba(53,208,176,.5);
+  --m-cream-t:#656D6D;--m-cream-l:#5C615F;--m-cream-r:#383D3E;
+  --m-brick-t:#5A5555;--m-brick-l:#504543;--m-brick-r:#312C2E;
+  --m-rose-t:#616064;--m-rose-l:#585253;--m-rose-r:#353438;
+  --m-ochre-t:#60645B;--m-ochre-l:#565649;--m-ochre-r:#343632;
+  --m-sage-t:#526463;--m-sage-l:#465653;--m-sage-r:#2B3737;
+  --m-slate-t:#495C68;--m-slate-l:#3C4D59;--m-slate-r:#25313A;
+  --m-plum-t:#505662;--m-plum-l:#444652;--m-plum-r:#2A2D37;
+  --m-stone-t:#5E696D;--m-stone-l:#545C5F;--m-stone-r:#333A3E;
+  --m-tile-t:#3B4D58;--m-tile-l:#2C3C46;--m-tile-r:#1C2730;
+  --m-teal-t:#25766D;--m-teal-l:#136A5E;--m-teal-r:#0D423E;
+  --m-ink-t:#2C3D48;--m-ink-l:#1B2A33;--m-ink-r:#121D25;
+  --m-wood-t:#B8904B;--m-wood-l:#BC8937;--m-wood-r:#6F5427;
+  --m-far-t:#656E6F;--m-far-l:#5C6161;--m-far-r:#373D3F;
+  --m-leaf-t:#345A59;--m-leaf-l:#244B47;--m-leaf-r:#173030;
+  --m-leafb-t:#455F5D;--m-leafb-l:#38514C;--m-leafb-r:#223433;
+  --m-trunk-t:#4A4B4A;--m-trunk-l:#3D3A37;--m-trunk-r:#252627;
+  /* 街区材质完 */
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--desk);-webkit-text-size-adjust:100%;scroll-padding:72px 0 90px;color-scheme:light}
+[data-theme=dark]{color-scheme:dark}
+body{margin:0;color:var(--ink);background:var(--desk);font:400 16px/1.75 var(--serif);font-variant-numeric:tabular-nums lining-nums;overflow-wrap:anywhere}
+h1,h2,h3,h4,p,ol,ul,dl,dd,figure,fieldset,table{margin:0;padding:0}
+fieldset{border:0;min-width:0}ol,ul{list-style:none}
+h1,h2,h3{font-weight:700;text-wrap:balance}
+svg{display:block;max-width:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+button:disabled{cursor:not-allowed;opacity:.45}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:3px}
+[tabindex="-1"]:focus{outline:0}
+.pos{color:var(--teal-ink)}.neg{color:var(--coral-ink)}
+.noscript{max-width:40em;margin:20vh auto;padding:0 20px}
+
+body{margin:0;background:var(--desk);color:var(--ink);font:18px/1.7 Georgia,"Iowan Old Style","Times New Roman",serif}
+.top{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;padding:8px 24px;background:var(--surface);border-bottom:1px solid var(--line-strong);font:500 15px/1.4 system-ui,sans-serif}
+.top a,.next a{display:inline-flex;align-items:center;min-height:44px}.top a:first-child{margin-right:auto;font-weight:700}
+main{box-sizing:border-box;max-width:800px;margin:0 auto;padding:36px 40px 72px;background:var(--surface);overflow-wrap:break-word}
+a{color:var(--teal-ink);text-underline-offset:.19em}a:focus-visible,summary:focus-visible,.tab-wrap:focus-visible{outline:2px solid var(--teal-ink);outline-offset:2px}
+h1{margin:0 0 24px;padding-bottom:18px;border-bottom:2px solid var(--ink);font-size:40px;line-height:1.2;text-wrap:balance}
+h2{margin:1.9em 0 .6em;font-size:1.45em;line-height:1.3;text-wrap:balance}h2::before{content:"";display:block;width:34px;height:4px;margin-bottom:12px;background:var(--teal)}h3{margin:1.5em 0 .5em;font-size:1.12em;line-height:1.4}
+p,ul,ol,pre,blockquote{margin:0 0 1em}ul{padding-inline-start:1.4em;list-style:disc}ol{padding-inline-start:1.6em;list-style:decimal}li{margin:.35em 0}
+blockquote{padding:14px 22px;border-top:2px solid var(--teal);background:var(--surface-inset)}blockquote p:last-child{margin:0}
+details{margin:1.2em 0;border-block:1px solid var(--line-strong)}summary{padding:.75em 0;color:var(--teal-ink);font:600 16px/1.5 system-ui,sans-serif;cursor:pointer}
+code{padding:2px 4px;background:var(--surface-alt);font:.86em/1.6 var(--font-mono);overflow-wrap:anywhere}pre{overflow:auto;padding:14px 18px;background:var(--surface-alt)}pre code{padding:0;overflow-wrap:normal}
+.tab-wrap{overflow-x:auto;margin:1em 0}table{min-width:100%;border-collapse:collapse;font:15px/1.5 system-ui,sans-serif;overflow-wrap:normal}th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{border-bottom:1.5px solid var(--ink)}
+.play{display:inline-block;padding:12px 20px;background:var(--teal-ink);color:var(--ink-inv);font:600 17px/1.4 system-ui,sans-serif;text-decoration:none}
+.list{padding:0;list-style:none}.list li{margin:0;border-bottom:1px solid var(--line)}.list a{display:grid;grid-template-columns:2.4em 1fr;padding:14px 0;text-decoration:none}.list b{color:var(--teal-ink);font-size:21px}.list strong{color:var(--ink);font-size:19px;line-height:1.4}.list span{grid-column:2;color:var(--ink-2);font-size:16px}
+.next{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;margin-top:40px;padding-top:12px;border-top:1px solid var(--line-strong);font:500 16px/1.4 system-ui,sans-serif}.note{color:var(--ink-2);font-size:16px}
+@media(max-width:650px){body{font-size:17px}main{padding:22px 18px 48px}.top{gap:4px 14px;padding:4px 18px;font-size:14px}@media(max-width:389px){.top{gap:4px 10px;padding:4px 12px;font-size:12.5px}}h1{font-size:29px}th,td{padding:7px 6px}table{font-size:13px}}
+
+body{font-family:var(--serif);line-height:1.9}h1{line-height:1.3}
+.command-flag{display:inline-block;max-width:100%}.lab{padding:12px 16px;background:var(--surface-inset);border-left:3px solid var(--teal);font:500 16px/1.7 var(--font-sans)}
+.list b{font-size:19px}.list strong{font-weight:400}.list li a{padding:11px 0}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="全站"><a href="index.html">动手学 AI 供应链</a><a href="../try.html">试玩</a><a href="../index.html">互动版</a></nav>
+<main>
+<h1>29　零食和车的压货风险差在哪？</h1>
+<p>同样是 10 万元，一笔进了零食，一笔收了两台车。</p>
+<p>第 10 天打烊，零食柜台已经收进 78,000 元，还剩 3,000 包没卖。车场只收进 52,000 元，还剩一台车。</p>
+<p>出纳说：“明天一早要是把钱全调走，<strong>车场反倒能交得更多。</strong>”</p>
+<p>你信吗？</p>
+<h2>两边手里还有什么</h2>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th>零食</th>
+<th>车场</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>进货</td>
+<td>9,000 包，每包 10 元</td>
+<td>甲、乙两台，各 45,000 元</td>
+</tr>
+<tr>
+<td>每天保管费</td>
+<td>50 元</td>
+<td>100 元</td>
+</tr>
+<tr>
+<td>第 10 天已卖</td>
+<td>6,000 包，每包 13 元</td>
+<td>甲车，52,000 元</td>
+</tr>
+<tr>
+<td>还剩</td>
+<td>3,000 包</td>
+<td>乙车</td>
+</tr>
+<tr>
+<td>今天有人肯接</td>
+<td>每包 5 元，全要</td>
+<td>44,000 元</td>
+</tr>
+</tbody>
+</table></div>
+<p>两边进货都花了 90,000 元，留下 10,000 元。保管费每天付，剩一包也按整天收。</p>
+<p><strong>如果今天全部清掉，各剩多少现金？</strong></p>
+<details><summary>算一算</summary>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th style="text-align:right">零食</th>
+<th style="text-align:right">车场</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>留下的</td>
+<td style="text-align:right">10,000</td>
+<td style="text-align:right">10,000</td>
+</tr>
+<tr>
+<td>十天保管费</td>
+<td style="text-align:right">−500</td>
+<td style="text-align:right">−1,000</td>
+</tr>
+<tr>
+<td>已经卖的</td>
+<td style="text-align:right">+78,000</td>
+<td style="text-align:right">+52,000</td>
+</tr>
+<tr>
+<td>剩下的清掉</td>
+<td style="text-align:right">+15,000</td>
+<td style="text-align:right">+44,000</td>
+</tr>
+<tr>
+<td><strong>一共</strong></td>
+<td style="text-align:right"><strong>102,500</strong></td>
+<td style="text-align:right"><strong>105,000</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>出纳说得对，车场多 2,500 元。</p>
+<p>零食卖得快，手里现金多。可剩下的 3,000 包，成本 30,000 元，只能收回一半。剩下的那台车，几乎能按成本价出手。</p>
+<p><strong>看压货风险，要问：剩下的，今天能换回多少钱？</strong></p>
+<p>但要当心：如果对方只是口头答应，今天不付款，车场就只有 61,000 元，车还在院子里。</p>
+</details>
+<h2>再等二十天呢？</h2>
+<p>不清，继续卖。后面会这样：</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th>零食</th>
+<th>车场</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第 20 天</td>
+<td>降到每包 9 元，卖掉 1,500 包</td>
+<td>没人买</td>
+</tr>
+<tr>
+<td>第 30 天</td>
+<td>剩下 1,500 包到期，全扔，包装每包收回 1 元</td>
+<td>还没卖掉，同行只肯出 37,000 元</td>
+</tr>
+</tbody>
+</table></div>
+<p>保管费照付。先猜：到第 30 天，两边各剩多少？谁多？</p>
+<details><summary>看第 30 天的结果</summary>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th style="text-align:right">零食</th>
+<th style="text-align:right">车场</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第 10 天手里的钱</td>
+<td style="text-align:right">87,500</td>
+<td style="text-align:right">61,000</td>
+</tr>
+<tr>
+<td>再付二十天保管费</td>
+<td style="text-align:right">−1,000</td>
+<td style="text-align:right">−2,000</td>
+</tr>
+<tr>
+<td>降价卖掉</td>
+<td style="text-align:right">+13,500</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>最后处理</td>
+<td style="text-align:right">+1,500</td>
+<td style="text-align:right">+37,000</td>
+</tr>
+<tr>
+<td><strong>一共</strong></td>
+<td style="text-align:right"><strong>101,500</strong></td>
+<td style="text-align:right"><strong>96,000</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>这回零食多，<strong>多 5,500 元</strong>。车场还亏了 4,000 元本金。</p>
+<p>可是跟自己第 10 天就清掉比，两边都变少了：零食少 1,000 元，车少 9,000 元。</p>
+<p><strong>两边烂掉的方式不一样。</strong> 零食有个到期日，过了那天，一下子几乎归零。车不会过期，每天悄悄掉价，还占着地方。</p>
+</details>
+<details><summary>零食那两堆货，各亏了多少</summary>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>1,500 包</th>
+<th style="text-align:right">成本</th>
+<th style="text-align:right">收回</th>
+<th style="text-align:right">亏</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>降价卖掉的</td>
+<td style="text-align:right">15,000</td>
+<td style="text-align:right">13,500</td>
+<td style="text-align:right">1,500</td>
+</tr>
+<tr>
+<td>到期扔掉的</td>
+<td style="text-align:right">15,000</td>
+<td style="text-align:right">1,500</td>
+<td style="text-align:right"><strong>13,500</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>数量一样，扔掉的亏损是降价的九倍。临期前降价，亏得再难看，也比扔掉强得多。</p>
+<p>降价那堆，比原价少收 6,000 元。这是“本来想赚、没赚到”的钱，不能再从账上扣一次，因为第 20 天未必有人肯按原价买。</p>
+</details>
+<h2>车场该等吗？</h2>
+<p>乙车现在能卖 44,000 元。有人说：“等到月底，我保证给你 43,000 元。”</p>
+<ol>
+<li>等到月底，能赢过月底的零食吗？</li>
+<li><strong>该不该等？</strong> 月底至少要给多少，才值得等？</li>
+</ol>
+<details><summary>答案</summary>
+<p><strong>第 1 题。</strong> 59,000 + 43,000 = 102,000 元，比零食的 101,500 元多 500 元，能赢。</p>
+<p><strong>第 2 题。</strong> 不该等。今天卖有 105,000 元，等到月底只有 102,000 元。</p>
+<p>等二十天，要多付 2,000 元保管费。所以月底要给超过 44,000 + 2,000 = <strong>46,000 元</strong>，才值得等。</p>
+<p>第 1 题比的是别人，第 2 题比的是自己。<strong>要不要等，永远跟“今天就卖”比。</strong> 赢过零食，跟这个决定没关系。</p>
+</details>
+<h2>给资金主管写签注</h2>
+<p>打开<a download="" href="../book/capital/forms/29-blank.csv" title="保存 capital/forms/29-blank.csv">退出核算空表</a>，填第 10 天、第 30 天清掉的各两行，最后一行是月底车价改成 43,000 元。再填<a download="" href="../book/capital/forms/29-sign-blank.csv" title="保存 capital/forms/29-sign-blank.csv">退出签注</a>。</p>
+<details><summary>可以这样签</summary>
+<ul>
+<li><strong>第 10 天必须交钱</strong>：选车，105,000 元。前提是同行当天付款。</li>
+<li><strong>只能第 30 天交</strong>：选零食，101,500 元。</li>
+<li><strong>哪天都行</strong>：车第 10 天清掉最多，零食第 10 天清掉第二。都别等。</li>
+</ul>
+<p>对一对<a download="" href="../book/capital/forms/29-example.csv" title="保存 capital/forms/29-example.csv">核算示例</a>和<a download="" href="../book/capital/forms/29-sign-example.csv" title="保存 capital/forms/29-sign-example.csv">签注示例</a>。</p>
+</details>
+<details><summary>空表里几列的意思</summary>
+<ul>
+<li><strong>退出前占款</strong>：处理最后一批货之前，剩下的货按进价值多少。</li>
+<li><strong>占款元天</strong>：每天早上压着的货值，一天天加起来。零食到月底是 1,350,000，车是 1,800,000。它说明钱压了多少、压了多久，不是要付的费用。</li>
+<li><strong>清算差额</strong>：清掉的货，进价减收回的钱。亏了写正数，赚了写负数。</li>
+<li><strong>最低现金</strong>：每次收钱之前最少剩多少。零食是 9,500 元，车是 9,000 元。</li>
+<li>零食最后收回的包装钱算<strong>残值</strong>。车没有残值，同行付的是<strong>清算款</strong>。</li>
+</ul>
+</details>
+<h2>练习　一份看着不错的报告</h2>
+<p>车场交来一份报告：“成交一台，赚 7,000 元。卖掉的车，平均十天就卖出去了。”</p>
+<p>每个数都对。<strong>少说了什么？</strong></p>
+<details><summary>答案</summary>
+<p>进了<strong>两台</strong>，只卖掉一台。另一台等了三十天，还没卖掉。</p>
+<p>“卖掉的车平均十天”只数了卖得快的。拿它去安排下一批进货，会以为第 11 天两台车的钱都回来了。</p>
+<p>零食也一样。报告说“平均每包卖 12.20 元”，那是只算了卖掉的 7,500 包。按进的 9,000 包算，加上包装钱，每包只收回约 10.33 元，还没扣保管费。</p>
+<p><strong>看到平均数，先问：没卖掉的算进去了吗？</strong></p>
+</details>
+<p>这一章用纸笔就能做完。进货、成交和报价都是编出来的，两边各走一条固定的剧本。真实的车，没法既看到今天卖的结果，又看到等一个月的结果。</p>
+
+<nav class="next" aria-label="翻页"><a href="ch28.html">← 上一篇</a><a href="index.html">目录</a><a href="ch30.html">下一篇 →</a></nav>
+</main>
+</body>
+</html>

@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>经营练习簿 · 动手学 AI 供应链</title>
+<script>if(matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.dataset.theme='dark'</script>
+<style>/* 颜色、字体和间距的唯一来源，角色说明见 design/MASTER.md。插图只用 --p- 开头的变量。 */
+:root{
+  --serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","Noto Serif SC","STSong","SimSun",serif;
+  --font-sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+  --font-mono:ui-monospace,"SFMono-Regular","Menlo","Consolas",monospace;
+  --desk:#E9E1D2;--surface:#FFFDF9;--surface-alt:#EFE9DE;--surface-inset:#F4EFE5;
+  --ink:#172126;--ink-2:#425057;--ink-3:#5F6C74;--ink-inv:#FFFDF9;
+  --line:rgba(23,33,38,.12);--line-strong:rgba(23,33,38,.3);
+  --teal:#0B8770;--teal-hover:#086E5B;--teal-ink:#076957;--teal-soft:rgba(11,135,112,.12);--teal-soft-strong:rgba(11,135,112,.2);
+  --coral:#D95326;--coral-ink:#B33C15;--coral-soft:rgba(217,83,38,.1);
+  --gutter:rgba(23,33,38,.13);
+  /* 第一课两店的橱窗与店牌 */
+  --p-board-ink:#FFFDF9;--p-glass:#DDEFE9;--p-plaster:#F3ECDF;--p-tile:#56646A;--p-wood:#C79A6B;--p-wood-d:#9A6E43;--p-wood-l:#DDB98F;
+  --p-jar:#FBF6EA;--p-line:#26343B;
+  --p-cap:#0B8770;--p-cap-d:#076957;--p-cap-l:#3FA891;
+  --p-board:#1C282E;--p-ghost:#66747C;--p-text:#26343B;
+  /* 街区材质：每种颜色依次是顶面、受光面、背光面，由 design/tones.py 从底色推出 */
+  --g-road:#C3D8D6;--g-walk:#FBF2DF;--g-curb:#DCCDAE;--g-paint:#FFFDF6;--g-grass:#C3D6A2;--g-water:#9CCBD2;--g-shadow:rgba(52,66,112,.17);--g-gap:#6B4A1D;--g-shine:rgba(255,250,230,.75);--g-walk-far:#F1E8D5;--g-zebra:#EFF4EE;--w-far:#CDBFA4;--short:#CF4520;--board-paper:#FFFDF6;--board-ink:#172126;
+  --w-lit:#FFE3A0;--w-dim:#8FA9B1;--w-shine:rgba(255,255,255,.3);--w-lamp:#FFE9B0;--w-glow:0;--skin:#E3B48F;--go:#0B8770;--go-deep:#076957;--go-soft:rgba(11,135,112,.2);--go-mid:rgba(11,135,112,.55);
+  --m-cream-t:#F4E9D1;--m-cream-l:#EBDDC1;--m-cream-r:#B4B0A7;
+  --m-brick-t:#E0BAA4;--m-brick-l:#C78A70;--m-brick-r:#9B766E;
+  --m-rose-t:#ECD0BF;--m-rose-l:#DDB0A0;--m-rose-r:#AA9090;
+  --m-ochre-t:#EAD6AE;--m-ochre-l:#D9BC82;--m-ochre-r:#A7997B;
+  --m-sage-t:#CFD7BE;--m-sage-l:#A9BD9F;--m-sage-r:#86998F;
+  --m-slate-t:#BFC8C7;--m-slate-l:#8DA3AF;--m-slate-r:#72879A;
+  --m-plum-t:#CBBDBC;--m-plum-l:#A38E9B;--m-plum-r:#81788C;
+  --m-stone-t:#E6E0D1;--m-stone-l:#D3CEC1;--m-stone-r:#A3A5A7;
+  --m-tile-t:#7D8A8F;--m-tile-l:#5C6F79;--m-tile-r:#506374;
+  --m-teal-t:#42A08B;--m-teal-l:#138A74;--m-teal-r:#1D7671;
+  --m-ink-t:#556063;--m-ink-l:#2B3A42;--m-ink-r:#2D3E4E;
+  --m-wood-t:#F1C886;--m-wood-l:#E6A33A;--m-wood-r:#B08748;
+  --m-far-t:#F3E9D5;--m-far-l:#E9DEC8;--m-far-r:#D1C4B0;
+  --m-leaf-t:#65A48A;--m-leaf-l:#3F8F73;--m-leaf-r:#3B7970;
+  --m-leafb-t:#B7CFB3;--m-leafb-l:#7FAE8B;--m-leafb-r:#688F81;
+  --m-trunk-t:#C0A88F;--m-trunk-l:#8E6A4B;--m-trunk-r:#735F54;
+  /* 街区材质完 */
+}
+[data-theme=dark]{
+  --desk:#0E1315;--surface:#1B2328;--surface-alt:#26313A;--surface-inset:#222B31;
+  --ink:#F1EEE8;--ink-2:#C3CCD1;--ink-3:#9AA7AF;--ink-inv:#0B1916;
+  --line:rgba(241,238,232,.14);--line-strong:rgba(241,238,232,.34);
+  --teal:#1FB296;--teal-hover:#2BC7A9;--teal-ink:#4BD6BA;--teal-soft:rgba(31,178,150,.16);--teal-soft-strong:rgba(31,178,150,.26);
+  --coral:#F07246;--coral-ink:#FF9470;--coral-soft:rgba(240,114,70,.14);--gutter:rgba(0,0,0,.3);
+  /* 第一课两店的橱窗与店牌 */
+  --p-board-ink:#F5F2EB;--p-glass:#2C5A56;--p-plaster:#1D272D;--p-tile:#2A363D;--p-wood:#8F6844;--p-wood-d:#6B4A2C;--p-wood-l:#A9805A;
+  --p-jar:#E9E2D2;--p-line:#0D1418;
+  --p-cap:#1A9E84;--p-cap-d:#0F5F50;--p-cap-l:#5CC9B2;
+  --p-board:#0C1317;--p-ghost:#A9BDB9;--p-text:#E7E3DA;
+  /* 街区材质：每种颜色依次是顶面、受光面、背光面，由 design/tones.py 从底色推出 */
+  --g-road:#1D282F;--g-walk:#2A363D;--g-curb:#35434B;--g-paint:#8C9A9C;--g-grass:#26383A;--g-water:#1C3540;--g-shadow:rgba(2,7,11,.42);--g-gap:#2B1D09;--g-shine:rgba(255,236,190,.4);--g-walk-far:#222D34;--g-zebra:#34424A;--w-far:#4C5558;--short:#CB4420;--board-paper:#E9DFC9;--board-ink:#172126;
+  --w-lit:#FFD27A;--w-dim:#34505B;--w-shine:rgba(255,255,255,.12);--w-lamp:#FFD98C;--w-glow:1;--skin:#A98367;--go:#35D0B0;--go-deep:#0B7A66;--go-soft:rgba(53,208,176,.2);--go-mid:rgba(53,208,176,.5);
+  --m-cream-t:#656D6D;--m-cream-l:#5C615F;--m-cream-r:#383D3E;
+  --m-brick-t:#5A5555;--m-brick-l:#504543;--m-brick-r:#312C2E;
+  --m-rose-t:#616064;--m-rose-l:#585253;--m-rose-r:#353438;
+  --m-ochre-t:#60645B;--m-ochre-l:#565649;--m-ochre-r:#343632;
+  --m-sage-t:#526463;--m-sage-l:#465653;--m-sage-r:#2B3737;
+  --m-slate-t:#495C68;--m-slate-l:#3C4D59;--m-slate-r:#25313A;
+  --m-plum-t:#505662;--m-plum-l:#444652;--m-plum-r:#2A2D37;
+  --m-stone-t:#5E696D;--m-stone-l:#545C5F;--m-stone-r:#333A3E;
+  --m-tile-t:#3B4D58;--m-tile-l:#2C3C46;--m-tile-r:#1C2730;
+  --m-teal-t:#25766D;--m-teal-l:#136A5E;--m-teal-r:#0D423E;
+  --m-ink-t:#2C3D48;--m-ink-l:#1B2A33;--m-ink-r:#121D25;
+  --m-wood-t:#B8904B;--m-wood-l:#BC8937;--m-wood-r:#6F5427;
+  --m-far-t:#656E6F;--m-far-l:#5C6161;--m-far-r:#373D3F;
+  --m-leaf-t:#345A59;--m-leaf-l:#244B47;--m-leaf-r:#173030;
+  --m-leafb-t:#455F5D;--m-leafb-l:#38514C;--m-leafb-r:#223433;
+  --m-trunk-t:#4A4B4A;--m-trunk-l:#3D3A37;--m-trunk-r:#252627;
+  /* 街区材质完 */
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--desk);-webkit-text-size-adjust:100%;scroll-padding:72px 0 90px;color-scheme:light}
+[data-theme=dark]{color-scheme:dark}
+body{margin:0;color:var(--ink);background:var(--desk);font:400 16px/1.75 var(--serif);font-variant-numeric:tabular-nums lining-nums;overflow-wrap:anywhere}
+h1,h2,h3,h4,p,ol,ul,dl,dd,figure,fieldset,table{margin:0;padding:0}
+fieldset{border:0;min-width:0}ol,ul{list-style:none}
+h1,h2,h3{font-weight:700;text-wrap:balance}
+svg{display:block;max-width:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+button:disabled{cursor:not-allowed;opacity:.45}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:3px}
+[tabindex="-1"]:focus{outline:0}
+.pos{color:var(--teal-ink)}.neg{color:var(--coral-ink)}
+.noscript{max-width:40em;margin:20vh auto;padding:0 20px}
+
+body{margin:0;background:var(--desk);color:var(--ink);font:18px/1.7 Georgia,"Iowan Old Style","Times New Roman",serif}
+.top{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;padding:8px 24px;background:var(--surface);border-bottom:1px solid var(--line-strong);font:500 15px/1.4 system-ui,sans-serif}
+.top a,.next a{display:inline-flex;align-items:center;min-height:44px}.top a:first-child{margin-right:auto;font-weight:700}
+main{box-sizing:border-box;max-width:800px;margin:0 auto;padding:36px 40px 72px;background:var(--surface);overflow-wrap:break-word}
+a{color:var(--teal-ink);text-underline-offset:.19em}a:focus-visible,summary:focus-visible,.tab-wrap:focus-visible{outline:2px solid var(--teal-ink);outline-offset:2px}
+h1{margin:0 0 24px;padding-bottom:18px;border-bottom:2px solid var(--ink);font-size:40px;line-height:1.2;text-wrap:balance}
+h2{margin:1.9em 0 .6em;font-size:1.45em;line-height:1.3;text-wrap:balance}h2::before{content:"";display:block;width:34px;height:4px;margin-bottom:12px;background:var(--teal)}h3{margin:1.5em 0 .5em;font-size:1.12em;line-height:1.4}
+p,ul,ol,pre,blockquote{margin:0 0 1em}ul{padding-inline-start:1.4em;list-style:disc}ol{padding-inline-start:1.6em;list-style:decimal}li{margin:.35em 0}
+blockquote{padding:14px 22px;border-top:2px solid var(--teal);background:var(--surface-inset)}blockquote p:last-child{margin:0}
+details{margin:1.2em 0;border-block:1px solid var(--line-strong)}summary{padding:.75em 0;color:var(--teal-ink);font:600 16px/1.5 system-ui,sans-serif;cursor:pointer}
+code{padding:2px 4px;background:var(--surface-alt);font:.86em/1.6 var(--font-mono);overflow-wrap:anywhere}pre{overflow:auto;padding:14px 18px;background:var(--surface-alt)}pre code{padding:0;overflow-wrap:normal}
+.tab-wrap{overflow-x:auto;margin:1em 0}table{min-width:100%;border-collapse:collapse;font:15px/1.5 system-ui,sans-serif;overflow-wrap:normal}th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{border-bottom:1.5px solid var(--ink)}
+.play{display:inline-block;padding:12px 20px;background:var(--teal-ink);color:var(--ink-inv);font:600 17px/1.4 system-ui,sans-serif;text-decoration:none}
+.list{padding:0;list-style:none}.list li{margin:0;border-bottom:1px solid var(--line)}.list a{display:grid;grid-template-columns:2.4em 1fr;padding:14px 0;text-decoration:none}.list b{color:var(--teal-ink);font-size:21px}.list strong{color:var(--ink);font-size:19px;line-height:1.4}.list span{grid-column:2;color:var(--ink-2);font-size:16px}
+.next{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;margin-top:40px;padding-top:12px;border-top:1px solid var(--line-strong);font:500 16px/1.4 system-ui,sans-serif}.note{color:var(--ink-2);font-size:16px}
+@media(max-width:650px){body{font-size:17px}main{padding:22px 18px 48px}.top{gap:4px 14px;padding:4px 18px;font-size:14px}@media(max-width:389px){.top{gap:4px 10px;padding:4px 12px;font-size:12.5px}}h1{font-size:29px}th,td{padding:7px 6px}table{font-size:13px}}
+
+body{font-family:var(--serif);line-height:1.9}h1{line-height:1.3}
+.command-flag{display:inline-block;max-width:100%}.lab{padding:12px 16px;background:var(--surface-inset);border-left:3px solid var(--teal);font:500 16px/1.7 var(--font-sans)}
+.list b{font-size:19px}.list strong{font-weight:400}.list li a{padding:11px 0}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="全站"><a href="index.html">动手学 AI 供应链</a><a href="../try.html">试玩</a><a href="../index.html">互动版</a></nav>
+<main>
+<h1>经营练习簿</h1>
+<p>乙店有 13 件饼干，今天要卖 8 件。甲店一件也没有，来要一箱 8 件，运费 22 元。多卖一件，赚 4 元。</p>
+<p><strong>这一箱发走，全网多赚还是少赚？乙店今天只要卖 7 件呢？</strong></p>
+<details><summary>答案，也是练习簿第 07 页</summary>
+<p>发走 8 件，乙店还剩 5 件，少卖 3 件。甲店多卖 8 件，全网多卖 5 件，多赚毛利 20 元。付 22 元运费，<strong>亏 2 元</strong>。</p>
+<p>乙店只要卖 7 件，就只少卖 2 件。全网<strong>净增 2 元</strong>。</p>
+<p>这只说明这条线路比不调好，别的线路还要另外比。</p>
+</details>
+<p>这样的题，每章有一道，都在<a download="" href="../book/workbook/%E7%BB%8F%E8%90%A5%E7%BB%83%E4%B9%A0%E7%B0%BF.xlsx" title="保存 workbook/经营练习簿.xlsx">经营练习簿.xlsx</a>里。改一个格，答案马上重算。</p>
+<h2>怎么用</h2>
+<ol>
+<li>用 Excel 打开练习簿，<strong>先另存一份</strong>。</li>
+<li>点「使用导航」里的章名，进那一页。</li>
+<li><strong>先猜结果</strong>，再按橙色提示，只改一个蓝底格。</li>
+<li>看绿色公式格，跟你猜的一样吗？</li>
+<li>点右上角「返回导航」，查原来的数。</li>
+</ol>
+<p>先试第 07 页：把 B5 从 8 改成 7，看 B13 跟你刚才算的一样吗。</p>
+<p>各页互相独立，改一页，不会动到别的章。手机预览能看到初始值。要试改，请用能重算公式的表格软件。</p>
+<h2>每题改哪一格，会变成什么</h2>
+<p>先猜，再展开对答案。箭头左边是原来的数，右边是试改一次以后的数。原来的数也能在导航的最后一列找到。</p>
+<p>金额一般用元。第 25 题用千元，第 30 题用分。</p>
+<details><summary>01–08　从一瓶酸奶到十店分货</summary>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>章</th>
+<th>改一格</th>
+<th>看结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>B7 缺货小时 12 → 0</td>
+<td>162 店可售 4 → 16 小时，核查优先级变成并列。两店的销量指数都是 1.9，不能换算成订货量。</td>
+</tr>
+<tr>
+<td>02</td>
+<td>B7 后仓 0 → 2 瓶</td>
+<td>差异 −2 → 0 瓶。先补架，再按目标补订 1 箱，货款 36 元。</td>
+</tr>
+<tr>
+<td>03</td>
+<td>B6 交期 2 → 1 天</td>
+<td>B7 仍约 11.14 瓶/天。B12 从 2 箱变 0 箱，B13 从 72 元变 0 元，B14 从第 3 天变成“无订单”。签后可用的钱按 B10 减 B13 算，从 928 元变 1,000 元。</td>
+</tr>
+<tr>
+<td>04</td>
+<td>B5 估值 2 → 6 元/瓶</td>
+<td>期末现金仍是 2,456 元，净资产增量 1,316 → 1,324 元。在途只计一次，应付照扣。</td>
+</tr>
+<tr>
+<td>05</td>
+<td>B5 烤制 13 → 16 只</td>
+<td>需求固定 15 只，净收益 78 → 87 元。经营损失另列，不能重复扣。</td>
+</tr>
+<tr>
+<td>06</td>
+<td>B5 需求 3 → 8 箱</td>
+<td>第 2 天先卖临期批次，能少扔的箱数 3 → 0。只比较当天。</td>
+</tr>
+<tr>
+<td>07</td>
+<td>B5 乙需求 8 → 7 件</td>
+<td>B13 从 −2 变 +2 元，建议反过来。</td>
+</tr>
+<tr>
+<td>08</td>
+<td>B5 丁分得 1 → 2 箱</td>
+<td>丁满足率 56.25% → 62.50%，乙让出 1 箱，总量仍是 12 箱。改成 3 箱时，乙两天缺 3 件，少赚 12 元。</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<details><summary>09–16　从总部对账到一米货架</summary>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>章</th>
+<th>改一格</th>
+<th>看结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>09</td>
+<td>B5 内部价 48 → 59 元</td>
+<td>乙的增量 −12 → −1 元，甲的增量 10 → −1 元，合起来仍是 −2 元。</td>
+</tr>
+<tr>
+<td>10</td>
+<td>B5 成交额 92,120 → 94,697 元</td>
+<td>见下面的说明。</td>
+</tr>
+<tr>
+<td>11</td>
+<td>B5 提前 0 → 17 天</td>
+<td>没有后车接上要 84 天，有后车接上要 17 天。提前 17 天，两者净变化分别是 −3,980 和 +270 元。提前 0 天，都少收 5,000 元。</td>
+</tr>
+<tr>
+<td>12</td>
+<td>B5 晚到 2 → 0 天</td>
+<td>乙含延误的成本原来是 10,132.85 元，和甲的差从 +132.85 变 −27.15 元。</td>
+</tr>
+<tr>
+<td>13</td>
+<td>B5 查实重复 1 → 0</td>
+<td>第 10 笔后余额 1,200 → 1,800 元。少记重复款是账面纠错。</td>
+</tr>
+<tr>
+<td>14</td>
+<td>B4 服务下限 95% → 90%</td>
+<td>要输入百分号。原来四组都没达标，试改后只有 A、B 达标。</td>
+</tr>
+<tr>
+<td>15</td>
+<td>B5 第六期茶干 4 → 8 件</td>
+<td>店 01 统一榜两期 100 → 112 元，分店榜仍是 108 元，分店的优势 +8 → −4 元。</td>
+</tr>
+<tr>
+<td>16</td>
+<td>B5 愿转购 4 → 0 人</td>
+<td>A 只余 2 件，实际转购 2 → 0 件。ACE 毛利 56 → 50 元，ABC 仍是 54 元。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>第 10 题。</strong> B12、B13 保留理论原值，B16、B17 分别向下取到整元和分。</p>
+<ul>
+<li>原来的目标上限是 80,473.40 元。保本上限显示为 85,376.68 元，按分报价，严格保本最多报 85,376.67 元。</li>
+<li>要价 83,000 元时，卖 94,696 元还没达标，再加 1 元才达标。</li>
+</ul>
+</details>
+<details><summary>17–24　从临期折价到主仓停摆</summary>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>章</th>
+<th>改一格</th>
+<th>看结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>17</td>
+<td>B5 八元需求 11 → 13 个</td>
+<td>折后贡献 −1 → 17 元，比原价多赚 −11 → 7 元。</td>
+</tr>
+<tr>
+<td>18</td>
+<td>B5 丙刚售 5 → 4 个</td>
+<td>两盘增益 55 → −66 元，确认 2 → 0 盘。</td>
+</tr>
+<tr>
+<td>19</td>
+<td>B5 下限 95 → 94，填整数</td>
+<td>签批时，两条经验方案都通过 95% 历史线。验收时，两天交期即供 66/70，四天 68/70。达标方案里较低的占款从 276 降到 168 元。</td>
+</tr>
+<tr>
+<td>20</td>
+<td>B5 取货 26 → 28 分钟</td>
+<td>隔日送首日，乙缺 2 → 0 箱，仍比预约晚 3 分钟，罚 3 元。</td>
+</tr>
+<tr>
+<td>21</td>
+<td>B5 终端 33 → 32 箱</td>
+<td>逐级投产 48 → 32 箱，共享投产 37 → 32 箱。</td>
+</tr>
+<tr>
+<td>22</td>
+<td>B5 目标 800 → 900 店</td>
+<td>AC 换成 ABC，总费 3,799 → 4,449.50 元。选 1,000 店，没有可行方案。要是粘贴绕开下拉框，填了 850，会显示“档外”，不套用别的档的运费或覆盖率。</td>
+</tr>
+<tr>
+<td>23</td>
+<td>B5 同峰 0 → 1</td>
+<td>售前日均占款差仍是 240 元。共享成交 1,380 → 1,236 件，满足率 100% → 89.57%，改选自备。</td>
+</tr>
+<tr>
+<td>24</td>
+<td>B5 四天实际及时急送合计 0 → 3 件</td>
+<td>总费用 752 → 767 元，比正常多付 137 → 152 元，癸店不再缺货。</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<details><summary>25–32　从资金占用到新城派车</summary>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>章</th>
+<th>改一格</th>
+<th>看结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>25</td>
+<td>B5 店月销售 34 → 27 千元</td>
+<td>店最终增量 30 → −5 千元，第七月回收变成未回收。仓仍多 22 千元。</td>
+</tr>
+<tr>
+<td>26</td>
+<td>B5 T1 成交 98,000 → 94,000 元</td>
+<td>近邻误差 1,000 → 5,000 元，基准误差 4,000 → 0 元。</td>
+</tr>
+<tr>
+<td>27</td>
+<td>B5 复核线 15 → 16 天</td>
+<td>已售均值 12.5 天，受限平均 15.7552 天，未售占款 282,000 元。复核变成沿用。</td>
+</tr>
+<tr>
+<td>28</td>
+<td>B5 高频 0 → 1</td>
+<td>留钱净增 4,500 → 9,500 元，先收仍是 8,000 元。</td>
+</tr>
+<tr>
+<td>29</td>
+<td>B5 车清算价 37,000 → 43,000 元</td>
+<td>清算差额是成本减清算款，负数表示溢价。车净增 −4,000 → 2,000 元，零食仍是 1,500 元。</td>
+</tr>
+<tr>
+<td>30</td>
+<td>B5 查证 4 → 5 分钟</td>
+<td>O01 完成 7 → 8 分钟，从按时命中变成迟查。两张共花 740 → 840 分。</td>
+</tr>
+<tr>
+<td>31</td>
+<td>B5 有效撤回 0 → 1</td>
+<td>本单 720 → 0 元，可用 280 → 1,000 元。补回执不重复冲销。</td>
+</tr>
+<tr>
+<td>32</td>
+<td>B5 新城乙需求 5 → 8 件</td>
+<td>乙从 13 件里调出 8 件，少卖 0 → 3 件。甲准时多卖 6 件，净增从 6 × (10 − 7) − 10 = 8 元，变成 3 × 3 − 10 = −1 元。</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<details><summary>33–34　从签收单到派车规则</summary>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>章</th>
+<th>改一格</th>
+<th>看结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>33</td>
+<td>B5 第十天运费 24 → 23.80 元</td>
+<td>固定法仍发，十天合计 −34 → −33.80 元。更新法从停改发，合计 −12 → −41.80 元。</td>
+</tr>
+<tr>
+<td>34</td>
+<td>B5 抽签批运费 24 → 22 元</td>
+<td>四趟合计 −6 → +2 元。八趟全发估计 −12 → +4 元，只发四趟摊到八次，从 −0.75 变 +0.25 元。</td>
+</tr>
+</tbody>
+</table></div>
+<p>两题的蓝格都用元填，最多两位小数。先在空单上作答，再开练习簿。</p>
+<ul>
+<li>第 33 题：先记下第十天早上的建议，再看晚到的回放。</li>
+<li>第 34 题：只给 B 批改价。A 批的四张空白，始终没有签收记录。</li>
+</ul>
+</details>
+<h2>这些数从哪来，能信到哪一步</h2>
+<p>除了第 01 题取自公开记录，其余都是编出来的案例或模拟。每页只改一个数，<strong>只算这一页的结果</strong>。蓝格旁边写了时点和假设，灰格和公式里的常数是固定的。要重排、重选或重做模拟，请回到对应的章节。</p>
+<details><summary>01 到 14 题的数据</summary>
+<ul>
+<li><strong>01</strong> 取自<a download="" href="../book/demand/forms/01-example.csv" title="保存 demand/forms/01-example.csv">公开记录核查单</a>。小时标记只用来排查。另一个遮挡实验的误差，不能当作当天真实的缺货量。</li>
+<li><strong>02 至 09</strong> 是合成案例或纸笔推演。</li>
+<li><strong>03、04、14</strong> 沿用<a download="" href="../book/common.py" title="保存 common.py">小铺开局</a>，各自用不同的决策或需求情景。04 的订单是固定的，改估值不会重新订货。</li>
+<li><strong>10、11</strong> 是压力假设，算法见下一段折叠。</li>
+<li><strong>12、13</strong> 是模拟报价和离线回放，没有实际采购、调用模型或登记订单。</li>
+<li><strong>14</strong> 只用<a download="" href="../book/match/forms/14-example.csv" title="保存 match/forms/14-example.csv">选定的 H02 四组单据</a>，第 30 天清算，需求 406 瓶。实售 381、367、345、282 瓶，净资产增量分别是 1,512、1,472、1,368、1,152 元。用实售和“需求乘下限”直接比，等于也过线。只改筛选条件，各组的账目不变，不推断别的月份表现或真实收益。</li>
+</ul>
+</details>
+<details><summary>10、11 题的压力假设怎么算</summary>
+<p>90 天收车价这样算：成交额减去费用和目标利润，除以（1 + 额外利息系数），再减整备。整备也占用资金。</p>
+<p>成交额最多填两位小数。试填 92,141 元，B12 显示 80,494.00，原值其实略低一点，所以 B16 只允许报 80,493 元。向下取整以前，只消除浮点尾差。上限是负数，表示没有可行的报价。</p>
+<p>降价门槛是让利除以每天所得，向上取整。车位满着，而且后车能立即接上，才加每天 250 元。晚 7 天接上的 22 天门槛，另按<a href="ch11.html">第 11 章</a>试算。到底能提前几天，需要另找证据。</p>
+</details>
+<details><summary>15 到 32 题的固定条件</summary>
+<p>15 至 32 各取本章的一个决定。其中几题要注意：</p>
+<ul>
+<li><strong>16</strong> 固定两种陈列。</li>
+<li><strong>19</strong> 只改验收线，历史签批不变。</li>
+<li><strong>22</strong> 按样表的三档目标查分配结果。</li>
+<li><strong>28</strong> 沿用各情景里实际能买到的车。</li>
+</ul>
+</details>
+<details><summary>核对过哪些，哪些没有核对</summary>
+<p><strong>核对过初值：</strong> 第 15 至 32 题，已经逐题对过示例单里的关键行。点章号打开对应的样表：</p>
+<p><a download="" href="../book/assort/forms/15-example.csv" title="保存 assort/forms/15-example.csv">15</a> · <a download="" href="../book/assort/forms/16-example.csv" title="保存 assort/forms/16-example.csv">16</a> · <a download="" href="../book/bakery/forms/17-example.csv" title="保存 bakery/forms/17-example.csv">17</a> · <a download="" href="../book/bakery/forms/18-example.csv" title="保存 bakery/forms/18-example.csv">18</a> · <a download="" href="../book/buffer/forms/19-example.csv" title="保存 buffer/forms/19-example.csv">19</a> · <a download="" href="../book/freight/forms/20-example.csv" title="保存 freight/forms/20-example.csv">20</a> · <a download="" href="../book/freight/forms/21-example.csv" title="保存 freight/forms/21-example.csv">21</a> · <a download="" href="../book/hub/forms/22-example.csv" title="保存 hub/forms/22-example.csv">22</a> · <a download="" href="../book/reserve/forms/23-example.csv" title="保存 reserve/forms/23-example.csv">23</a> · <a download="" href="../book/reserve/forms/24-example.csv" title="保存 reserve/forms/24-example.csv">24</a> · <a download="" href="../book/capital/forms/25-example.csv" title="保存 capital/forms/25-example.csv">25</a> · <a download="" href="../book/appraisal/forms/26-example.csv" title="保存 appraisal/forms/26-example.csv">26</a> · <a download="" href="../book/appraisal/forms/27-example.csv" title="保存 appraisal/forms/27-example.csv">27</a> · <a download="" href="../book/portfolio/forms/28-example.csv" title="保存 portfolio/forms/28-example.csv">28</a> · <a download="" href="../book/capital/forms/29-example.csv" title="保存 capital/forms/29-example.csv">29</a> · <a download="" href="../book/assistantcase/forms/30-example.csv" title="保存 assistantcase/forms/30-example.csv">30</a> · <a download="" href="../book/assistantcase/forms/31-example.csv" title="保存 assistantcase/forms/31-example.csv">31</a> · <a download="" href="../book/migration/forms/32-example.csv" title="保存 migration/forms/32-example.csv">32</a></p>
+<p><strong>核对过原值和试改：</strong> 第 33、34 题，连同下面的临界报价，已按工作簿公式和随书程序分别算过。</p>
+<ul>
+<li><a download="" href="../book/arrival/forms/33-example.csv" title="保存 arrival/forms/33-example.csv">33 试运单</a>的末行对应原价 24 元。再试 23.85 和 23.86 元，更新法应该从发变成停。</li>
+<li><a download="" href="../book/arrival/forms/34-example.csv" title="保存 arrival/forms/34-example.csv">34 抽签单</a>的最后两行对应原价和试改。再填 22.50 元，样本正好打平。</li>
+</ul>
+<p><strong>用本地公式引擎核过试改：</strong> 第 15、22、27、32 题。第 15 题固定两榜，只给第六期多加四件茶干需求。第 27 题只移判断线，天数和本金都不变。</p>
+<p><strong>没有核对：</strong> 前 32 题里其余的试改，写的是手算预期。没有逐个试填所有允许的值，没有在桌面 Excel、Calc 或手机上实测，也没有验证真实门店的收益。</p>
+</details>
+<h2>自己重建一份</h2>
+<p>只想做题，不用看这里。想改题面或公式，再展开。</p>
+<details><summary>重建练习簿的命令</summary>
+<p>只需要 Python 3.11 和 openpyxl 3.1。把 <a download="" href="../book/workbook/build.py" title="保存 workbook/build.py">build.py</a> 单独放进一个空目录，在那里运行。已经装了 openpyxl，就跳过第一行：</p>
+<p class="aux-text">只有这一页？<a download="" href="../downloads/%E5%8A%A8%E6%89%8B%E5%AD%A6AI%E4%BE%9B%E5%BA%94%E9%93%BE-%E9%9A%8F%E4%B9%A6%E5%AE%9E%E9%AA%8C.zip">下载随书实验包</a>，解压后进入 <code>book</code> 文件夹再运行命令。</p><pre><code class="language-sh">python3 -m pip install "openpyxl&gt;=3.1,&lt;4"
+python3 build.py
+</code></pre>
+<p>默认生成 <code>经营练习簿-重建.xlsx</code>，不会覆盖已有文件。要再生成一份，用 <code>python3 build.py <span class="command-flag">-o</span> 练习副本.xlsx</code> 指定新文件名。</p>
+<p>脚本里自带本版练习的样例输入，不依赖原工作簿、其他章节的文件或网络。更新案例时，要同步改脚本里的样例。生成时会检查 35 页、218 个公式和 68 处内部导航。</p>
+</details>
+<details><summary>重建以后怎么检查</summary>
+<p><strong>随书成品和按原样重建的文件，都可以直接预览。</strong> 脚本里存有 218 个公式的初值，写入时保留可编辑的公式和自动重算设置。</p>
+<p>如果自己改了源码里的题面、数字或公式，脚本会跳过旧缓存。这时要用 Excel 或 LibreOffice Calc 完整重算并保存，预览器才会显示新结果。增删公式，还要同步更新脚本末尾的数量检查。</p>
+<p>先看这几格对不对：</p>
+<ul>
+<li>第 07 页 B13 是 −2.00 元。</li>
+<li>第 10 页 B12 是 80,473.40 元。</li>
+<li>第 14 页 B17 至 E17 都是「未达标」。把 B4 改成 90%，只有 A、B 两组变成「达标」。</li>
+</ul>
+</details>
+
+<nav class="next" aria-label="翻页"><a href="lot180.html">← 上一篇</a><a href="index.html">目录</a><a href="sources.html">下一篇 →</a></nav>
+</main>
+</body>
+</html>

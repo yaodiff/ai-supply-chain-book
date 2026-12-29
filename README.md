@@ -2,7 +2,7 @@
 
 **先替街角酸奶店签一张补货单：柜里有 24 瓶现货，每箱 6 瓶，今天订的货后天早上才到——你今天订几箱？**
 
-**[▶ 在线试玩：签第一张单](https://yaodiff.github.io/ai-supply-chain-book/try.html)**　·　**[在线读全书](https://yaodiff.github.io/ai-supply-chain-book/)**　·　[English](README.en.md)
+**[▶ 在线试玩：签第一张单](https://yaodiff.github.io/ai-supply-chain-book/try.html)**　·　**[读全书（文字版，打开快）](https://yaodiff.github.io/ai-supply-chain-book/read/)**　·　**[互动版](https://yaodiff.github.io/ai-supply-chain-book/)**　·　[English](README.en.md)
 
 不用安装，手机和电脑都能打开，建议用电脑浏览器。
 
@@ -287,7 +287,7 @@ python3 -B -m lot180 | cmp - lot180/expected.json
 
 ## 修改一章后，怎样同步网页和合订稿
 
-玩和读书都不需要安装工具。要改首课，请编辑[第 03 章的分章稿](book/orders/03.md)，保留目录结构，在根目录用 Python 3.11 执行下列命令。第一条只在缺依赖时运行，安装时可能需要联网。第二条用本地文件重新生成 `index.html`、`book/动手学AI供应链.md`、`downloads` 里的压缩包，并在 `dist` 里另存一份单文件离线版。**直接写在这两个生成文件里的改动会被覆盖。**
+玩和读书都不需要安装工具。要改首课，请编辑[第 03 章的分章稿](book/orders/03.md)，保留目录结构，在根目录用 Python 3.11 执行下列命令。第一条只在缺依赖时运行，安装时可能需要联网。第二条用本地文件重新生成 `index.html`、`book/动手学AI供应链.md`、`downloads` 里的压缩包，并在 `dist` 里另存一份单文件离线版。改完正文，再运行 `python3 -B build_read.py` 更新文字版，改了英文稿则运行 `python3 -B build_en.py`。**直接写在这两个生成文件里的改动会被覆盖。**
 
 ```sh
 python3 -m pip install markdown-it-py beautifulsoup4

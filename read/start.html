@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>动手学 AI 供应链 · 动手学 AI 供应链</title>
+<script>if(matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.dataset.theme='dark'</script>
+<style>/* 颜色、字体和间距的唯一来源，角色说明见 design/MASTER.md。插图只用 --p- 开头的变量。 */
+:root{
+  --serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","Noto Serif SC","STSong","SimSun",serif;
+  --font-sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+  --font-mono:ui-monospace,"SFMono-Regular","Menlo","Consolas",monospace;
+  --desk:#E9E1D2;--surface:#FFFDF9;--surface-alt:#EFE9DE;--surface-inset:#F4EFE5;
+  --ink:#172126;--ink-2:#425057;--ink-3:#5F6C74;--ink-inv:#FFFDF9;
+  --line:rgba(23,33,38,.12);--line-strong:rgba(23,33,38,.3);
+  --teal:#0B8770;--teal-hover:#086E5B;--teal-ink:#076957;--teal-soft:rgba(11,135,112,.12);--teal-soft-strong:rgba(11,135,112,.2);
+  --coral:#D95326;--coral-ink:#B33C15;--coral-soft:rgba(217,83,38,.1);
+  --gutter:rgba(23,33,38,.13);
+  /* 第一课两店的橱窗与店牌 */
+  --p-board-ink:#FFFDF9;--p-glass:#DDEFE9;--p-plaster:#F3ECDF;--p-tile:#56646A;--p-wood:#C79A6B;--p-wood-d:#9A6E43;--p-wood-l:#DDB98F;
+  --p-jar:#FBF6EA;--p-line:#26343B;
+  --p-cap:#0B8770;--p-cap-d:#076957;--p-cap-l:#3FA891;
+  --p-board:#1C282E;--p-ghost:#66747C;--p-text:#26343B;
+  /* 街区材质：每种颜色依次是顶面、受光面、背光面，由 design/tones.py 从底色推出 */
+  --g-road:#C3D8D6;--g-walk:#FBF2DF;--g-curb:#DCCDAE;--g-paint:#FFFDF6;--g-grass:#C3D6A2;--g-water:#9CCBD2;--g-shadow:rgba(52,66,112,.17);--g-gap:#6B4A1D;--g-shine:rgba(255,250,230,.75);--g-walk-far:#F1E8D5;--g-zebra:#EFF4EE;--w-far:#CDBFA4;--short:#CF4520;--board-paper:#FFFDF6;--board-ink:#172126;
+  --w-lit:#FFE3A0;--w-dim:#8FA9B1;--w-shine:rgba(255,255,255,.3);--w-lamp:#FFE9B0;--w-glow:0;--skin:#E3B48F;--go:#0B8770;--go-deep:#076957;--go-soft:rgba(11,135,112,.2);--go-mid:rgba(11,135,112,.55);
+  --m-cream-t:#F4E9D1;--m-cream-l:#EBDDC1;--m-cream-r:#B4B0A7;
+  --m-brick-t:#E0BAA4;--m-brick-l:#C78A70;--m-brick-r:#9B766E;
+  --m-rose-t:#ECD0BF;--m-rose-l:#DDB0A0;--m-rose-r:#AA9090;
+  --m-ochre-t:#EAD6AE;--m-ochre-l:#D9BC82;--m-ochre-r:#A7997B;
+  --m-sage-t:#CFD7BE;--m-sage-l:#A9BD9F;--m-sage-r:#86998F;
+  --m-slate-t:#BFC8C7;--m-slate-l:#8DA3AF;--m-slate-r:#72879A;
+  --m-plum-t:#CBBDBC;--m-plum-l:#A38E9B;--m-plum-r:#81788C;
+  --m-stone-t:#E6E0D1;--m-stone-l:#D3CEC1;--m-stone-r:#A3A5A7;
+  --m-tile-t:#7D8A8F;--m-tile-l:#5C6F79;--m-tile-r:#506374;
+  --m-teal-t:#42A08B;--m-teal-l:#138A74;--m-teal-r:#1D7671;
+  --m-ink-t:#556063;--m-ink-l:#2B3A42;--m-ink-r:#2D3E4E;
+  --m-wood-t:#F1C886;--m-wood-l:#E6A33A;--m-wood-r:#B08748;
+  --m-far-t:#F3E9D5;--m-far-l:#E9DEC8;--m-far-r:#D1C4B0;
+  --m-leaf-t:#65A48A;--m-leaf-l:#3F8F73;--m-leaf-r:#3B7970;
+  --m-leafb-t:#B7CFB3;--m-leafb-l:#7FAE8B;--m-leafb-r:#688F81;
+  --m-trunk-t:#C0A88F;--m-trunk-l:#8E6A4B;--m-trunk-r:#735F54;
+  /* 街区材质完 */
+}
+[data-theme=dark]{
+  --desk:#0E1315;--surface:#1B2328;--surface-alt:#26313A;--surface-inset:#222B31;
+  --ink:#F1EEE8;--ink-2:#C3CCD1;--ink-3:#9AA7AF;--ink-inv:#0B1916;
+  --line:rgba(241,238,232,.14);--line-strong:rgba(241,238,232,.34);
+  --teal:#1FB296;--teal-hover:#2BC7A9;--teal-ink:#4BD6BA;--teal-soft:rgba(31,178,150,.16);--teal-soft-strong:rgba(31,178,150,.26);
+  --coral:#F07246;--coral-ink:#FF9470;--coral-soft:rgba(240,114,70,.14);--gutter:rgba(0,0,0,.3);
+  /* 第一课两店的橱窗与店牌 */
+  --p-board-ink:#F5F2EB;--p-glass:#2C5A56;--p-plaster:#1D272D;--p-tile:#2A363D;--p-wood:#8F6844;--p-wood-d:#6B4A2C;--p-wood-l:#A9805A;
+  --p-jar:#E9E2D2;--p-line:#0D1418;
+  --p-cap:#1A9E84;--p-cap-d:#0F5F50;--p-cap-l:#5CC9B2;
+  --p-board:#0C1317;--p-ghost:#A9BDB9;--p-text:#E7E3DA;
+  /* 街区材质：每种颜色依次是顶面、受光面、背光面，由 design/tones.py 从底色推出 */
+  --g-road:#1D282F;--g-walk:#2A363D;--g-curb:#35434B;--g-paint:#8C9A9C;--g-grass:#26383A;--g-water:#1C3540;--g-shadow:rgba(2,7,11,.42);--g-gap:#2B1D09;--g-shine:rgba(255,236,190,.4);--g-walk-far:#222D34;--g-zebra:#34424A;--w-far:#4C5558;--short:#CB4420;--board-paper:#E9DFC9;--board-ink:#172126;
+  --w-lit:#FFD27A;--w-dim:#34505B;--w-shine:rgba(255,255,255,.12);--w-lamp:#FFD98C;--w-glow:1;--skin:#A98367;--go:#35D0B0;--go-deep:#0B7A66;--go-soft:rgba(53,208,176,.2);--go-mid:rgba(53,208,176,.5);
+  --m-cream-t:#656D6D;--m-cream-l:#5C615F;--m-cream-r:#383D3E;
+  --m-brick-t:#5A5555;--m-brick-l:#504543;--m-brick-r:#312C2E;
+  --m-rose-t:#616064;--m-rose-l:#585253;--m-rose-r:#353438;
+  --m-ochre-t:#60645B;--m-ochre-l:#565649;--m-ochre-r:#343632;
+  --m-sage-t:#526463;--m-sage-l:#465653;--m-sage-r:#2B3737;
+  --m-slate-t:#495C68;--m-slate-l:#3C4D59;--m-slate-r:#25313A;
+  --m-plum-t:#505662;--m-plum-l:#444652;--m-plum-r:#2A2D37;
+  --m-stone-t:#5E696D;--m-stone-l:#545C5F;--m-stone-r:#333A3E;
+  --m-tile-t:#3B4D58;--m-tile-l:#2C3C46;--m-tile-r:#1C2730;
+  --m-teal-t:#25766D;--m-teal-l:#136A5E;--m-teal-r:#0D423E;
+  --m-ink-t:#2C3D48;--m-ink-l:#1B2A33;--m-ink-r:#121D25;
+  --m-wood-t:#B8904B;--m-wood-l:#BC8937;--m-wood-r:#6F5427;
+  --m-far-t:#656E6F;--m-far-l:#5C6161;--m-far-r:#373D3F;
+  --m-leaf-t:#345A59;--m-leaf-l:#244B47;--m-leaf-r:#173030;
+  --m-leafb-t:#455F5D;--m-leafb-l:#38514C;--m-leafb-r:#223433;
+  --m-trunk-t:#4A4B4A;--m-trunk-l:#3D3A37;--m-trunk-r:#252627;
+  /* 街区材质完 */
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--desk);-webkit-text-size-adjust:100%;scroll-padding:72px 0 90px;color-scheme:light}
+[data-theme=dark]{color-scheme:dark}
+body{margin:0;color:var(--ink);background:var(--desk);font:400 16px/1.75 var(--serif);font-variant-numeric:tabular-nums lining-nums;overflow-wrap:anywhere}
+h1,h2,h3,h4,p,ol,ul,dl,dd,figure,fieldset,table{margin:0;padding:0}
+fieldset{border:0;min-width:0}ol,ul{list-style:none}
+h1,h2,h3{font-weight:700;text-wrap:balance}
+svg{display:block;max-width:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+button:disabled{cursor:not-allowed;opacity:.45}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:3px}
+[tabindex="-1"]:focus{outline:0}
+.pos{color:var(--teal-ink)}.neg{color:var(--coral-ink)}
+.noscript{max-width:40em;margin:20vh auto;padding:0 20px}
+
+body{margin:0;background:var(--desk);color:var(--ink);font:18px/1.7 Georgia,"Iowan Old Style","Times New Roman",serif}
+.top{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;padding:8px 24px;background:var(--surface);border-bottom:1px solid var(--line-strong);font:500 15px/1.4 system-ui,sans-serif}
+.top a,.next a{display:inline-flex;align-items:center;min-height:44px}.top a:first-child{margin-right:auto;font-weight:700}
+main{box-sizing:border-box;max-width:800px;margin:0 auto;padding:36px 40px 72px;background:var(--surface);overflow-wrap:break-word}
+a{color:var(--teal-ink);text-underline-offset:.19em}a:focus-visible,summary:focus-visible,.tab-wrap:focus-visible{outline:2px solid var(--teal-ink);outline-offset:2px}
+h1{margin:0 0 24px;padding-bottom:18px;border-bottom:2px solid var(--ink);font-size:40px;line-height:1.2;text-wrap:balance}
+h2{margin:1.9em 0 .6em;font-size:1.45em;line-height:1.3;text-wrap:balance}h2::before{content:"";display:block;width:34px;height:4px;margin-bottom:12px;background:var(--teal)}h3{margin:1.5em 0 .5em;font-size:1.12em;line-height:1.4}
+p,ul,ol,pre,blockquote{margin:0 0 1em}ul{padding-inline-start:1.4em;list-style:disc}ol{padding-inline-start:1.6em;list-style:decimal}li{margin:.35em 0}
+blockquote{padding:14px 22px;border-top:2px solid var(--teal);background:var(--surface-inset)}blockquote p:last-child{margin:0}
+details{margin:1.2em 0;border-block:1px solid var(--line-strong)}summary{padding:.75em 0;color:var(--teal-ink);font:600 16px/1.5 system-ui,sans-serif;cursor:pointer}
+code{padding:2px 4px;background:var(--surface-alt);font:.86em/1.6 var(--font-mono);overflow-wrap:anywhere}pre{overflow:auto;padding:14px 18px;background:var(--surface-alt)}pre code{padding:0;overflow-wrap:normal}
+.tab-wrap{overflow-x:auto;margin:1em 0}table{min-width:100%;border-collapse:collapse;font:15px/1.5 system-ui,sans-serif;overflow-wrap:normal}th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{border-bottom:1.5px solid var(--ink)}
+.play{display:inline-block;padding:12px 20px;background:var(--teal-ink);color:var(--ink-inv);font:600 17px/1.4 system-ui,sans-serif;text-decoration:none}
+.list{padding:0;list-style:none}.list li{margin:0;border-bottom:1px solid var(--line)}.list a{display:grid;grid-template-columns:2.4em 1fr;padding:14px 0;text-decoration:none}.list b{color:var(--teal-ink);font-size:21px}.list strong{color:var(--ink);font-size:19px;line-height:1.4}.list span{grid-column:2;color:var(--ink-2);font-size:16px}
+.next{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;margin-top:40px;padding-top:12px;border-top:1px solid var(--line-strong);font:500 16px/1.4 system-ui,sans-serif}.note{color:var(--ink-2);font-size:16px}
+@media(max-width:650px){body{font-size:17px}main{padding:22px 18px 48px}.top{gap:4px 14px;padding:4px 18px;font-size:14px}@media(max-width:389px){.top{gap:4px 10px;padding:4px 12px;font-size:12.5px}}h1{font-size:29px}th,td{padding:7px 6px}table{font-size:13px}}
+
+body{font-family:var(--serif);line-height:1.9}h1{line-height:1.3}
+.command-flag{display:inline-block;max-width:100%}.lab{padding:12px 16px;background:var(--surface-inset);border-left:3px solid var(--teal);font:500 16px/1.7 var(--font-sans)}
+.list b{font-size:19px}.list strong{font-weight:400}.list li a{padding:11px 0}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="全站"><a href="index.html">动手学 AI 供应链</a><a href="../try.html">试玩</a><a href="../index.html">互动版</a></nav>
+<main>
+<h1>动手学 AI 供应链</h1>
+<p><strong>昨天卖了 15 瓶酸奶，今天要不要再订一箱？</strong></p>
+<p>订多了会过期，订少了顾客白跑一趟。AI 可以帮你猜明天卖几瓶，可猜得更准，月底不一定赚得更多。</p>
+<p>这本书有 34 道这样的经营题，从一家小店、十家连锁，写到二手车场。每道题都先给你当时能看到的材料，等你做完决定，再揭开后来发生的事。你会用到 AI，也会看到它在哪里帮不上忙。</p>
+<p>读前几章，会加减乘除就够了。想改代码，再装 Python。</p>
+<h2>从这里开始</h2>
+<p><strong>先订一箱酸奶。</strong> 打开网页版，柜里有 24 瓶，今天订的货后天才到。选个箱数，签单，看看后天有没有人空手离开。大约一分钟。</p>
+<p>然后读<a href="ch03.html">第 03 章</a>，弄清刚才为什么会缺货或剩货。再读<a href="ch14.html">第 14 章</a>，看换一种 AI 预测，月底到底多赚还是少赚。</p>
+<h2>接着读什么</h2>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>你关心的事</th>
+<th>按这个顺序读</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>管一家店</td>
+<td><a href="ch02.html">账上有货却买不到</a> → <a href="ch03.html">今天订几箱</a> → <a href="ch04.html">月底钱去哪了</a> → <a href="ch19.html">安全库存留几天</a></td>
+</tr>
+<tr>
+<td>管很多家店</td>
+<td><a href="ch07.html">跨店调货</a> → <a href="ch08.html">缺货时先给谁</a> → <a href="ch20.html">每天送还是隔天送</a> → <a href="ch24.html">主仓停了怎么办</a></td>
+</tr>
+<tr>
+<td>管二手车</td>
+<td><a href="ch10.html">最多出多少钱收</a> → <a href="ch11.html">降价还是再等</a> → <a href="ch27.html">没卖掉的车怎么算</a> → <a href="ch28.html">收贵的还是便宜的</a></td>
+</tr>
+<tr>
+<td>判断 AI 值不值得用</td>
+<td><a href="ch14.html">预测和订法谁在赚钱</a> → <a href="ch12.html">报价让 AI 来读</a> → <a href="ch13.html">错单谁来拦</a> → <a href="ch30.html">助手早上先查什么</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2>想亲手比一比</h2>
+<p>网页版的「实验」里可以直接玩，不用写代码：</p>
+<ul>
+<li><strong>新手挑战</strong>　先用 12 个月练手，再拿没见过的 100 个月检验你的订法。</li>
+<li><strong>四种模型</strong>　同一家店换四种预测方法，看谁月底赚得多。</li>
+<li><strong>供货合同</strong>　缺货要赔钱时，该换模型，还是多备几瓶？</li>
+</ul>
+<p>想改代码，从这几份笔记本里选：<a download="" href="../book/match/first_tree.ipynb" title="保存 match/first_tree.ipynb">自己训练一棵树</a>、<a download="" href="../book/labs/duel.ipynb" title="保存 labs/duel.ipynb">自己写订货规则</a>、<a download="" href="../book/labs/advanced.ipynb" title="保存 labs/advanced.ipynb">比较四种模型</a>、<a download="" href="../book/labs/contract.ipynb" title="保存 labs/contract.ipynb">改赔付合同</a>。下载时请保留整个文件夹，它们要用到旁边的文件。</p>
+<h2>三十四个经营决定</h2>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>章</th>
+<th>今天遇到的事</th>
+<th>要交的单据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td><a href="ch01.html">两家店卖得一样多，真的一样好卖吗？</a></td>
+<td><a download="" href="../book/demand/forms/01-blank.csv" title="保存 demand/forms/01-blank.csv">补货证据</a></td>
+</tr>
+<tr>
+<td>02</td>
+<td><a href="ch02.html">账上有货，顾客怎么还买不到？</a></td>
+<td><a download="" href="../book/shelf/forms/02-blank.csv" title="保存 shelf/forms/02-blank.csv">盘点差异</a></td>
+</tr>
+<tr>
+<td>03</td>
+<td><a href="ch03.html">开门前，今天该订几箱？</a></td>
+<td><a download="" href="../book/orders/forms/03-first-blank.csv" title="保存 orders/forms/03-first-blank.csv">首单对照</a> · <a download="" href="../book/orders/forms/03-blank.csv" title="保存 orders/forms/03-blank.csv">整箱订货</a></td>
+</tr>
+<tr>
+<td>04</td>
+<td><a href="ch04.html">卖得挺好，月底钱去哪了？</a></td>
+<td><a download="" href="../book/ledger/forms/04-blank.csv" title="保存 ledger/forms/04-blank.csv">现金月结</a> · 纸笔</td>
+</tr>
+<tr>
+<td>05</td>
+<td><a href="ch05.html">面包明天烤多少？</a></td>
+<td><a download="" href="../book/fresh/forms/05-blank.csv" title="保存 fresh/forms/05-blank.csv">明日备货</a></td>
+</tr>
+<tr>
+<td>06</td>
+<td><a href="ch06.html">先卖哪一批，能少扔几箱？</a></td>
+<td><a download="" href="../book/fresh/forms/06-blank.csv" title="保存 fresh/forms/06-blank.csv">批次出库</a></td>
+</tr>
+<tr>
+<td>07</td>
+<td><a href="ch07.html">乙、丙还是不派车？</a></td>
+<td><a download="" href="../book/network/forms/07-blank.csv" title="保存 network/forms/07-blank.csv">跨店调货</a></td>
+</tr>
+<tr>
+<td>08</td>
+<td><a href="ch08.html">货只到了一半，先给哪家店？</a></td>
+<td><a download="" href="../book/network/forms/08-blank.csv" title="保存 network/forms/08-blank.csv">限量分货</a></td>
+</tr>
+<tr>
+<td>09</td>
+<td><a href="ch09.html">甲店多赚十元，公司为什么反而少赚？</a></td>
+<td><a download="" href="../book/network/forms/09-blank.csv" title="保存 network/forms/09-blank.csv">总部对账</a> · 纸笔</td>
+</tr>
+<tr>
+<td>10</td>
+<td><a href="ch10.html">标价十万元，最多出多少钱收？</a></td>
+<td><a download="" href="../book/cars/forms/10-blank.csv" title="保存 cars/forms/10-blank.csv">收车报价</a></td>
+</tr>
+<tr>
+<td>11</td>
+<td><a href="ch11.html">降价五千，还是再等两周？</a></td>
+<td><a download="" href="../book/cars/forms/11-blank.csv" title="保存 cars/forms/11-blank.csv">库龄与调价</a></td>
+</tr>
+<tr>
+<td>12</td>
+<td><a href="ch12.html">供应商报价便宜五个点，要换吗？</a></td>
+<td><a download="" href="../book/quotes/forms/12-blank.csv" title="保存 quotes/forms/12-blank.csv">采购比价</a></td>
+</tr>
+<tr>
+<td>13</td>
+<td><a href="ch13.html">重复下单，谁来拦？</a></td>
+<td><a download="" href="../book/guard/forms/13-blank.csv" title="保存 guard/forms/13-blank.csv">异常拦截</a></td>
+</tr>
+<tr>
+<td>14</td>
+<td><a href="ch14.html">赚到的钱来自预测，还是订货方法？</a></td>
+<td><a download="" href="../book/match/forms/14-blank.csv" title="保存 match/forms/14-blank.csv">四组成绩</a> · <a download="" href="../book/match/forms/14-day2-blank.csv" title="保存 match/forms/14-day2-blank.csv">第二天的两张单</a></td>
+</tr>
+<tr>
+<td>15</td>
+<td><a href="ch15.html">十店能共用畅销榜吗？</a></td>
+<td><a download="" href="../book/assort/forms/15-blank.csv" title="保存 assort/forms/15-blank.csv">分店选品</a></td>
+</tr>
+<tr>
+<td>16</td>
+<td><a href="ch16.html">货架只有一米，谁上架？</a></td>
+<td><a download="" href="../book/assort/forms/16-blank.csv" title="保存 assort/forms/16-blank.csv">货架陈列</a></td>
+</tr>
+<tr>
+<td>17</td>
+<td><a href="ch17.html">晚七点要不要降价？</a></td>
+<td><a download="" href="../book/bakery/forms/17-blank.csv" title="保存 bakery/forms/17-blank.csv">晚间折价</a></td>
+</tr>
+<tr>
+<td>18</td>
+<td><a href="ch18.html">销量翻倍，追不追单？</a></td>
+<td><a download="" href="../book/bakery/forms/18-blank.csv" title="保存 bakery/forms/18-blank.csv">追单判断</a> · 纸笔</td>
+</tr>
+<tr>
+<td>19</td>
+<td><a href="ch19.html">安全库存留几天？</a></td>
+<td><a download="" href="../book/buffer/forms/19-blank.csv" title="保存 buffer/forms/19-blank.csv">补货点</a></td>
+</tr>
+<tr>
+<td>20</td>
+<td><a href="ch20.html">每天送还是隔天送？</a></td>
+<td><a download="" href="../book/freight/forms/20-blank.csv" title="保存 freight/forms/20-blank.csv">发车计划</a></td>
+</tr>
+<tr>
+<td>21</td>
+<td><a href="ch21.html">多卖一箱，为何工厂多排一车？</a></td>
+<td><a download="" href="../book/freight/forms/21-blank.csv" title="保存 freight/forms/21-blank.csv">四级订单</a> · 纸笔</td>
+</tr>
+<tr>
+<td>22</td>
+<td><a href="ch22.html">千家店在哪开仓？</a></td>
+<td><a download="" href="../book/hub/forms/22-blank.csv" title="保存 hub/forms/22-blank.csv">仓网选址</a></td>
+</tr>
+<tr>
+<td>23</td>
+<td><a href="ch23.html">货放仓里还是店里？</a></td>
+<td><a download="" href="../book/reserve/forms/23-blank.csv" title="保存 reserve/forms/23-blank.csv">库存分配</a></td>
+</tr>
+<tr>
+<td>24</td>
+<td><a href="ch24.html">一个仓停摆能扛几天？</a></td>
+<td><a download="" href="../book/reserve/forms/24-blank.csv" title="保存 reserve/forms/24-blank.csv">停仓应急</a></td>
+</tr>
+<tr>
+<td>25</td>
+<td><a href="ch25.html">一笔预算，扩店还是扩仓？</a></td>
+<td><a download="" href="../book/capital/forms/25-blank.csv" title="保存 capital/forms/25-blank.csv">投资建议</a> · 纸笔</td>
+</tr>
+<tr>
+<td>26</td>
+<td><a href="ch26.html">一车一况，怎么挑可比车？</a></td>
+<td><a download="" href="../book/appraisal/forms/26-blank.csv" title="保存 appraisal/forms/26-blank.csv">可比车筛选</a></td>
+</tr>
+<tr>
+<td>27</td>
+<td><a href="ch27.html">没卖掉的车怎么算周转？</a></td>
+<td><a download="" href="../book/appraisal/forms/27-blank.csv" title="保存 appraisal/forms/27-blank.csv">未售周转</a></td>
+</tr>
+<tr>
+<td>28</td>
+<td><a href="ch28.html">收一台贵车还是几台便宜车？</a></td>
+<td><a download="" href="../book/portfolio/forms/28-blank.csv" title="保存 portfolio/forms/28-blank.csv">收车组合</a></td>
+</tr>
+<tr>
+<td>29</td>
+<td><a href="ch29.html">零食和车的压货风险差在哪？</a></td>
+<td><a download="" href="../book/capital/forms/29-blank.csv" title="保存 capital/forms/29-blank.csv">退出清算</a> · 纸笔</td>
+</tr>
+<tr>
+<td>30</td>
+<td><a href="ch30.html">助手早上先查什么？</a></td>
+<td><a download="" href="../book/assistantcase/forms/30-blank.csv" title="保存 assistantcase/forms/30-blank.csv">早班核查</a></td>
+</tr>
+<tr>
+<td>31</td>
+<td><a href="ch31.html">店长与采购意见冲突，谁决定？</a></td>
+<td><a download="" href="../book/assistantcase/forms/31-blank.csv" title="保存 assistantcase/forms/31-blank.csv">审批与撤回</a> · 纸笔</td>
+</tr>
+<tr>
+<td>32</td>
+<td><a href="ch32.html">换个城市还能照抄吗？</a></td>
+<td><a download="" href="../book/migration/forms/32-blank.csv" title="保存 migration/forms/32-blank.csv">新城派车</a> · 纸笔</td>
+</tr>
+<tr>
+<td>33</td>
+<td><a href="ch33.html">每天更新准时率，派车决定会更好吗？</a></td>
+<td><a download="" href="../book/arrival/forms/33-blank.csv" title="保存 arrival/forms/33-blank.csv">逐日派车</a></td>
+</tr>
+<tr>
+<td>34</td>
+<td><a href="ch34.html">没派过的车，能从签收单算出值不值吗？</a></td>
+<td><a download="" href="../book/arrival/forms/34-blank.csv" title="保存 arrival/forms/34-blank.csv">换规则核算</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2>用命令行核账</h2>
+<p>下面几节给想用 Python 复算的读者。只读书、玩网页可以跳过。</p>
+<h3>不装第三方包，先跑一个例子</h3>
+<p>把整份资料解压到本机，在含有本文件和 <code>demo.py</code> 的目录下使用 Python 3.11。以下三行分别演示教学月、只改第一笔订单、换月后再做同样的改变。Windows 可把 <code>python3</code> 换成 <code>py -3.11</code>。</p>
+<p class="aux-text">只有这一页？<a download="" href="../downloads/%E5%8A%A8%E6%89%8B%E5%AD%A6AI%E4%BE%9B%E5%BA%94%E9%93%BE-%E9%9A%8F%E4%B9%A6%E5%AE%9E%E9%AA%8C.zip">下载随书实验包</a>，解压后进入 <code>book</code> 文件夹再运行命令。</p><pre><code class="language-bash">python3 demo.py
+python3 demo.py --day 1 --boxes 2
+python3 demo.py --case H02 --day 1 --boxes 2
+</code></pre>
+<p>想自己出题，可以把 <code><span class="command-flag">--case</span></code> 换成 <code>H01</code> 至 <code>H20</code> 中任意一个编号，或用 <code>S01</code>、<code>S02</code> 看极端需求。加上 <code><span class="command-flag">--valuation</span> cost</code>，库存就改按进价估值。改动只在内存生效，不写入门店系统。</p>
+<h3>从第一张回单开始核账</h3>
+<p>在酸奶店、十店或车场签过一天，就能点「看日账」查当天明细。拿第 4 天自己的累计数减去第 3 天的累计数，和只改第 4 天的决定再比较，回答的是两个问题。<a href="ch04.html">第 04 章</a>末尾提供三组成对的日账和<a download="" href="../book/ledger/cash.py" title="保存 ledger/cash.py">复算程序</a>，可以任选一组对照，也可以换成自己导出的 CSV。</p>
+<p>打开解压后的 <code>book/ledger</code> 文件夹，在里面试十店 C07。前三天相同，第四天从停发改成庚店发往戊店。原单在前，改单在后，程序会用改单减原单。</p>
+<pre class="single-command"><code class="language-sh">python3 cash.py <span class="command-flag">forms/C07-d4-hold.csv</span> <span class="command-flag">forms/C07-d4-send.csv</span> <span class="command-flag">--day</span> 4
+</code></pre>
+<p>再反过来算，从发车改成停发。哪一个数会变号？</p>
+<pre class="single-command"><code class="language-sh">python3 cash.py <span class="command-flag">forms/C07-d4-send.csv</span> <span class="command-flag">forms/C07-d4-hold.csv</span> <span class="command-flag">--day</span> 4
+</code></pre>
+<p>换用自己的账，改名前请核对下载时的局号。把数字 4 换成改签日，程序就只核到那一天。若提前改过别的单，先看两份账最早从哪天不同。想看第 4 天的影响还能留多久，在同一目录运行 <code>python3 trail.py 6</code>，再试 <code>python3 trail.py 90 <span class="command-flag">--model</span></code>。<a download="" href="../book/ledger/trail.py" title="保存 ledger/trail.py">续签核算</a>，或<a download="" href="../downloads/%E5%8A%A8%E6%89%8B%E5%AD%A6AI%E4%BE%9B%E5%BA%94%E9%93%BE-%E9%9A%8F%E4%B9%A6%E5%AE%9E%E9%AA%8C.zip">下载随书实验包</a>用四份固定日账，第 5 天起分别按书中规则、需求与晚到估计继续。不加选项时沿用书中规则。做完回到上一级 <code>book</code> 文件夹。</p>
+<h3>核对自己的酸奶店日账</h3>
+<p>签满 30 天，在对局中点「导出日账」。把原始 CSV 放到 <code>demo.py</code> 旁，按局号与实际文件名运行。网页酸奶店有 H02、H01 和 DEV 三局。</p>
+<pre class="single-command"><code class="language-sh">python3 <span class="command-flag">-B</span> demo.py <span class="command-flag">--case</span> H02 <span class="command-flag">--check-ledger</span> "H02-经营日账.csv"
+</code></pre>
+<p>程序从「决定」一列读订单，重算你的结账明细、现金、库存和三方累计净增。保留原表头、行序与数字格式。先找你与回归树从领先变为持平或落后的那天，再按当天的实售、订货和报废核差额。只核账目是否相符，签单理由留给自己判断。</p>
+<h3>做完一道题，把时间拉长</h3>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>你在等什么</th>
+<th>先算一笔</th>
+<th>再往后查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单店的 30 天</td>
+<td><a href="ch03.html">第一笔订货</a>动了几箱</td>
+<td><a href="ch14.html">第 14 章</a>换月后，利润和服务还能同时过关吗？</td>
+</tr>
+<tr>
+<td>十店的 90 天</td>
+<td><a href="chain90.html">丙店给甲店发一箱</a>，车费 12 元</td>
+<td>丁店第 75 天在途的货，能算进当天销量吗？</td>
+</tr>
+<tr>
+<td>车场的 180 天</td>
+<td><a href="lot180.html">两张挂牌单</a>相隔一周调价</td>
+<td>第 33 天腾出车位，下一辆车什么时候才能接上？</td>
+</tr>
+</tbody>
+</table></div>
+<p>后两项是独立附加练习，均用合成情景。第一条命令看十店第 7 局，第二条看车场第 5 局。想先手算，直接点相应题面即可。</p>
+<pre><code class="language-bash">python3 -B -m chain90 --case 7 --day 75
+python3 -B -m lot180 --case 5 --detail
+</code></pre>
+<h2>这些数字可以说明什么</h2>
+<p>第 01 章取自叮咚的 <a href="https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-50K" rel="noopener noreferrer" target="_blank">FreshRetailNet-50K</a> 公开数据。销量指数经过缩放，不能拿来直接算钱。其他门店、车辆和订单是教学情景，模型与规则在这些条件下的表现不代表真实门店的利润。第 12、13、30、31 章用离线回放或纸笔推演展示怎样读单、复核、拦截和撤回，没有向在线大语言模型发送单据，也未测量真实调用质量、费用或延迟。</p>
+<p><a download="" href="../book/%E5%8A%A8%E6%89%8B%E5%AD%A6AI%E4%BE%9B%E5%BA%94%E9%93%BE.md" title="保存 动手学AI供应链.md">全书合订 Markdown</a> · <a href="sources.html">数据、核算与复现说明</a> · <a href="contribute.html">怎样补充一个案例</a></p>
+
+<nav class="next" aria-label="翻页"><a href="contribute.html">← 上一篇</a><a href="index.html">目录</a><a href="quote-terms.html">下一篇 →</a></nav>
+</main>
+</body>
+</html>

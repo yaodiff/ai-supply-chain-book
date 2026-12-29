@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>05　面包明天烤多少？ · 动手学 AI 供应链</title>
+<script>if(matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.dataset.theme='dark'</script>
+<style>/* 颜色、字体和间距的唯一来源，角色说明见 design/MASTER.md。插图只用 --p- 开头的变量。 */
+:root{
+  --serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","Noto Serif SC","STSong","SimSun",serif;
+  --font-sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+  --font-mono:ui-monospace,"SFMono-Regular","Menlo","Consolas",monospace;
+  --desk:#E9E1D2;--surface:#FFFDF9;--surface-alt:#EFE9DE;--surface-inset:#F4EFE5;
+  --ink:#172126;--ink-2:#425057;--ink-3:#5F6C74;--ink-inv:#FFFDF9;
+  --line:rgba(23,33,38,.12);--line-strong:rgba(23,33,38,.3);
+  --teal:#0B8770;--teal-hover:#086E5B;--teal-ink:#076957;--teal-soft:rgba(11,135,112,.12);--teal-soft-strong:rgba(11,135,112,.2);
+  --coral:#D95326;--coral-ink:#B33C15;--coral-soft:rgba(217,83,38,.1);
+  --gutter:rgba(23,33,38,.13);
+  /* 第一课两店的橱窗与店牌 */
+  --p-board-ink:#FFFDF9;--p-glass:#DDEFE9;--p-plaster:#F3ECDF;--p-tile:#56646A;--p-wood:#C79A6B;--p-wood-d:#9A6E43;--p-wood-l:#DDB98F;
+  --p-jar:#FBF6EA;--p-line:#26343B;
+  --p-cap:#0B8770;--p-cap-d:#076957;--p-cap-l:#3FA891;
+  --p-board:#1C282E;--p-ghost:#66747C;--p-text:#26343B;
+  /* 街区材质：每种颜色依次是顶面、受光面、背光面，由 design/tones.py 从底色推出 */
+  --g-road:#C3D8D6;--g-walk:#FBF2DF;--g-curb:#DCCDAE;--g-paint:#FFFDF6;--g-grass:#C3D6A2;--g-water:#9CCBD2;--g-shadow:rgba(52,66,112,.17);--g-gap:#6B4A1D;--g-shine:rgba(255,250,230,.75);--g-walk-far:#F1E8D5;--g-zebra:#EFF4EE;--w-far:#CDBFA4;--short:#CF4520;--board-paper:#FFFDF6;--board-ink:#172126;
+  --w-lit:#FFE3A0;--w-dim:#8FA9B1;--w-shine:rgba(255,255,255,.3);--w-lamp:#FFE9B0;--w-glow:0;--skin:#E3B48F;--go:#0B8770;--go-deep:#076957;--go-soft:rgba(11,135,112,.2);--go-mid:rgba(11,135,112,.55);
+  --m-cream-t:#F4E9D1;--m-cream-l:#EBDDC1;--m-cream-r:#B4B0A7;
+  --m-brick-t:#E0BAA4;--m-brick-l:#C78A70;--m-brick-r:#9B766E;
+  --m-rose-t:#ECD0BF;--m-rose-l:#DDB0A0;--m-rose-r:#AA9090;
+  --m-ochre-t:#EAD6AE;--m-ochre-l:#D9BC82;--m-ochre-r:#A7997B;
+  --m-sage-t:#CFD7BE;--m-sage-l:#A9BD9F;--m-sage-r:#86998F;
+  --m-slate-t:#BFC8C7;--m-slate-l:#8DA3AF;--m-slate-r:#72879A;
+  --m-plum-t:#CBBDBC;--m-plum-l:#A38E9B;--m-plum-r:#81788C;
+  --m-stone-t:#E6E0D1;--m-stone-l:#D3CEC1;--m-stone-r:#A3A5A7;
+  --m-tile-t:#7D8A8F;--m-tile-l:#5C6F79;--m-tile-r:#506374;
+  --m-teal-t:#42A08B;--m-teal-l:#138A74;--m-teal-r:#1D7671;
+  --m-ink-t:#556063;--m-ink-l:#2B3A42;--m-ink-r:#2D3E4E;
+  --m-wood-t:#F1C886;--m-wood-l:#E6A33A;--m-wood-r:#B08748;
+  --m-far-t:#F3E9D5;--m-far-l:#E9DEC8;--m-far-r:#D1C4B0;
+  --m-leaf-t:#65A48A;--m-leaf-l:#3F8F73;--m-leaf-r:#3B7970;
+  --m-leafb-t:#B7CFB3;--m-leafb-l:#7FAE8B;--m-leafb-r:#688F81;
+  --m-trunk-t:#C0A88F;--m-trunk-l:#8E6A4B;--m-trunk-r:#735F54;
+  /* 街区材质完 */
+}
+[data-theme=dark]{
+  --desk:#0E1315;--surface:#1B2328;--surface-alt:#26313A;--surface-inset:#222B31;
+  --ink:#F1EEE8;--ink-2:#C3CCD1;--ink-3:#9AA7AF;--ink-inv:#0B1916;
+  --line:rgba(241,238,232,.14);--line-strong:rgba(241,238,232,.34);
+  --teal:#1FB296;--teal-hover:#2BC7A9;--teal-ink:#4BD6BA;--teal-soft:rgba(31,178,150,.16);--teal-soft-strong:rgba(31,178,150,.26);
+  --coral:#F07246;--coral-ink:#FF9470;--coral-soft:rgba(240,114,70,.14);--gutter:rgba(0,0,0,.3);
+  /* 第一课两店的橱窗与店牌 */
+  --p-board-ink:#F5F2EB;--p-glass:#2C5A56;--p-plaster:#1D272D;--p-tile:#2A363D;--p-wood:#8F6844;--p-wood-d:#6B4A2C;--p-wood-l:#A9805A;
+  --p-jar:#E9E2D2;--p-line:#0D1418;
+  --p-cap:#1A9E84;--p-cap-d:#0F5F50;--p-cap-l:#5CC9B2;
+  --p-board:#0C1317;--p-ghost:#A9BDB9;--p-text:#E7E3DA;
+  /* 街区材质：每种颜色依次是顶面、受光面、背光面，由 design/tones.py 从底色推出 */
+  --g-road:#1D282F;--g-walk:#2A363D;--g-curb:#35434B;--g-paint:#8C9A9C;--g-grass:#26383A;--g-water:#1C3540;--g-shadow:rgba(2,7,11,.42);--g-gap:#2B1D09;--g-shine:rgba(255,236,190,.4);--g-walk-far:#222D34;--g-zebra:#34424A;--w-far:#4C5558;--short:#CB4420;--board-paper:#E9DFC9;--board-ink:#172126;
+  --w-lit:#FFD27A;--w-dim:#34505B;--w-shine:rgba(255,255,255,.12);--w-lamp:#FFD98C;--w-glow:1;--skin:#A98367;--go:#35D0B0;--go-deep:#0B7A66;--go-soft:rgba(53,208,176,.2);--go-mid:rgba(53,208,176,.5);
+  --m-cream-t:#656D6D;--m-cream-l:#5C615F;--m-cream-r:#383D3E;
+  --m-brick-t:#5A5555;--m-brick-l:#504543;--m-brick-r:#312C2E;
+  --m-rose-t:#616064;--m-rose-l:#585253;--m-rose-r:#353438;
+  --m-ochre-t:#60645B;--m-ochre-l:#565649;--m-ochre-r:#343632;
+  --m-sage-t:#526463;--m-sage-l:#465653;--m-sage-r:#2B3737;
+  --m-slate-t:#495C68;--m-slate-l:#3C4D59;--m-slate-r:#25313A;
+  --m-plum-t:#505662;--m-plum-l:#444652;--m-plum-r:#2A2D37;
+  --m-stone-t:#5E696D;--m-stone-l:#545C5F;--m-stone-r:#333A3E;
+  --m-tile-t:#3B4D58;--m-tile-l:#2C3C46;--m-tile-r:#1C2730;
+  --m-teal-t:#25766D;--m-teal-l:#136A5E;--m-teal-r:#0D423E;
+  --m-ink-t:#2C3D48;--m-ink-l:#1B2A33;--m-ink-r:#121D25;
+  --m-wood-t:#B8904B;--m-wood-l:#BC8937;--m-wood-r:#6F5427;
+  --m-far-t:#656E6F;--m-far-l:#5C6161;--m-far-r:#373D3F;
+  --m-leaf-t:#345A59;--m-leaf-l:#244B47;--m-leaf-r:#173030;
+  --m-leafb-t:#455F5D;--m-leafb-l:#38514C;--m-leafb-r:#223433;
+  --m-trunk-t:#4A4B4A;--m-trunk-l:#3D3A37;--m-trunk-r:#252627;
+  /* 街区材质完 */
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--desk);-webkit-text-size-adjust:100%;scroll-padding:72px 0 90px;color-scheme:light}
+[data-theme=dark]{color-scheme:dark}
+body{margin:0;color:var(--ink);background:var(--desk);font:400 16px/1.75 var(--serif);font-variant-numeric:tabular-nums lining-nums;overflow-wrap:anywhere}
+h1,h2,h3,h4,p,ol,ul,dl,dd,figure,fieldset,table{margin:0;padding:0}
+fieldset{border:0;min-width:0}ol,ul{list-style:none}
+h1,h2,h3{font-weight:700;text-wrap:balance}
+svg{display:block;max-width:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+button:disabled{cursor:not-allowed;opacity:.45}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:3px}
+[tabindex="-1"]:focus{outline:0}
+.pos{color:var(--teal-ink)}.neg{color:var(--coral-ink)}
+.noscript{max-width:40em;margin:20vh auto;padding:0 20px}
+
+body{margin:0;background:var(--desk);color:var(--ink);font:18px/1.7 Georgia,"Iowan Old Style","Times New Roman",serif}
+.top{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;padding:8px 24px;background:var(--surface);border-bottom:1px solid var(--line-strong);font:500 15px/1.4 system-ui,sans-serif}
+.top a,.next a{display:inline-flex;align-items:center;min-height:44px}.top a:first-child{margin-right:auto;font-weight:700}
+main{box-sizing:border-box;max-width:800px;margin:0 auto;padding:36px 40px 72px;background:var(--surface);overflow-wrap:break-word}
+a{color:var(--teal-ink);text-underline-offset:.19em}a:focus-visible,summary:focus-visible,.tab-wrap:focus-visible{outline:2px solid var(--teal-ink);outline-offset:2px}
+h1{margin:0 0 24px;padding-bottom:18px;border-bottom:2px solid var(--ink);font-size:40px;line-height:1.2;text-wrap:balance}
+h2{margin:1.9em 0 .6em;font-size:1.45em;line-height:1.3;text-wrap:balance}h2::before{content:"";display:block;width:34px;height:4px;margin-bottom:12px;background:var(--teal)}h3{margin:1.5em 0 .5em;font-size:1.12em;line-height:1.4}
+p,ul,ol,pre,blockquote{margin:0 0 1em}ul{padding-inline-start:1.4em;list-style:disc}ol{padding-inline-start:1.6em;list-style:decimal}li{margin:.35em 0}
+blockquote{padding:14px 22px;border-top:2px solid var(--teal);background:var(--surface-inset)}blockquote p:last-child{margin:0}
+details{margin:1.2em 0;border-block:1px solid var(--line-strong)}summary{padding:.75em 0;color:var(--teal-ink);font:600 16px/1.5 system-ui,sans-serif;cursor:pointer}
+code{padding:2px 4px;background:var(--surface-alt);font:.86em/1.6 var(--font-mono);overflow-wrap:anywhere}pre{overflow:auto;padding:14px 18px;background:var(--surface-alt)}pre code{padding:0;overflow-wrap:normal}
+.tab-wrap{overflow-x:auto;margin:1em 0}table{min-width:100%;border-collapse:collapse;font:15px/1.5 system-ui,sans-serif;overflow-wrap:normal}th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{border-bottom:1.5px solid var(--ink)}
+.play{display:inline-block;padding:12px 20px;background:var(--teal-ink);color:var(--ink-inv);font:600 17px/1.4 system-ui,sans-serif;text-decoration:none}
+.list{padding:0;list-style:none}.list li{margin:0;border-bottom:1px solid var(--line)}.list a{display:grid;grid-template-columns:2.4em 1fr;padding:14px 0;text-decoration:none}.list b{color:var(--teal-ink);font-size:21px}.list strong{color:var(--ink);font-size:19px;line-height:1.4}.list span{grid-column:2;color:var(--ink-2);font-size:16px}
+.next{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;margin-top:40px;padding-top:12px;border-top:1px solid var(--line-strong);font:500 16px/1.4 system-ui,sans-serif}.note{color:var(--ink-2);font-size:16px}
+@media(max-width:650px){body{font-size:17px}main{padding:22px 18px 48px}.top{gap:4px 14px;padding:4px 18px;font-size:14px}@media(max-width:389px){.top{gap:4px 10px;padding:4px 12px;font-size:12.5px}}h1{font-size:29px}th,td{padding:7px 6px}table{font-size:13px}}
+
+body{font-family:var(--serif);line-height:1.9}h1{line-height:1.3}
+.command-flag{display:inline-block;max-width:100%}.lab{padding:12px 16px;background:var(--surface-inset);border-left:3px solid var(--teal);font:500 16px/1.7 var(--font-sans)}
+.list b{font-size:19px}.list strong{font-weight:400}.list li a{padding:11px 0}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="全站"><a href="index.html">动手学 AI 供应链</a><a href="../try.html">试玩</a><a href="../index.html">互动版</a></nav>
+<main>
+<h1>05　面包明天烤多少？</h1>
+<p>周日闭店，师傅要定周一早上揉多少面团。过去五个周一，同款面包一直有货，依次卖了 <strong>8、10、12、16、19 个</strong>。</p>
+<p>师傅想照上周烤 19 个，店长习惯取平均数。一个卖 10 元，原料 4 元。当天卖剩的不能留到明天，回收方按每个 1 元收走。</p>
+<p><strong>你烤几个？</strong> 如果回收方改了合同，每个剩面包另收 5 元处理费，你又烤几个？先写下两个数。</p>
+<h2>多烤一个，少烤一个，各亏多少</h2>
+<p>先只想一个面包。</p>
+<ul>
+<li>有人要，你没烤。少赚几元？</li>
+<li>烤了，没人要。亏几元？有处理费时呢？</li>
+</ul>
+<details><summary>对一对这两笔账</summary>
+<p>少烤一个：少收 10 元，省下 4 元原料，<strong>少赚 6 元</strong>。</p>
+<p>多烤一个：花 4 元原料，收回 1 元，<strong>亏 3 元</strong>。有 5 元处理费时，<strong>亏 8 元</strong>。</p>
+<p>没有处理费时，少烤更疼，应该往多里烤。收 5 元处理费后，多烤更疼，应该往少里烤。两种情况都取平均数，就没用上这笔账。</p>
+</details>
+<h2>往多里烤，多到几个停</h2>
+<p>把五个周一从小到大排好：8、10、12、16、19。假设明天跟其中某一天一样，五种可能性相同。</p>
+<p>从 12 个加到 16 个，值不值？五次里有两次（16 和 19）能把多出来的 4 个全卖掉，另外三次全剩。</p>
+<p><strong>免处理费和收 5 元处理费，各算一次。</strong></p>
+<details><summary>对一对，停在几个</summary>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>处理费</th>
+<th style="text-align:right">卖掉多赚</th>
+<th style="text-align:right">剩下多亏</th>
+<th style="text-align:right">平均每天</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 元</td>
+<td style="text-align:right">48</td>
+<td style="text-align:right">36</td>
+<td style="text-align:right">+2.4 元</td>
+</tr>
+<tr>
+<td>5 元</td>
+<td style="text-align:right">48</td>
+<td style="text-align:right">96</td>
+<td style="text-align:right">−9.6 元</td>
+</tr>
+</tbody>
+</table></div>
+<p>两次卖掉，多赚 2 × 4 × 6 = 48 元。三次剩下，免处理费亏 3 × 4 × 3 = 36 元，收处理费亏 3 × 4 × 8 = 96 元。五天的差额除以 5，就是平均每天。</p>
+<p>免处理费，烤 <strong>16 个</strong>。收 5 元，停在 <strong>12 个</strong>。</p>
+</details>
+<details><summary>不想一档一档试，有个直接的算法</summary>
+<p>用“少烤一个的损失”除以“两种损失之和”，得到一个比例。排好队的历史销量里，数到这个比例的位置，就是该烤的数。</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align:right">处理费</th>
+<th style="text-align:right">比例</th>
+<th style="text-align:right">排第几</th>
+<th style="text-align:right">烤几个</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">0 元</td>
+<td style="text-align:right">6 ÷ (6 + 3) = 2/3</td>
+<td style="text-align:right">第 4</td>
+<td style="text-align:right">16</td>
+</tr>
+<tr>
+<td style="text-align:right">5 元</td>
+<td style="text-align:right">6 ÷ (6 + 8) = 3/7</td>
+<td style="text-align:right">第 3</td>
+<td style="text-align:right">12</td>
+</tr>
+</tbody>
+</table></div>
+<p>“排第几”是 5 乘这个比例，有小数就进一位。这个位置叫<strong>分位数</strong>。相同的销量出现几次就数几次。算出来恰好打平时，选少烤的那个。</p>
+<p>处理费从 1 元涨到不足 6 元，答案都是 12 个。费用变了，订单不一定跟着变。</p>
+<p>用表格软件，历史在 C2 到 G2，售价、原料、回收价、处理费在 H2 到 K2 时：均值是 <code>ROUND(AVERAGE(C2:G2),0)</code>，排第几是 <code>ROUNDUP(5*(H2-I2)/(H2-J2+K2),0)</code>，再用 <code>SMALL</code> 取出那个数。</p>
+</details>
+<h2>先交单，再看周一来了多少人</h2>
+<p>打开<a download="" href="../book/fresh/forms/05-blank.csv" title="保存 fresh/forms/05-blank.csv">备货空表</a>，填到「备货」列。营业日是 2026 年 4 月 6 日。两种办法、两种处理费，一共四行：</p>
+<ul>
+<li><strong>均值</strong>：五个数相加除以 5，四舍五入。</li>
+<li><strong>分位</strong>：按上面的办法取。</li>
+</ul>
+<p>「单个报损费」这一列填处理费，0 或 5。练习簿第 05 页一打开就能看到周一的需求，先别翻。</p>
+<details><summary>四行都写好了，揭开周一的需求</summary>
+<p>周一来了 <strong>15</strong> 个需求。</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align:right">处理费</th>
+<th>办法</th>
+<th style="text-align:right">烤</th>
+<th style="text-align:right">剩</th>
+<th style="text-align:right">缺</th>
+<th style="text-align:right">赚（元）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">0</td>
+<td>均值</td>
+<td style="text-align:right">13</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">130 − 52 = 78</td>
+</tr>
+<tr>
+<td style="text-align:right">0</td>
+<td>分位</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">150 − 64 + 1 = <strong>87</strong></td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td>均值</td>
+<td style="text-align:right">13</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">130 − 52 = <strong>78</strong></td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td>分位</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">120 − 48 = 72</td>
+</tr>
+</tbody>
+</table></div>
+<p>收 5 元处理费时，按账该烤 12 个，结果反而少赚了。昨晚的决定错了吗？</p>
+<p>还不能这么说。昨晚只知道五个旧数，今天碰巧来的人偏多。<strong>拿今天的 15 倒推昨晚该烤几个，等于先看了答案。</strong> 要比较两种办法，得多做几天。</p>
+<p>完整的格子见<a download="" href="../book/fresh/forms/05-example.csv" title="保存 fresh/forms/05-example.csv">填写示例</a>。表里的“经营损失”是跟事先知道 15 个需求相比，少赚了多少。它已经体现在“赚”里，不能再扣一次。</p>
+</details>
+<h2>连做十四天，谁赚得多</h2>
+<p>每晚闭店后，把当天的需求补进历史，再定明天的量。永远只看最近五个同星期的日子。</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>周一日期</th>
+<th style="text-align:right">一</th>
+<th style="text-align:right">二</th>
+<th style="text-align:right">三</th>
+<th style="text-align:right">四</th>
+<th style="text-align:right">五</th>
+<th style="text-align:right">六</th>
+<th style="text-align:right">日</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3 月 2 日</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">14</td>
+<td style="text-align:right">20</td>
+<td style="text-align:right">18</td>
+</tr>
+<tr>
+<td>3 月 9 日</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">14</td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">22</td>
+<td style="text-align:right">20</td>
+</tr>
+<tr>
+<td>3 月 16 日</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">13</td>
+<td style="text-align:right">18</td>
+<td style="text-align:right">25</td>
+<td style="text-align:right">17</td>
+</tr>
+<tr>
+<td>3 月 23 日</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">14</td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">20</td>
+<td style="text-align:right">24</td>
+<td style="text-align:right">24</td>
+</tr>
+<tr>
+<td>3 月 30 日</td>
+<td style="text-align:right">19</td>
+<td style="text-align:right">13</td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">26</td>
+<td style="text-align:right">21</td>
+</tr>
+<tr>
+<td>4 月 6 日</td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">13</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">18</td>
+<td style="text-align:right">26</td>
+<td style="text-align:right">20</td>
+</tr>
+<tr>
+<td>4 月 13 日</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">14</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">22</td>
+<td style="text-align:right">29</td>
+</tr>
+</tbody>
+</table></div>
+<p>前五周是历史，后两周逐天揭开。先猜一猜：预测偏得更少的办法，一定赚得更多吗？</p>
+<details><summary>看十四天的总账</summary>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align:right">处理费</th>
+<th>办法</th>
+<th style="text-align:right">烤</th>
+<th style="text-align:right">剩</th>
+<th style="text-align:right">缺</th>
+<th style="text-align:right">赚（元）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">0</td>
+<td>均值</td>
+<td style="text-align:right">222</td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">22</td>
+<td style="text-align:right">1,197</td>
+</tr>
+<tr>
+<td style="text-align:right">0</td>
+<td>分位</td>
+<td style="text-align:right">240</td>
+<td style="text-align:right">25</td>
+<td style="text-align:right">14</td>
+<td style="text-align:right"><strong>1,215</strong></td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td>均值</td>
+<td style="text-align:right">222</td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">22</td>
+<td style="text-align:right"><strong>1,122</strong></td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td>分位</td>
+<td style="text-align:right">222</td>
+<td style="text-align:right">17</td>
+<td style="text-align:right">24</td>
+<td style="text-align:right">1,094</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>免处理费，分位多赚 18 元。</strong> 它多剩 10 个，亏 30 元，少缺 8 个，多赚 48 元。剩的和缺的加起来，它比均值还多偏了 2 个，可偏在了便宜的那一边。</p>
+<p><strong>收 5 元处理费，分位少赚 28 元。</strong> 两种办法都烤了 222 个，总量一样，日子排错了。4 月 13 日只来 10 个人，它烤了 15 个。第二天来 14 个人，它只烤了 10 个。昨天剩的补不了今天的缺口。</p>
+<p>办法的道理没有错，只是五个旧数太少，猜不准明天。<strong>会算账，也得有靠谱的历史。</strong></p>
+</details>
+<details><summary>财务问：合同一改，少赚的 121 元都怪新办法吗</summary>
+<p>原来分位法赚 1,215 元，新合同下只剩 1,094 元。分两步拆开：</p>
+<ol>
+<li>烤的数量一个不改，只收处理费。剩下的 25 个要付 125 元，只剩 1,090 元。</li>
+<li>再按新合同少烤。省 72 元原料，少收 100 元，少回收 8 元，少付 40 元处理费，合起来多赚 4 元，变成 1,094 元。</li>
+</ol>
+<p>所以 125 元是合同涨价造成的，改订单还挽回了 4 元。<strong>比合同，订单不能动。比订法，合同不能动。</strong></p>
+</details>
+<h2>这个办法什么时候会骗你</h2>
+<ul>
+<li><strong>卖光的日子。</strong> 烤 12 个卖光了，也许有 12 个人要，也许有 30 个。把卖出数当成需求，明天会越烤越少。记下几点卖光的。</li>
+<li><strong>漏记的日子。</strong> 少了一天，要留出空格。直接删掉，后面每隔七天取的数就全错位了。</li>
+<li><strong>偷看了明天。</strong> 把 4 月 13 日的需求临时改成 100，当天的两份建议应该还是 16 和 15。如果跟着变了，就是取数时多框了一格。</li>
+</ul>
+<h2>练习与依据</h2>
+<ol>
+<li>处理费改成每个 2 元，第一个周一烤几个？如果还是烤 16 个，来了 15 个需求，赚多少？</li>
+<li>免处理费时，分位法每天要多花 2 元核对记录，均值法不用。十四天下来，值得换吗？</li>
+</ol>
+<details><summary>答案</summary>
+<p><strong>第 1 题。</strong> 比例是 6 ÷ 11，五个数里排第 3，烤 12 个。照旧烤 16 个，赚 150 − 64 + 1 − 2 = 85 元。</p>
+<p><strong>第 2 题。</strong> 多赚 18 元，多花 28 元，亏 10 元。不换。</p>
+</details>
+<h2>离线复算</h2>
+<p>在解压后的 <code>book</code> 目录运行，只需要 Python 3.11：</p>
+<p class="aux-text">只有这一页？<a download="" href="../downloads/%E5%8A%A8%E6%89%8B%E5%AD%A6AI%E4%BE%9B%E5%BA%94%E9%93%BE-%E9%9A%8F%E4%B9%A6%E5%AE%9E%E9%AA%8C.zip">下载随书实验包</a>，解压后进入 <code>book</code> 文件夹再运行命令。</p><pre class="single-command"><code class="language-sh">python3 <span class="command-flag">-m</span> fresh 05
+</code></pre>
+<p>输出可以对照<a download="" href="../book/fresh/expected/05.json" title="保存 fresh/expected/05.json">预期结果</a>，算法在<a download="" href="../book/fresh/bread.py" title="保存 fresh/bread.py">实验代码</a>里。日历和价格都是编出来的教学数据，没有算人工、租金和烤箱上限，不能推断真实门店能多赚多少。</p>
+
+<nav class="next" aria-label="翻页"><a href="ch04.html">← 上一篇</a><a href="index.html">目录</a><a href="ch06.html">下一篇 →</a></nav>
+</main>
+</body>
+</html>

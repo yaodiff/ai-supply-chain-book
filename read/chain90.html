@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>十店 90 天｜一箱饼干值得每天派车吗？ · 动手学 AI 供应链</title>
+<script>if(matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.dataset.theme='dark'</script>
+<style>/* 颜色、字体和间距的唯一来源，角色说明见 design/MASTER.md。插图只用 --p- 开头的变量。 */
+:root{
+  --serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","Noto Serif SC","STSong","SimSun",serif;
+  --font-sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+  --font-mono:ui-monospace,"SFMono-Regular","Menlo","Consolas",monospace;
+  --desk:#E9E1D2;--surface:#FFFDF9;--surface-alt:#EFE9DE;--surface-inset:#F4EFE5;
+  --ink:#172126;--ink-2:#425057;--ink-3:#5F6C74;--ink-inv:#FFFDF9;
+  --line:rgba(23,33,38,.12);--line-strong:rgba(23,33,38,.3);
+  --teal:#0B8770;--teal-hover:#086E5B;--teal-ink:#076957;--teal-soft:rgba(11,135,112,.12);--teal-soft-strong:rgba(11,135,112,.2);
+  --coral:#D95326;--coral-ink:#B33C15;--coral-soft:rgba(217,83,38,.1);
+  --gutter:rgba(23,33,38,.13);
+  /* 第一课两店的橱窗与店牌 */
+  --p-board-ink:#FFFDF9;--p-glass:#DDEFE9;--p-plaster:#F3ECDF;--p-tile:#56646A;--p-wood:#C79A6B;--p-wood-d:#9A6E43;--p-wood-l:#DDB98F;
+  --p-jar:#FBF6EA;--p-line:#26343B;
+  --p-cap:#0B8770;--p-cap-d:#076957;--p-cap-l:#3FA891;
+  --p-board:#1C282E;--p-ghost:#66747C;--p-text:#26343B;
+  /* 街区材质：每种颜色依次是顶面、受光面、背光面，由 design/tones.py 从底色推出 */
+  --g-road:#C3D8D6;--g-walk:#FBF2DF;--g-curb:#DCCDAE;--g-paint:#FFFDF6;--g-grass:#C3D6A2;--g-water:#9CCBD2;--g-shadow:rgba(52,66,112,.17);--g-gap:#6B4A1D;--g-shine:rgba(255,250,230,.75);--g-walk-far:#F1E8D5;--g-zebra:#EFF4EE;--w-far:#CDBFA4;--short:#CF4520;--board-paper:#FFFDF6;--board-ink:#172126;
+  --w-lit:#FFE3A0;--w-dim:#8FA9B1;--w-shine:rgba(255,255,255,.3);--w-lamp:#FFE9B0;--w-glow:0;--skin:#E3B48F;--go:#0B8770;--go-deep:#076957;--go-soft:rgba(11,135,112,.2);--go-mid:rgba(11,135,112,.55);
+  --m-cream-t:#F4E9D1;--m-cream-l:#EBDDC1;--m-cream-r:#B4B0A7;
+  --m-brick-t:#E0BAA4;--m-brick-l:#C78A70;--m-brick-r:#9B766E;
+  --m-rose-t:#ECD0BF;--m-rose-l:#DDB0A0;--m-rose-r:#AA9090;
+  --m-ochre-t:#EAD6AE;--m-ochre-l:#D9BC82;--m-ochre-r:#A7997B;
+  --m-sage-t:#CFD7BE;--m-sage-l:#A9BD9F;--m-sage-r:#86998F;
+  --m-slate-t:#BFC8C7;--m-slate-l:#8DA3AF;--m-slate-r:#72879A;
+  --m-plum-t:#CBBDBC;--m-plum-l:#A38E9B;--m-plum-r:#81788C;
+  --m-stone-t:#E6E0D1;--m-stone-l:#D3CEC1;--m-stone-r:#A3A5A7;
+  --m-tile-t:#7D8A8F;--m-tile-l:#5C6F79;--m-tile-r:#506374;
+  --m-teal-t:#42A08B;--m-teal-l:#138A74;--m-teal-r:#1D7671;
+  --m-ink-t:#556063;--m-ink-l:#2B3A42;--m-ink-r:#2D3E4E;
+  --m-wood-t:#F1C886;--m-wood-l:#E6A33A;--m-wood-r:#B08748;
+  --m-far-t:#F3E9D5;--m-far-l:#E9DEC8;--m-far-r:#D1C4B0;
+  --m-leaf-t:#65A48A;--m-leaf-l:#3F8F73;--m-leaf-r:#3B7970;
+  --m-leafb-t:#B7CFB3;--m-leafb-l:#7FAE8B;--m-leafb-r:#688F81;
+  --m-trunk-t:#C0A88F;--m-trunk-l:#8E6A4B;--m-trunk-r:#735F54;
+  /* 街区材质完 */
+}
+[data-theme=dark]{
+  --desk:#0E1315;--surface:#1B2328;--surface-alt:#26313A;--surface-inset:#222B31;
+  --ink:#F1EEE8;--ink-2:#C3CCD1;--ink-3:#9AA7AF;--ink-inv:#0B1916;
+  --line:rgba(241,238,232,.14);--line-strong:rgba(241,238,232,.34);
+  --teal:#1FB296;--teal-hover:#2BC7A9;--teal-ink:#4BD6BA;--teal-soft:rgba(31,178,150,.16);--teal-soft-strong:rgba(31,178,150,.26);
+  --coral:#F07246;--coral-ink:#FF9470;--coral-soft:rgba(240,114,70,.14);--gutter:rgba(0,0,0,.3);
+  /* 第一课两店的橱窗与店牌 */
+  --p-board-ink:#F5F2EB;--p-glass:#2C5A56;--p-plaster:#1D272D;--p-tile:#2A363D;--p-wood:#8F6844;--p-wood-d:#6B4A2C;--p-wood-l:#A9805A;
+  --p-jar:#E9E2D2;--p-line:#0D1418;
+  --p-cap:#1A9E84;--p-cap-d:#0F5F50;--p-cap-l:#5CC9B2;
+  --p-board:#0C1317;--p-ghost:#A9BDB9;--p-text:#E7E3DA;
+  /* 街区材质：每种颜色依次是顶面、受光面、背光面，由 design/tones.py 从底色推出 */
+  --g-road:#1D282F;--g-walk:#2A363D;--g-curb:#35434B;--g-paint:#8C9A9C;--g-grass:#26383A;--g-water:#1C3540;--g-shadow:rgba(2,7,11,.42);--g-gap:#2B1D09;--g-shine:rgba(255,236,190,.4);--g-walk-far:#222D34;--g-zebra:#34424A;--w-far:#4C5558;--short:#CB4420;--board-paper:#E9DFC9;--board-ink:#172126;
+  --w-lit:#FFD27A;--w-dim:#34505B;--w-shine:rgba(255,255,255,.12);--w-lamp:#FFD98C;--w-glow:1;--skin:#A98367;--go:#35D0B0;--go-deep:#0B7A66;--go-soft:rgba(53,208,176,.2);--go-mid:rgba(53,208,176,.5);
+  --m-cream-t:#656D6D;--m-cream-l:#5C615F;--m-cream-r:#383D3E;
+  --m-brick-t:#5A5555;--m-brick-l:#504543;--m-brick-r:#312C2E;
+  --m-rose-t:#616064;--m-rose-l:#585253;--m-rose-r:#353438;
+  --m-ochre-t:#60645B;--m-ochre-l:#565649;--m-ochre-r:#343632;
+  --m-sage-t:#526463;--m-sage-l:#465653;--m-sage-r:#2B3737;
+  --m-slate-t:#495C68;--m-slate-l:#3C4D59;--m-slate-r:#25313A;
+  --m-plum-t:#505662;--m-plum-l:#444652;--m-plum-r:#2A2D37;
+  --m-stone-t:#5E696D;--m-stone-l:#545C5F;--m-stone-r:#333A3E;
+  --m-tile-t:#3B4D58;--m-tile-l:#2C3C46;--m-tile-r:#1C2730;
+  --m-teal-t:#25766D;--m-teal-l:#136A5E;--m-teal-r:#0D423E;
+  --m-ink-t:#2C3D48;--m-ink-l:#1B2A33;--m-ink-r:#121D25;
+  --m-wood-t:#B8904B;--m-wood-l:#BC8937;--m-wood-r:#6F5427;
+  --m-far-t:#656E6F;--m-far-l:#5C6161;--m-far-r:#373D3F;
+  --m-leaf-t:#345A59;--m-leaf-l:#244B47;--m-leaf-r:#173030;
+  --m-leafb-t:#455F5D;--m-leafb-l:#38514C;--m-leafb-r:#223433;
+  --m-trunk-t:#4A4B4A;--m-trunk-l:#3D3A37;--m-trunk-r:#252627;
+  /* 街区材质完 */
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--desk);-webkit-text-size-adjust:100%;scroll-padding:72px 0 90px;color-scheme:light}
+[data-theme=dark]{color-scheme:dark}
+body{margin:0;color:var(--ink);background:var(--desk);font:400 16px/1.75 var(--serif);font-variant-numeric:tabular-nums lining-nums;overflow-wrap:anywhere}
+h1,h2,h3,h4,p,ol,ul,dl,dd,figure,fieldset,table{margin:0;padding:0}
+fieldset{border:0;min-width:0}ol,ul{list-style:none}
+h1,h2,h3{font-weight:700;text-wrap:balance}
+svg{display:block;max-width:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+button:disabled{cursor:not-allowed;opacity:.45}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:3px}
+[tabindex="-1"]:focus{outline:0}
+.pos{color:var(--teal-ink)}.neg{color:var(--coral-ink)}
+.noscript{max-width:40em;margin:20vh auto;padding:0 20px}
+
+body{margin:0;background:var(--desk);color:var(--ink);font:18px/1.7 Georgia,"Iowan Old Style","Times New Roman",serif}
+.top{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;padding:8px 24px;background:var(--surface);border-bottom:1px solid var(--line-strong);font:500 15px/1.4 system-ui,sans-serif}
+.top a,.next a{display:inline-flex;align-items:center;min-height:44px}.top a:first-child{margin-right:auto;font-weight:700}
+main{box-sizing:border-box;max-width:800px;margin:0 auto;padding:36px 40px 72px;background:var(--surface);overflow-wrap:break-word}
+a{color:var(--teal-ink);text-underline-offset:.19em}a:focus-visible,summary:focus-visible,.tab-wrap:focus-visible{outline:2px solid var(--teal-ink);outline-offset:2px}
+h1{margin:0 0 24px;padding-bottom:18px;border-bottom:2px solid var(--ink);font-size:40px;line-height:1.2;text-wrap:balance}
+h2{margin:1.9em 0 .6em;font-size:1.45em;line-height:1.3;text-wrap:balance}h2::before{content:"";display:block;width:34px;height:4px;margin-bottom:12px;background:var(--teal)}h3{margin:1.5em 0 .5em;font-size:1.12em;line-height:1.4}
+p,ul,ol,pre,blockquote{margin:0 0 1em}ul{padding-inline-start:1.4em;list-style:disc}ol{padding-inline-start:1.6em;list-style:decimal}li{margin:.35em 0}
+blockquote{padding:14px 22px;border-top:2px solid var(--teal);background:var(--surface-inset)}blockquote p:last-child{margin:0}
+details{margin:1.2em 0;border-block:1px solid var(--line-strong)}summary{padding:.75em 0;color:var(--teal-ink);font:600 16px/1.5 system-ui,sans-serif;cursor:pointer}
+code{padding:2px 4px;background:var(--surface-alt);font:.86em/1.6 var(--font-mono);overflow-wrap:anywhere}pre{overflow:auto;padding:14px 18px;background:var(--surface-alt)}pre code{padding:0;overflow-wrap:normal}
+.tab-wrap{overflow-x:auto;margin:1em 0}table{min-width:100%;border-collapse:collapse;font:15px/1.5 system-ui,sans-serif;overflow-wrap:normal}th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{border-bottom:1.5px solid var(--ink)}
+.play{display:inline-block;padding:12px 20px;background:var(--teal-ink);color:var(--ink-inv);font:600 17px/1.4 system-ui,sans-serif;text-decoration:none}
+.list{padding:0;list-style:none}.list li{margin:0;border-bottom:1px solid var(--line)}.list a{display:grid;grid-template-columns:2.4em 1fr;padding:14px 0;text-decoration:none}.list b{color:var(--teal-ink);font-size:21px}.list strong{color:var(--ink);font-size:19px;line-height:1.4}.list span{grid-column:2;color:var(--ink-2);font-size:16px}
+.next{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;margin-top:40px;padding-top:12px;border-top:1px solid var(--line-strong);font:500 16px/1.4 system-ui,sans-serif}.note{color:var(--ink-2);font-size:16px}
+@media(max-width:650px){body{font-size:17px}main{padding:22px 18px 48px}.top{gap:4px 14px;padding:4px 18px;font-size:14px}@media(max-width:389px){.top{gap:4px 10px;padding:4px 12px;font-size:12.5px}}h1{font-size:29px}th,td{padding:7px 6px}table{font-size:13px}}
+
+body{font-family:var(--serif);line-height:1.9}h1{line-height:1.3}
+.command-flag{display:inline-block;max-width:100%}.lab{padding:12px 16px;background:var(--surface-inset);border-left:3px solid var(--teal);font:500 16px/1.7 var(--font-sans)}
+.list b{font-size:19px}.list strong{font-weight:400}.list li a{padding:11px 0}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="全站"><a href="index.html">动手学 AI 供应链</a><a href="../try.html">试玩</a><a href="../index.html">互动版</a></nav>
+<main>
+<h1>十店 90 天｜一箱饼干值得每天派车吗？</h1>
+<p>早上开店前，你替区域经理签派车单。车今天只能跑一趟，送一箱海盐饼干，一箱 8 件。</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>店</th>
+<th style="text-align:right">店里有</th>
+<th style="text-align:right">今天预计卖</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>甲</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">8</td>
+</tr>
+<tr>
+<td>乙</td>
+<td style="text-align:right">13</td>
+<td style="text-align:right">8</td>
+</tr>
+<tr>
+<td>丙</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">8</td>
+</tr>
+</tbody>
+</table></div>
+<p>多卖一件，多赚 4 元。发车付 12 元。车要是没赶上开卖，再付 6 元加班接货费，货明早才能卖。</p>
+<p><strong>从哪家发，发给哪家？</strong> 先在纸上填：</p>
+<p>发方 ___，收方 ___，发方剩 ___ 件，准时多赚 ___ 元。</p>
+<p>再想一步。如果 10 家店合起来只剩 65 元，发车以后还能向供应商买几箱？每件进价 6 元，整箱买。</p>
+<details><summary>答案：今天这一车怎么签</summary>
+<p><strong>丙发甲。</strong> 乙留够今天的 8 件，只多出 5 件，凑不出一箱。丙发走 8 件，还剩 8 件，刚好够卖。</p>
+<p>准时到，甲多卖 8 件：8 × 4 − 12 = <strong>20 元</strong>。</p>
+<p>钱要先扣车费，再留 6 元防晚到：65 − 12 − 6 = 47 元。一箱要 8 × 6 = 48 元，<strong>一箱也买不了</strong>。就算车最后准时，采购的时候也不能先动这 6 元。</p>
+<p>要是今天晚到，按计划当天一件也没多卖，还付了 12 + 6 = 18 元，明天才能用这箱货。</p>
+</details>
+<h2>今天赚 20 元，连派 90 天呢？</h2>
+<p>现在把 3 家店扩大到 10 家，把 1 天拉长到 90 天。你要替经理选一种做法：</p>
+<ul>
+<li><strong>不调</strong>：从不派车，缺货只靠向供应商买。</li>
+<li><strong>条件调拨</strong>：每天早上像刚才那样算一遍，划算就派一车，不划算就不派。</li>
+</ul>
+<p>两种做法用同样的货、同样的钱，碰上同样的顾客。<strong>先写下你选哪种。再写下，要看哪两笔钱才知道派车有没有赚？</strong></p>
+<p>开局时，10 家店是这样：</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>店</th>
+<th style="text-align:right">开局在店（件）</th>
+<th style="text-align:right">每天计划卖（件）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>甲</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">8</td>
+</tr>
+<tr>
+<td>乙</td>
+<td style="text-align:right">13</td>
+<td style="text-align:right">8</td>
+</tr>
+<tr>
+<td>丙</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">8</td>
+</tr>
+<tr>
+<td>丁</td>
+<td style="text-align:right">64</td>
+<td style="text-align:right">64</td>
+</tr>
+<tr>
+<td>戊</td>
+<td style="text-align:right">48</td>
+<td style="text-align:right">48</td>
+</tr>
+<tr>
+<td>己</td>
+<td style="text-align:right">24</td>
+<td style="text-align:right">24</td>
+</tr>
+<tr>
+<td>庚</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">16</td>
+</tr>
+<tr>
+<td>辛</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">8</td>
+</tr>
+<tr>
+<td>壬</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">8</td>
+</tr>
+<tr>
+<td>癸</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">8</td>
+</tr>
+</tbody>
+</table></div>
+<p>一共 205 件，货款已经付清。另有现金 3,600 元，路上没有货。每天计划不变，真正来多少顾客，要到当天才知道。</p>
+<p>一箱 8 件，整箱进、整箱调、按件卖。每件进价 6 元，卖 10 元。</p>
+<h2>每天按 5 步签字</h2>
+<ol>
+<li><strong>收货。</strong> 先收早上到的货。签收了才能上架。</li>
+<li><strong>派车。</strong> 找最缺货的店和余货最多的店，算一算划不划算。每天最多一车。</li>
+<li><strong>采购。</strong> 按 3 天的计划补货，钱不够就少买。</li>
+<li><strong>开卖。</strong> 两张单都锁定了，才知道车准不准时、来了多少顾客。</li>
+<li><strong>结账。</strong> 今天卖货的钱，明天才能拿去买货。</li>
+</ol>
+<details><summary>签字细则：每一步怎么算</summary>
+<p><strong>收货。</strong> 晨初照抄昨晚的在店数。然后收两种货：已经到期的外购货，和昨天晚到的调拨货。</p>
+<p><strong>派车。</strong> 选“不调”，直接跳到采购。选“条件调拨”，收方是计划缺件最多的店，发方是超出计划最多的店，平局都按甲到癸的先后。下面三条都满足才派：</p>
+<ul>
+<li>发方至少能多出一箱。</li>
+<li>收方预计能多卖的件数（最多算 8 件）乘 4 元，要<strong>严格大于</strong>运费。打平不派。</li>
+<li>付得起运费，还能再留出 6 元。</li>
+</ul>
+<p>发车后，发方立刻扣货，收方记在途。这条规则只粗算准时的毛利，没算晚到的风险，也没算发方以后会不会缺货。</p>
+<p><strong>采购。</strong> 两种做法都一样：每家店用 3 天的计划，减去在店，再减去本店全部待收的货，包括刚发来的调拨。每次给缺口最大的店买一箱，重算缺口，直到补足，或剩下能用的钱不到 48 元。没买的箱不欠着，次日重新算。“资金未下箱次”是每天因为钱不够而放弃的箱数，累计起来。</p>
+<p>下单就付款，货权也归你。外购通常隔 2 天早上到，有 25% 的概率再迟 1 天，迟到不另外收费。</p>
+<p><strong>开卖。</strong> 调拨默认有 20% 的概率晚到，当天付 6 元，次晨签收时不再扣。准时就在开卖前签收，留的 6 元放回来。运费不退。各店卖出的件数，取在店和需求里较小的那个，当场收款。没买到的顾客就走了：不去别的店，不等明天，也不再另扣一笔“少赚的毛利”。</p>
+<p><strong>结账。</strong> 10 家店共用总部的现金，不借钱，应付和应收都是零。“最低现金”看开局和每天开卖前的实际余额，留的 6 元只限制下单，不算花掉。</p>
+<p><strong>内部考核账。</strong> 发车时，发方的考核账加 48 元，收方减 48 元，合起来是零。这个内部价不影响总部能不能派车，也不影响真正的现金。</p>
+</details>
+<details><summary>这些数从哪来，和前面几章有什么不同</summary>
+<p>饼干沿用<a href="ch07.html">第 07 章</a>，10 店的日计划沿用<a href="ch08.html">第 08 章</a>，内部考核账沿用<a href="ch09.html">第 09 章</a>。</p>
+<p>本题另设了 10 店互通的合同车价，取消了单次活动的线路限制。外购的运费含在进价里，供应商不缺货，保质期够长，模拟和运输期间都不会过期。</p>
+<p>所有参数和需求都是原创的合成假设，只用来练习调拨和对账。没有真实门店、在线模型、真实交易或盲测，也没有估计实店收益。</p>
+</details>
+<h2>先算两局</h2>
+<p>同样的规则，换 20 批顾客，各跑 90 天，编号 1 到 20。先看其中 2 局。下面都是“条件调拨”比“不调”多出或少掉的：</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>90 天合计</th>
+<th style="text-align:right">1 号</th>
+<th style="text-align:right">14 号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>多卖</td>
+<td style="text-align:right">289 件</td>
+<td style="text-align:right">116 件</td>
+</tr>
+<tr>
+<td>发车</td>
+<td style="text-align:right">78 次</td>
+<td style="text-align:right">82 次</td>
+</tr>
+<tr>
+<td>其中晚到</td>
+<td style="text-align:right">17 次</td>
+<td style="text-align:right">17 次</td>
+</tr>
+<tr>
+<td>期末少剩</td>
+<td style="text-align:right">9 件</td>
+<td style="text-align:right">4 件</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>每一局，派车多赚了多少？</strong> 期末的余货先按成本算，每件 6 元。再改成每件只能按 3 元处理掉，又是多少？</p>
+<details><summary>答案：只要多卖就值得调吗</summary>
+<p>要看的两笔钱，一笔是<strong>多卖赚的毛利</strong>，一笔是<strong>运费加迟到费</strong>。</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>元</th>
+<th style="text-align:right">1 号</th>
+<th style="text-align:right">14 号</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>多赚毛利</td>
+<td style="text-align:right">289 × 4 = 1,156</td>
+<td style="text-align:right">116 × 4 = 464</td>
+</tr>
+<tr>
+<td>运费</td>
+<td style="text-align:right">78 × 12 = 936</td>
+<td style="text-align:right">82 × 12 = 984</td>
+</tr>
+<tr>
+<td>迟到费</td>
+<td style="text-align:right">17 × 6 = 102</td>
+<td style="text-align:right">17 × 6 = 102</td>
+</tr>
+<tr>
+<td><strong>余货按 6 元</strong></td>
+<td style="text-align:right"><strong>+118</strong></td>
+<td style="text-align:right"><strong>−622</strong></td>
+</tr>
+<tr>
+<td>余货按 3 元</td>
+<td style="text-align:right">+145</td>
+<td style="text-align:right">−610</td>
+</tr>
+</tbody>
+</table></div>
+<p>余货改按 3 元算，每件要亏 3 元。1 号少剩 9 件，少亏 27 元，118 + 27 = 145 元。14 号少剩 4 件，少亏 12 元，−622 + 12 = −610 元。</p>
+<p>14 号多卖了 116 件，还是亏。<strong>多卖不等于多赚。</strong> 运费和迟到费一共 1,086 元，毛利只有 464 元。</p>
+</details>
+<h2>20 局放在一起看</h2>
+<p><strong>20 局里，你猜条件调拨赢几局？</strong> 写下来再打开。</p>
+<details><summary>翻开 20 局的成绩</summary>
+<p>每一局先用条件调拨减去不调，再把 20 局放在一起。单位是元。</p>
+<p>跑满 90 天：</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>20 局</th>
+<th style="text-align:right">余货按 3 元</th>
+<th style="text-align:right">余货按 6 元</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平均</td>
+<td style="text-align:right">−230.90</td>
+<td style="text-align:right">−235.10</td>
+</tr>
+<tr>
+<td>中位</td>
+<td style="text-align:right">−208</td>
+<td style="text-align:right">−229</td>
+</tr>
+<tr>
+<td>最差 5 局平均</td>
+<td style="text-align:right">−437.80</td>
+<td style="text-align:right">−431.20</td>
+</tr>
+<tr>
+<td>单局最差</td>
+<td style="text-align:right">−610</td>
+<td style="text-align:right">−622</td>
+</tr>
+</tbody>
+</table></div>
+<p>只看到第 75 天：</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>20 局</th>
+<th style="text-align:right">余货按 3 元</th>
+<th style="text-align:right">余货按 6 元</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平均</td>
+<td style="text-align:right">−185.45</td>
+<td style="text-align:right">−185</td>
+</tr>
+<tr>
+<td>中位</td>
+<td style="text-align:right">−188.50</td>
+<td style="text-align:right">−169</td>
+</tr>
+<tr>
+<td>最差 5 局平均</td>
+<td style="text-align:right">−365.80</td>
+<td style="text-align:right">−349.20</td>
+</tr>
+<tr>
+<td>单局最差</td>
+<td style="text-align:right">−586</td>
+<td style="text-align:right">−586</td>
+</tr>
+</tbody>
+</table></div>
+<p>4 种算法都一样：<strong>1 胜，0 平，19 负</strong>，最差的都是 14 号。</p>
+<p>20 局一共发了 1,531 车，晚到 327 车。每一车签字的时候，都预计当天能回本。可连着发 90 天，车费还是可能超过累计多赚的毛利。</p>
+</details>
+<details><summary>再查一项：货卖得够不够</summary>
+<p>服务线是：每家店卖出的件数，至少占顾客想买的 95%。没买到的也算在顾客想买的里面。</p>
+<p>拿 1 号的条件调拨来说，90 天：</p>
+<ul>
+<li>10 店合计：14,994 ÷ 17,672 = 84.8461%。</li>
+<li>最差的是辛店：608 ÷ 747 = 81.3922%。</li>
+</ul>
+<p>75 天和 90 天、两种做法，每一种都是 <strong>0/20 局 10 店全过 95%</strong>。服务目标没达到，<strong>不能直接推荐执行</strong>。</p>
+<p>90 天里最低的现金，不调是 1,200 元，调拨是 1,182 元。两种做法都没有资金违规，也没有因为钱不够而少买。</p>
+<p>合计的算法是先把 10 店加起来再除。最差店取 10 个比率里最小的，并列的全列出来。</p>
+</details>
+<h2>只把车费降到 4 元</h2>
+<p>其他都不变，每车从 12 元降到 4 元，<strong>每天重新决定派不派</strong>。这回呢？</p>
+<details><summary>答案：降到 4 元，和涨到 32 元</summary>
+<p><strong>4 元。</strong> 第 90 天，余货按 3 元算，平均变成 <strong>+382.50 元</strong>，赢 19 局。14 号还是亏 18 元。</p>
+<p><strong>32 元。</strong> 一箱最多多赚 8 × 4 = 32 元，刚好打平，规则是打平不发。所以一车也不派，20 局全平。</p>
+<p>车费变了，派车的路线和后面的库存都会跟着变，不能拿原来的车次，简单乘上差价。</p>
+<p>这些结果只描述这 20 批编出来的顾客。没有算需求互相影响、中途改道、真实运价，也没有算门店自己拒单。</p>
+</details>
+<h2>亲手查两笔账</h2>
+<p><strong>第 1 笔。</strong> 7 号第 75 天，丁店早上一件货都没有。当天签收外购 56 件，另有一箱从别的店发来，但晚到了。来了 69 件的需求。丁店今天能卖几件？</p>
+<p>次晨又签收外购 104 件和昨天那箱，丁店当天又发走一箱，卖了 54 件。晚上剩几件？</p>
+<p><strong>第 2 笔。</strong> 1 号第 90 天晚上，10 店从头到尾卖了 14,994 件，店里还有 83 件，外购在途 336 件，还有一箱调往甲店没签收。开局 205 件，一共买了 15,216 件。货对得上吗？</p>
+<details><summary>展开两笔账</summary>
+<p><strong>第 1 笔。</strong> 只能卖 <strong>56 件</strong>。晚到的那箱还没签收，不能算。</p>
+<p>次晨：104 + 8 − 8 − 54 = <strong>50 件</strong>。</p>
+<p>外购在途也接得上：昨晚 128 件，今天又下单 64 件，签收 104 件，128 + 64 − 104 = 88 件。</p>
+<p>日账里，“新调入发运”是向本店发了车，“调拨签收”是真正收到的，包括昨天的晚车和今天的准时车。<strong>只有“调拨签收”能算进可卖的货。</strong></p>
+<p><strong>第 2 笔。</strong> 对得上：<strong>205 + 15,216 = 14,994 + 83 + 336 + 8</strong>。右边依次是卖掉的、店里的、外购在途、调拨在途。</p>
+<p>当天的现金：60,354 − 12 − 960 − 6 + 1,830 = 61,206 元。依次是早上的钱、运费、采购款、迟到费、卖货收款。</p>
+<p>把内部价从 48 元改成 80 元，甲店当天的内部净收从 −48 变成 −80，发方多记 32 元，10 店合计不变。</p>
+</details>
+<h2>自己复算</h2>
+<details><summary>命令行和程序</summary>
+<p>在解压后的 <code>book</code> 目录运行，只需要 Python 3.11 标准库：</p>
+<p class="aux-text">只有这一页？<a download="" href="../downloads/%E5%8A%A8%E6%89%8B%E5%AD%A6AI%E4%BE%9B%E5%BA%94%E9%93%BE-%E9%9A%8F%E4%B9%A6%E5%AE%9E%E9%AA%8C.zip">下载随书实验包</a>，解压后进入 <code>book</code> 文件夹再运行命令。</p><pre><code class="language-sh">python3 -B -m chain90
+python3 -B -m chain90 --case 7 --day 75
+python3 -B -m chain90 --case 7 --day 76
+python3 -B -m chain90 --case 1 --day 90 --price 80
+python3 -B -m chain90 --case 1 --day 1 --cash 66 --delay 100
+python3 -B -m chain90 --freight 4
+python3 -B -m chain90.audit
+python3 -B -m chain90 | cmp - chain90/expected.json
+</code></pre>
+<ul>
+<li>默认输出和<a download="" href="../book/chain90/expected.json" title="保存 chain90/expected.json">预期结果</a>一致。最后一行在有 cmp 的系统上逐字节比较，相同就什么都不输出。</li>
+<li>局号从 1 到 20。查单局不写哪一天，就看第 90 天。</li>
+<li>日账同时给两种做法。数量用件，带“箱”的字段除外，金额用元。</li>
+<li>规则写在<a download="" href="../book/chain90/model.py" title="保存 chain90/model.py">模型程序</a>里，可以直接读。<a download="" href="../book/chain90/audit.py" title="保存 chain90/audit.py">核账程序</a>做定向复算。</li>
+<li>默认 20 组，共 40 条 90 天的轨迹，单进程实测约 0.18 秒，环境是 Intel Xeon Platinum 8582C、Python 3.11.2。</li>
+</ul>
+</details>
+<details><summary>20 批顾客怎么编出来的</summary>
+<p><a download="" href="../book/chain90/model.py" title="保存 chain90/model.py">场景生成器</a>用 90500 加局号，初始化 Python 的 Random。</p>
+<p>按天、再按甲到癸，依次抽三个数：先抽需求，是计划的一半到 1.5 倍之间的整数，含两头。再独立抽两个 0 到 99 的整数，分别决定采购和调拨晚不晚到。</p>
+<p>外购用下单店当天的采购抽数，同一店同一天的整批共用一次。调拨用收货店当天的调拨抽数。没发车，也保留这家店的抽数。</p>
+<p>两种做法共用整条路径，不因为卖了多少或做了什么决定而重抽。第 75 天直接截取同一次运行，之后继续履约。</p>
+<p>派车和采购只能看到当时的库存、计划和预算这类量。看不到种子、实际会不会晚到、当天的需求，也看不到哪天截止。</p>
+</details>
+<details><summary>输赢怎么算</summary>
+<p>期初净资产固定是 3,600 + 205 × 6。</p>
+<p><strong>净资产增量 = 晚间现金 + 单价 ×（在店 + 两类在途）− 期初净资产</strong></p>
+<p>单价有两种：期末每件按 3 元打包退出，或者按 6 元的成本继续经营，各算一遍。买方接下全部已付款的在途货，后面没有尾款。退出折损只用来解释，不再扣一遍。</p>
+<p>最差 5 局平均，就是最差的四分之一：取差额最低的 5 局求平均。每一局的差额，按编号存在预期文件的“逐局差”里。</p>
+<p>按上面的命令运行时，资金或守恒的检查一失败，程序就停，整次结果作废。经营亏损和缺货照常保留。</p>
+</details>
+
+<nav class="next" aria-label="翻页"><a href="ch34.html">← 上一篇</a><a href="index.html">目录</a><a href="lot180.html">下一篇 →</a></nav>
+</main>
+</body>
+</html>

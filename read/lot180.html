@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>180 天车场推演　早降价腾出的车位值多少钱？ · 动手学 AI 供应链</title>
+<script>if(matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.dataset.theme='dark'</script>
+<style>/* 颜色、字体和间距的唯一来源，角色说明见 design/MASTER.md。插图只用 --p- 开头的变量。 */
+:root{
+  --serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","Noto Serif SC","STSong","SimSun",serif;
+  --font-sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+  --font-mono:ui-monospace,"SFMono-Regular","Menlo","Consolas",monospace;
+  --desk:#E9E1D2;--surface:#FFFDF9;--surface-alt:#EFE9DE;--surface-inset:#F4EFE5;
+  --ink:#172126;--ink-2:#425057;--ink-3:#5F6C74;--ink-inv:#FFFDF9;
+  --line:rgba(23,33,38,.12);--line-strong:rgba(23,33,38,.3);
+  --teal:#0B8770;--teal-hover:#086E5B;--teal-ink:#076957;--teal-soft:rgba(11,135,112,.12);--teal-soft-strong:rgba(11,135,112,.2);
+  --coral:#D95326;--coral-ink:#B33C15;--coral-soft:rgba(217,83,38,.1);
+  --gutter:rgba(23,33,38,.13);
+  /* 第一课两店的橱窗与店牌 */
+  --p-board-ink:#FFFDF9;--p-glass:#DDEFE9;--p-plaster:#F3ECDF;--p-tile:#56646A;--p-wood:#C79A6B;--p-wood-d:#9A6E43;--p-wood-l:#DDB98F;
+  --p-jar:#FBF6EA;--p-line:#26343B;
+  --p-cap:#0B8770;--p-cap-d:#076957;--p-cap-l:#3FA891;
+  --p-board:#1C282E;--p-ghost:#66747C;--p-text:#26343B;
+  /* 街区材质：每种颜色依次是顶面、受光面、背光面，由 design/tones.py 从底色推出 */
+  --g-road:#C3D8D6;--g-walk:#FBF2DF;--g-curb:#DCCDAE;--g-paint:#FFFDF6;--g-grass:#C3D6A2;--g-water:#9CCBD2;--g-shadow:rgba(52,66,112,.17);--g-gap:#6B4A1D;--g-shine:rgba(255,250,230,.75);--g-walk-far:#F1E8D5;--g-zebra:#EFF4EE;--w-far:#CDBFA4;--short:#CF4520;--board-paper:#FFFDF6;--board-ink:#172126;
+  --w-lit:#FFE3A0;--w-dim:#8FA9B1;--w-shine:rgba(255,255,255,.3);--w-lamp:#FFE9B0;--w-glow:0;--skin:#E3B48F;--go:#0B8770;--go-deep:#076957;--go-soft:rgba(11,135,112,.2);--go-mid:rgba(11,135,112,.55);
+  --m-cream-t:#F4E9D1;--m-cream-l:#EBDDC1;--m-cream-r:#B4B0A7;
+  --m-brick-t:#E0BAA4;--m-brick-l:#C78A70;--m-brick-r:#9B766E;
+  --m-rose-t:#ECD0BF;--m-rose-l:#DDB0A0;--m-rose-r:#AA9090;
+  --m-ochre-t:#EAD6AE;--m-ochre-l:#D9BC82;--m-ochre-r:#A7997B;
+  --m-sage-t:#CFD7BE;--m-sage-l:#A9BD9F;--m-sage-r:#86998F;
+  --m-slate-t:#BFC8C7;--m-slate-l:#8DA3AF;--m-slate-r:#72879A;
+  --m-plum-t:#CBBDBC;--m-plum-l:#A38E9B;--m-plum-r:#81788C;
+  --m-stone-t:#E6E0D1;--m-stone-l:#D3CEC1;--m-stone-r:#A3A5A7;
+  --m-tile-t:#7D8A8F;--m-tile-l:#5C6F79;--m-tile-r:#506374;
+  --m-teal-t:#42A08B;--m-teal-l:#138A74;--m-teal-r:#1D7671;
+  --m-ink-t:#556063;--m-ink-l:#2B3A42;--m-ink-r:#2D3E4E;
+  --m-wood-t:#F1C886;--m-wood-l:#E6A33A;--m-wood-r:#B08748;
+  --m-far-t:#F3E9D5;--m-far-l:#E9DEC8;--m-far-r:#D1C4B0;
+  --m-leaf-t:#65A48A;--m-leaf-l:#3F8F73;--m-leaf-r:#3B7970;
+  --m-leafb-t:#B7CFB3;--m-leafb-l:#7FAE8B;--m-leafb-r:#688F81;
+  --m-trunk-t:#C0A88F;--m-trunk-l:#8E6A4B;--m-trunk-r:#735F54;
+  /* 街区材质完 */
+}
+[data-theme=dark]{
+  --desk:#0E1315;--surface:#1B2328;--surface-alt:#26313A;--surface-inset:#222B31;
+  --ink:#F1EEE8;--ink-2:#C3CCD1;--ink-3:#9AA7AF;--ink-inv:#0B1916;
+  --line:rgba(241,238,232,.14);--line-strong:rgba(241,238,232,.34);
+  --teal:#1FB296;--teal-hover:#2BC7A9;--teal-ink:#4BD6BA;--teal-soft:rgba(31,178,150,.16);--teal-soft-strong:rgba(31,178,150,.26);
+  --coral:#F07246;--coral-ink:#FF9470;--coral-soft:rgba(240,114,70,.14);--gutter:rgba(0,0,0,.3);
+  /* 第一课两店的橱窗与店牌 */
+  --p-board-ink:#F5F2EB;--p-glass:#2C5A56;--p-plaster:#1D272D;--p-tile:#2A363D;--p-wood:#8F6844;--p-wood-d:#6B4A2C;--p-wood-l:#A9805A;
+  --p-jar:#E9E2D2;--p-line:#0D1418;
+  --p-cap:#1A9E84;--p-cap-d:#0F5F50;--p-cap-l:#5CC9B2;
+  --p-board:#0C1317;--p-ghost:#A9BDB9;--p-text:#E7E3DA;
+  /* 街区材质：每种颜色依次是顶面、受光面、背光面，由 design/tones.py 从底色推出 */
+  --g-road:#1D282F;--g-walk:#2A363D;--g-curb:#35434B;--g-paint:#8C9A9C;--g-grass:#26383A;--g-water:#1C3540;--g-shadow:rgba(2,7,11,.42);--g-gap:#2B1D09;--g-shine:rgba(255,236,190,.4);--g-walk-far:#222D34;--g-zebra:#34424A;--w-far:#4C5558;--short:#CB4420;--board-paper:#E9DFC9;--board-ink:#172126;
+  --w-lit:#FFD27A;--w-dim:#34505B;--w-shine:rgba(255,255,255,.12);--w-lamp:#FFD98C;--w-glow:1;--skin:#A98367;--go:#35D0B0;--go-deep:#0B7A66;--go-soft:rgba(53,208,176,.2);--go-mid:rgba(53,208,176,.5);
+  --m-cream-t:#656D6D;--m-cream-l:#5C615F;--m-cream-r:#383D3E;
+  --m-brick-t:#5A5555;--m-brick-l:#504543;--m-brick-r:#312C2E;
+  --m-rose-t:#616064;--m-rose-l:#585253;--m-rose-r:#353438;
+  --m-ochre-t:#60645B;--m-ochre-l:#565649;--m-ochre-r:#343632;
+  --m-sage-t:#526463;--m-sage-l:#465653;--m-sage-r:#2B3737;
+  --m-slate-t:#495C68;--m-slate-l:#3C4D59;--m-slate-r:#25313A;
+  --m-plum-t:#505662;--m-plum-l:#444652;--m-plum-r:#2A2D37;
+  --m-stone-t:#5E696D;--m-stone-l:#545C5F;--m-stone-r:#333A3E;
+  --m-tile-t:#3B4D58;--m-tile-l:#2C3C46;--m-tile-r:#1C2730;
+  --m-teal-t:#25766D;--m-teal-l:#136A5E;--m-teal-r:#0D423E;
+  --m-ink-t:#2C3D48;--m-ink-l:#1B2A33;--m-ink-r:#121D25;
+  --m-wood-t:#B8904B;--m-wood-l:#BC8937;--m-wood-r:#6F5427;
+  --m-far-t:#656E6F;--m-far-l:#5C6161;--m-far-r:#373D3F;
+  --m-leaf-t:#345A59;--m-leaf-l:#244B47;--m-leaf-r:#173030;
+  --m-leafb-t:#455F5D;--m-leafb-l:#38514C;--m-leafb-r:#223433;
+  --m-trunk-t:#4A4B4A;--m-trunk-l:#3D3A37;--m-trunk-r:#252627;
+  /* 街区材质完 */
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--desk);-webkit-text-size-adjust:100%;scroll-padding:72px 0 90px;color-scheme:light}
+[data-theme=dark]{color-scheme:dark}
+body{margin:0;color:var(--ink);background:var(--desk);font:400 16px/1.75 var(--serif);font-variant-numeric:tabular-nums lining-nums;overflow-wrap:anywhere}
+h1,h2,h3,h4,p,ol,ul,dl,dd,figure,fieldset,table{margin:0;padding:0}
+fieldset{border:0;min-width:0}ol,ul{list-style:none}
+h1,h2,h3{font-weight:700;text-wrap:balance}
+svg{display:block;max-width:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+button:disabled{cursor:not-allowed;opacity:.45}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:3px}
+[tabindex="-1"]:focus{outline:0}
+.pos{color:var(--teal-ink)}.neg{color:var(--coral-ink)}
+.noscript{max-width:40em;margin:20vh auto;padding:0 20px}
+
+body{margin:0;background:var(--desk);color:var(--ink);font:18px/1.7 Georgia,"Iowan Old Style","Times New Roman",serif}
+.top{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;padding:8px 24px;background:var(--surface);border-bottom:1px solid var(--line-strong);font:500 15px/1.4 system-ui,sans-serif}
+.top a,.next a{display:inline-flex;align-items:center;min-height:44px}.top a:first-child{margin-right:auto;font-weight:700}
+main{box-sizing:border-box;max-width:800px;margin:0 auto;padding:36px 40px 72px;background:var(--surface);overflow-wrap:break-word}
+a{color:var(--teal-ink);text-underline-offset:.19em}a:focus-visible,summary:focus-visible,.tab-wrap:focus-visible{outline:2px solid var(--teal-ink);outline-offset:2px}
+h1{margin:0 0 24px;padding-bottom:18px;border-bottom:2px solid var(--ink);font-size:40px;line-height:1.2;text-wrap:balance}
+h2{margin:1.9em 0 .6em;font-size:1.45em;line-height:1.3;text-wrap:balance}h2::before{content:"";display:block;width:34px;height:4px;margin-bottom:12px;background:var(--teal)}h3{margin:1.5em 0 .5em;font-size:1.12em;line-height:1.4}
+p,ul,ol,pre,blockquote{margin:0 0 1em}ul{padding-inline-start:1.4em;list-style:disc}ol{padding-inline-start:1.6em;list-style:decimal}li{margin:.35em 0}
+blockquote{padding:14px 22px;border-top:2px solid var(--teal);background:var(--surface-inset)}blockquote p:last-child{margin:0}
+details{margin:1.2em 0;border-block:1px solid var(--line-strong)}summary{padding:.75em 0;color:var(--teal-ink);font:600 16px/1.5 system-ui,sans-serif;cursor:pointer}
+code{padding:2px 4px;background:var(--surface-alt);font:.86em/1.6 var(--font-mono);overflow-wrap:anywhere}pre{overflow:auto;padding:14px 18px;background:var(--surface-alt)}pre code{padding:0;overflow-wrap:normal}
+.tab-wrap{overflow-x:auto;margin:1em 0}table{min-width:100%;border-collapse:collapse;font:15px/1.5 system-ui,sans-serif;overflow-wrap:normal}th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{border-bottom:1.5px solid var(--ink)}
+.play{display:inline-block;padding:12px 20px;background:var(--teal-ink);color:var(--ink-inv);font:600 17px/1.4 system-ui,sans-serif;text-decoration:none}
+.list{padding:0;list-style:none}.list li{margin:0;border-bottom:1px solid var(--line)}.list a{display:grid;grid-template-columns:2.4em 1fr;padding:14px 0;text-decoration:none}.list b{color:var(--teal-ink);font-size:21px}.list strong{color:var(--ink);font-size:19px;line-height:1.4}.list span{grid-column:2;color:var(--ink-2);font-size:16px}
+.next{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;margin-top:40px;padding-top:12px;border-top:1px solid var(--line-strong);font:500 16px/1.4 system-ui,sans-serif}.note{color:var(--ink-2);font-size:16px}
+@media(max-width:650px){body{font-size:17px}main{padding:22px 18px 48px}.top{gap:4px 14px;padding:4px 18px;font-size:14px}@media(max-width:389px){.top{gap:4px 10px;padding:4px 12px;font-size:12.5px}}h1{font-size:29px}th,td{padding:7px 6px}table{font-size:13px}}
+
+body{font-family:var(--serif);line-height:1.9}h1{line-height:1.3}
+.command-flag{display:inline-block;max-width:100%}.lab{padding:12px 16px;background:var(--surface-inset);border-left:3px solid var(--teal);font:500 16px/1.7 var(--font-sans)}
+.list b{font-size:19px}.list strong{font-weight:400}.list li a{padding:11px 0}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="全站"><a href="index.html">动手学 AI 供应链</a><a href="../try.html">试玩</a><a href="../index.html">互动版</a></nav>
+<main>
+<h1>180 天车场推演　早降价腾出的车位值多少钱？</h1>
+<p>第 33 天早晨，店长要签今天的挂牌单。</p>
+<p>有一辆车叫 L05-006。买入花了 57,000 元，整备花了 1,200 元，今天是挂牌第 25 天。首次挂牌，在两笔成本上加 9,000 元。以后每过一个完整周期，降 2,000 元，但至少比成本多 1,000 元。</p>
+<ul>
+<li><strong>快方案</strong>：7 天一个周期。</li>
+<li><strong>慢方案</strong>：14 天一个周期。</li>
+</ul>
+<p><strong>今天两种方案各挂多少？</strong> 先写下来。</p>
+<p>车场只有 2 个车位，早上都占着。有人开来一辆要价 75,000 元的车，只等到收车时段结束。<strong>能不能接？</strong> 也写下来。</p>
+<p>写好了，再看下午的消息：</p>
+<ul>
+<li>买家对 L05-006 最多肯付 61,200 元。</li>
+<li>另一辆车没卖掉。</li>
+<li>早上有现金 18,725 元，2 辆车今天各付 45 元持有费。</li>
+</ul>
+<p>把这张单填完：</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>方案</th>
+<th style="text-align:right">挂价</th>
+<th>收车吗</th>
+<th style="text-align:right">回款</th>
+<th style="text-align:right">晚上现金</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>快</td>
+<td style="text-align:right"></td>
+<td></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+</tr>
+<tr>
+<td>慢</td>
+<td style="text-align:right"></td>
+<td></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+</tr>
+</tbody>
+</table></div>
+<details><summary>对答案</summary>
+<p>成本是 57,000 + 1,200 = 58,200 元。挂牌第 25 天，前面已经过了 24 天。快方案降了 3 次，慢方案降了 1 次。</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>方案</th>
+<th style="text-align:right">挂价</th>
+<th>收车吗</th>
+<th style="text-align:right">回款</th>
+<th style="text-align:right">晚上现金</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>快</td>
+<td style="text-align:right">61,200</td>
+<td>不收</td>
+<td style="text-align:right">61,200</td>
+<td style="text-align:right">79,835</td>
+</tr>
+<tr>
+<td>慢</td>
+<td style="text-align:right">65,200</td>
+<td>不收</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">18,635</td>
+</tr>
+</tbody>
+</table></div>
+<p>快方案：18,725 − 90 + 61,200 = 79,835 元。慢方案：18,725 − 90 = 18,635 元。</p>
+<p>那辆 75,000 元的车，两边都接不了，因为早上 2 个车位都占着。快方案的车位下午才腾出来，不能提前用。</p>
+<p>再对<a download="" href="../book/lot180/L05-fast.csv" title="保存 lot180/L05-fast.csv">快方案日账</a>和<a download="" href="../book/lot180/L05-slow.csv" title="保存 lot180/L05-slow.csv">慢方案日账</a>。</p>
+</details>
+<h2>你要替车场选一条降价规则</h2>
+<p>快降，每辆可能少赚一点，早点腾出车位。慢降，每辆可能多赚一点，但车位占得更久。</p>
+<p>一天看不出来，要跑满 180 天。两种方案都从 155,000 元现金、2 个空车位、1 个整备工位开局。来的车和买家都一样，只有降价的快慢不同。</p>
+<p><strong>先写下你选快还是慢。</strong> 后面会用 24 局来对。</p>
+<p>这是<strong>完全合成的假设压力推演</strong>，和前面各章没有关系。所有价格、概率和工时都是练习设定，没有真实车商参赛、真实交易、实测成交率或盲测。这里只比较两条固定规则，不涉及模型训练。</p>
+<h2>一天按 5 步过账</h2>
+<ol>
+<li><strong>早上收车。</strong> 每天最多来一辆，没买就错过。先看有没有空位，再看钱够不够。</li>
+<li><strong>白天整备。</strong> 一天只能给一辆车做一个工日，做满 2 个工日，次日才能挂牌。</li>
+<li><strong>定价，再开卖。</strong> 先把价挂好，才知道买家最多肯付多少。够，就按挂价成交。</li>
+<li><strong>傍晚退出。</strong> 在库第 60 天还没卖掉，强制按买款的 80% 收现金退出。</li>
+<li><strong>盘点。</strong> 第 150 天和第 180 天，各算一次总账。</li>
+</ol>
+<details><summary>收车和整备的细则</summary>
+<p>没有借款，全部现结，应收应付都是零。金额用整数元。每一局都从第 1 天重新开始。</p>
+<p><strong>收车看钱，要先留一笔。</strong> 店里已有的车，从今天到各自第 60 个在库日的持有费，先留足。留的钱还在现金里。扣掉以后，剩下的够付来车的买款、整备款和 60 × 45 元持有费，才买。不能提前花下午的回款。</p>
+<p><strong>整备。</strong> 整备款买入那天就付，只付一次，排队的也一样。按进场先后，每天只给一辆做一个工日。买入当天就能开工。</p>
+<p><strong>持有费。</strong> 每辆占着车位的车，每天付 45 元。排队、整备、卖出当天都要付。</p>
+<p><strong>天数怎么数。</strong> 在库日从买入那天算第 1 天。挂牌日从第一次可以卖那天算第 1 天。</p>
+</details>
+<details><summary>定价、退出和盘点的细则</summary>
+<p><strong>挂价</strong> = 买款 + 整备款 + <code>max(1000, 9000 − 2000 × 向下取整((挂牌日 − 1) / 周期))</code></p>
+<p>降了多少只是记一笔，不扣现金。没人报价，或者买家上限不够，车就留下。各辆车的买家互相独立，同一天可以卖掉 2 辆。</p>
+<p><strong>傍晚退出</strong>的回款单列一栏。空出来的车位次晨可用，先腾空的先分配，同一天腾空的按进场先后。</p>
+<p><strong>空了几天。</strong> 日账记前一辆车，和两次事件相差的天数。减去 1，才是中间完整空着的天数。开局的空位没有前一辆车。“空位日”是每天收车以后还空着的车位数，全部加起来，截到期末还没补上的也算。</p>
+<p><strong>盘点</strong>在当天退出以后拍快照。没卖的车，包括还在排队和整备的。假定当晚打包转让：</p>
+<ul>
+<li><strong>普通退出</strong>：按原买款的 95%。</li>
+<li><strong>急售</strong>：按原买款的 75%。</li>
+</ul>
+<p>两种都不退整备费，也不管车做到哪一步、放了多久。它们是两个独立的假设，都不进日账，也不影响后面收车。</p>
+<p><strong>净额 = 期末现金 + 没卖的车的退出估值 − 155,000</strong></p>
+<p>买款、整备、持有费已经扣过了，不能再减一次损失。挂着的价不算资产。</p>
+</details>
+<h2>腾出的车位，后来怎么样了</h2>
+<p>第 33 天下午，快方案腾出了 2 号车位。<strong>下一辆车哪天才接上？中间空了几天？</strong> 去<a download="" href="../book/lot180/L05-fast.csv" title="保存 lot180/L05-fast.csv">快方案日账</a>里找。</p>
+<details><summary>对答案，再查钱够不够</summary>
+<p>快方案第 41 天才收到 L05-041。33 到 41 相差 8 天，中间空了 <strong>7 整天</strong>。</p>
+<p>那天钱够不够？早上有 79,520 元，先留 1,080 元持有费，能动用 78,440 元。这辆车要 60,000 + 2,400 + 2,700 = 65,100 元，够。</p>
+<p>当天没卖车，晚上剩 79,520 − 60,000 − 2,400 − 90 = 17,030 元。</p>
+<p>慢方案这一天还是满位，接不了。</p>
+</details>
+<details><summary>第 88 天，又接了一辆 L05-088</summary>
+<p>第 88 天，快方案有空位，接下了 L05-088。慢方案没位置，没收。</p>
+<p>这辆车一直没卖掉。第 147 天，买家最多付 66,700 元，挂价 68,200 元，差一点。当天到期，只能收回 52,800 元。</p>
+<p>这一辆车：52,800 − 66,000 − 1,200 − 60 × 45 = <strong>−17,100 元</strong>。</p>
+</details>
+<p><strong>L05 这一局跑满 180 天，哪个方案的净额高？</strong> 没卖的车先按普通退出算。</p>
+<details><summary>翻开 L05 的总账</summary>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>第 180 天（元）</th>
+<th style="text-align:right">快</th>
+<th style="text-align:right">慢</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>买款</td>
+<td style="text-align:right">632,000</td>
+<td style="text-align:right">618,000</td>
+</tr>
+<tr>
+<td>整备</td>
+<td style="text-align:right">21,600</td>
+<td style="text-align:right">19,200</td>
+</tr>
+<tr>
+<td>持有</td>
+<td style="text-align:right">13,815</td>
+<td style="text-align:right">13,680</td>
+</tr>
+<tr>
+<td>零售回款</td>
+<td style="text-align:right">484,800</td>
+<td style="text-align:right">535,600</td>
+</tr>
+<tr>
+<td>到期回款</td>
+<td style="text-align:right">52,800</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>现金</td>
+<td style="text-align:right">25,185</td>
+<td style="text-align:right">39,720</td>
+</tr>
+<tr>
+<td>没卖的车，原买款</td>
+<td style="text-align:right">60,000 + 59,000</td>
+<td style="text-align:right">59,000 + 68,000</td>
+</tr>
+<tr>
+<td><strong>普通净额</strong></td>
+<td style="text-align:right"><strong>−16,765</strong></td>
+<td style="text-align:right"><strong>5,370</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>快方案可以这样复算：25,185 + 119,000 × 95% − 155,000 = −16,765 元。慢方案有一辆车第 180 天刚进场，也要按 95% 折价。</p>
+<p>L05-088 那 −17,100 元只能解释一部分差距。两边后来买到的车也不一样。</p>
+</details>
+<h2>24 局一起看</h2>
+<p>L05 只是一局。一共编了 24 批车和买家，从 L01 到 L24。每局都跑两种方案，用快减慢。</p>
+<p><strong>猜一猜：第 180 天按普通退出，24 局里快方案赢几局？</strong></p>
+<details><summary>翻开 24 局的成绩</summary>
+<p>第 180 天，快减慢，单位是元：</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>24 局</th>
+<th style="text-align:right">普通退出</th>
+<th style="text-align:right">急售</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平均</td>
+<td style="text-align:right">26,382.29</td>
+<td style="text-align:right">26,232.29</td>
+</tr>
+<tr>
+<td>中位数</td>
+<td style="text-align:right">28,952.5</td>
+<td style="text-align:right">30,587.5</td>
+</tr>
+<tr>
+<td>最差 5 局平均</td>
+<td style="text-align:right">−4,516</td>
+<td style="text-align:right">−9,278</td>
+</tr>
+<tr>
+<td>最差一局</td>
+<td style="text-align:right">L05 −22,135</td>
+<td style="text-align:right">L18 −21,480</td>
+</tr>
+<tr>
+<td>胜 / 平 / 负</td>
+<td style="text-align:right">22 / 0 / 2</td>
+<td style="text-align:right">21 / 0 / 3</td>
+</tr>
+</tbody>
+</table></div>
+<p>第 150 天就停下来算：</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>24 局</th>
+<th style="text-align:right">普通退出</th>
+<th style="text-align:right">急售</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平均</td>
+<td style="text-align:right">20,108.75</td>
+<td style="text-align:right">20,075.42</td>
+</tr>
+<tr>
+<td>中位数</td>
+<td style="text-align:right">18,202.5</td>
+<td style="text-align:right">18,805</td>
+</tr>
+<tr>
+<td>最差 5 局平均</td>
+<td style="text-align:right">−4,817</td>
+<td style="text-align:right">−10,568</td>
+</tr>
+<tr>
+<td>最差一局</td>
+<td style="text-align:right">L05 −19,090</td>
+<td style="text-align:right">L10 −20,070</td>
+</tr>
+<tr>
+<td>胜 / 平 / 负</td>
+<td style="text-align:right">20 / 0 / 4</td>
+<td style="text-align:right">20 / 0 / 4</td>
+</tr>
+</tbody>
+</table></div>
+<p>平均都是正的，最差 5 局的平均却<strong>一直是负的</strong>。</p>
+<p>在这套设定里，快降减少了到期退出。可要是后面接的车难卖、来的车少，或者截止那天手里车偏多，这个好处可能就没了。</p>
+</details>
+<details><summary>车都去哪了，两种规则对一对</summary>
+<p>24 局 × 180 天，每种规则都有 4,320 个经营日：</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>24 局合计</th>
+<th style="text-align:right">快</th>
+<th style="text-align:right">慢</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>没有车来</td>
+<td style="text-align:right">3,647</td>
+<td style="text-align:right">3,647</td>
+</tr>
+<tr>
+<td>来了，缺车位</td>
+<td style="text-align:right">360</td>
+<td style="text-align:right">395</td>
+</tr>
+<tr>
+<td>来了，缺资金</td>
+<td style="text-align:right">34</td>
+<td style="text-align:right">87</td>
+</tr>
+<tr>
+<td>买入</td>
+<td style="text-align:right">279</td>
+<td style="text-align:right">191</td>
+</tr>
+<tr>
+<td>到期退出</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">22</td>
+</tr>
+<tr>
+<td>没卖掉</td>
+<td style="text-align:right">39</td>
+<td style="text-align:right">38</td>
+</tr>
+<tr>
+<td>最低现金（元）</td>
+<td style="text-align:right">3,385</td>
+<td style="text-align:right">2,880</td>
+</tr>
+<tr>
+<td>违规日</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>前 4 行加起来，正好是全部经营日。因为缺车位、缺资金不收车，是正常的约束结果，不算违规。</p>
+<p>违规日查 4 件事：现金为负、超车位、超工位、没做完整备就零售。另外逐日核对车号和收支。</p>
+<p>每天先付后收。用日末现金减去当天所有回款，就能查这一天有没有透支。跨日累计的最低现金，只用来看还剩多少余地。</p>
+</details>
+<details><summary>平均、中位和最差 5 局怎么算</summary>
+<p>先在同一局、同一天、同一种估值下做快减慢。再按差额从低到高排，最差 5 局就是前 5 项的算术平均，中位数是中间两项的平均。每局权重相同，平均展示到分。胜、平、负，看差额是正、零还是负。</p>
+<p>完整编号和每局两套账，都在<a download="" href="../book/lot180/expected.json" title="保存 lot180/expected.json">预期结果</a>里。</p>
+<p>按下面的命令运行时，硬约束检查一失败，程序就停，本次结果作废，不能跳过这一局再汇总。</p>
+</details>
+<p>没有模拟税费、融资、议价、买家换看另一辆车，也没有模拟市场联动。24 局只适合检查规则对假设有多敏感，<strong>不能拿去推算真实门店的收益</strong>。</p>
+<h2>再签两次</h2>
+<ol>
+<li>只把 L05 每天来车的概率，从 15% 提到 40%。按普通估值，还选慢吗？</li>
+<li>默认的 L21，第 180 天只把普通退出换成急售，结论会怎样？</li>
+</ol>
+<details><summary>答案</summary>
+<p><strong>第 1 题。</strong> 换成选快。</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>L05，来车 40%</th>
+<th style="text-align:right">快</th>
+<th style="text-align:right">慢</th>
+<th style="text-align:right">快减慢</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>买了几辆</td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right"></td>
+</tr>
+<tr>
+<td>普通净额（元）</td>
+<td style="text-align:right">11,855</td>
+<td style="text-align:right">−19,155</td>
+<td style="text-align:right"><strong>+31,010</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>原来的差额是 −22,135 元，翻过来了。慢方案有 46 天因为钱不够，没能收车。</p>
+<p>按急售算，差额还有 +18,010 元，但两边的净额都是负的。</p>
+<p><strong>第 2 题。</strong> 普通退出差额 +3,875 元，快方案好。急售差额 −11,525 元，慢方案好。只换退出价，结论就反了。</p>
+<p>签调价单之前，先核对下一辆车要等多久、钱能不能接上，再看急售的时候能承受多少损失。</p>
+</details>
+<h2>自己重放</h2>
+<details><summary>命令行和日账怎么看</summary>
+<p>在解压后的 <code>book</code> 目录运行，只需要 Python 3.11，不用装别的：</p>
+<p class="aux-text">只有这一页？<a download="" href="../downloads/%E5%8A%A8%E6%89%8B%E5%AD%A6AI%E4%BE%9B%E5%BA%94%E9%93%BE-%E9%9A%8F%E4%B9%A6%E5%AE%9E%E9%AA%8C.zip">下载随书实验包</a>，解压后进入 <code>book</code> 文件夹再运行命令。</p><pre><code class="language-sh">python3 -B -m lot180
+python3 -B -m lot180 --case 5 --detail
+python3 -B -m lot180 --case 5 --ledger 快
+python3 -B -m lot180 --case 5 --ledger 慢
+python3 -B -m lot180 --case 5 --density 40
+python3 -B -m lot180 --case 21 --end 150
+python3 -B -m lot180 --case 21
+python3 -B -m lot180 --density 0
+</code></pre>
+<ul>
+<li>默认只输出一个 JSON。24 组、两种规则，输出到文件一次约 0.30 秒，环境是本地 x86_64、Xeon Platinum 8582C、Python 3.11.2。</li>
+<li>只跑一局，就只给这一局的差额，没有跨局统计。</li>
+<li>来车的百分数可以填 0 到 100 的整数。填 0，两边都空等 180 天，净额都是零。</li>
+<li>日账一行是一天。逐车那一栏用竖线分隔，按表头的顺序读。长横线表示还没有挂价，或者没有报价。</li>
+<li>最低现金截至当天，下午回款以前的低点也算。</li>
+<li>明细 JSON 另外列出日末空位的车位号、前一辆车和腾空日。</li>
+</ul>
+</details>
+<details><summary>24 批车和买家怎么编出来的</summary>
+<p><a download="" href="../book/lot180/__main__.py" title="保存 lot180/__main__.py">程序</a>用 Python 3.11 标准库，固定了 L01 到 L24。每个可能来车的日子，用 18000000 加局号乘 1000、再加日号，初始化一条独立的随机流。</p>
+<ul>
+<li><strong>来不来车</strong>：默认抽到 0 到 99 里小于 15 的数，才有车。</li>
+<li><strong>买款</strong>：55,000 到 85,000 元，每 1,000 元一档。</li>
+<li><strong>整备款</strong>：1,200、2,400 或 3,600 元。</li>
+<li><strong>每辆车的固定溢价</strong>：500 到 8,500 元，每 2,000 元一档。</li>
+<li><strong>买家报价</strong>：每个日历日有 20% 的假设概率出现。上限等于买款加整备款，加固定溢价，再加一个 −1,500 到 1,500 元之间、每 500 元一档的扰动。</li>
+</ul>
+<p>各档的机会都相等。</p>
+<p>同一局里，两种方案共用同一批车和买家，按车号和日历日对应。改来车的疏密，只改来车的门槛，原有车辆的报价不重抽。</p>
+<p>收车时只看当天的车源、空位和可用现金。定价时只看成本、挂牌日和周期。种子、隐藏的溢价、当天还没揭晓的报价、以后的事和截止日，都不参与决定。</p>
+<p>没买的车，没有实际回款。编出来的路径，也证明不了真实的买家换一个价格会怎么做。</p>
+</details>
+
+<nav class="next" aria-label="翻页"><a href="chain90.html">← 上一篇</a><a href="index.html">目录</a><a href="practice.html">下一篇 →</a></nav>
+</main>
+</body>
+</html>

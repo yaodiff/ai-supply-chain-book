@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>27　没卖掉的车怎么算周转？ · 动手学 AI 供应链</title>
+<script>if(matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.dataset.theme='dark'</script>
+<style>/* 颜色、字体和间距的唯一来源，角色说明见 design/MASTER.md。插图只用 --p- 开头的变量。 */
+:root{
+  --serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","Noto Serif SC","STSong","SimSun",serif;
+  --font-sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+  --font-mono:ui-monospace,"SFMono-Regular","Menlo","Consolas",monospace;
+  --desk:#E9E1D2;--surface:#FFFDF9;--surface-alt:#EFE9DE;--surface-inset:#F4EFE5;
+  --ink:#172126;--ink-2:#425057;--ink-3:#5F6C74;--ink-inv:#FFFDF9;
+  --line:rgba(23,33,38,.12);--line-strong:rgba(23,33,38,.3);
+  --teal:#0B8770;--teal-hover:#086E5B;--teal-ink:#076957;--teal-soft:rgba(11,135,112,.12);--teal-soft-strong:rgba(11,135,112,.2);
+  --coral:#D95326;--coral-ink:#B33C15;--coral-soft:rgba(217,83,38,.1);
+  --gutter:rgba(23,33,38,.13);
+  /* 第一课两店的橱窗与店牌 */
+  --p-board-ink:#FFFDF9;--p-glass:#DDEFE9;--p-plaster:#F3ECDF;--p-tile:#56646A;--p-wood:#C79A6B;--p-wood-d:#9A6E43;--p-wood-l:#DDB98F;
+  --p-jar:#FBF6EA;--p-line:#26343B;
+  --p-cap:#0B8770;--p-cap-d:#076957;--p-cap-l:#3FA891;
+  --p-board:#1C282E;--p-ghost:#66747C;--p-text:#26343B;
+  /* 街区材质：每种颜色依次是顶面、受光面、背光面，由 design/tones.py 从底色推出 */
+  --g-road:#C3D8D6;--g-walk:#FBF2DF;--g-curb:#DCCDAE;--g-paint:#FFFDF6;--g-grass:#C3D6A2;--g-water:#9CCBD2;--g-shadow:rgba(52,66,112,.17);--g-gap:#6B4A1D;--g-shine:rgba(255,250,230,.75);--g-walk-far:#F1E8D5;--g-zebra:#EFF4EE;--w-far:#CDBFA4;--short:#CF4520;--board-paper:#FFFDF6;--board-ink:#172126;
+  --w-lit:#FFE3A0;--w-dim:#8FA9B1;--w-shine:rgba(255,255,255,.3);--w-lamp:#FFE9B0;--w-glow:0;--skin:#E3B48F;--go:#0B8770;--go-deep:#076957;--go-soft:rgba(11,135,112,.2);--go-mid:rgba(11,135,112,.55);
+  --m-cream-t:#F4E9D1;--m-cream-l:#EBDDC1;--m-cream-r:#B4B0A7;
+  --m-brick-t:#E0BAA4;--m-brick-l:#C78A70;--m-brick-r:#9B766E;
+  --m-rose-t:#ECD0BF;--m-rose-l:#DDB0A0;--m-rose-r:#AA9090;
+  --m-ochre-t:#EAD6AE;--m-ochre-l:#D9BC82;--m-ochre-r:#A7997B;
+  --m-sage-t:#CFD7BE;--m-sage-l:#A9BD9F;--m-sage-r:#86998F;
+  --m-slate-t:#BFC8C7;--m-slate-l:#8DA3AF;--m-slate-r:#72879A;
+  --m-plum-t:#CBBDBC;--m-plum-l:#A38E9B;--m-plum-r:#81788C;
+  --m-stone-t:#E6E0D1;--m-stone-l:#D3CEC1;--m-stone-r:#A3A5A7;
+  --m-tile-t:#7D8A8F;--m-tile-l:#5C6F79;--m-tile-r:#506374;
+  --m-teal-t:#42A08B;--m-teal-l:#138A74;--m-teal-r:#1D7671;
+  --m-ink-t:#556063;--m-ink-l:#2B3A42;--m-ink-r:#2D3E4E;
+  --m-wood-t:#F1C886;--m-wood-l:#E6A33A;--m-wood-r:#B08748;
+  --m-far-t:#F3E9D5;--m-far-l:#E9DEC8;--m-far-r:#D1C4B0;
+  --m-leaf-t:#65A48A;--m-leaf-l:#3F8F73;--m-leaf-r:#3B7970;
+  --m-leafb-t:#B7CFB3;--m-leafb-l:#7FAE8B;--m-leafb-r:#688F81;
+  --m-trunk-t:#C0A88F;--m-trunk-l:#8E6A4B;--m-trunk-r:#735F54;
+  /* 街区材质完 */
+}
+[data-theme=dark]{
+  --desk:#0E1315;--surface:#1B2328;--surface-alt:#26313A;--surface-inset:#222B31;
+  --ink:#F1EEE8;--ink-2:#C3CCD1;--ink-3:#9AA7AF;--ink-inv:#0B1916;
+  --line:rgba(241,238,232,.14);--line-strong:rgba(241,238,232,.34);
+  --teal:#1FB296;--teal-hover:#2BC7A9;--teal-ink:#4BD6BA;--teal-soft:rgba(31,178,150,.16);--teal-soft-strong:rgba(31,178,150,.26);
+  --coral:#F07246;--coral-ink:#FF9470;--coral-soft:rgba(240,114,70,.14);--gutter:rgba(0,0,0,.3);
+  /* 第一课两店的橱窗与店牌 */
+  --p-board-ink:#F5F2EB;--p-glass:#2C5A56;--p-plaster:#1D272D;--p-tile:#2A363D;--p-wood:#8F6844;--p-wood-d:#6B4A2C;--p-wood-l:#A9805A;
+  --p-jar:#E9E2D2;--p-line:#0D1418;
+  --p-cap:#1A9E84;--p-cap-d:#0F5F50;--p-cap-l:#5CC9B2;
+  --p-board:#0C1317;--p-ghost:#A9BDB9;--p-text:#E7E3DA;
+  /* 街区材质：每种颜色依次是顶面、受光面、背光面，由 design/tones.py 从底色推出 */
+  --g-road:#1D282F;--g-walk:#2A363D;--g-curb:#35434B;--g-paint:#8C9A9C;--g-grass:#26383A;--g-water:#1C3540;--g-shadow:rgba(2,7,11,.42);--g-gap:#2B1D09;--g-shine:rgba(255,236,190,.4);--g-walk-far:#222D34;--g-zebra:#34424A;--w-far:#4C5558;--short:#CB4420;--board-paper:#E9DFC9;--board-ink:#172126;
+  --w-lit:#FFD27A;--w-dim:#34505B;--w-shine:rgba(255,255,255,.12);--w-lamp:#FFD98C;--w-glow:1;--skin:#A98367;--go:#35D0B0;--go-deep:#0B7A66;--go-soft:rgba(53,208,176,.2);--go-mid:rgba(53,208,176,.5);
+  --m-cream-t:#656D6D;--m-cream-l:#5C615F;--m-cream-r:#383D3E;
+  --m-brick-t:#5A5555;--m-brick-l:#504543;--m-brick-r:#312C2E;
+  --m-rose-t:#616064;--m-rose-l:#585253;--m-rose-r:#353438;
+  --m-ochre-t:#60645B;--m-ochre-l:#565649;--m-ochre-r:#343632;
+  --m-sage-t:#526463;--m-sage-l:#465653;--m-sage-r:#2B3737;
+  --m-slate-t:#495C68;--m-slate-l:#3C4D59;--m-slate-r:#25313A;
+  --m-plum-t:#505662;--m-plum-l:#444652;--m-plum-r:#2A2D37;
+  --m-stone-t:#5E696D;--m-stone-l:#545C5F;--m-stone-r:#333A3E;
+  --m-tile-t:#3B4D58;--m-tile-l:#2C3C46;--m-tile-r:#1C2730;
+  --m-teal-t:#25766D;--m-teal-l:#136A5E;--m-teal-r:#0D423E;
+  --m-ink-t:#2C3D48;--m-ink-l:#1B2A33;--m-ink-r:#121D25;
+  --m-wood-t:#B8904B;--m-wood-l:#BC8937;--m-wood-r:#6F5427;
+  --m-far-t:#656E6F;--m-far-l:#5C6161;--m-far-r:#373D3F;
+  --m-leaf-t:#345A59;--m-leaf-l:#244B47;--m-leaf-r:#173030;
+  --m-leafb-t:#455F5D;--m-leafb-l:#38514C;--m-leafb-r:#223433;
+  --m-trunk-t:#4A4B4A;--m-trunk-l:#3D3A37;--m-trunk-r:#252627;
+  /* 街区材质完 */
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--desk);-webkit-text-size-adjust:100%;scroll-padding:72px 0 90px;color-scheme:light}
+[data-theme=dark]{color-scheme:dark}
+body{margin:0;color:var(--ink);background:var(--desk);font:400 16px/1.75 var(--serif);font-variant-numeric:tabular-nums lining-nums;overflow-wrap:anywhere}
+h1,h2,h3,h4,p,ol,ul,dl,dd,figure,fieldset,table{margin:0;padding:0}
+fieldset{border:0;min-width:0}ol,ul{list-style:none}
+h1,h2,h3{font-weight:700;text-wrap:balance}
+svg{display:block;max-width:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+button:disabled{cursor:not-allowed;opacity:.45}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:3px}
+[tabindex="-1"]:focus{outline:0}
+.pos{color:var(--teal-ink)}.neg{color:var(--coral-ink)}
+.noscript{max-width:40em;margin:20vh auto;padding:0 20px}
+
+body{margin:0;background:var(--desk);color:var(--ink);font:18px/1.7 Georgia,"Iowan Old Style","Times New Roman",serif}
+.top{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;padding:8px 24px;background:var(--surface);border-bottom:1px solid var(--line-strong);font:500 15px/1.4 system-ui,sans-serif}
+.top a,.next a{display:inline-flex;align-items:center;min-height:44px}.top a:first-child{margin-right:auto;font-weight:700}
+main{box-sizing:border-box;max-width:800px;margin:0 auto;padding:36px 40px 72px;background:var(--surface);overflow-wrap:break-word}
+a{color:var(--teal-ink);text-underline-offset:.19em}a:focus-visible,summary:focus-visible,.tab-wrap:focus-visible{outline:2px solid var(--teal-ink);outline-offset:2px}
+h1{margin:0 0 24px;padding-bottom:18px;border-bottom:2px solid var(--ink);font-size:40px;line-height:1.2;text-wrap:balance}
+h2{margin:1.9em 0 .6em;font-size:1.45em;line-height:1.3;text-wrap:balance}h2::before{content:"";display:block;width:34px;height:4px;margin-bottom:12px;background:var(--teal)}h3{margin:1.5em 0 .5em;font-size:1.12em;line-height:1.4}
+p,ul,ol,pre,blockquote{margin:0 0 1em}ul{padding-inline-start:1.4em;list-style:disc}ol{padding-inline-start:1.6em;list-style:decimal}li{margin:.35em 0}
+blockquote{padding:14px 22px;border-top:2px solid var(--teal);background:var(--surface-inset)}blockquote p:last-child{margin:0}
+details{margin:1.2em 0;border-block:1px solid var(--line-strong)}summary{padding:.75em 0;color:var(--teal-ink);font:600 16px/1.5 system-ui,sans-serif;cursor:pointer}
+code{padding:2px 4px;background:var(--surface-alt);font:.86em/1.6 var(--font-mono);overflow-wrap:anywhere}pre{overflow:auto;padding:14px 18px;background:var(--surface-alt)}pre code{padding:0;overflow-wrap:normal}
+.tab-wrap{overflow-x:auto;margin:1em 0}table{min-width:100%;border-collapse:collapse;font:15px/1.5 system-ui,sans-serif;overflow-wrap:normal}th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{border-bottom:1.5px solid var(--ink)}
+.play{display:inline-block;padding:12px 20px;background:var(--teal-ink);color:var(--ink-inv);font:600 17px/1.4 system-ui,sans-serif;text-decoration:none}
+.list{padding:0;list-style:none}.list li{margin:0;border-bottom:1px solid var(--line)}.list a{display:grid;grid-template-columns:2.4em 1fr;padding:14px 0;text-decoration:none}.list b{color:var(--teal-ink);font-size:21px}.list strong{color:var(--ink);font-size:19px;line-height:1.4}.list span{grid-column:2;color:var(--ink-2);font-size:16px}
+.next{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;margin-top:40px;padding-top:12px;border-top:1px solid var(--line-strong);font:500 16px/1.4 system-ui,sans-serif}.note{color:var(--ink-2);font-size:16px}
+@media(max-width:650px){body{font-size:17px}main{padding:22px 18px 48px}.top{gap:4px 14px;padding:4px 18px;font-size:14px}@media(max-width:389px){.top{gap:4px 10px;padding:4px 12px;font-size:12.5px}}h1{font-size:29px}th,td{padding:7px 6px}table{font-size:13px}}
+
+body{font-family:var(--serif);line-height:1.9}h1{line-height:1.3}
+.command-flag{display:inline-block;max-width:100%}.lab{padding:12px 16px;background:var(--surface-inset);border-left:3px solid var(--teal);font:500 16px/1.7 var(--font-sans)}
+.list b{font-size:19px}.list strong{font-weight:400}.list li a{padding:11px 0}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="全站"><a href="index.html">动手学 AI 供应链</a><a href="../try.html">试玩</a><a href="../index.html">互动版</a></nav>
+<main>
+<h1>27　没卖掉的车怎么算周转？</h1><p class="lab">这一章有能动手操作的练习，正文里说“在网页上”点的，也都在<a href="../index.html#ch27">互动版的这一章</a>。这一页只有文字，打开更快。</p>
+<p>五月三十一日，销售主管把四张收款单拍在桌上：“平均不到 13 天就卖掉一辆！六月照这个速度排车位。”</p>
+<p>财务没说话，拿出四串钥匙。最早的一串，从五月一日就挂在墙上。</p>
+<p>店里的规矩是：新车平均占车位超过 15 天，就要重新排。<strong>六月能照原来的排吗？</strong></p>
+<h2>先把车和钱数清楚</h2>
+<p>五月一共来了八辆，卖了四辆：</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>车</th>
+<th style="text-align:right">哪天到</th>
+<th style="text-align:right">哪天卖</th>
+<th style="text-align:right">花了多少</th>
+<th style="text-align:right">卖了多少</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">85,000</td>
+<td style="text-align:right">98,000</td>
+</tr>
+<tr>
+<td>T2</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">没卖</td>
+<td style="text-align:right">70,000</td>
+<td style="text-align:right"></td>
+</tr>
+<tr>
+<td>T3</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">80,000</td>
+<td style="text-align:right">94,000</td>
+</tr>
+<tr>
+<td>T4</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">21</td>
+<td style="text-align:right">68,000</td>
+<td style="text-align:right">81,000</td>
+</tr>
+<tr>
+<td>T5</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">31</td>
+<td style="text-align:right">72,000</td>
+<td style="text-align:right">85,000</td>
+</tr>
+<tr>
+<td>T6</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">没卖</td>
+<td style="text-align:right">82,000</td>
+<td style="text-align:right"></td>
+</tr>
+<tr>
+<td>T7</td>
+<td style="text-align:right">21</td>
+<td style="text-align:right">没卖</td>
+<td style="text-align:right">55,000</td>
+<td style="text-align:right"></td>
+</tr>
+<tr>
+<td>T8</td>
+<td style="text-align:right">26</td>
+<td style="text-align:right">没卖</td>
+<td style="text-align:right">75,000</td>
+<td style="text-align:right"></td>
+</tr>
+</tbody>
+</table></div>
+<p>天数用日期相减，1 日到、6 日卖，算 5 天。</p>
+<p><strong>主管的 13 天是怎么来的？四串钥匙，压着多少钱？</strong></p>
+<p>用<a download="" href="../book/appraisal/forms/27-blank.csv" title="保存 appraisal/forms/27-blank.csv">月底复核单</a>填，上半张一辆车一行。没卖的，数到 5 月 31 日。</p>
+<h2>先试填下半张表</h2>
+<p>主管只算了卖掉的四辆：5、10、15、20 天，平均 12.5 天。</p>
+<p>那把没卖的也加进来平均呢？T8 才停了 5 天，它明天可能就卖掉，也可能再停一个月。<strong>现在只知道“至少 5 天”。</strong> 直接拿 5 天去平均，等于假装它今天就卖掉了。</p>
+<p>有个办法能把“至少 5 天”用起来：<strong>一天一天地问，还在的车里，有多少今天卖掉了？</strong></p>
+<p>把八辆车都从到店那天算起，对齐在第 0 天：</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align:right">第几天</th>
+<th style="text-align:right">还在看</th>
+<th>卖掉</th>
+<th>看到这天为止</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">5</td>
+<td style="text-align:right">8</td>
+<td>T1</td>
+<td>T8</td>
+</tr>
+<tr>
+<td style="text-align:right">10</td>
+<td style="text-align:right">＿＿</td>
+<td>T3</td>
+<td>T7</td>
+</tr>
+<tr>
+<td style="text-align:right">15</td>
+<td style="text-align:right">＿＿</td>
+<td>T4</td>
+<td>T6</td>
+</tr>
+<tr>
+<td style="text-align:right">20</td>
+<td style="text-align:right">＿＿</td>
+<td>T5</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align:right">30</td>
+<td style="text-align:right">＿＿</td>
+<td></td>
+<td>T2</td>
+</tr>
+</tbody>
+</table></div>
+<p>“还在看”的车，表格里叫风险集。“看到这天为止”的，是还没卖、后面又没有记录的车。T8 看到第 5 天就没有后面的消息了。<strong>第 5 天，要不要数它？第 10 天呢？</strong> 先填好“还在看的车”，再往下看。</p>
+<h2>给没等到的结局留个位置</h2>
+<details><summary>纸笔自查：压着多少钱，平均几天</summary>
+<p>没卖的四辆，压着 70,000 + 82,000 + 55,000 + 75,000 = <strong>282,000 元</strong>。</p>
+<p>也有人算：付出去 587,000 元，收回 358,000 元，还差 229,000 元。这是账上少了多少现金。钥匙对应的钱仍然是 282,000 元。差的 53,000 元，是卖掉四辆赚的。</p>
+<p>12.5 天，只说了卖得快的四辆。把没卖的也直接平均，是 13.75 天，说的是“到今天平均已经停了多久”。两个都答不了“一辆车要停多久”。</p>
+</details>
+<details><summary>纸笔自查：每一天还剩几成没卖</summary>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align:right">第几天</th>
+<th style="text-align:right">还在看的车</th>
+<th style="text-align:right">卖掉</th>
+<th style="text-align:right">这天以后还没卖的比例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">5</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">7/8，约 87.5%</td>
+</tr>
+<tr>
+<td style="text-align:right">10</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">× 5/6，约 72.9%</td>
+</tr>
+<tr>
+<td style="text-align:right">15</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">× 3/4，约 54.7%</td>
+</tr>
+<tr>
+<td style="text-align:right">20</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">× 1/2，约 27.3%</td>
+</tr>
+<tr>
+<td style="text-align:right">30</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">不变，约 27.3%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>第 5 天要数 T8。</strong> 它这一天在场，没卖掉，这是真的。所以是 8 辆里卖了 1 辆。第 6 天起没有它的消息了，才拿掉。</p>
+<p>第 10 天剩 6 辆：八辆去掉卖掉的 T1，再去掉 T8。</p>
+<p>一天一天乘下去，得到一条往下走的台阶。它叫<strong>卡普兰–迈耶曲线</strong>，医院用它来算病人能活多久，也是因为有人还活着，不知道最后能活多久。像 T8 这样只知道“至少多久”的，叫<strong>删失</strong>。</p>
+<p>院子里现在还剩一半，曲线到第 20 天只剩 27.3%。不矛盾：院子里有的车才来 5 天，曲线说的是每辆都满 20 天以后。</p>
+</details>
+<details><summary>纸笔自查：头二十天，平均占几天车位</summary>
+<p>只看每辆车的头 20 天。停了 30 天，也只算 20 天。</p>
+<p>每 5 天一段，用这一段开始时还没卖的比例去乘：</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>哪一段</th>
+<th style="text-align:right">还没卖的比例</th>
+<th style="text-align:right">平均占几天</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–5 天</td>
+<td style="text-align:right">100%</td>
+<td style="text-align:right">5</td>
+</tr>
+<tr>
+<td>5–10 天</td>
+<td style="text-align:right">87.5%</td>
+<td style="text-align:right">4.38</td>
+</tr>
+<tr>
+<td>10–15 天</td>
+<td style="text-align:right">72.9%</td>
+<td style="text-align:right">3.65</td>
+</tr>
+<tr>
+<td>15–20 天</td>
+<td style="text-align:right">54.7%</td>
+<td style="text-align:right">2.73</td>
+</tr>
+</tbody>
+</table></div>
+<p>加起来是 <strong>15.76 天</strong>，准确数是 3025/192。</p>
+<p><strong>超过 15 天，交回店长重新排。</strong> 照主管的 12.5 天，就会签“照旧”。</p>
+<p>填好的在<a download="" href="../book/appraisal/forms/27-example.csv" title="保存 appraisal/forms/27-example.csv">示例</a>里。给店长时，把没卖的四辆车号也写上。</p>
+</details>
+<details><summary>如果第 5 天忘了数 T8</summary>
+<p>第一步会变成 7 辆里卖 1 辆，6/7，后面全跟着错，最后得到 15.54 天。</p>
+<p>这次都超过 15 天，看不出毛病。如果规矩是 15.6 天，对的办法说“重新排”，错的办法说“照旧”，正好相反。</p>
+</details>
+<h2>这 15.76 天，敢全信吗？</h2>
+<p>它靠一个假设：<strong>还在看的车，能代表那些没有后续消息的车。</strong></p>
+<p>假如四串钥匙明天全卖掉，八辆车头 20 天平均占几天？假如都拖到六月底呢？</p>
+<details><summary>纸笔自查：最好和最坏</summary>
+<ul>
+<li>明天全卖掉：平均 <strong>12.875 天</strong>。</li>
+<li>都拖到六月底：平均 <strong>16.25 天</strong>。</li>
+</ul>
+<p>今天的账本，两种结局都说得通，一个不到 15，一个超过 15。<strong>凭今天的账，还不能把话说死。</strong></p>
+<p>15.76 天是个有根据的估计。什么时候它会骗人？比如月底才来的那几辆，正好问题特别多，跟早来的不像。T7 是唯一的丙级车，没有同类可以参考。</p>
+<p>所以签“重新排”，再继续记，等到 6 月 15 日，最晚来的 T8 也满 20 天，就有准数了。</p>
+</details>
+<h3>独立手算变式：换复核线或拉长观察上限</h3>
+<p>规矩改一改，结论会不会变？</p>
+<ol>
+<li>把 15 天改成 16 天，签什么？</li>
+<li>不看头 20 天，看头 25 天，平均占几天？看头 35 天呢？</li>
+</ol>
+<details><summary>纸笔自查：两问的答案，和几个边界</summary>
+<p><strong>第 1 问。</strong> 15.76 不到 16，按估计可以照旧。可最坏是 16.25 天，还是可能超。</p>
+<p><strong>第 2 问。</strong> 25 天：再加一段，5 天 × 27.3%，得到 <strong>17.12 天</strong>，准确数是 6575/384。</p>
+<p>35 天：<strong>算不出来</strong>。跟得最久的 T2 只有 30 天，后面一辆车都没有，不能随手画一条线接上去。</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align:right">看头几天</th>
+<th style="text-align:right">估计</th>
+<th style="text-align:right">最好</th>
+<th style="text-align:right">最坏</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">20</td>
+<td style="text-align:right">15.76</td>
+<td style="text-align:right">12.875</td>
+<td style="text-align:right">16.25</td>
+</tr>
+<tr>
+<td style="text-align:right">25</td>
+<td style="text-align:right">17.12</td>
+<td style="text-align:right">13.5</td>
+<td style="text-align:right">18.75</td>
+</tr>
+<tr>
+<td style="text-align:right">30</td>
+<td style="text-align:right">18.49</td>
+<td style="text-align:right">14.125</td>
+<td style="text-align:right">21.25</td>
+</tr>
+<tr>
+<td style="text-align:right">35</td>
+<td style="text-align:right">算不出</td>
+<td style="text-align:right">14.25</td>
+<td style="text-align:right">23.75</td>
+</tr>
+</tbody>
+</table></div>
+<p>估计算不出来时，最好和最坏还是能算的。如果最坏的情况都没过线，不用估计也能签照旧。最好的情况都过了线，就能签重新排。</p>
+<p>规矩写的是“超过”才重新排，正好等于线，照旧。20 天这一行，线设在 16.25 天，正好等于最坏，可以照旧。设在 16.24 天，又说不准了。</p>
+</details>
+<h3>明天只查一串钥匙，查哪辆车？</h3>
+<p>店长不想等到 15 日。假设到 <strong>6 月 12 日打烊</strong>，剩下四辆一辆也没卖。规矩改成超过 16 天才重新排。</p>
+<p><strong>明晚只能查一辆车卖没卖，查哪辆？</strong> 替店长写好两句话：卖了怎么办，没卖怎么办。</p>
+<details><summary>纸笔自查 · 什么时候可以停止追问</summary>
+<p><strong>查 T8。</strong> T2、T6、T7 都已经停满 20 天，再停多久都算 20 天，不影响结果。加上卖掉的四辆，前七辆一共 110 天，定了。</p>
+<p>T8 到 12 日已经 17 天，还没卖。</p>
+<ul>
+<li><strong>13 日卖了</strong>：算 18 天，平均 128 ÷ 8 = <strong>16 天</strong>，正好等于线，照旧。</li>
+<li><strong>13 日没卖</strong>：至少 19 天，平均至少 <strong>16.125 天</strong>，重新排。</li>
+</ul>
+<p>不用等到所有车都卖掉，也不用算出准确的平均。<strong>只差一个数的时候，就只去问那一个数。</strong></p>
+<p>如果线是 16.2 天，13 日没卖还不能定。14 日卖了，照旧。14 日还没卖，重新排。</p>
+<p>用<a download="" href="../book/appraisal/followup.py" title="保存 appraisal/followup.py">追问程序</a>核对，依次是 12 日、13 日卖了、13 日没卖、换成 16.2 天：</p>
+<p class="aux-text">只有这一页？<a download="" href="../downloads/%E5%8A%A8%E6%89%8B%E5%AD%A6AI%E4%BE%9B%E5%BA%94%E9%93%BE-%E9%9A%8F%E4%B9%A6%E5%AE%9E%E9%AA%8C.zip">下载随书实验包</a>，解压后进入 <code>book</code> 文件夹再运行命令。</p><pre class="single-command"><code class="language-sh">python3 <span class="command-flag">-B</span> <span class="command-flag">-m</span> appraisal.followup <span class="command-flag">--june</span> 12
+</code></pre>
+<pre class="single-command"><code class="language-sh">python3 <span class="command-flag">-B</span> <span class="command-flag">-m</span> appraisal.followup <span class="command-flag">--june</span> 13 <span class="command-flag">--sold</span> T8
+</code></pre>
+<pre class="single-command"><code class="language-sh">python3 <span class="command-flag">-B</span> <span class="command-flag">-m</span> appraisal.followup <span class="command-flag">--june</span> 13
+</code></pre>
+<pre class="single-command"><code class="language-sh">python3 <span class="command-flag">-B</span> <span class="command-flag">-m</span> appraisal.followup <span class="command-flag">--june</span> 13 <span class="command-flag">--line</span> 16.2
+</code></pre>
+</details>
+<h2>交接时再问一句</h2>
+<p>销售主管说，T7 昨天从展厅开走了。<strong>能把它记成“卖掉了”吗？</strong></p>
+<details><summary>先问钥匙去哪了</summary>
+<ul>
+<li>送去检查：没卖，钱还压着，照样数。</li>
+<li>退给原来的车主，钱也退回来了：钱不压了，可也没有卖掉。要分两本账记。</li>
+</ul>
+<p>退掉的车不能当成“没有后续消息”。这样等于说，它要是没退，会跟别的车卖得一样快。怀疑有问题的车，很可能不是这样。</p>
+</details>
+<h2>在电脑上对账</h2>
+<p>在解压后的 <code>book</code> 目录运行，只需要 Python 3.11：</p>
+<p class="aux-text">只有这一页？<a download="" href="../downloads/%E5%8A%A8%E6%89%8B%E5%AD%A6AI%E4%BE%9B%E5%BA%94%E9%93%BE-%E9%9A%8F%E4%B9%A6%E5%AE%9E%E9%AA%8C.zip">下载随书实验包</a>，解压后进入 <code>book</code> 文件夹再运行命令。</p><pre class="single-command"><code class="language-sh">python3 <span class="command-flag">-B</span> <span class="command-flag">-m</span> appraisal 27
+</code></pre>
+<p>对照<a download="" href="../book/appraisal/expected/27.json" title="保存 appraisal/expected/27.json">预期结果</a>，算法在<a download="" href="../book/appraisal/__main__.py" title="保存 appraisal/__main__.py">程序</a>里，数据是跟第 26 章同一份<a download="" href="../book/appraisal/cars.csv" title="保存 appraisal/cars.csv">登记簿</a>和<a download="" href="../book/appraisal/sales.csv" title="保存 appraisal/sales.csv">收款簿</a>。想换自己的车，复制到 <code>book</code> 下的 <code>sample</code> 文件夹，末尾加 <code><span class="command-flag">--data</span> sample</code>。</p>
+<details><summary>纸笔自查：T5 晚一天收款，会怎样</summary>
+<p>把 T5 的收款改到六月一日。五月底就有五辆没卖，压着 354,000 元。头 20 天的平均一点不变，因为 T5 反正已经占满 20 天了。</p>
+</details>
+<p>车和价格都是编出来的。只有八辆，第 20 天那一步，就靠两辆车里卖了一辆，别太当真。</p>
+
+<nav class="next" aria-label="翻页"><a href="ch26.html">← 上一篇</a><a href="index.html">目录</a><a href="ch28.html">下一篇 →</a></nav>
+</main>
+</body>
+</html>

@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>26　一车一况，怎么挑可比车？ · 动手学 AI 供应链</title>
+<script>if(matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.dataset.theme='dark'</script>
+<style>/* 颜色、字体和间距的唯一来源，角色说明见 design/MASTER.md。插图只用 --p- 开头的变量。 */
+:root{
+  --serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","Noto Serif SC","STSong","SimSun",serif;
+  --font-sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+  --font-mono:ui-monospace,"SFMono-Regular","Menlo","Consolas",monospace;
+  --desk:#E9E1D2;--surface:#FFFDF9;--surface-alt:#EFE9DE;--surface-inset:#F4EFE5;
+  --ink:#172126;--ink-2:#425057;--ink-3:#5F6C74;--ink-inv:#FFFDF9;
+  --line:rgba(23,33,38,.12);--line-strong:rgba(23,33,38,.3);
+  --teal:#0B8770;--teal-hover:#086E5B;--teal-ink:#076957;--teal-soft:rgba(11,135,112,.12);--teal-soft-strong:rgba(11,135,112,.2);
+  --coral:#D95326;--coral-ink:#B33C15;--coral-soft:rgba(217,83,38,.1);
+  --gutter:rgba(23,33,38,.13);
+  /* 第一课两店的橱窗与店牌 */
+  --p-board-ink:#FFFDF9;--p-glass:#DDEFE9;--p-plaster:#F3ECDF;--p-tile:#56646A;--p-wood:#C79A6B;--p-wood-d:#9A6E43;--p-wood-l:#DDB98F;
+  --p-jar:#FBF6EA;--p-line:#26343B;
+  --p-cap:#0B8770;--p-cap-d:#076957;--p-cap-l:#3FA891;
+  --p-board:#1C282E;--p-ghost:#66747C;--p-text:#26343B;
+  /* 街区材质：每种颜色依次是顶面、受光面、背光面，由 design/tones.py 从底色推出 */
+  --g-road:#C3D8D6;--g-walk:#FBF2DF;--g-curb:#DCCDAE;--g-paint:#FFFDF6;--g-grass:#C3D6A2;--g-water:#9CCBD2;--g-shadow:rgba(52,66,112,.17);--g-gap:#6B4A1D;--g-shine:rgba(255,250,230,.75);--g-walk-far:#F1E8D5;--g-zebra:#EFF4EE;--w-far:#CDBFA4;--short:#CF4520;--board-paper:#FFFDF6;--board-ink:#172126;
+  --w-lit:#FFE3A0;--w-dim:#8FA9B1;--w-shine:rgba(255,255,255,.3);--w-lamp:#FFE9B0;--w-glow:0;--skin:#E3B48F;--go:#0B8770;--go-deep:#076957;--go-soft:rgba(11,135,112,.2);--go-mid:rgba(11,135,112,.55);
+  --m-cream-t:#F4E9D1;--m-cream-l:#EBDDC1;--m-cream-r:#B4B0A7;
+  --m-brick-t:#E0BAA4;--m-brick-l:#C78A70;--m-brick-r:#9B766E;
+  --m-rose-t:#ECD0BF;--m-rose-l:#DDB0A0;--m-rose-r:#AA9090;
+  --m-ochre-t:#EAD6AE;--m-ochre-l:#D9BC82;--m-ochre-r:#A7997B;
+  --m-sage-t:#CFD7BE;--m-sage-l:#A9BD9F;--m-sage-r:#86998F;
+  --m-slate-t:#BFC8C7;--m-slate-l:#8DA3AF;--m-slate-r:#72879A;
+  --m-plum-t:#CBBDBC;--m-plum-l:#A38E9B;--m-plum-r:#81788C;
+  --m-stone-t:#E6E0D1;--m-stone-l:#D3CEC1;--m-stone-r:#A3A5A7;
+  --m-tile-t:#7D8A8F;--m-tile-l:#5C6F79;--m-tile-r:#506374;
+  --m-teal-t:#42A08B;--m-teal-l:#138A74;--m-teal-r:#1D7671;
+  --m-ink-t:#556063;--m-ink-l:#2B3A42;--m-ink-r:#2D3E4E;
+  --m-wood-t:#F1C886;--m-wood-l:#E6A33A;--m-wood-r:#B08748;
+  --m-far-t:#F3E9D5;--m-far-l:#E9DEC8;--m-far-r:#D1C4B0;
+  --m-leaf-t:#65A48A;--m-leaf-l:#3F8F73;--m-leaf-r:#3B7970;
+  --m-leafb-t:#B7CFB3;--m-leafb-l:#7FAE8B;--m-leafb-r:#688F81;
+  --m-trunk-t:#C0A88F;--m-trunk-l:#8E6A4B;--m-trunk-r:#735F54;
+  /* 街区材质完 */
+}
+[data-theme=dark]{
+  --desk:#0E1315;--surface:#1B2328;--surface-alt:#26313A;--surface-inset:#222B31;
+  --ink:#F1EEE8;--ink-2:#C3CCD1;--ink-3:#9AA7AF;--ink-inv:#0B1916;
+  --line:rgba(241,238,232,.14);--line-strong:rgba(241,238,232,.34);
+  --teal:#1FB296;--teal-hover:#2BC7A9;--teal-ink:#4BD6BA;--teal-soft:rgba(31,178,150,.16);--teal-soft-strong:rgba(31,178,150,.26);
+  --coral:#F07246;--coral-ink:#FF9470;--coral-soft:rgba(240,114,70,.14);--gutter:rgba(0,0,0,.3);
+  /* 第一课两店的橱窗与店牌 */
+  --p-board-ink:#F5F2EB;--p-glass:#2C5A56;--p-plaster:#1D272D;--p-tile:#2A363D;--p-wood:#8F6844;--p-wood-d:#6B4A2C;--p-wood-l:#A9805A;
+  --p-jar:#E9E2D2;--p-line:#0D1418;
+  --p-cap:#1A9E84;--p-cap-d:#0F5F50;--p-cap-l:#5CC9B2;
+  --p-board:#0C1317;--p-ghost:#A9BDB9;--p-text:#E7E3DA;
+  /* 街区材质：每种颜色依次是顶面、受光面、背光面，由 design/tones.py 从底色推出 */
+  --g-road:#1D282F;--g-walk:#2A363D;--g-curb:#35434B;--g-paint:#8C9A9C;--g-grass:#26383A;--g-water:#1C3540;--g-shadow:rgba(2,7,11,.42);--g-gap:#2B1D09;--g-shine:rgba(255,236,190,.4);--g-walk-far:#222D34;--g-zebra:#34424A;--w-far:#4C5558;--short:#CB4420;--board-paper:#E9DFC9;--board-ink:#172126;
+  --w-lit:#FFD27A;--w-dim:#34505B;--w-shine:rgba(255,255,255,.12);--w-lamp:#FFD98C;--w-glow:1;--skin:#A98367;--go:#35D0B0;--go-deep:#0B7A66;--go-soft:rgba(53,208,176,.2);--go-mid:rgba(53,208,176,.5);
+  --m-cream-t:#656D6D;--m-cream-l:#5C615F;--m-cream-r:#383D3E;
+  --m-brick-t:#5A5555;--m-brick-l:#504543;--m-brick-r:#312C2E;
+  --m-rose-t:#616064;--m-rose-l:#585253;--m-rose-r:#353438;
+  --m-ochre-t:#60645B;--m-ochre-l:#565649;--m-ochre-r:#343632;
+  --m-sage-t:#526463;--m-sage-l:#465653;--m-sage-r:#2B3737;
+  --m-slate-t:#495C68;--m-slate-l:#3C4D59;--m-slate-r:#25313A;
+  --m-plum-t:#505662;--m-plum-l:#444652;--m-plum-r:#2A2D37;
+  --m-stone-t:#5E696D;--m-stone-l:#545C5F;--m-stone-r:#333A3E;
+  --m-tile-t:#3B4D58;--m-tile-l:#2C3C46;--m-tile-r:#1C2730;
+  --m-teal-t:#25766D;--m-teal-l:#136A5E;--m-teal-r:#0D423E;
+  --m-ink-t:#2C3D48;--m-ink-l:#1B2A33;--m-ink-r:#121D25;
+  --m-wood-t:#B8904B;--m-wood-l:#BC8937;--m-wood-r:#6F5427;
+  --m-far-t:#656E6F;--m-far-l:#5C6161;--m-far-r:#373D3F;
+  --m-leaf-t:#345A59;--m-leaf-l:#244B47;--m-leaf-r:#173030;
+  --m-leafb-t:#455F5D;--m-leafb-l:#38514C;--m-leafb-r:#223433;
+  --m-trunk-t:#4A4B4A;--m-trunk-l:#3D3A37;--m-trunk-r:#252627;
+  /* 街区材质完 */
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--desk);-webkit-text-size-adjust:100%;scroll-padding:72px 0 90px;color-scheme:light}
+[data-theme=dark]{color-scheme:dark}
+body{margin:0;color:var(--ink);background:var(--desk);font:400 16px/1.75 var(--serif);font-variant-numeric:tabular-nums lining-nums;overflow-wrap:anywhere}
+h1,h2,h3,h4,p,ol,ul,dl,dd,figure,fieldset,table{margin:0;padding:0}
+fieldset{border:0;min-width:0}ol,ul{list-style:none}
+h1,h2,h3{font-weight:700;text-wrap:balance}
+svg{display:block;max-width:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+button:disabled{cursor:not-allowed;opacity:.45}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:3px}
+[tabindex="-1"]:focus{outline:0}
+.pos{color:var(--teal-ink)}.neg{color:var(--coral-ink)}
+.noscript{max-width:40em;margin:20vh auto;padding:0 20px}
+
+body{margin:0;background:var(--desk);color:var(--ink);font:18px/1.7 Georgia,"Iowan Old Style","Times New Roman",serif}
+.top{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;padding:8px 24px;background:var(--surface);border-bottom:1px solid var(--line-strong);font:500 15px/1.4 system-ui,sans-serif}
+.top a,.next a{display:inline-flex;align-items:center;min-height:44px}.top a:first-child{margin-right:auto;font-weight:700}
+main{box-sizing:border-box;max-width:800px;margin:0 auto;padding:36px 40px 72px;background:var(--surface);overflow-wrap:break-word}
+a{color:var(--teal-ink);text-underline-offset:.19em}a:focus-visible,summary:focus-visible,.tab-wrap:focus-visible{outline:2px solid var(--teal-ink);outline-offset:2px}
+h1{margin:0 0 24px;padding-bottom:18px;border-bottom:2px solid var(--ink);font-size:40px;line-height:1.2;text-wrap:balance}
+h2{margin:1.9em 0 .6em;font-size:1.45em;line-height:1.3;text-wrap:balance}h2::before{content:"";display:block;width:34px;height:4px;margin-bottom:12px;background:var(--teal)}h3{margin:1.5em 0 .5em;font-size:1.12em;line-height:1.4}
+p,ul,ol,pre,blockquote{margin:0 0 1em}ul{padding-inline-start:1.4em;list-style:disc}ol{padding-inline-start:1.6em;list-style:decimal}li{margin:.35em 0}
+blockquote{padding:14px 22px;border-top:2px solid var(--teal);background:var(--surface-inset)}blockquote p:last-child{margin:0}
+details{margin:1.2em 0;border-block:1px solid var(--line-strong)}summary{padding:.75em 0;color:var(--teal-ink);font:600 16px/1.5 system-ui,sans-serif;cursor:pointer}
+code{padding:2px 4px;background:var(--surface-alt);font:.86em/1.6 var(--font-mono);overflow-wrap:anywhere}pre{overflow:auto;padding:14px 18px;background:var(--surface-alt)}pre code{padding:0;overflow-wrap:normal}
+.tab-wrap{overflow-x:auto;margin:1em 0}table{min-width:100%;border-collapse:collapse;font:15px/1.5 system-ui,sans-serif;overflow-wrap:normal}th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{border-bottom:1.5px solid var(--ink)}
+.play{display:inline-block;padding:12px 20px;background:var(--teal-ink);color:var(--ink-inv);font:600 17px/1.4 system-ui,sans-serif;text-decoration:none}
+.list{padding:0;list-style:none}.list li{margin:0;border-bottom:1px solid var(--line)}.list a{display:grid;grid-template-columns:2.4em 1fr;padding:14px 0;text-decoration:none}.list b{color:var(--teal-ink);font-size:21px}.list strong{color:var(--ink);font-size:19px;line-height:1.4}.list span{grid-column:2;color:var(--ink-2);font-size:16px}
+.next{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;margin-top:40px;padding-top:12px;border-top:1px solid var(--line-strong);font:500 16px/1.4 system-ui,sans-serif}.note{color:var(--ink-2);font-size:16px}
+@media(max-width:650px){body{font-size:17px}main{padding:22px 18px 48px}.top{gap:4px 14px;padding:4px 18px;font-size:14px}@media(max-width:389px){.top{gap:4px 10px;padding:4px 12px;font-size:12.5px}}h1{font-size:29px}th,td{padding:7px 6px}table{font-size:13px}}
+
+body{font-family:var(--serif);line-height:1.9}h1{line-height:1.3}
+.command-flag{display:inline-block;max-width:100%}.lab{padding:12px 16px;background:var(--surface-inset);border-left:3px solid var(--teal);font:500 16px/1.7 var(--font-sans)}
+.list b{font-size:19px}.list strong{font-weight:400}.list li a{padding:11px 0}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="全站"><a href="index.html">动手学 AI 供应链</a><a href="../try.html">试玩</a><a href="../index.html">互动版</a></nav>
+<main>
+<h1>26　一车一况，怎么挑可比车？</h1><p class="lab">这一章有能动手操作的练习，正文里说“在网页上”点的，也都在<a href="../index.html#ch26">互动版的这一章</a>。这一页只有文字，打开更快。</p>
+<p>五月一日，店里新到一辆甲级车，跑了 41,000 公里。</p>
+<p>收车员翻出一条广告：“同款，也是 41,000 公里，挂 12 万！我们挂十万四，还低了。”</p>
+<p>店长把广告翻到背面：“<strong>买家最后付了多少？</strong>”</p>
+<h2>先挑出能用的成交</h2>
+<p>这是四月底封存的旧车资料，都是同款同年：</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>车</th>
+<th>检测</th>
+<th style="text-align:right">公里</th>
+<th style="text-align:right">挂价</th>
+<th style="text-align:right">卖了多少</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H1</td>
+<td>甲</td>
+<td style="text-align:right">40,000</td>
+<td style="text-align:right">105,000</td>
+<td style="text-align:right">100,000</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>甲</td>
+<td style="text-align:right">44,000</td>
+<td style="text-align:right">103,000</td>
+<td style="text-align:right">98,000</td>
+</tr>
+<tr>
+<td>H3</td>
+<td>甲</td>
+<td style="text-align:right">54,000</td>
+<td style="text-align:right">96,000</td>
+<td style="text-align:right">90,000</td>
+</tr>
+<tr>
+<td>H4</td>
+<td>甲</td>
+<td style="text-align:right">60,000</td>
+<td style="text-align:right">92,000</td>
+<td style="text-align:right">88,000</td>
+</tr>
+<tr>
+<td>H5</td>
+<td>乙</td>
+<td style="text-align:right">42,000</td>
+<td style="text-align:right">88,000</td>
+<td style="text-align:right">84,000</td>
+</tr>
+<tr>
+<td>H6</td>
+<td>乙</td>
+<td style="text-align:right">48,000</td>
+<td style="text-align:right">85,000</td>
+<td style="text-align:right">80,000</td>
+</tr>
+<tr>
+<td>H7</td>
+<td>甲</td>
+<td style="text-align:right">41,000</td>
+<td style="text-align:right">120,000</td>
+<td style="text-align:right">还没卖</td>
+</tr>
+</tbody>
+</table></div>
+<p>收车员说的就是 H7。</p>
+<p>给新来的 T1（甲级，41,000 公里）估个价。<strong>只能用卖掉的车，检测也要一样。</strong> 你挑哪两辆？</p>
+<details><summary>挑 H1 和 H2</summary>
+<p>H7 公里数一模一样，可它<strong>还没卖掉</strong>，12 万只是卖家的愿望，不能用。</p>
+<p>H5 只差 1,000 公里，可它是乙级，也不能用。</p>
+<p>甲级里最近的两辆是 H1（差 1,000 公里）和 H2（差 3,000 公里）。取平均：(100,000 + 98,000) ÷ 2 = <strong>99,000 元</strong>。</p>
+</details>
+<h2>两支笔怎么填</h2>
+<p>店里有两种估价办法，想比一比：</p>
+<ul>
+<li><strong>老办法</strong>：同等级的车，按成交价排好，取中间的价。中间有两辆，取平均。</li>
+<li><strong>新办法</strong>：同等级里，公里数最近的两辆，取平均。差超过 10,000 公里的不要。凑不齐两辆，就不估。</li>
+</ul>
+<p>新办法是一种简单的 AI，叫<strong>近邻法</strong>：找长得最像的旧例子，看它们的结果。表格和练习台里，老办法叫“基准”，新办法叫“近邻”。</p>
+<p>五月来了八辆车，每辆都当天早上估：</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>车</th>
+<th style="text-align:right">哪天到</th>
+<th>检测</th>
+<th style="text-align:right">公里</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1</td>
+<td style="text-align:right">1 日</td>
+<td>甲</td>
+<td style="text-align:right">41,000</td>
+</tr>
+<tr>
+<td>T2</td>
+<td style="text-align:right">1 日</td>
+<td>乙</td>
+<td style="text-align:right">45,000</td>
+</tr>
+<tr>
+<td>T3</td>
+<td style="text-align:right">6 日</td>
+<td>甲</td>
+<td style="text-align:right">56,000</td>
+</tr>
+<tr>
+<td>T4</td>
+<td style="text-align:right">6 日</td>
+<td>乙</td>
+<td style="text-align:right">43,000</td>
+</tr>
+<tr>
+<td>T5</td>
+<td style="text-align:right">11 日</td>
+<td>甲</td>
+<td style="text-align:right">75,000</td>
+</tr>
+<tr>
+<td>T6</td>
+<td style="text-align:right">16 日</td>
+<td>甲</td>
+<td style="text-align:right">49,000</td>
+</tr>
+<tr>
+<td>T7</td>
+<td style="text-align:right">21 日</td>
+<td>丙</td>
+<td style="text-align:right">42,000</td>
+</tr>
+<tr>
+<td>T8</td>
+<td style="text-align:right">26 日</td>
+<td>甲</td>
+<td style="text-align:right">61,000</td>
+</tr>
+</tbody>
+</table></div>
+<p>丙级车怀疑有结构问题，两种办法都不估，送去专门检查。</p>
+<p>先填<a download="" href="../book/appraisal/forms/26-blank.csv" title="保存 appraisal/forms/26-blank.csv">空白复核单</a>，最后三列留到月底。<strong>哪几辆，新办法会说“不估”？</strong></p>
+<p>店长的条件是：新办法至少要能估八辆里的六辆，而且<strong>在同样的车上，比老办法更准</strong>，才换。</p>
+<details><summary>登记和封存的规矩</summary>
+<ul>
+<li>同一辆车登了两次广告，只算一次，用第一次登记的资料。H1 四月又挂过 103,000 元，T2 五月底又挂过 86,000 元，都不算新车。</li>
+<li>四月底封存以后，五月卖掉的车也不能加进来。这样才知道旧资料能管多久。</li>
+<li>挂价、花了多少钱收、多久卖掉，都不能用来估价。</li>
+<li>估价先写好，再看成交。练习簿的第 26 页只有 T1 一辆，代表不了整个月，先别翻。</li>
+</ul>
+</details>
+<h2>月底再开这张收款单</h2>
+<p>五月的成交来了：</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>车</th>
+<th style="text-align:right">哪天收款</th>
+<th style="text-align:right">卖了多少</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H7</td>
+<td style="text-align:right">1 日</td>
+<td style="text-align:right">110,000</td>
+</tr>
+<tr>
+<td>T1</td>
+<td style="text-align:right">6 日</td>
+<td style="text-align:right">98,000</td>
+</tr>
+<tr>
+<td>T3</td>
+<td style="text-align:right">16 日</td>
+<td style="text-align:right">94,000</td>
+</tr>
+<tr>
+<td>T4</td>
+<td style="text-align:right">21 日</td>
+<td style="text-align:right">81,000</td>
+</tr>
+<tr>
+<td>T5</td>
+<td style="text-align:right">31 日</td>
+<td style="text-align:right">85,000</td>
+</tr>
+</tbody>
+</table></div>
+<p>T2、T6、T7、T8 还没卖。H7 是四月到的旧车，不算五月的成绩。</p>
+<p><strong>哪种办法更准？</strong> 填<a download="" href="../book/appraisal/forms/26-month-blank.csv" title="保存 appraisal/forms/26-month-blank.csv">月末签注单</a>。</p>
+<details><summary>第一眼，新办法赢了</summary>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>车</th>
+<th style="text-align:right">老办法差多少</th>
+<th style="text-align:right">新办法差多少</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1</td>
+<td style="text-align:right">4,000</td>
+<td style="text-align:right">1,000</td>
+</tr>
+<tr>
+<td>T3</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">5,000</td>
+</tr>
+<tr>
+<td>T4</td>
+<td style="text-align:right">1,000</td>
+<td style="text-align:right">1,000</td>
+</tr>
+<tr>
+<td>T5</td>
+<td style="text-align:right">9,000</td>
+<td style="text-align:right"><strong>没估</strong></td>
+</tr>
+<tr>
+<td>平均</td>
+<td style="text-align:right">3,500</td>
+<td style="text-align:right"><strong>2,333</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>新办法平均只差 2,333 元，好像准多了。它也估了八辆里的六辆，过了线。</p>
+<p><strong>先别签。哪里不对？</strong></p>
+</details>
+<details><summary>再看一眼，新办法输了</summary>
+<p>T5 最难估，跑了 75,000 公里，旧资料里没有这么多公里的车。老办法硬着头皮估了，差 9,000 元。新办法说“不估”，躲过去了。</p>
+<p><strong>只比两种办法都估了的三辆车：</strong></p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>T1、T3、T4</th>
+<th style="text-align:right">平均差多少</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>老办法</td>
+<td style="text-align:right"><strong>1,667</strong></td>
+</tr>
+<tr>
+<td>新办法</td>
+<td style="text-align:right">2,333</td>
+</tr>
+</tbody>
+</table></div>
+<p>老办法更准。<strong>签：保留老办法。</strong> 新办法找出来的可比车，可以附在后面给估价员参考。</p>
+<p><strong>专挑容易的题做，平均分当然高。</strong> 比两种办法，要看它们做的是不是同一张卷子。</p>
+<p>签好的在<a download="" href="../book/appraisal/forms/26-example.csv" title="保存 appraisal/forms/26-example.csv">复核单示例</a>和<a download="" href="../book/appraisal/forms/26-month-example.csv" title="保存 appraisal/forms/26-month-example.csv">月末示例</a>里。</p>
+</details>
+<details><summary>这个结论有多可靠</summary>
+<p>只有三辆车，很脆弱。假如 T3 只卖了 89,000 元，不是 94,000 元，新办法就赢了。</p>
+<p>还有四辆没卖，它们的误差谁也不知道。先卖掉的车，可能本来就好估。</p>
+<p>估得准，也不等于赚得多。这里没有试过按估价改挂价会怎样。</p>
+<p>T5 和 T7 都没估，后面要做的事却不同：T5 要去找高里程的成交，T7 要送去检查。单子上要写清楚。</p>
+</details>
+<h2>三种偷看答案的办法</h2>
+<p>复核员查三件事，每一件都有人犯过：</p>
+<ol>
+<li><strong>一辆车算两次。</strong> H1 登过两次广告。算两次，T1 的估价就从 99,000 元变成 100,000 元。</li>
+<li><strong>用了后来才知道的事。</strong> 把五月的成交全遮住，再估一遍，八个数应该一个都不变。如果变了，就是偷看了。</li>
+<li><strong>把没卖的车扔掉。</strong> 只从收款单开始数，就不知道五月一共来了几辆车。</li>
+</ol>
+<details><summary>一共几辆车，对一对</summary>
+<p>登记了 17 条，去掉 H1 和 T2 重复的两条，15 辆。封存前卖掉 6 辆，H7 跨了月，五月来了 8 辆。6 + 1 + 8 = 15，对上了。</p>
+<p>如果 H1 的收款单拖到五月才送来，四月底封存时就不能用它。单子上写的日期和你看到它的日期，可能不是同一天。</p>
+</details>
+<h2>改尺子、只留一辆或少一辆近邻会怎样</h2>
+<p>新办法有几个数是随手定的。一次改一处，再比一遍：</p>
+<ol>
+<li>只看最近的<strong>一辆</strong>。</li>
+<li>H1 的收款单晚到，不能用。</li>
+<li>最远放宽到 <strong>21,000 公里</strong>。</li>
+</ol>
+<details><summary>展开三种改法的手算依据与适用边界</summary>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>改法</th>
+<th style="text-align:right">能估几辆</th>
+<th style="text-align:right">老办法差</th>
+<th style="text-align:right">新办法差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>原来</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">1,667</td>
+<td style="text-align:right">2,333</td>
+</tr>
+<tr>
+<td>只看一辆</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">1,667</td>
+<td style="text-align:right">3,000</td>
+</tr>
+<tr>
+<td>没有 H1</td>
+<td style="text-align:right"><strong>5</strong></td>
+<td style="text-align:right">2,500</td>
+<td style="text-align:right">3,000</td>
+</tr>
+<tr>
+<td>放宽到 21,000 公里</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">3,500</td>
+<td style="text-align:right"><strong>2,750</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>每一行只比两种办法都估了的车。</p>
+<ul>
+<li><strong>只看一辆</strong>：更不准。一辆车的价，碰巧的成分太大。T2 离 H5 和 H6 一样远，选谁全看编号，估价就从 84,000 跳到 80,000。</li>
+<li><strong>没有 H1</strong>：T1 凑不齐两辆，只能估 5 辆，没过线。</li>
+<li><strong>放宽</strong>：这回新办法赢了，T5 也估出来了，89,000 元，只差 4,000 元。</li>
+</ul>
+<p><strong>第三种能签吗？</strong> 先别急。T5 用的两辆车都比它少跑 15,000 公里以上，旧资料里没有一辆超过 70,000 公里。这次碰巧猜得近，不说明高里程的车它都估得准。缺的是高里程的成交，该去找成交，光把尺子拉长没有用。</p>
+</details>
+<h2>再签一次</h2>
+<ol>
+<li>最远只看 4,000 公里，新办法还能估几辆？</li>
+<li>只改一处：T3 最后卖了 89,000 元。换不换新办法？</li>
+</ol>
+<details><summary>答案</summary>
+<p><strong>第 1 题。</strong> 只剩 T1、T2、T3 三辆，不到六辆，不换。</p>
+<p><strong>第 2 题。</strong> 老办法平均差 3,333 元，新办法平均差 667 元，按店长的条件可以换。只改一张收款单，结论就反过来了，所以三辆车的成绩，不能太当真。</p>
+</details>
+<h2>自己复算</h2>
+<p>在解压后的 <code>book</code> 目录运行，只需要 Python 3.11。第二条是上面的第 1 题：</p>
+<p class="aux-text">只有这一页？<a download="" href="../downloads/%E5%8A%A8%E6%89%8B%E5%AD%A6AI%E4%BE%9B%E5%BA%94%E9%93%BE-%E9%9A%8F%E4%B9%A6%E5%AE%9E%E9%AA%8C.zip">下载随书实验包</a>，解压后进入 <code>book</code> 文件夹再运行命令。</p><pre><code class="language-sh">python3 -B -m appraisal 26
+python3 -B -m appraisal 26 --radius 4000
+</code></pre>
+<p>对照<a download="" href="../book/appraisal/expected/26.json" title="保存 appraisal/expected/26.json">预期结果</a>，算法在<a download="" href="../book/appraisal/__main__.py" title="保存 appraisal/__main__.py">程序</a>里。想换自己的车，把<a download="" href="../book/appraisal/cars.csv" title="保存 appraisal/cars.csv">登记簿</a>和<a download="" href="../book/appraisal/sales.csv" title="保存 appraisal/sales.csv">收款簿</a>复制到 <code>book</code> 下的 <code>sample</code> 文件夹改好，命令末尾加 <code><span class="command-flag">--data</span> sample</code>。没卖的车不要写进收款簿。</p>
+<p>车都是编出来的。下一章看看，没卖掉的那四辆，压着多少钱。</p>
+
+<nav class="next" aria-label="翻页"><a href="ch25.html">← 上一篇</a><a href="index.html">目录</a><a href="ch27.html">下一篇 →</a></nav>
+</main>
+</body>
+</html>

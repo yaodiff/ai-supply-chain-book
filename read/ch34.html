@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>34　没派过的车，能从签收单算出值不值吗？ · 动手学 AI 供应链</title>
+<script>if(matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.dataset.theme='dark'</script>
+<style>/* 颜色、字体和间距的唯一来源，角色说明见 design/MASTER.md。插图只用 --p- 开头的变量。 */
+:root{
+  --serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","Noto Serif SC","STSong","SimSun",serif;
+  --font-sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+  --font-mono:ui-monospace,"SFMono-Regular","Menlo","Consolas",monospace;
+  --desk:#E9E1D2;--surface:#FFFDF9;--surface-alt:#EFE9DE;--surface-inset:#F4EFE5;
+  --ink:#172126;--ink-2:#425057;--ink-3:#5F6C74;--ink-inv:#FFFDF9;
+  --line:rgba(23,33,38,.12);--line-strong:rgba(23,33,38,.3);
+  --teal:#0B8770;--teal-hover:#086E5B;--teal-ink:#076957;--teal-soft:rgba(11,135,112,.12);--teal-soft-strong:rgba(11,135,112,.2);
+  --coral:#D95326;--coral-ink:#B33C15;--coral-soft:rgba(217,83,38,.1);
+  --gutter:rgba(23,33,38,.13);
+  /* 第一课两店的橱窗与店牌 */
+  --p-board-ink:#FFFDF9;--p-glass:#DDEFE9;--p-plaster:#F3ECDF;--p-tile:#56646A;--p-wood:#C79A6B;--p-wood-d:#9A6E43;--p-wood-l:#DDB98F;
+  --p-jar:#FBF6EA;--p-line:#26343B;
+  --p-cap:#0B8770;--p-cap-d:#076957;--p-cap-l:#3FA891;
+  --p-board:#1C282E;--p-ghost:#66747C;--p-text:#26343B;
+  /* 街区材质：每种颜色依次是顶面、受光面、背光面，由 design/tones.py 从底色推出 */
+  --g-road:#C3D8D6;--g-walk:#FBF2DF;--g-curb:#DCCDAE;--g-paint:#FFFDF6;--g-grass:#C3D6A2;--g-water:#9CCBD2;--g-shadow:rgba(52,66,112,.17);--g-gap:#6B4A1D;--g-shine:rgba(255,250,230,.75);--g-walk-far:#F1E8D5;--g-zebra:#EFF4EE;--w-far:#CDBFA4;--short:#CF4520;--board-paper:#FFFDF6;--board-ink:#172126;
+  --w-lit:#FFE3A0;--w-dim:#8FA9B1;--w-shine:rgba(255,255,255,.3);--w-lamp:#FFE9B0;--w-glow:0;--skin:#E3B48F;--go:#0B8770;--go-deep:#076957;--go-soft:rgba(11,135,112,.2);--go-mid:rgba(11,135,112,.55);
+  --m-cream-t:#F4E9D1;--m-cream-l:#EBDDC1;--m-cream-r:#B4B0A7;
+  --m-brick-t:#E0BAA4;--m-brick-l:#C78A70;--m-brick-r:#9B766E;
+  --m-rose-t:#ECD0BF;--m-rose-l:#DDB0A0;--m-rose-r:#AA9090;
+  --m-ochre-t:#EAD6AE;--m-ochre-l:#D9BC82;--m-ochre-r:#A7997B;
+  --m-sage-t:#CFD7BE;--m-sage-l:#A9BD9F;--m-sage-r:#86998F;
+  --m-slate-t:#BFC8C7;--m-slate-l:#8DA3AF;--m-slate-r:#72879A;
+  --m-plum-t:#CBBDBC;--m-plum-l:#A38E9B;--m-plum-r:#81788C;
+  --m-stone-t:#E6E0D1;--m-stone-l:#D3CEC1;--m-stone-r:#A3A5A7;
+  --m-tile-t:#7D8A8F;--m-tile-l:#5C6F79;--m-tile-r:#506374;
+  --m-teal-t:#42A08B;--m-teal-l:#138A74;--m-teal-r:#1D7671;
+  --m-ink-t:#556063;--m-ink-l:#2B3A42;--m-ink-r:#2D3E4E;
+  --m-wood-t:#F1C886;--m-wood-l:#E6A33A;--m-wood-r:#B08748;
+  --m-far-t:#F3E9D5;--m-far-l:#E9DEC8;--m-far-r:#D1C4B0;
+  --m-leaf-t:#65A48A;--m-leaf-l:#3F8F73;--m-leaf-r:#3B7970;
+  --m-leafb-t:#B7CFB3;--m-leafb-l:#7FAE8B;--m-leafb-r:#688F81;
+  --m-trunk-t:#C0A88F;--m-trunk-l:#8E6A4B;--m-trunk-r:#735F54;
+  /* 街区材质完 */
+}
+[data-theme=dark]{
+  --desk:#0E1315;--surface:#1B2328;--surface-alt:#26313A;--surface-inset:#222B31;
+  --ink:#F1EEE8;--ink-2:#C3CCD1;--ink-3:#9AA7AF;--ink-inv:#0B1916;
+  --line:rgba(241,238,232,.14);--line-strong:rgba(241,238,232,.34);
+  --teal:#1FB296;--teal-hover:#2BC7A9;--teal-ink:#4BD6BA;--teal-soft:rgba(31,178,150,.16);--teal-soft-strong:rgba(31,178,150,.26);
+  --coral:#F07246;--coral-ink:#FF9470;--coral-soft:rgba(240,114,70,.14);--gutter:rgba(0,0,0,.3);
+  /* 第一课两店的橱窗与店牌 */
+  --p-board-ink:#F5F2EB;--p-glass:#2C5A56;--p-plaster:#1D272D;--p-tile:#2A363D;--p-wood:#8F6844;--p-wood-d:#6B4A2C;--p-wood-l:#A9805A;
+  --p-jar:#E9E2D2;--p-line:#0D1418;
+  --p-cap:#1A9E84;--p-cap-d:#0F5F50;--p-cap-l:#5CC9B2;
+  --p-board:#0C1317;--p-ghost:#A9BDB9;--p-text:#E7E3DA;
+  /* 街区材质：每种颜色依次是顶面、受光面、背光面，由 design/tones.py 从底色推出 */
+  --g-road:#1D282F;--g-walk:#2A363D;--g-curb:#35434B;--g-paint:#8C9A9C;--g-grass:#26383A;--g-water:#1C3540;--g-shadow:rgba(2,7,11,.42);--g-gap:#2B1D09;--g-shine:rgba(255,236,190,.4);--g-walk-far:#222D34;--g-zebra:#34424A;--w-far:#4C5558;--short:#CB4420;--board-paper:#E9DFC9;--board-ink:#172126;
+  --w-lit:#FFD27A;--w-dim:#34505B;--w-shine:rgba(255,255,255,.12);--w-lamp:#FFD98C;--w-glow:1;--skin:#A98367;--go:#35D0B0;--go-deep:#0B7A66;--go-soft:rgba(53,208,176,.2);--go-mid:rgba(53,208,176,.5);
+  --m-cream-t:#656D6D;--m-cream-l:#5C615F;--m-cream-r:#383D3E;
+  --m-brick-t:#5A5555;--m-brick-l:#504543;--m-brick-r:#312C2E;
+  --m-rose-t:#616064;--m-rose-l:#585253;--m-rose-r:#353438;
+  --m-ochre-t:#60645B;--m-ochre-l:#565649;--m-ochre-r:#343632;
+  --m-sage-t:#526463;--m-sage-l:#465653;--m-sage-r:#2B3737;
+  --m-slate-t:#495C68;--m-slate-l:#3C4D59;--m-slate-r:#25313A;
+  --m-plum-t:#505662;--m-plum-l:#444652;--m-plum-r:#2A2D37;
+  --m-stone-t:#5E696D;--m-stone-l:#545C5F;--m-stone-r:#333A3E;
+  --m-tile-t:#3B4D58;--m-tile-l:#2C3C46;--m-tile-r:#1C2730;
+  --m-teal-t:#25766D;--m-teal-l:#136A5E;--m-teal-r:#0D423E;
+  --m-ink-t:#2C3D48;--m-ink-l:#1B2A33;--m-ink-r:#121D25;
+  --m-wood-t:#B8904B;--m-wood-l:#BC8937;--m-wood-r:#6F5427;
+  --m-far-t:#656E6F;--m-far-l:#5C6161;--m-far-r:#373D3F;
+  --m-leaf-t:#345A59;--m-leaf-l:#244B47;--m-leaf-r:#173030;
+  --m-leafb-t:#455F5D;--m-leafb-l:#38514C;--m-leafb-r:#223433;
+  --m-trunk-t:#4A4B4A;--m-trunk-l:#3D3A37;--m-trunk-r:#252627;
+  /* 街区材质完 */
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--desk);-webkit-text-size-adjust:100%;scroll-padding:72px 0 90px;color-scheme:light}
+[data-theme=dark]{color-scheme:dark}
+body{margin:0;color:var(--ink);background:var(--desk);font:400 16px/1.75 var(--serif);font-variant-numeric:tabular-nums lining-nums;overflow-wrap:anywhere}
+h1,h2,h3,h4,p,ol,ul,dl,dd,figure,fieldset,table{margin:0;padding:0}
+fieldset{border:0;min-width:0}ol,ul{list-style:none}
+h1,h2,h3{font-weight:700;text-wrap:balance}
+svg{display:block;max-width:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+button:disabled{cursor:not-allowed;opacity:.45}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:3px}
+[tabindex="-1"]:focus{outline:0}
+.pos{color:var(--teal-ink)}.neg{color:var(--coral-ink)}
+.noscript{max-width:40em;margin:20vh auto;padding:0 20px}
+
+body{margin:0;background:var(--desk);color:var(--ink);font:18px/1.7 Georgia,"Iowan Old Style","Times New Roman",serif}
+.top{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;padding:8px 24px;background:var(--surface);border-bottom:1px solid var(--line-strong);font:500 15px/1.4 system-ui,sans-serif}
+.top a,.next a{display:inline-flex;align-items:center;min-height:44px}.top a:first-child{margin-right:auto;font-weight:700}
+main{box-sizing:border-box;max-width:800px;margin:0 auto;padding:36px 40px 72px;background:var(--surface);overflow-wrap:break-word}
+a{color:var(--teal-ink);text-underline-offset:.19em}a:focus-visible,summary:focus-visible,.tab-wrap:focus-visible{outline:2px solid var(--teal-ink);outline-offset:2px}
+h1{margin:0 0 24px;padding-bottom:18px;border-bottom:2px solid var(--ink);font-size:40px;line-height:1.2;text-wrap:balance}
+h2{margin:1.9em 0 .6em;font-size:1.45em;line-height:1.3;text-wrap:balance}h2::before{content:"";display:block;width:34px;height:4px;margin-bottom:12px;background:var(--teal)}h3{margin:1.5em 0 .5em;font-size:1.12em;line-height:1.4}
+p,ul,ol,pre,blockquote{margin:0 0 1em}ul{padding-inline-start:1.4em;list-style:disc}ol{padding-inline-start:1.6em;list-style:decimal}li{margin:.35em 0}
+blockquote{padding:14px 22px;border-top:2px solid var(--teal);background:var(--surface-inset)}blockquote p:last-child{margin:0}
+details{margin:1.2em 0;border-block:1px solid var(--line-strong)}summary{padding:.75em 0;color:var(--teal-ink);font:600 16px/1.5 system-ui,sans-serif;cursor:pointer}
+code{padding:2px 4px;background:var(--surface-alt);font:.86em/1.6 var(--font-mono);overflow-wrap:anywhere}pre{overflow:auto;padding:14px 18px;background:var(--surface-alt)}pre code{padding:0;overflow-wrap:normal}
+.tab-wrap{overflow-x:auto;margin:1em 0}table{min-width:100%;border-collapse:collapse;font:15px/1.5 system-ui,sans-serif;overflow-wrap:normal}th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{border-bottom:1.5px solid var(--ink)}
+.play{display:inline-block;padding:12px 20px;background:var(--teal-ink);color:var(--ink-inv);font:600 17px/1.4 system-ui,sans-serif;text-decoration:none}
+.list{padding:0;list-style:none}.list li{margin:0;border-bottom:1px solid var(--line)}.list a{display:grid;grid-template-columns:2.4em 1fr;padding:14px 0;text-decoration:none}.list b{color:var(--teal-ink);font-size:21px}.list strong{color:var(--ink);font-size:19px;line-height:1.4}.list span{grid-column:2;color:var(--ink-2);font-size:16px}
+.next{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;margin-top:40px;padding-top:12px;border-top:1px solid var(--line-strong);font:500 16px/1.4 system-ui,sans-serif}.note{color:var(--ink-2);font-size:16px}
+@media(max-width:650px){body{font-size:17px}main{padding:22px 18px 48px}.top{gap:4px 14px;padding:4px 18px;font-size:14px}@media(max-width:389px){.top{gap:4px 10px;padding:4px 12px;font-size:12.5px}}h1{font-size:29px}th,td{padding:7px 6px}table{font-size:13px}}
+
+body{font-family:var(--serif);line-height:1.9}h1{line-height:1.3}
+.command-flag{display:inline-block;max-width:100%}.lab{padding:12px 16px;background:var(--surface-inset);border-left:3px solid var(--teal);font:500 16px/1.7 var(--font-sans)}
+.list b{font-size:19px}.list strong{font-weight:400}.list li a{padding:11px 0}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="全站"><a href="index.html">动手学 AI 供应链</a><a href="../try.html">试玩</a><a href="../index.html">互动版</a></nav>
+<main>
+<h1>34　没派过的车，能从签收单算出值不值吗？</h1><p class="lab">这一章有能动手操作的练习，正文里说“在网页上”点的，也都在<a href="../index.html#ch34">互动版的这一章</a>。这一页只有文字，打开更快。</p>
+<p>调度员把六张签收单放到你面前，五张准时，一张晚到。新助手提议以后有单就发。你记得上周还有几次司机压根没出门，便请他把派车登记簿也拿来。</p>
+<p><strong>你会批准助手接管吗？</strong> 先写下你还要看哪一行记录。把能从账上确认的钱用黑笔填，靠假设才能填的用铅笔。</p>
+<h2>找回没有签收单的四趟</h2>
+<p>收费跟<a href="ch33.html">上一章</a>一样：准时一趟赚 <strong>8 元</strong>，晚到一趟亏 <strong>30 元</strong>，不派是 0 元。这是另一批单子，一共有过十次机会，老规则派了六次。</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>机会</th>
+<th>旧规则</th>
+<th>签收</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A01、A03、A06、A09、A10</td>
+<td>发</td>
+<td>准时</td>
+</tr>
+<tr>
+<td>A04</td>
+<td>发</td>
+<td>晚到</td>
+</tr>
+<tr>
+<td>A02、A05、A07、A08</td>
+<td>停</td>
+<td>留空</td>
+</tr>
+</tbody>
+</table></div>
+<p>新助手十次全派。<strong>它比老规则多派哪几趟？这几趟里至少要几趟准时，才划算？</strong> 用<a download="" href="../book/arrival/forms/34-blank.csv" title="保存 arrival/forms/34-blank.csv">换规则核算单</a>填。</p>
+<details><summary>算出旧账能支持的最好和最坏结果</summary>
+<p>老规则派的六趟，新助手也会派，赚的 10 元两边一样，不用比。只看多出来的四趟：</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align:right">新增四趟中准时几趟</th>
+<th style="text-align:right">换规则多赚多少</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">0</td>
+<td style="text-align:right">−120 元</td>
+</tr>
+<tr>
+<td style="text-align:right">1</td>
+<td style="text-align:right">−82 元</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td style="text-align:right">−44 元</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td style="text-align:right">−6 元</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td style="text-align:right">+32 元</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>四趟全准时，才划算。</strong> 旧账只能告诉你，换规则的结果在 −120 到 +32 元之间，再细就不知道了。</p>
+<p>有人说：“派过的六趟里五趟准，照这个比例算，能多赚 6.67 元。”这要先相信，没派的那四趟跟派过的一样容易准时。<strong>可当初为什么没派？</strong></p>
+<p>没派的，签收要空着。写成“晚到”，就等于直接选了最坏的那一行。</p>
+</details>
+<h2>助手从什么样的单里学到了八成把握</h2>
+<p>假如老师傅知道桥上在修路，专挑路好的日子才派车。那签收单上，几乎全是好日子。</p>
+<p>助手拿这些单子学，会学到“这条线八成准”。它考试也能考得很好，因为考题也是好日子。可是真正要它拿主意的，正是老师傅不敢派的那几天。这叫<strong>选择偏差</strong>。</p>
+<p>所以助手不该只报一个数，要说三件事：旧账能算到什么范围，哪几趟没有证据，下次怎么去弄清楚。</p>
+<h2>八张折起的纸条</h2>
+<p>想知道没派过的行不行，就得派几趟试试。派哪几趟？<strong>抽签决定。</strong></p>
+<p>又有八次机会，路都安全，只是老规则拿不准，打算全不派。把八个编号写在纸条上，洗匀，抽四张去派。抽完不能换，不能挑天气，晚了也要照实记。</p>
+<p><strong>只派了四趟，能估出八趟都派会怎样吗？</strong></p>
+<details><summary>打开抽签封袋，给这八次机会报一个估计</summary>
+<p>抽到 B02、B03、B06、B08，依次准、准、晚、准。B01、B04、B05、B07 四张仍然空白。每张纸条被抽中的概率都是 4/8。</p>
+<p>四趟一共 3 × 8 − 30 = <strong>−6 元</strong>，平均每趟 <strong>−1.50 元</strong>。每张纸条被抽中的机会一样，没有人挑过，所以可以拿它去估八趟：大约 <strong>−12 元</strong>。</p>
+<p>要除以 4，不能除以 8。−6 ÷ 8 = −0.75 元，说的是这次只派四趟，摊到八次机会上是多少。</p>
+<p><strong>这只是估计。</strong> 另外四趟全晚，八趟一共亏 126 元。全准，赚 26 元。抽签让估计不偏心，不能让它一定对。</p>
+<p>这个数也不能拿回去填 A 批的四个空格。那四趟不是抽签抽出来的，是老师傅挑剩下的。</p>
+</details>
+<h2>同一批车，换一张报价</h2>
+<p>司机愿意把 B 单每趟运费降到 22 元，晚到费仍为 6 元。先写下你愿意接受的最高报价，再将四张已签收单重算。假如便宜来自改走慢路，还能用同一批签收单吗？</p>
+<details><summary>核对降价结果，给调度员留下一句话</summary>
+<p>三次准时一共带来 96 元毛利，晚到费共 6 元，可付运费 90 元。均摊每趟 22.50 元刚好打平。要求净增严格为正、按分报价，最多 22.49 元。改为 22 元，样本净增 3 × 10 − 28 = <strong>+2 元</strong>，平均每次 +0.50 元。</p>
+<p>如果这四张里再有一趟从准时变成晚到，少 38 元，+2 就变成 −36 元。可以给调度员留话，「22 元原车原路，先继续记录合格单和签收。若换路线，单独试算，别照旧派满八趟。」</p>
+<p>这次只重算价格，假设路况和签收时间都不变。若便宜要换班次、挤掉别家用车，或者八次机会共享一辆车，一趟一趟的净增就不能这样直接相加。</p>
+</details>
+<h2>抽签很公平，为什么还会签错？</h2>
+<p>调度员想把决定也交给抽签。四张单合计赚钱，就让助手接管八趟，打平或亏钱就全停。把运费放回 24 元。先把 B 批的封袋搁在一边，另拿八张有编号的纸条，六张写「准时」，两张写「晚到」。这次你知道全部八张的结果。</p>
+<p>如果八趟都发，最后能赚多少？把纸条翻过去洗匀，一次抽四张。哪种组合会让调度员签下一笔其实会亏钱的生意？这样的组合有几种？</p>
+<details><summary>摊开七十种抽法，找出会让人改主意的那几手</summary>
+<p>全发的净增是 6 × 8 − 2 × 30 = −12 元。把纸条和 B 批对照，这相当于假设另外四趟也是三准一晚。我们只在纸上试这个假设，原账里的空格不填。</p>
+<p>八张里抽四张，一共 70 种抽法。每种都用四趟的结果乘 2，去估八趟：</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>抽到的组合</th>
+<th style="text-align:right">四趟账</th>
+<th style="text-align:right">估八趟</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>两准两晚 15 组</td>
+<td style="text-align:right">−44 元</td>
+<td style="text-align:right">−88 元</td>
+</tr>
+<tr>
+<td>三准一晚 40 组</td>
+<td style="text-align:right">−6 元</td>
+<td style="text-align:right">−12 元</td>
+</tr>
+<tr>
+<td>四张全准 15 组</td>
+<td style="text-align:right">+32 元</td>
+<td style="text-align:right">+64 元</td>
+</tr>
+</tbody>
+</table></div>
+<p>70 种全部平均，正好是 −12 元，跟真的一样。这叫<strong>无偏</strong>：抽很多次，平均下来不会偏。</p>
+<p>可你只能抽一次。70 种里有 <strong>15 种</strong>正好抽到四张准时的，会告诉你能赚 64 元，其实要亏 12 元。<strong>抽签很公平，手气还是会骗人。</strong></p>
+<p>所以也不能抽到满意为止。</p>
+<p>车费改成 22 元，八趟全派其实能赚 4 元。这回看错的，是抽到两准两晚的那 15 种。</p>
+</details>
+<h2>给下一班留一份能追问的记录</h2>
+<p>用<a download="" href="../book/workbook/%E7%BB%8F%E8%90%A5%E7%BB%83%E4%B9%A0%E7%B0%BF.xlsx" title="保存 workbook/经营练习簿.xlsx">经营练习簿</a>的「34 抽签试发」核对。把 B5 从 24 元改成 22 元，分别读出四趟合计、只发四趟摊到八次的平均数、八趟全发的估计。前两项能从账本算出。第三项为什么要问当初怎么抽的签？</p>
+<p>保存<a download="" href="../book/arrival/dispatch.csv" title="保存 arrival/dispatch.csv">两批派车登记簿</a>和<a download="" href="../book/arrival/forms/34-example.csv" title="保存 arrival/forms/34-example.csv">填写示例</a>。在解压后的 book 目录先核对原账。</p>
+<p class="aux-text">只有这一页？<a download="" href="../downloads/%E5%8A%A8%E6%89%8B%E5%AD%A6AI%E4%BE%9B%E5%BA%94%E9%93%BE-%E9%9A%8F%E4%B9%A6%E5%AE%9E%E9%AA%8C.zip">下载随书实验包</a>，解压后进入 <code>book</code> 文件夹再运行命令。</p><pre class="single-command"><code class="language-sh">python3 <span class="command-flag">-m</span> arrival 34
+</code></pre>
+<p>只改 B 批运价。</p>
+<pre class="single-command"><code class="language-sh">python3 <span class="command-flag">-m</span> arrival 34 <span class="command-flag">--fare</span> 22
+</code></pre>
+<p>打开封袋后再做这一步。回到原价，末尾的 3 代表假设未抽中的四趟有三趟准时。换成 0 或 4，看看判断出错的抽法有几种。</p>
+<pre class="single-command"><code class="language-sh">python3 <span class="command-flag">-m</span> arrival 34 <span class="command-flag">--assume-on-time</span> 3
+</code></pre>
+<p>核对<a download="" href="../book/arrival/expected/34.json" title="保存 arrival/expected/34.json">默认结果</a>和<a download="" href="../book/arrival/__main__.py" title="保存 arrival/__main__.py">计算程序</a>。在登记簿副本里给停发的 A02 填上「晚到」，再运行。程序应拒绝这条记录。把签收留空就能恢复。</p>
+<p>真要比较新的调度规则，至少把<strong>所有合格机会、决策时可见的条件、原建议、抽中概率、实际发车、签收与收费</strong>逐项记下。若发过车却找不到签收单，另记丢单并查证，不能把它混进停发。最后回到<a href="ch32.html">第 32 章的新城</a>，问调度员那四趟是谁选出来的。问清这一点，才能决定下一张单要怎么签。</p>
+
+<nav class="next" aria-label="翻页"><a href="ch33.html">← 上一篇</a><a href="index.html">目录</a><a href="chain90.html">下一篇 →</a></nav>
+</main>
+</body>
+</html>

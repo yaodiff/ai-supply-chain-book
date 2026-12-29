@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>17　晚七点要不要降价？ · 动手学 AI 供应链</title>
+<script>if(matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.dataset.theme='dark'</script>
+<style>/* 颜色、字体和间距的唯一来源，角色说明见 design/MASTER.md。插图只用 --p- 开头的变量。 */
+:root{
+  --serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","Noto Serif SC","STSong","SimSun",serif;
+  --font-sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+  --font-mono:ui-monospace,"SFMono-Regular","Menlo","Consolas",monospace;
+  --desk:#E9E1D2;--surface:#FFFDF9;--surface-alt:#EFE9DE;--surface-inset:#F4EFE5;
+  --ink:#172126;--ink-2:#425057;--ink-3:#5F6C74;--ink-inv:#FFFDF9;
+  --line:rgba(23,33,38,.12);--line-strong:rgba(23,33,38,.3);
+  --teal:#0B8770;--teal-hover:#086E5B;--teal-ink:#076957;--teal-soft:rgba(11,135,112,.12);--teal-soft-strong:rgba(11,135,112,.2);
+  --coral:#D95326;--coral-ink:#B33C15;--coral-soft:rgba(217,83,38,.1);
+  --gutter:rgba(23,33,38,.13);
+  /* 第一课两店的橱窗与店牌 */
+  --p-board-ink:#FFFDF9;--p-glass:#DDEFE9;--p-plaster:#F3ECDF;--p-tile:#56646A;--p-wood:#C79A6B;--p-wood-d:#9A6E43;--p-wood-l:#DDB98F;
+  --p-jar:#FBF6EA;--p-line:#26343B;
+  --p-cap:#0B8770;--p-cap-d:#076957;--p-cap-l:#3FA891;
+  --p-board:#1C282E;--p-ghost:#66747C;--p-text:#26343B;
+  /* 街区材质：每种颜色依次是顶面、受光面、背光面，由 design/tones.py 从底色推出 */
+  --g-road:#C3D8D6;--g-walk:#FBF2DF;--g-curb:#DCCDAE;--g-paint:#FFFDF6;--g-grass:#C3D6A2;--g-water:#9CCBD2;--g-shadow:rgba(52,66,112,.17);--g-gap:#6B4A1D;--g-shine:rgba(255,250,230,.75);--g-walk-far:#F1E8D5;--g-zebra:#EFF4EE;--w-far:#CDBFA4;--short:#CF4520;--board-paper:#FFFDF6;--board-ink:#172126;
+  --w-lit:#FFE3A0;--w-dim:#8FA9B1;--w-shine:rgba(255,255,255,.3);--w-lamp:#FFE9B0;--w-glow:0;--skin:#E3B48F;--go:#0B8770;--go-deep:#076957;--go-soft:rgba(11,135,112,.2);--go-mid:rgba(11,135,112,.55);
+  --m-cream-t:#F4E9D1;--m-cream-l:#EBDDC1;--m-cream-r:#B4B0A7;
+  --m-brick-t:#E0BAA4;--m-brick-l:#C78A70;--m-brick-r:#9B766E;
+  --m-rose-t:#ECD0BF;--m-rose-l:#DDB0A0;--m-rose-r:#AA9090;
+  --m-ochre-t:#EAD6AE;--m-ochre-l:#D9BC82;--m-ochre-r:#A7997B;
+  --m-sage-t:#CFD7BE;--m-sage-l:#A9BD9F;--m-sage-r:#86998F;
+  --m-slate-t:#BFC8C7;--m-slate-l:#8DA3AF;--m-slate-r:#72879A;
+  --m-plum-t:#CBBDBC;--m-plum-l:#A38E9B;--m-plum-r:#81788C;
+  --m-stone-t:#E6E0D1;--m-stone-l:#D3CEC1;--m-stone-r:#A3A5A7;
+  --m-tile-t:#7D8A8F;--m-tile-l:#5C6F79;--m-tile-r:#506374;
+  --m-teal-t:#42A08B;--m-teal-l:#138A74;--m-teal-r:#1D7671;
+  --m-ink-t:#556063;--m-ink-l:#2B3A42;--m-ink-r:#2D3E4E;
+  --m-wood-t:#F1C886;--m-wood-l:#E6A33A;--m-wood-r:#B08748;
+  --m-far-t:#F3E9D5;--m-far-l:#E9DEC8;--m-far-r:#D1C4B0;
+  --m-leaf-t:#65A48A;--m-leaf-l:#3F8F73;--m-leaf-r:#3B7970;
+  --m-leafb-t:#B7CFB3;--m-leafb-l:#7FAE8B;--m-leafb-r:#688F81;
+  --m-trunk-t:#C0A88F;--m-trunk-l:#8E6A4B;--m-trunk-r:#735F54;
+  /* 街区材质完 */
+}
+[data-theme=dark]{
+  --desk:#0E1315;--surface:#1B2328;--surface-alt:#26313A;--surface-inset:#222B31;
+  --ink:#F1EEE8;--ink-2:#C3CCD1;--ink-3:#9AA7AF;--ink-inv:#0B1916;
+  --line:rgba(241,238,232,.14);--line-strong:rgba(241,238,232,.34);
+  --teal:#1FB296;--teal-hover:#2BC7A9;--teal-ink:#4BD6BA;--teal-soft:rgba(31,178,150,.16);--teal-soft-strong:rgba(31,178,150,.26);
+  --coral:#F07246;--coral-ink:#FF9470;--coral-soft:rgba(240,114,70,.14);--gutter:rgba(0,0,0,.3);
+  /* 第一课两店的橱窗与店牌 */
+  --p-board-ink:#F5F2EB;--p-glass:#2C5A56;--p-plaster:#1D272D;--p-tile:#2A363D;--p-wood:#8F6844;--p-wood-d:#6B4A2C;--p-wood-l:#A9805A;
+  --p-jar:#E9E2D2;--p-line:#0D1418;
+  --p-cap:#1A9E84;--p-cap-d:#0F5F50;--p-cap-l:#5CC9B2;
+  --p-board:#0C1317;--p-ghost:#A9BDB9;--p-text:#E7E3DA;
+  /* 街区材质：每种颜色依次是顶面、受光面、背光面，由 design/tones.py 从底色推出 */
+  --g-road:#1D282F;--g-walk:#2A363D;--g-curb:#35434B;--g-paint:#8C9A9C;--g-grass:#26383A;--g-water:#1C3540;--g-shadow:rgba(2,7,11,.42);--g-gap:#2B1D09;--g-shine:rgba(255,236,190,.4);--g-walk-far:#222D34;--g-zebra:#34424A;--w-far:#4C5558;--short:#CB4420;--board-paper:#E9DFC9;--board-ink:#172126;
+  --w-lit:#FFD27A;--w-dim:#34505B;--w-shine:rgba(255,255,255,.12);--w-lamp:#FFD98C;--w-glow:1;--skin:#A98367;--go:#35D0B0;--go-deep:#0B7A66;--go-soft:rgba(53,208,176,.2);--go-mid:rgba(53,208,176,.5);
+  --m-cream-t:#656D6D;--m-cream-l:#5C615F;--m-cream-r:#383D3E;
+  --m-brick-t:#5A5555;--m-brick-l:#504543;--m-brick-r:#312C2E;
+  --m-rose-t:#616064;--m-rose-l:#585253;--m-rose-r:#353438;
+  --m-ochre-t:#60645B;--m-ochre-l:#565649;--m-ochre-r:#343632;
+  --m-sage-t:#526463;--m-sage-l:#465653;--m-sage-r:#2B3737;
+  --m-slate-t:#495C68;--m-slate-l:#3C4D59;--m-slate-r:#25313A;
+  --m-plum-t:#505662;--m-plum-l:#444652;--m-plum-r:#2A2D37;
+  --m-stone-t:#5E696D;--m-stone-l:#545C5F;--m-stone-r:#333A3E;
+  --m-tile-t:#3B4D58;--m-tile-l:#2C3C46;--m-tile-r:#1C2730;
+  --m-teal-t:#25766D;--m-teal-l:#136A5E;--m-teal-r:#0D423E;
+  --m-ink-t:#2C3D48;--m-ink-l:#1B2A33;--m-ink-r:#121D25;
+  --m-wood-t:#B8904B;--m-wood-l:#BC8937;--m-wood-r:#6F5427;
+  --m-far-t:#656E6F;--m-far-l:#5C6161;--m-far-r:#373D3F;
+  --m-leaf-t:#345A59;--m-leaf-l:#244B47;--m-leaf-r:#173030;
+  --m-leafb-t:#455F5D;--m-leafb-l:#38514C;--m-leafb-r:#223433;
+  --m-trunk-t:#4A4B4A;--m-trunk-l:#3D3A37;--m-trunk-r:#252627;
+  /* 街区材质完 */
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--desk);-webkit-text-size-adjust:100%;scroll-padding:72px 0 90px;color-scheme:light}
+[data-theme=dark]{color-scheme:dark}
+body{margin:0;color:var(--ink);background:var(--desk);font:400 16px/1.75 var(--serif);font-variant-numeric:tabular-nums lining-nums;overflow-wrap:anywhere}
+h1,h2,h3,h4,p,ol,ul,dl,dd,figure,fieldset,table{margin:0;padding:0}
+fieldset{border:0;min-width:0}ol,ul{list-style:none}
+h1,h2,h3{font-weight:700;text-wrap:balance}
+svg{display:block;max-width:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+button:disabled{cursor:not-allowed;opacity:.45}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:3px}
+[tabindex="-1"]:focus{outline:0}
+.pos{color:var(--teal-ink)}.neg{color:var(--coral-ink)}
+.noscript{max-width:40em;margin:20vh auto;padding:0 20px}
+
+body{margin:0;background:var(--desk);color:var(--ink);font:18px/1.7 Georgia,"Iowan Old Style","Times New Roman",serif}
+.top{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;padding:8px 24px;background:var(--surface);border-bottom:1px solid var(--line-strong);font:500 15px/1.4 system-ui,sans-serif}
+.top a,.next a{display:inline-flex;align-items:center;min-height:44px}.top a:first-child{margin-right:auto;font-weight:700}
+main{box-sizing:border-box;max-width:800px;margin:0 auto;padding:36px 40px 72px;background:var(--surface);overflow-wrap:break-word}
+a{color:var(--teal-ink);text-underline-offset:.19em}a:focus-visible,summary:focus-visible,.tab-wrap:focus-visible{outline:2px solid var(--teal-ink);outline-offset:2px}
+h1{margin:0 0 24px;padding-bottom:18px;border-bottom:2px solid var(--ink);font-size:40px;line-height:1.2;text-wrap:balance}
+h2{margin:1.9em 0 .6em;font-size:1.45em;line-height:1.3;text-wrap:balance}h2::before{content:"";display:block;width:34px;height:4px;margin-bottom:12px;background:var(--teal)}h3{margin:1.5em 0 .5em;font-size:1.12em;line-height:1.4}
+p,ul,ol,pre,blockquote{margin:0 0 1em}ul{padding-inline-start:1.4em;list-style:disc}ol{padding-inline-start:1.6em;list-style:decimal}li{margin:.35em 0}
+blockquote{padding:14px 22px;border-top:2px solid var(--teal);background:var(--surface-inset)}blockquote p:last-child{margin:0}
+details{margin:1.2em 0;border-block:1px solid var(--line-strong)}summary{padding:.75em 0;color:var(--teal-ink);font:600 16px/1.5 system-ui,sans-serif;cursor:pointer}
+code{padding:2px 4px;background:var(--surface-alt);font:.86em/1.6 var(--font-mono);overflow-wrap:anywhere}pre{overflow:auto;padding:14px 18px;background:var(--surface-alt)}pre code{padding:0;overflow-wrap:normal}
+.tab-wrap{overflow-x:auto;margin:1em 0}table{min-width:100%;border-collapse:collapse;font:15px/1.5 system-ui,sans-serif;overflow-wrap:normal}th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{border-bottom:1.5px solid var(--ink)}
+.play{display:inline-block;padding:12px 20px;background:var(--teal-ink);color:var(--ink-inv);font:600 17px/1.4 system-ui,sans-serif;text-decoration:none}
+.list{padding:0;list-style:none}.list li{margin:0;border-bottom:1px solid var(--line)}.list a{display:grid;grid-template-columns:2.4em 1fr;padding:14px 0;text-decoration:none}.list b{color:var(--teal-ink);font-size:21px}.list strong{color:var(--ink);font-size:19px;line-height:1.4}.list span{grid-column:2;color:var(--ink-2);font-size:16px}
+.next{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;margin-top:40px;padding-top:12px;border-top:1px solid var(--line-strong);font:500 16px/1.4 system-ui,sans-serif}.note{color:var(--ink-2);font-size:16px}
+@media(max-width:650px){body{font-size:17px}main{padding:22px 18px 48px}.top{gap:4px 14px;padding:4px 18px;font-size:14px}@media(max-width:389px){.top{gap:4px 10px;padding:4px 12px;font-size:12.5px}}h1{font-size:29px}th,td{padding:7px 6px}table{font-size:13px}}
+
+body{font-family:var(--serif);line-height:1.9}h1{line-height:1.3}
+.command-flag{display:inline-block;max-width:100%}.lab{padding:12px 16px;background:var(--surface-inset);border-left:3px solid var(--teal);font:500 16px/1.7 var(--font-sans)}
+.list b{font-size:19px}.list strong{font-weight:400}.list li a{padding:11px 0}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="全站"><a href="index.html">动手学 AI 供应链</a><a href="../try.html">试玩</a><a href="../index.html">互动版</a></nav>
+<main>
+<h1>17　晚七点要不要降价？</h1><p class="lab">这一章有能动手操作的练习，正文里说“在网页上”点的，也都在<a href="../index.html#ch17">互动版的这一章</a>。这一页只有文字，打开更快。</p>
+<p>晚上七点，柜里还有 20 个面包，九点就要收走。</p>
+<p>店员举着两叠价签，8 元和 6 元。收银员说：“昨晚 6 元，卖得干干净净！”</p>
+<p>你问：“昨晚七点还剩几个？”她想了想：“八个。”</p>
+<p><strong>今晚换不换价签？换哪张？</strong></p>
+<h2>先算一笔：降价先亏多少</h2>
+<p>原价 10 元，今晚估计能卖 10 个。面包已经烤好了，原料每个花了 4 元，卖不卖都花了。没卖掉的，每个净亏 1 元：回收给 1 元，处理费要 2 元。</p>
+<p>整柜一起降价，本来肯付 10 元的那 10 个人，也只付 8 元。</p>
+<ul>
+<li>降到 8 元，先少收多少？</li>
+<li>每多卖一个，能补回多少？</li>
+<li><strong>至少要多卖几个，才比不降划算？</strong> 6 元呢？</li>
+</ul>
+<details><summary>纸笔自查 · 两张价签的门槛</summary>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align:right">价签</th>
+<th style="text-align:right">先少收</th>
+<th style="text-align:right">多卖一个补回</th>
+<th style="text-align:right">至少多卖</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">8 元</td>
+<td style="text-align:right">10 × 2 = 20 元</td>
+<td style="text-align:right">8 + 1 = 9 元</td>
+<td style="text-align:right"><strong>3 个</strong></td>
+</tr>
+<tr>
+<td style="text-align:right">6 元</td>
+<td style="text-align:right">10 × 4 = 40 元</td>
+<td style="text-align:right">6 + 1 = 7 元</td>
+<td style="text-align:right"><strong>6 个</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>多卖一个，除了收到钱，还省下 1 元的处理净亏，所以补回 9 元，不是 8 元。</p>
+<p>原料的 4 元，三张价签都一样，比较时不用管它。</p>
+</details>
+<h2>两位店员的说法</h2>
+<p>换成 6 元，比原价能多卖几个？</p>
+<ul>
+<li>甲说：“<strong>最多</strong>多卖 3 个。”</li>
+<li>乙说：“<strong>至少</strong>多卖 3 个。”</li>
+</ul>
+<p><strong>听谁的话，就能划掉 6 元签？</strong></p>
+<details><summary>核对两位店员的说法</summary>
+<p><strong>听甲的，可以划掉。</strong> 6 元要多卖 6 个才划算，最多 3 个，肯定不够，少赚 19 元。</p>
+<p><strong>听乙的，还不能划掉。</strong> 至少 3 个，可能是 5 个，少赚 5 元，也可能是 6 个，多赚 2 元。</p>
+<p>不用猜准到底能卖几个，<strong>知道最多、至少，有时就够做决定了</strong>。</p>
+</details>
+<h2>今晚的客人有多爱便宜货？</h2>
+<p>谁也不知道。先假设三种：</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>客人</th>
+<th style="text-align:right">每便宜 10%，多卖</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>不在乎价格</td>
+<td style="text-align:right">5%</td>
+</tr>
+<tr>
+<td>有点在乎</td>
+<td style="text-align:right">15%</td>
+</tr>
+<tr>
+<td>很在乎</td>
+<td style="text-align:right">25%</td>
+</tr>
+</tbody>
+</table></div>
+<p>表格和练习台里，这三种叫弱、中、强。比如“有点在乎”，8 元是便宜 20%，多卖 30%，从 10 个变成 13 个。不过再多也只有 20 个。</p>
+<p>打开<a download="" href="../book/bakery/forms/17-blank.csv" title="保存 bakery/forms/17-blank.csv">晚间折价空表</a>，三种客人、三张价签，一共九行。<strong>每种客人，各该选哪张？</strong> 填之前先签一张。</p>
+<details><summary>纸笔自查 · 九行全部算出来</summary>
+<p>这批面包一共赚多少 = 卖的钱 − 没卖掉的 × 1 − 原料 80 元。</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>客人</th>
+<th style="text-align:right">10 元</th>
+<th style="text-align:right">8 元</th>
+<th style="text-align:right">6 元</th>
+<th>选</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>不在乎</td>
+<td style="text-align:right"><strong>10</strong></td>
+<td style="text-align:right">−1</td>
+<td style="text-align:right">−16</td>
+<td>10 元</td>
+</tr>
+<tr>
+<td>有点在乎</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right"><strong>17</strong></td>
+<td style="text-align:right">12</td>
+<td>8 元</td>
+</tr>
+<tr>
+<td>很在乎</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">35</td>
+<td style="text-align:right"><strong>40</strong></td>
+<td>6 元</td>
+</tr>
+</tbody>
+</table></div>
+<p>看卖出的个数，三种客人都是 6 元卖得最多：12、16、20 个。<strong>卖得最多，不等于赚得最多。</strong> 不在乎价格的客人，6 元卖得最多，也亏得最多。</p>
+<p>很在乎的客人，8 元和 6 元都收到 120 元。6 元赢，是因为一个都没剩。</p>
+<p>完整的格子见<a download="" href="../book/bakery/forms/17-example.csv" title="保存 bakery/forms/17-example.csv">填写示例</a>。</p>
+</details>
+<h2>不知道今晚是哪种客人，怎么签？</h2>
+<details><summary>纸笔自查 · 看你最怕什么</summary>
+<p>每张价签，找它最差的一晚：10 元是 10，8 元是 −1，6 元是 −16。</p>
+<ul>
+<li>怕赔钱：签 <strong>10 元</strong>。</li>
+<li>有把握客人至少“有点在乎”：最差分别是 10、17、12，签 <strong>8 元</strong>。</li>
+</ul>
+<p>写下你凭什么这么有把握。不能等到九点看完结果，再说自己早就知道。</p>
+</details>
+<h2>收银员那句话，问题在哪？</h2>
+<p>“昨晚 6 元，卖得干干净净。”</p>
+<details><summary>纸笔自查 · 卖光了也说明不了</summary>
+<p>昨晚只有 8 个。8 个卖光，也许正好 8 个人要，也许 30 个人要。今晚有 20 个。</p>
+<p>而且昨晚原价能卖几个，没人知道，因为原价那张签没有挂出来。<strong>同一个晚上，只看得到一张价签的结果。</strong></p>
+<p>想弄清楚，得在差不多的晚上，抽签决定挂哪张，原价的也要留几晚。记下七点剩几个、几点卖光。</p>
+<p>还要看看隔壁。8 元多卖的 3 个，如果有 2 个人本来要买饭团，每个饭团少赚 4 元，多赚的 7 元就变成亏 1 元。</p>
+<p>常来的客人也会学会等到七点。那时候，原价就卖不到 10 个了。</p>
+</details>
+<h2>先去点一遍货</h2>
+<p>价签没换，只是七点复点，发现柜里只有 <strong>12 个</strong>。还要不要争今晚是哪种客人？</p>
+<details><summary>纸笔自查 · 库存 12 个、18 个</summary>
+<p><strong>12 个：不用争，不换。</strong> 原价能卖 10 个，最多再多卖 2 个。8 元要多卖 3 个，6 元要多卖 6 个，都够不着。</p>
+<p><strong>18 个：很在乎的客人，也该选 8 元。</strong> 6 元最多卖 18 个，赚 36 元。8 元卖 15 个，赚 45 元。</p>
+<p>如果原价能卖 12 个，不是 10 个，那 8 元先少收 24 元，6 元先少收 48 元，至少要多卖 7 个。</p>
+<p><strong>吵之前，先去柜台数一数。</strong></p>
+</details>
+<h2>练习　回收方免了处理费</h2>
+<p>没卖掉的，每个能净收 1 元，不用倒贴了。</p>
+<ol>
+<li>很在乎价格的客人，该选哪张？</li>
+<li>处理费改成 1 元，6 元签至少要多卖几个？</li>
+</ol>
+<details><summary>纸笔自查 · 两道题的答案</summary>
+<p><strong>第 1 题。</strong> 三张分别赚 30、45、40 元，改选 <strong>8 元</strong>。剩下的不再倒贴，就没必要为了清空去降到 6 元。</p>
+<p><strong>第 2 题。</strong> 剩下的不赚不亏，多卖一个只补回 6 元。40 ÷ 6，至少 <strong>7 个</strong>。</p>
+</details>
+<details><summary>处理费从 0 元到 3 元，都算一遍</summary>
+<p>价格一样赚时，留贵的那张。所以刚好打平还不够，要再多卖一个。</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align:right">处理费</th>
+<th style="text-align:right">8 元</th>
+<th style="text-align:right">6 元</th>
+<th style="text-align:right">选哪张</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">0 元</td>
+<td style="text-align:right">3 / 3</td>
+<td style="text-align:right"><strong>8 / 9</strong></td>
+<td style="text-align:right">8 元</td>
+</tr>
+<tr>
+<td style="text-align:right">1 元</td>
+<td style="text-align:right">3 / 3</td>
+<td style="text-align:right">7 / 7</td>
+<td style="text-align:right">8 元</td>
+</tr>
+<tr>
+<td style="text-align:right">2 元</td>
+<td style="text-align:right">3 / 3</td>
+<td style="text-align:right">6 / 6</td>
+<td style="text-align:right">6 元</td>
+</tr>
+<tr>
+<td style="text-align:right">3 元</td>
+<td style="text-align:right"><strong>2 / 3</strong></td>
+<td style="text-align:right"><strong>5 / 6</strong></td>
+<td style="text-align:right">6 元</td>
+</tr>
+</tbody>
+</table></div>
+<p>每格是“打平要多卖几个 / 真多赚要多卖几个”，最后一列是很在乎价格的客人该选哪张。粗体的地方正好除得尽，打平和多赚差 1 个。处理费 1 元时，很在乎的客人在 8 元和 6 元都赚 40 元，留贵的。</p>
+<p>处理费越高，越该把货清掉。</p>
+<p>用算式写，折后价是 p，剩一个能收回 r 元，原价能卖 b 个，多卖 x 个，比原价多赚 x ×（p − r）− b ×（10 − p）。</p>
+</details>
+<h2>在书根复算</h2>
+<p>在解压后的 <code>book</code> 目录运行，只需要 Python 3.11：</p>
+<p class="aux-text">只有这一页？<a download="" href="../downloads/%E5%8A%A8%E6%89%8B%E5%AD%A6AI%E4%BE%9B%E5%BA%94%E9%93%BE-%E9%9A%8F%E4%B9%A6%E5%AE%9E%E9%AA%8C.zip">下载随书实验包</a>，解压后进入 <code>book</code> 文件夹再运行命令。</p><pre><code class="language-sh">python3 -B -m bakery 17
+python3 -B -m bakery 17 --stock 18
+python3 -B -m bakery 17 --fee 0
+python3 -B -m bakery 17 --fee 1
+python3 -B -m bakery 17 --base 12
+</code></pre>
+<p>依次是原题、只有 18 个、免处理费、处理费 1 元、原价能卖 12 个。对照<a download="" href="../book/bakery/expected/17.json" title="保存 bakery/expected/17.json">预期结果</a>，算法在<a download="" href="../book/bakery/__main__.py" title="保存 bakery/__main__.py">实验程序</a>里。三种客人都是假设的，没有拿真实门店验证过。</p>
+
+<nav class="next" aria-label="翻页"><a href="ch16.html">← 上一篇</a><a href="index.html">目录</a><a href="ch18.html">下一篇 →</a></nav>
+</main>
+</body>
+</html>

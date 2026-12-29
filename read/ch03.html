@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>03　开门前，今天该订几箱？ · 动手学 AI 供应链</title>
+<script>if(matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.dataset.theme='dark'</script>
+<style>/* 颜色、字体和间距的唯一来源，角色说明见 design/MASTER.md。插图只用 --p- 开头的变量。 */
+:root{
+  --serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","Noto Serif SC","STSong","SimSun",serif;
+  --font-sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+  --font-mono:ui-monospace,"SFMono-Regular","Menlo","Consolas",monospace;
+  --desk:#E9E1D2;--surface:#FFFDF9;--surface-alt:#EFE9DE;--surface-inset:#F4EFE5;
+  --ink:#172126;--ink-2:#425057;--ink-3:#5F6C74;--ink-inv:#FFFDF9;
+  --line:rgba(23,33,38,.12);--line-strong:rgba(23,33,38,.3);
+  --teal:#0B8770;--teal-hover:#086E5B;--teal-ink:#076957;--teal-soft:rgba(11,135,112,.12);--teal-soft-strong:rgba(11,135,112,.2);
+  --coral:#D95326;--coral-ink:#B33C15;--coral-soft:rgba(217,83,38,.1);
+  --gutter:rgba(23,33,38,.13);
+  /* 第一课两店的橱窗与店牌 */
+  --p-board-ink:#FFFDF9;--p-glass:#DDEFE9;--p-plaster:#F3ECDF;--p-tile:#56646A;--p-wood:#C79A6B;--p-wood-d:#9A6E43;--p-wood-l:#DDB98F;
+  --p-jar:#FBF6EA;--p-line:#26343B;
+  --p-cap:#0B8770;--p-cap-d:#076957;--p-cap-l:#3FA891;
+  --p-board:#1C282E;--p-ghost:#66747C;--p-text:#26343B;
+  /* 街区材质：每种颜色依次是顶面、受光面、背光面，由 design/tones.py 从底色推出 */
+  --g-road:#C3D8D6;--g-walk:#FBF2DF;--g-curb:#DCCDAE;--g-paint:#FFFDF6;--g-grass:#C3D6A2;--g-water:#9CCBD2;--g-shadow:rgba(52,66,112,.17);--g-gap:#6B4A1D;--g-shine:rgba(255,250,230,.75);--g-walk-far:#F1E8D5;--g-zebra:#EFF4EE;--w-far:#CDBFA4;--short:#CF4520;--board-paper:#FFFDF6;--board-ink:#172126;
+  --w-lit:#FFE3A0;--w-dim:#8FA9B1;--w-shine:rgba(255,255,255,.3);--w-lamp:#FFE9B0;--w-glow:0;--skin:#E3B48F;--go:#0B8770;--go-deep:#076957;--go-soft:rgba(11,135,112,.2);--go-mid:rgba(11,135,112,.55);
+  --m-cream-t:#F4E9D1;--m-cream-l:#EBDDC1;--m-cream-r:#B4B0A7;
+  --m-brick-t:#E0BAA4;--m-brick-l:#C78A70;--m-brick-r:#9B766E;
+  --m-rose-t:#ECD0BF;--m-rose-l:#DDB0A0;--m-rose-r:#AA9090;
+  --m-ochre-t:#EAD6AE;--m-ochre-l:#D9BC82;--m-ochre-r:#A7997B;
+  --m-sage-t:#CFD7BE;--m-sage-l:#A9BD9F;--m-sage-r:#86998F;
+  --m-slate-t:#BFC8C7;--m-slate-l:#8DA3AF;--m-slate-r:#72879A;
+  --m-plum-t:#CBBDBC;--m-plum-l:#A38E9B;--m-plum-r:#81788C;
+  --m-stone-t:#E6E0D1;--m-stone-l:#D3CEC1;--m-stone-r:#A3A5A7;
+  --m-tile-t:#7D8A8F;--m-tile-l:#5C6F79;--m-tile-r:#506374;
+  --m-teal-t:#42A08B;--m-teal-l:#138A74;--m-teal-r:#1D7671;
+  --m-ink-t:#556063;--m-ink-l:#2B3A42;--m-ink-r:#2D3E4E;
+  --m-wood-t:#F1C886;--m-wood-l:#E6A33A;--m-wood-r:#B08748;
+  --m-far-t:#F3E9D5;--m-far-l:#E9DEC8;--m-far-r:#D1C4B0;
+  --m-leaf-t:#65A48A;--m-leaf-l:#3F8F73;--m-leaf-r:#3B7970;
+  --m-leafb-t:#B7CFB3;--m-leafb-l:#7FAE8B;--m-leafb-r:#688F81;
+  --m-trunk-t:#C0A88F;--m-trunk-l:#8E6A4B;--m-trunk-r:#735F54;
+  /* 街区材质完 */
+}
+[data-theme=dark]{
+  --desk:#0E1315;--surface:#1B2328;--surface-alt:#26313A;--surface-inset:#222B31;
+  --ink:#F1EEE8;--ink-2:#C3CCD1;--ink-3:#9AA7AF;--ink-inv:#0B1916;
+  --line:rgba(241,238,232,.14);--line-strong:rgba(241,238,232,.34);
+  --teal:#1FB296;--teal-hover:#2BC7A9;--teal-ink:#4BD6BA;--teal-soft:rgba(31,178,150,.16);--teal-soft-strong:rgba(31,178,150,.26);
+  --coral:#F07246;--coral-ink:#FF9470;--coral-soft:rgba(240,114,70,.14);--gutter:rgba(0,0,0,.3);
+  /* 第一课两店的橱窗与店牌 */
+  --p-board-ink:#F5F2EB;--p-glass:#2C5A56;--p-plaster:#1D272D;--p-tile:#2A363D;--p-wood:#8F6844;--p-wood-d:#6B4A2C;--p-wood-l:#A9805A;
+  --p-jar:#E9E2D2;--p-line:#0D1418;
+  --p-cap:#1A9E84;--p-cap-d:#0F5F50;--p-cap-l:#5CC9B2;
+  --p-board:#0C1317;--p-ghost:#A9BDB9;--p-text:#E7E3DA;
+  /* 街区材质：每种颜色依次是顶面、受光面、背光面，由 design/tones.py 从底色推出 */
+  --g-road:#1D282F;--g-walk:#2A363D;--g-curb:#35434B;--g-paint:#8C9A9C;--g-grass:#26383A;--g-water:#1C3540;--g-shadow:rgba(2,7,11,.42);--g-gap:#2B1D09;--g-shine:rgba(255,236,190,.4);--g-walk-far:#222D34;--g-zebra:#34424A;--w-far:#4C5558;--short:#CB4420;--board-paper:#E9DFC9;--board-ink:#172126;
+  --w-lit:#FFD27A;--w-dim:#34505B;--w-shine:rgba(255,255,255,.12);--w-lamp:#FFD98C;--w-glow:1;--skin:#A98367;--go:#35D0B0;--go-deep:#0B7A66;--go-soft:rgba(53,208,176,.2);--go-mid:rgba(53,208,176,.5);
+  --m-cream-t:#656D6D;--m-cream-l:#5C615F;--m-cream-r:#383D3E;
+  --m-brick-t:#5A5555;--m-brick-l:#504543;--m-brick-r:#312C2E;
+  --m-rose-t:#616064;--m-rose-l:#585253;--m-rose-r:#353438;
+  --m-ochre-t:#60645B;--m-ochre-l:#565649;--m-ochre-r:#343632;
+  --m-sage-t:#526463;--m-sage-l:#465653;--m-sage-r:#2B3737;
+  --m-slate-t:#495C68;--m-slate-l:#3C4D59;--m-slate-r:#25313A;
+  --m-plum-t:#505662;--m-plum-l:#444652;--m-plum-r:#2A2D37;
+  --m-stone-t:#5E696D;--m-stone-l:#545C5F;--m-stone-r:#333A3E;
+  --m-tile-t:#3B4D58;--m-tile-l:#2C3C46;--m-tile-r:#1C2730;
+  --m-teal-t:#25766D;--m-teal-l:#136A5E;--m-teal-r:#0D423E;
+  --m-ink-t:#2C3D48;--m-ink-l:#1B2A33;--m-ink-r:#121D25;
+  --m-wood-t:#B8904B;--m-wood-l:#BC8937;--m-wood-r:#6F5427;
+  --m-far-t:#656E6F;--m-far-l:#5C6161;--m-far-r:#373D3F;
+  --m-leaf-t:#345A59;--m-leaf-l:#244B47;--m-leaf-r:#173030;
+  --m-leafb-t:#455F5D;--m-leafb-l:#38514C;--m-leafb-r:#223433;
+  --m-trunk-t:#4A4B4A;--m-trunk-l:#3D3A37;--m-trunk-r:#252627;
+  /* 街区材质完 */
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--desk);-webkit-text-size-adjust:100%;scroll-padding:72px 0 90px;color-scheme:light}
+[data-theme=dark]{color-scheme:dark}
+body{margin:0;color:var(--ink);background:var(--desk);font:400 16px/1.75 var(--serif);font-variant-numeric:tabular-nums lining-nums;overflow-wrap:anywhere}
+h1,h2,h3,h4,p,ol,ul,dl,dd,figure,fieldset,table{margin:0;padding:0}
+fieldset{border:0;min-width:0}ol,ul{list-style:none}
+h1,h2,h3{font-weight:700;text-wrap:balance}
+svg{display:block;max-width:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+button:disabled{cursor:not-allowed;opacity:.45}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:3px}
+[tabindex="-1"]:focus{outline:0}
+.pos{color:var(--teal-ink)}.neg{color:var(--coral-ink)}
+.noscript{max-width:40em;margin:20vh auto;padding:0 20px}
+
+body{margin:0;background:var(--desk);color:var(--ink);font:18px/1.7 Georgia,"Iowan Old Style","Times New Roman",serif}
+.top{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;padding:8px 24px;background:var(--surface);border-bottom:1px solid var(--line-strong);font:500 15px/1.4 system-ui,sans-serif}
+.top a,.next a{display:inline-flex;align-items:center;min-height:44px}.top a:first-child{margin-right:auto;font-weight:700}
+main{box-sizing:border-box;max-width:800px;margin:0 auto;padding:36px 40px 72px;background:var(--surface);overflow-wrap:break-word}
+a{color:var(--teal-ink);text-underline-offset:.19em}a:focus-visible,summary:focus-visible,.tab-wrap:focus-visible{outline:2px solid var(--teal-ink);outline-offset:2px}
+h1{margin:0 0 24px;padding-bottom:18px;border-bottom:2px solid var(--ink);font-size:40px;line-height:1.2;text-wrap:balance}
+h2{margin:1.9em 0 .6em;font-size:1.45em;line-height:1.3;text-wrap:balance}h2::before{content:"";display:block;width:34px;height:4px;margin-bottom:12px;background:var(--teal)}h3{margin:1.5em 0 .5em;font-size:1.12em;line-height:1.4}
+p,ul,ol,pre,blockquote{margin:0 0 1em}ul{padding-inline-start:1.4em;list-style:disc}ol{padding-inline-start:1.6em;list-style:decimal}li{margin:.35em 0}
+blockquote{padding:14px 22px;border-top:2px solid var(--teal);background:var(--surface-inset)}blockquote p:last-child{margin:0}
+details{margin:1.2em 0;border-block:1px solid var(--line-strong)}summary{padding:.75em 0;color:var(--teal-ink);font:600 16px/1.5 system-ui,sans-serif;cursor:pointer}
+code{padding:2px 4px;background:var(--surface-alt);font:.86em/1.6 var(--font-mono);overflow-wrap:anywhere}pre{overflow:auto;padding:14px 18px;background:var(--surface-alt)}pre code{padding:0;overflow-wrap:normal}
+.tab-wrap{overflow-x:auto;margin:1em 0}table{min-width:100%;border-collapse:collapse;font:15px/1.5 system-ui,sans-serif;overflow-wrap:normal}th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{border-bottom:1.5px solid var(--ink)}
+.play{display:inline-block;padding:12px 20px;background:var(--teal-ink);color:var(--ink-inv);font:600 17px/1.4 system-ui,sans-serif;text-decoration:none}
+.list{padding:0;list-style:none}.list li{margin:0;border-bottom:1px solid var(--line)}.list a{display:grid;grid-template-columns:2.4em 1fr;padding:14px 0;text-decoration:none}.list b{color:var(--teal-ink);font-size:21px}.list strong{color:var(--ink);font-size:19px;line-height:1.4}.list span{grid-column:2;color:var(--ink-2);font-size:16px}
+.next{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;margin-top:40px;padding-top:12px;border-top:1px solid var(--line-strong);font:500 16px/1.4 system-ui,sans-serif}.note{color:var(--ink-2);font-size:16px}
+@media(max-width:650px){body{font-size:17px}main{padding:22px 18px 48px}.top{gap:4px 14px;padding:4px 18px;font-size:14px}@media(max-width:389px){.top{gap:4px 10px;padding:4px 12px;font-size:12.5px}}h1{font-size:29px}th,td{padding:7px 6px}table{font-size:13px}}
+
+body{font-family:var(--serif);line-height:1.9}h1{line-height:1.3}
+.command-flag{display:inline-block;max-width:100%}.lab{padding:12px 16px;background:var(--surface-inset);border-left:3px solid var(--teal);font:500 16px/1.7 var(--font-sans)}
+.list b{font-size:19px}.list strong{font-weight:400}.list li a{padding:11px 0}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="全站"><a href="index.html">动手学 AI 供应链</a><a href="../try.html">试玩</a><a href="../index.html">互动版</a></nav>
+<main>
+<h1>03　开门前，今天该订几箱？</h1><p class="lab">这一章有能动手操作的练习，正文里说“在网页上”点的，也都在<a href="../index.html#ch03">互动版的这一章</a>。这一页只有文字，打开更快。</p>
+<p>槐荫小铺还没开门，供应商来收单了。柜里有 <strong>24 瓶</strong>酸奶，路上没有货。今天订的货，<strong>后天早上</strong>才到。</p>
+<p>过去七天，每天卖了 <strong>8、10、8、9、12、16、15 瓶</strong>。</p>
+<p><strong>今天订几箱？</strong> 一箱 6 瓶。先凭感觉写一个数。</p>
+<h2>先签一张整箱订货单</h2>
+<p>按下面的步骤算一遍：</p>
+<ol>
+<li><strong>每天大概卖几瓶？</strong> 用七天的平均数。</li>
+<li><strong>后天开门时，还剩几瓶？</strong> 24 瓶减去今天和明天要卖的。</li>
+<li><strong>后天还缺几瓶？</strong> 后天要卖的，减去剩下的。</li>
+<li><strong>订几箱？</strong> 缺的瓶数除以 6，有零头也要多订一箱。</li>
+</ol>
+<p>每箱 36 元。你有 1,000 元，签单时先占着额度，第 4 天早上才付款。</p>
+<p>再想一个问题：<strong>如果供应商说，明天早上就能到，你会改几箱？</strong></p>
+<p>直接在网页上填，也可以下载<a download="" href="../book/orders/forms/03-first-blank.csv" title="保存 orders/forms/03-first-blank.csv">首单对照表</a>。两列分开算，都从 1,000 元开始。</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>七日均值</th>
+<th style="text-align:right">后天到</th>
+<th style="text-align:right">明天到</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>到货前余量（瓶）</td>
+<td style="text-align:right">＿＿</td>
+<td style="text-align:right">＿＿</td>
+</tr>
+<tr>
+<td>到货日缺口（瓶）</td>
+<td style="text-align:right">＿＿</td>
+<td style="text-align:right">＿＿</td>
+</tr>
+<tr>
+<td>签单（箱）</td>
+<td style="text-align:right">＿＿</td>
+<td style="text-align:right">＿＿</td>
+</tr>
+<tr>
+<td>货款（元）</td>
+<td style="text-align:right">＿＿</td>
+<td style="text-align:right">＿＿</td>
+</tr>
+<tr>
+<td>签后可用（元）</td>
+<td style="text-align:right">＿＿</td>
+<td style="text-align:right">＿＿</td>
+</tr>
+<tr>
+<td>理由</td>
+<td style="text-align:right">＿＿</td>
+<td style="text-align:right">＿＿</td>
+</tr>
+</tbody>
+</table></div>
+<details><summary>前四天，货和钱按什么顺序走</summary>
+<p>每天早上依次做：付到期的钱、收货、扔掉过期的、签新单。然后开门。</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>天</th>
+<th>开门前</th>
+<th>当天</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>签第一张单</td>
+<td>卖柜里的货</td>
+</tr>
+<tr>
+<td>2</td>
+<td>签第二张单</td>
+<td>卖柜里的货</td>
+</tr>
+<tr>
+<td>3</td>
+<td>第一张单的货到了</td>
+<td>卖旧的，再卖新的</td>
+</tr>
+<tr>
+<td>4</td>
+<td>付第一张单的钱，第二张单的货到了</td>
+<td>接着卖</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>柜里的 24 瓶能卖到第 5 天。第 3 天到的货能卖到第 7 天。</li>
+<li>先到期的先卖。没买到的顾客当天就走，不会等。</li>
+<li>没有运费，不能借钱。剩下的货按每瓶 2 元算，过期的算 0 元。</li>
+</ul>
+</details>
+<hr/>
+<h2>对单　用七日均值复算首单</h2>
+<p>先看看自己写的理由。货早到一天，<strong>你猜的每天销量变了吗？要靠旧货撑的天数变了吗？</strong></p>
+<details><summary>两列都填好了，展开核对交期和货款</summary>
+<p>每天卖 78 ÷ 7 瓶，约 11.14 瓶。</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>七日均值</th>
+<th style="text-align:right">后天到</th>
+<th style="text-align:right">明天到</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>到货前余量</td>
+<td style="text-align:right">12/7 瓶</td>
+<td style="text-align:right">90/7 瓶</td>
+</tr>
+<tr>
+<td>到货日缺口</td>
+<td style="text-align:right">66/7 瓶</td>
+<td style="text-align:right">0 瓶</td>
+</tr>
+<tr>
+<td>签单</td>
+<td style="text-align:right">2 箱</td>
+<td style="text-align:right">0 箱</td>
+</tr>
+<tr>
+<td>货款</td>
+<td style="text-align:right">72 元</td>
+<td style="text-align:right">0 元</td>
+</tr>
+<tr>
+<td>签后可用</td>
+<td style="text-align:right">928 元</td>
+<td style="text-align:right">1,000 元</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>后天到，订 2 箱。</strong> 撑过两天，只剩 1.71 瓶。后天要卖 11.14 瓶，缺 9.43 瓶，一箱不够。</p>
+<p><strong>明天到，一箱都不用订。</strong> 撑过一天还剩 12.86 瓶，够明天卖。后天的事，明天早上再订也来得及。</p>
+<p>猜的销量一点没变，只是货早到一天，答案就从 2 箱变成 0 箱。<strong>订多少货，不只看卖得多快，还要看多久能补上。</strong></p>
+<p>填好的表见<a download="" href="../book/orders/forms/03-first-example.csv" title="保存 orders/forms/03-first-example.csv">首单对照答案</a>。</p>
+</details>
+<details><summary>想自己改错？只查第一处算不对的格子</summary>
+<p>在网页上点「查第一处问题」，改好那一格再查。都对了，点「保存我的表」可以下载。</p>
+<p>用表格软件填的，存成 UTF-8 编码的 CSV，取名 <code>我的首单.csv</code>，放进随书的 <code>book</code> 文件夹，运行 <code>python3 <span class="command-flag">-B</span> <span class="command-flag">-m</span> orders.first 我的首单.csv</code>。瓶数可以写分数，也可以写两位以上小数。<a download="" href="../book/orders/first.py" title="保存 orders/first.py">核对程序</a>只查数字，理由站不站得住，要你自己判断。</p><p class="aux-text"><a download="" href="../downloads/%E5%8A%A8%E6%89%8B%E5%AD%A6AI%E4%BE%9B%E5%BA%94%E9%93%BE-%E9%9A%8F%E4%B9%A6%E5%AE%9E%E9%AA%8C.zip">下载随书实验包</a>，内含核对程序和它需要的文件。</p>
+</details>
+<details><summary>为什么要保留分数，不能先四舍五入</summary>
+<p>柜里不会真有 12/7 瓶。它是许多种可能的平均。每算一步就往上凑，会越凑越多，所以留到最后一步，凑整箱时才取整。</p>
+<p>用表格软件时，在<a download="" href="../book/orders/forms/03-blank.csv" title="保存 orders/forms/03-blank.csv">整箱订货单</a>里，缺口在 W2，每箱瓶数在 J2，预算上限在 X2，箱数填 <code>=MIN(X2,ROUNDUP(W2/J2,0))</code>。<a download="" href="../book/orders/forms/03-example.csv" title="保存 orders/forms/03-example.csv">填好的四行</a>是四种备选办法，只能签一行。</p>
+<p><strong>钱不够，要改的是箱数，不是预测。</strong> 如果只有 100 元，还欠着 40 元，能用的只有 60 元，只订得起 1 箱。付款晚几天，也不能把第二箱签出去。</p>
+<p><a download="" href="../book/workbook/%E7%BB%8F%E8%90%A5%E7%BB%83%E4%B9%A0%E7%B0%BF.xlsx" title="保存 workbook/经营练习簿.xlsx">经营练习簿</a>的「03 首日订货」页，把蓝格 B6 从 2 改成 1，能看到箱数从 2 变成 0。</p>
+</details>
+<details><summary>路上已经有一箱，还要订几箱？</summary>
+<p>看它哪天到。</p>
+<ul>
+<li><strong>第 3 天到</strong>：余量变成 12/7 + 6 = 7.71 瓶，只缺 3.43 瓶，<strong>订 1 箱</strong>。</li>
+<li><strong>第 4 天到</strong>：帮不上第 3 天，<strong>还是订 2 箱</strong>。</li>
+</ul>
+<p>有顾客付钱预留的，要先锁住，不能再算给别人。</p>
+</details>
+<h2>放到同一本账里　换预测，先不换订法</h2>
+<p>三个采购员，同一家店，同样的客人，各自经营 30 天。订法都跟你刚才一样，只有猜销量的办法不同：</p>
+<ul>
+<li><strong>照昨天</strong>：昨天卖几瓶，就猜后面每天也卖几瓶。</li>
+<li><strong>取平均</strong>：过去七天的平均数。</li>
+<li><strong>小型决策树</strong>：一种简单的 AI，从过去四周里找最像的几天，取它们的平均。</li>
+</ul>
+<p>第一天，他们分别订了 3 箱、2 箱、1 箱。<strong>月底谁赚得最多？</strong></p>
+<details><summary>看三个人的成绩</summary>
+<div aria-label="表格" class="tab-wrap order-sheet" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>30 天</th>
+<th style="text-align:right">照昨天</th>
+<th style="text-align:right">取平均</th>
+<th style="text-align:right">小树</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">猜偏几瓶（每天平均）</th>
+<td style="text-align:right">5.86</td>
+<td style="text-align:right">3.03</td>
+<td style="text-align:right"><strong>0.84</strong></td>
+</tr>
+<tr>
+<th scope="row">卖出（瓶）</th>
+<td style="text-align:right">200</td>
+<td style="text-align:right">299</td>
+<td style="text-align:right">333</td>
+</tr>
+<tr>
+<th scope="row">没买到（瓶）</th>
+<td style="text-align:right">140</td>
+<td style="text-align:right">41</td>
+<td style="text-align:right"><strong>7</strong></td>
+</tr>
+<tr>
+<th scope="row">多赚（元）</th>
+<td style="text-align:right">856</td>
+<td style="text-align:right">1,192</td>
+<td style="text-align:right"><strong>1,344</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>小树猜得最准，赚得也最多。</p>
+<p><strong>这是第一天少订一箱赚来的吗？</strong> 不是。让“取平均”第一天也只订 1 箱，后面照旧，月底还是赚 1,192 元，一分没多。第 3 天它又把那一箱订回来了。</p>
+<p>小树多赚的 152 元，来自三十天里每天都订得更合适：多卖 34 瓶，多赚 136 元，月底少剩 4 瓶，又省 16 元。</p>
+</details>
+<details><summary>1,192 元是怎么算出来的</summary>
+<p>“多赚”是月底的家底减去月初的家底。家底 = 现金 + 剩下的货 × 2 元 − 还没付的钱。</p>
+<ul>
+<li>月初：1,000 + 24 × 2 = 1,048 元。</li>
+<li>月底：现金 2,370 元，柜里 7 瓶，路上 18 瓶，还欠 180 元。2,370 + 25 × 2 − 180 = 2,240 元。</li>
+<li>多赚 2,240 − 1,048 = <strong>1,192 元</strong>。</li>
+</ul>
+<p>没买到的 41 瓶，本来能多赚 164 元。这笔钱没进来过，不能再从 1,192 里扣一次。</p>
+<div aria-label="表格" class="tab-wrap order-sheet" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>30 天</th>
+<th style="text-align:right">照昨天</th>
+<th style="text-align:right">取平均</th>
+<th style="text-align:right">小树</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">一共订（箱）</th>
+<td style="text-align:right">31</td>
+<td style="text-align:right">50</td>
+<td style="text-align:right">55</td>
+</tr>
+<tr>
+<th scope="row">买到的比例</th>
+<td style="text-align:right">58.82%</td>
+<td style="text-align:right">87.94%</td>
+<td style="text-align:right">97.94%</td>
+</tr>
+<tr>
+<th scope="row">月底现金（元）</th>
+<td style="text-align:right">1,992</td>
+<td style="text-align:right">2,370</td>
+<td style="text-align:right">2,494</td>
+</tr>
+<tr>
+<th scope="row">还欠（元）</th>
+<td style="text-align:right">108</td>
+<td style="text-align:right">180</td>
+<td style="text-align:right">144</td>
+</tr>
+<tr>
+<th scope="row">柜里（瓶）</th>
+<td style="text-align:right">4</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">3</td>
+</tr>
+<tr>
+<th scope="row">路上（瓶）</th>
+<td style="text-align:right">6</td>
+<td style="text-align:right">18</td>
+<td style="text-align:right">18</td>
+</tr>
+</tbody>
+</table></div>
+<p>三个人都没有报废，最低现金都是 1,000 元。猜偏多少，只数第 3 到 30 天到货的 28 张单。</p>
+</details>
+<details><summary>第一天算对了，第 7 天为什么还缺货？</summary>
+<p>“取平均”第一次缺货在第 7 天：来了 15 个人，只有 9 瓶，6 个人空手走了。</p>
+<p>第一张单只管第 3 天。后面每天都要重新算。第 7 天早上到的，是第 5 天订的那一箱，那时它猜不到这天会来这么多人。</p>
+</details>
+<details><summary>小树怎么猜的？会不会偷看明天？</summary>
+<p>它把过去四周排开，按星期几、最近卖了多少、上周同一天卖了多少来分组。猜今天时，它找到第 8、15、22、24 天，卖了 8、7、8、8 瓶，平均 7.75 瓶。猜明天和后天，都是 9 瓶。</p>
+<p>所以后天开门还剩 24 − 7.75 − 9 = 7.25 瓶，缺 1.75 瓶，订 1 箱。</p>
+<p>它只能看到昨天为止卖了多少。明天的客人、月底哪天、哪天缺过货，都没告诉它。每天晚上，把当天的数加进去，第二天重新学。</p>
+<p>想亲手分一次组，去<a href="ch14.html">第 14 章</a>。</p>
+</details>
+<h2>为什么不能盲信 AI</h2>
+<p>刚才小树赢了，因为那四周很有规律。下面两种情况，它和别人一样会栽。</p>
+<p><strong>卖光了，看起来像没人要。</strong> “照昨天”的采购员，第 13 天没货了，一瓶没卖，其实来了 19 个人。第 14 天，他看见昨天是 0，<strong>一箱也没订</strong>。越缺货，越不敢订。小树也看不见空手走的人。</p>
+<p><strong>规律突然变了。</strong> 另开一局，八天没有一个客人。平均数照样在第 1 天订 2 箱，第 5 天又订 1 箱。结果扔掉 36 瓶，家底少了 144 元。</p>
+<p>看到一个 0，先问一句：<strong>是没人来，还是没货卖？</strong></p>
+<h2>H02 定向回放　同一局，只改第一单</h2>
+<p>换一个新的月份 H02。这回小树输了，比取平均少赚 40 元。第一天，它只订了 1 箱，取平均订了 2 箱。</p>
+<p><strong>让小树第一天也订 2 箱，后面还让它自己决定，能赢回来吗？</strong></p>
+<details><summary>赢不回来，反而更差</summary>
+<div aria-label="表格" class="tab-wrap order-sheet" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>H02</th>
+<th style="text-align:right">取平均</th>
+<th style="text-align:right">小树</th>
+<th style="text-align:right">小树，首单改 2 箱</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">卖出（瓶）</th>
+<td style="text-align:right">381</td>
+<td style="text-align:right">367</td>
+<td style="text-align:right">361</td>
+</tr>
+<tr>
+<th scope="row">没买到（瓶）</th>
+<td style="text-align:right">25</td>
+<td style="text-align:right">39</td>
+<td style="text-align:right">45</td>
+</tr>
+<tr>
+<th scope="row">多赚（元）</th>
+<td style="text-align:right"><strong>1,512</strong></td>
+<td style="text-align:right">1,472</td>
+<td style="text-align:right"><strong>1,424</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>改完又少赚 48 元。</p>
+<p>第一天多订一箱，第二天的小树看到路上有货，就少订了一箱。第 3 天多卖了 4 瓶，第 4 天货不够，又少卖了 4 瓶。<strong>一张单改了，后面的单都跟着变。</strong></p>
+<p>在 <code>book</code> 目录可以自己重放：</p>
+<p class="aux-text">只有这一页？<a download="" href="../downloads/%E5%8A%A8%E6%89%8B%E5%AD%A6AI%E4%BE%9B%E5%BA%94%E9%93%BE-%E9%9A%8F%E4%B9%A6%E5%AE%9E%E9%AA%8C.zip">下载随书实验包</a>，解压后进入 <code>book</code> 文件夹再运行命令。</p><pre class="single-command"><code class="language-sh">python3 <span class="command-flag">-B</span> demo.py <span class="command-flag">--case</span> H02 <span class="command-flag">--day</span> 1 <span class="command-flag">--boxes</span> 2
+</code></pre>
+</details>
+<details><summary>一天天看，领先怎么来的，又怎么没的</summary>
+<p>到当天为止，一共多赚多少元：</p>
+<div aria-label="表格" class="tab-wrap order-sheet" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>天</th>
+<th style="text-align:right">小树</th>
+<th style="text-align:right">首单改 2 箱</th>
+<th style="text-align:right">差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row">1</th>
+<td style="text-align:right">72</td>
+<td style="text-align:right">48</td>
+<td style="text-align:right">−24</td>
+</tr>
+<tr>
+<th scope="row">2</th>
+<td style="text-align:right">88</td>
+<td style="text-align:right">88</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<th scope="row">3</th>
+<td style="text-align:right">120</td>
+<td style="text-align:right">152</td>
+<td style="text-align:right"><strong>+32</strong></td>
+</tr>
+<tr>
+<th scope="row">4</th>
+<td style="text-align:right">144</td>
+<td style="text-align:right">144</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<th scope="row">11</th>
+<td style="text-align:right">480</td>
+<td style="text-align:right">504</td>
+<td style="text-align:right">+24</td>
+</tr>
+<tr>
+<th scope="row">13</th>
+<td style="text-align:right">600</td>
+<td style="text-align:right">576</td>
+<td style="text-align:right">−24</td>
+</tr>
+<tr>
+<th scope="row">21</th>
+<td style="text-align:right">1,048</td>
+<td style="text-align:right">1,008</td>
+<td style="text-align:right">−40</td>
+</tr>
+<tr>
+<th scope="row">30</th>
+<td style="text-align:right">1,472</td>
+<td style="text-align:right">1,424</td>
+<td style="text-align:right"><strong>−48</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>第 3 天领先 32 元。</strong> 多卖 4 瓶，多赚 16 元。手里又少压 4 瓶货，每瓶少折 4 元，又是 16 元。</p>
+<p><strong>第 4 天，领先没了。</strong> 少卖 4 瓶，少赚 16 元，少压货的 16 元也没了。</p>
+<p>只看第 3 天，会说多订一箱很聪明。只看第 13 天，又会说很蠢。<strong>算账要说清楚算到哪天。</strong></p>
+<p>月底少的 48 元：一共少卖 6 瓶，少赚 24 元。多压 6 瓶货，多折 24 元。</p>
+</details>
+<details><summary>第 4 天现金少了 36 元，为什么家底一样？</summary>
+<p>第 4 天晚上，首单改 2 箱的店有现金 1,348 元，另一家有 1,384 元，少 36 元。</p>
+<p>可它欠的钱也少 36 元：216 元对 252 元。两边货一样多。一减一加，家底一样。</p>
+<p>现金少，不一定更穷，可能只是先还了债。</p>
+</details>
+<h3>再签一次　少订一箱，当天和月底会得出同一个结论吗？</h3>
+<p>在网页的 H02 里，第一天签 2 箱，后面跟着小树走到月底。再回到第 4 天，点「从第 4 天重新签」，把 3 箱改成 2 箱。</p>
+<p><strong>第 4 天看，是多赚还是少赚？月底呢？</strong></p>
+<details><summary>核对两次签单和全月差额</summary>
+<ul>
+<li><strong>第 4 天，多 24 元。</strong> 少欠 36 元，路上的货少值 12 元。</li>
+<li><strong>第 6 天，变成少 24 元。</strong> 货不够，少卖了 6 瓶。</li>
+<li><strong>月底，少 40 元。</strong> 从 1,424 元变成 1,384 元。</li>
+</ul>
+<p>少订一箱，当天账面总是更好看，因为钱还没花。代价要过两天才来。</p>
+<p>如果第一天签的是 1 箱，同样在第 4 天少订一箱，月底少 64 元。<strong>同一个动作，值多少钱要看你手里已经有什么。</strong> 两份逐日账在<a download="" href="../book/orders/forms/03-resign-1.csv" title="保存 orders/forms/03-resign-1.csv">首单一箱的日账</a>和<a download="" href="../book/orders/forms/03-resign-2.csv" title="保存 orders/forms/03-resign-2.csv">首单两箱的日账</a>里。</p>
+<p>用程序重放，<code><span class="command-flag">--keep</span> 1=2</code> 是保留第一天的 2 箱。去掉它，第一天就按小树订 1 箱：</p>
+<p class="aux-text"><a download="" href="../downloads/%E5%8A%A8%E6%89%8B%E5%AD%A6AI%E4%BE%9B%E5%BA%94%E9%93%BE-%E9%9A%8F%E4%B9%A6%E5%AE%9E%E9%AA%8C.zip">下载随书实验包</a>，解压后运行。</p><pre class="single-command"><code class="language-sh">python3 <span class="command-flag">-B</span> demo.py <span class="command-flag">--case</span> H02 <span class="command-flag">--keep</span> 1=2 <span class="command-flag">--day</span> 4 <span class="command-flag">--boxes</span> 2
+</code></pre>
+<p>网页上比较时，要选「重签前的你」。选小树，就把第一天的不同也算进来了。</p>
+</details>
+<h2>练习　最后一箱值不值得买？</h2>
+<p>小树算出后天只缺 1.75 瓶，却要订一整箱 6 瓶。多出来的 4 瓶多，值得吗？</p>
+<p><strong>只看到货那一天</strong>：卖掉一瓶收 10 元，没卖掉的按 2 元算，一箱 36 元。</p>
+<ol>
+<li>能卖 1.75 瓶，订不订？</li>
+<li>能卖 4 瓶呢？</li>
+<li>至少要卖几瓶才不亏？</li>
+</ol>
+<details><summary>展开答案与适用范围</summary>
+<ol>
+<li>1.75 × 10 + 4.25 × 2 − 36 = <strong>−10 元</strong>，不订。</li>
+<li>4 × 10 + 2 × 2 − 36 = <strong>+8 元</strong>，订。</li>
+<li>卖 <strong>3 瓶</strong>刚好打平。打平就少订。</li>
+</ol>
+<p>不过这只看了一天。没卖掉的明天还能卖，所以它常常太保守。如果三天后有团购，更不能靠它拒订。</p>
+<p>再试一个：剩下的能按进价 6 元退掉，那卖 1.75 瓶时得 17.5 + 25.5 − 36 = <strong>+7 元</strong>，又该订了。<strong>能不能退货，会改变该订多少。</strong></p>
+</details>
+<h3>平均都缺四瓶，两家店会签同一张单吗？</h3>
+<p>还是只看到货那一天，只能选订一箱或不订。</p>
+<ul>
+<li><strong>甲店</strong>：每次都缺 4 瓶。</li>
+<li><strong>乙店</strong>：一半的日子一瓶不缺，一半的日子缺 8 瓶。</li>
+</ul>
+<p>平均都缺 4 瓶。<strong>两家都订吗？</strong></p>
+<details><summary>核对两家店的签字，再把冷清时的缺口改成一瓶</summary>
+<p><strong>甲店订。</strong> 每次多赚 8 元。</p>
+<p><strong>乙店不订。</strong> 冷清时一瓶也卖不掉，亏 24 元。忙时缺 8 瓶，可一箱只有 6 瓶，最多赚 24 元。一半一半，平均 0 元，打平就不订。</p>
+<p>忙的那天，第 7、第 8 个客人你也卖不了。<strong>所以“平均缺 4 瓶”不等于“平均多卖 4 瓶”</strong>，乙店平均只多卖 3 瓶。</p>
+<p>把乙店改成缺 1 瓶和缺 7 瓶，平均还是 4 瓶。冷清时亏 16 元，忙时赚 24 元，平均多赚 <strong>4 元</strong>，又该订了。</p>
+<p>所以别只让 AI 报一个平均数，还要问它：<strong>有多少次会特别忙，有多少次会没人来？</strong></p>
+</details>
+<p>在 <code>book</code> 目录运行<a download="" href="../book/orders/carton.py" title="保存 orders/carton.py">逐种核算程序</a>，把末尾的 0 换成 1、2、4 试试：</p>
+<p class="aux-text">只有这一页？<a download="" href="../downloads/%E5%8A%A8%E6%89%8B%E5%AD%A6AI%E4%BE%9B%E5%BA%94%E9%93%BE-%E9%9A%8F%E4%B9%A6%E5%AE%9E%E9%AA%8C.zip">下载随书实验包</a>，解压后进入 <code>book</code> 文件夹再运行命令。</p><pre class="single-command"><code class="language-sh">python3 <span class="command-flag">-m</span> orders.carton <span class="command-flag">--low</span> 0
+</code></pre>
+<h2>离线复算</h2>
+<p>在解压后的 <code>book</code> 目录运行，只需要 Python 3.11：</p>
+<pre class="single-command"><code class="language-sh">python3 <span class="command-flag">-m</span> orders 03
+</code></pre>
+<details><summary>结果怎么看，还能查什么</summary>
+<p>对照<a download="" href="../book/orders/expected/03.json" title="保存 orders/expected/03.json">预期输出</a>：<code>rule</code> 是三个采购员的成绩，<code>faster</code> 是明天就能到，<code>first_box_only</code> 是平均数只改第一天，<code>no_customers</code> 是八天没人来。金额以分为单位。</p>
+<p>如果整个月都能第二天到货，取平均能多赚 72 元，变成 1,264 元。供应商要收加急费，一个月不能超过这个数。</p>
+<p>程序在<a download="" href="../book/orders/__main__.py" title="保存 orders/__main__.py">实验入口</a>、<a download="" href="../book/orders/policies.py" title="保存 orders/policies.py">订货方法</a>和<a download="" href="../book/ledger/engine.py" title="保存 ledger/engine.py">共用账本</a>里，数据是编出来的<a download="" href="../book/common.py" title="保存 common.py">合成小店</a>和 <a download="" href="../book/match/demand.json" title="保存 match/demand.json">H02 月份</a>，不代表真实门店能赚这么多。</p>
+<p>运行 <code>python3 <span class="command-flag">-B</span> <span class="command-flag">-m</span> orders.check03</code>，<a download="" href="../book/orders/check03.py" title="保存 orders/check03.py">核对脚本</a>会造两局前五天一样、第六天开始完全不同的客流，确认前六张单也完全一样，证明没有偷看。</p>
+</details>
+
+<nav class="next" aria-label="翻页"><a href="ch02.html">← 上一篇</a><a href="index.html">目录</a><a href="ch04.html">下一篇 →</a></nav>
+</main>
+</body>
+</html>

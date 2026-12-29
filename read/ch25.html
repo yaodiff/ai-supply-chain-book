@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>25　一笔预算，扩店还是扩仓？ · 动手学 AI 供应链</title>
+<script>if(matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.dataset.theme='dark'</script>
+<style>/* 颜色、字体和间距的唯一来源，角色说明见 design/MASTER.md。插图只用 --p- 开头的变量。 */
+:root{
+  --serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","Noto Serif SC","STSong","SimSun",serif;
+  --font-sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+  --font-mono:ui-monospace,"SFMono-Regular","Menlo","Consolas",monospace;
+  --desk:#E9E1D2;--surface:#FFFDF9;--surface-alt:#EFE9DE;--surface-inset:#F4EFE5;
+  --ink:#172126;--ink-2:#425057;--ink-3:#5F6C74;--ink-inv:#FFFDF9;
+  --line:rgba(23,33,38,.12);--line-strong:rgba(23,33,38,.3);
+  --teal:#0B8770;--teal-hover:#086E5B;--teal-ink:#076957;--teal-soft:rgba(11,135,112,.12);--teal-soft-strong:rgba(11,135,112,.2);
+  --coral:#D95326;--coral-ink:#B33C15;--coral-soft:rgba(217,83,38,.1);
+  --gutter:rgba(23,33,38,.13);
+  /* 第一课两店的橱窗与店牌 */
+  --p-board-ink:#FFFDF9;--p-glass:#DDEFE9;--p-plaster:#F3ECDF;--p-tile:#56646A;--p-wood:#C79A6B;--p-wood-d:#9A6E43;--p-wood-l:#DDB98F;
+  --p-jar:#FBF6EA;--p-line:#26343B;
+  --p-cap:#0B8770;--p-cap-d:#076957;--p-cap-l:#3FA891;
+  --p-board:#1C282E;--p-ghost:#66747C;--p-text:#26343B;
+  /* 街区材质：每种颜色依次是顶面、受光面、背光面，由 design/tones.py 从底色推出 */
+  --g-road:#C3D8D6;--g-walk:#FBF2DF;--g-curb:#DCCDAE;--g-paint:#FFFDF6;--g-grass:#C3D6A2;--g-water:#9CCBD2;--g-shadow:rgba(52,66,112,.17);--g-gap:#6B4A1D;--g-shine:rgba(255,250,230,.75);--g-walk-far:#F1E8D5;--g-zebra:#EFF4EE;--w-far:#CDBFA4;--short:#CF4520;--board-paper:#FFFDF6;--board-ink:#172126;
+  --w-lit:#FFE3A0;--w-dim:#8FA9B1;--w-shine:rgba(255,255,255,.3);--w-lamp:#FFE9B0;--w-glow:0;--skin:#E3B48F;--go:#0B8770;--go-deep:#076957;--go-soft:rgba(11,135,112,.2);--go-mid:rgba(11,135,112,.55);
+  --m-cream-t:#F4E9D1;--m-cream-l:#EBDDC1;--m-cream-r:#B4B0A7;
+  --m-brick-t:#E0BAA4;--m-brick-l:#C78A70;--m-brick-r:#9B766E;
+  --m-rose-t:#ECD0BF;--m-rose-l:#DDB0A0;--m-rose-r:#AA9090;
+  --m-ochre-t:#EAD6AE;--m-ochre-l:#D9BC82;--m-ochre-r:#A7997B;
+  --m-sage-t:#CFD7BE;--m-sage-l:#A9BD9F;--m-sage-r:#86998F;
+  --m-slate-t:#BFC8C7;--m-slate-l:#8DA3AF;--m-slate-r:#72879A;
+  --m-plum-t:#CBBDBC;--m-plum-l:#A38E9B;--m-plum-r:#81788C;
+  --m-stone-t:#E6E0D1;--m-stone-l:#D3CEC1;--m-stone-r:#A3A5A7;
+  --m-tile-t:#7D8A8F;--m-tile-l:#5C6F79;--m-tile-r:#506374;
+  --m-teal-t:#42A08B;--m-teal-l:#138A74;--m-teal-r:#1D7671;
+  --m-ink-t:#556063;--m-ink-l:#2B3A42;--m-ink-r:#2D3E4E;
+  --m-wood-t:#F1C886;--m-wood-l:#E6A33A;--m-wood-r:#B08748;
+  --m-far-t:#F3E9D5;--m-far-l:#E9DEC8;--m-far-r:#D1C4B0;
+  --m-leaf-t:#65A48A;--m-leaf-l:#3F8F73;--m-leaf-r:#3B7970;
+  --m-leafb-t:#B7CFB3;--m-leafb-l:#7FAE8B;--m-leafb-r:#688F81;
+  --m-trunk-t:#C0A88F;--m-trunk-l:#8E6A4B;--m-trunk-r:#735F54;
+  /* 街区材质完 */
+}
+[data-theme=dark]{
+  --desk:#0E1315;--surface:#1B2328;--surface-alt:#26313A;--surface-inset:#222B31;
+  --ink:#F1EEE8;--ink-2:#C3CCD1;--ink-3:#9AA7AF;--ink-inv:#0B1916;
+  --line:rgba(241,238,232,.14);--line-strong:rgba(241,238,232,.34);
+  --teal:#1FB296;--teal-hover:#2BC7A9;--teal-ink:#4BD6BA;--teal-soft:rgba(31,178,150,.16);--teal-soft-strong:rgba(31,178,150,.26);
+  --coral:#F07246;--coral-ink:#FF9470;--coral-soft:rgba(240,114,70,.14);--gutter:rgba(0,0,0,.3);
+  /* 第一课两店的橱窗与店牌 */
+  --p-board-ink:#F5F2EB;--p-glass:#2C5A56;--p-plaster:#1D272D;--p-tile:#2A363D;--p-wood:#8F6844;--p-wood-d:#6B4A2C;--p-wood-l:#A9805A;
+  --p-jar:#E9E2D2;--p-line:#0D1418;
+  --p-cap:#1A9E84;--p-cap-d:#0F5F50;--p-cap-l:#5CC9B2;
+  --p-board:#0C1317;--p-ghost:#A9BDB9;--p-text:#E7E3DA;
+  /* 街区材质：每种颜色依次是顶面、受光面、背光面，由 design/tones.py 从底色推出 */
+  --g-road:#1D282F;--g-walk:#2A363D;--g-curb:#35434B;--g-paint:#8C9A9C;--g-grass:#26383A;--g-water:#1C3540;--g-shadow:rgba(2,7,11,.42);--g-gap:#2B1D09;--g-shine:rgba(255,236,190,.4);--g-walk-far:#222D34;--g-zebra:#34424A;--w-far:#4C5558;--short:#CB4420;--board-paper:#E9DFC9;--board-ink:#172126;
+  --w-lit:#FFD27A;--w-dim:#34505B;--w-shine:rgba(255,255,255,.12);--w-lamp:#FFD98C;--w-glow:1;--skin:#A98367;--go:#35D0B0;--go-deep:#0B7A66;--go-soft:rgba(53,208,176,.2);--go-mid:rgba(53,208,176,.5);
+  --m-cream-t:#656D6D;--m-cream-l:#5C615F;--m-cream-r:#383D3E;
+  --m-brick-t:#5A5555;--m-brick-l:#504543;--m-brick-r:#312C2E;
+  --m-rose-t:#616064;--m-rose-l:#585253;--m-rose-r:#353438;
+  --m-ochre-t:#60645B;--m-ochre-l:#565649;--m-ochre-r:#343632;
+  --m-sage-t:#526463;--m-sage-l:#465653;--m-sage-r:#2B3737;
+  --m-slate-t:#495C68;--m-slate-l:#3C4D59;--m-slate-r:#25313A;
+  --m-plum-t:#505662;--m-plum-l:#444652;--m-plum-r:#2A2D37;
+  --m-stone-t:#5E696D;--m-stone-l:#545C5F;--m-stone-r:#333A3E;
+  --m-tile-t:#3B4D58;--m-tile-l:#2C3C46;--m-tile-r:#1C2730;
+  --m-teal-t:#25766D;--m-teal-l:#136A5E;--m-teal-r:#0D423E;
+  --m-ink-t:#2C3D48;--m-ink-l:#1B2A33;--m-ink-r:#121D25;
+  --m-wood-t:#B8904B;--m-wood-l:#BC8937;--m-wood-r:#6F5427;
+  --m-far-t:#656E6F;--m-far-l:#5C6161;--m-far-r:#373D3F;
+  --m-leaf-t:#345A59;--m-leaf-l:#244B47;--m-leaf-r:#173030;
+  --m-leafb-t:#455F5D;--m-leafb-l:#38514C;--m-leafb-r:#223433;
+  --m-trunk-t:#4A4B4A;--m-trunk-l:#3D3A37;--m-trunk-r:#252627;
+  /* 街区材质完 */
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--desk);-webkit-text-size-adjust:100%;scroll-padding:72px 0 90px;color-scheme:light}
+[data-theme=dark]{color-scheme:dark}
+body{margin:0;color:var(--ink);background:var(--desk);font:400 16px/1.75 var(--serif);font-variant-numeric:tabular-nums lining-nums;overflow-wrap:anywhere}
+h1,h2,h3,h4,p,ol,ul,dl,dd,figure,fieldset,table{margin:0;padding:0}
+fieldset{border:0;min-width:0}ol,ul{list-style:none}
+h1,h2,h3{font-weight:700;text-wrap:balance}
+svg{display:block;max-width:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+button:disabled{cursor:not-allowed;opacity:.45}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:3px}
+[tabindex="-1"]:focus{outline:0}
+.pos{color:var(--teal-ink)}.neg{color:var(--coral-ink)}
+.noscript{max-width:40em;margin:20vh auto;padding:0 20px}
+
+body{margin:0;background:var(--desk);color:var(--ink);font:18px/1.7 Georgia,"Iowan Old Style","Times New Roman",serif}
+.top{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;padding:8px 24px;background:var(--surface);border-bottom:1px solid var(--line-strong);font:500 15px/1.4 system-ui,sans-serif}
+.top a,.next a{display:inline-flex;align-items:center;min-height:44px}.top a:first-child{margin-right:auto;font-weight:700}
+main{box-sizing:border-box;max-width:800px;margin:0 auto;padding:36px 40px 72px;background:var(--surface);overflow-wrap:break-word}
+a{color:var(--teal-ink);text-underline-offset:.19em}a:focus-visible,summary:focus-visible,.tab-wrap:focus-visible{outline:2px solid var(--teal-ink);outline-offset:2px}
+h1{margin:0 0 24px;padding-bottom:18px;border-bottom:2px solid var(--ink);font-size:40px;line-height:1.2;text-wrap:balance}
+h2{margin:1.9em 0 .6em;font-size:1.45em;line-height:1.3;text-wrap:balance}h2::before{content:"";display:block;width:34px;height:4px;margin-bottom:12px;background:var(--teal)}h3{margin:1.5em 0 .5em;font-size:1.12em;line-height:1.4}
+p,ul,ol,pre,blockquote{margin:0 0 1em}ul{padding-inline-start:1.4em;list-style:disc}ol{padding-inline-start:1.6em;list-style:decimal}li{margin:.35em 0}
+blockquote{padding:14px 22px;border-top:2px solid var(--teal);background:var(--surface-inset)}blockquote p:last-child{margin:0}
+details{margin:1.2em 0;border-block:1px solid var(--line-strong)}summary{padding:.75em 0;color:var(--teal-ink);font:600 16px/1.5 system-ui,sans-serif;cursor:pointer}
+code{padding:2px 4px;background:var(--surface-alt);font:.86em/1.6 var(--font-mono);overflow-wrap:anywhere}pre{overflow:auto;padding:14px 18px;background:var(--surface-alt)}pre code{padding:0;overflow-wrap:normal}
+.tab-wrap{overflow-x:auto;margin:1em 0}table{min-width:100%;border-collapse:collapse;font:15px/1.5 system-ui,sans-serif;overflow-wrap:normal}th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{border-bottom:1.5px solid var(--ink)}
+.play{display:inline-block;padding:12px 20px;background:var(--teal-ink);color:var(--ink-inv);font:600 17px/1.4 system-ui,sans-serif;text-decoration:none}
+.list{padding:0;list-style:none}.list li{margin:0;border-bottom:1px solid var(--line)}.list a{display:grid;grid-template-columns:2.4em 1fr;padding:14px 0;text-decoration:none}.list b{color:var(--teal-ink);font-size:21px}.list strong{color:var(--ink);font-size:19px;line-height:1.4}.list span{grid-column:2;color:var(--ink-2);font-size:16px}
+.next{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;margin-top:40px;padding-top:12px;border-top:1px solid var(--line-strong);font:500 16px/1.4 system-ui,sans-serif}.note{color:var(--ink-2);font-size:16px}
+@media(max-width:650px){body{font-size:17px}main{padding:22px 18px 48px}.top{gap:4px 14px;padding:4px 18px;font-size:14px}@media(max-width:389px){.top{gap:4px 10px;padding:4px 12px;font-size:12.5px}}h1{font-size:29px}th,td{padding:7px 6px}table{font-size:13px}}
+
+body{font-family:var(--serif);line-height:1.9}h1{line-height:1.3}
+.command-flag{display:inline-block;max-width:100%}.lab{padding:12px 16px;background:var(--surface-inset);border-left:3px solid var(--teal);font:500 16px/1.7 var(--font-sans)}
+.list b{font-size:19px}.list strong{font-weight:400}.list li a{padding:11px 0}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="全站"><a href="index.html">动手学 AI 供应链</a><a href="../try.html">试玩</a><a href="../index.html">互动版</a></nav>
+<main>
+<h1>25　一笔预算，扩店还是扩仓？</h1>
+<p>公司账上有 130 千元，只够做一件事：开一家新店，或者扩一座仓。（这一章的金额都用千元，1 千元就是 1,000 元。）</p>
+<p>新店负责人说：“开了门，每月能多留 18。”仓库主管只敢说 12，不过能早点回本。</p>
+<p>财务看完两份预算，只问了一句：“<strong>第三个月发完工资，账上还剩多少？</strong>”</p>
+<p>任何时候，账上都要留下至少 10，不能借钱。你签哪一个？</p>
+<h2>先把新店的钱走一遍</h2>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>新店</th>
+<th style="text-align:right">金额</th>
+<th>什么时候</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>装修设备</td>
+<td style="text-align:right">60</td>
+<td>签约当天</td>
+</tr>
+<tr>
+<td>首批货</td>
+<td style="text-align:right">20</td>
+<td>签约当天</td>
+</tr>
+<tr>
+<td>固定开支</td>
+<td style="text-align:right">6</td>
+<td>第 1 到 6 月，每月月初，没开门也要付</td>
+</tr>
+<tr>
+<td>补货等开支</td>
+<td style="text-align:right">10</td>
+<td>第 2 月开门，每月月初</td>
+</tr>
+<tr>
+<td>销售额</td>
+<td style="text-align:right">34</td>
+<td>第 2 月起每月都有，<strong>下个月底才到账</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>签约那天，130 − 60 − 20 = 50。往下填三个月，月初先付钱，月底再收钱：</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align:right">月</th>
+<th style="text-align:right">月初付完剩</th>
+<th style="text-align:right">月底收到</th>
+<th style="text-align:right">月底剩</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td style="text-align:right">44</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">44</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td style="text-align:right">＿＿</td>
+<td style="text-align:right">＿＿</td>
+<td style="text-align:right">＿＿</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td style="text-align:right">＿＿</td>
+<td style="text-align:right">＿＿</td>
+<td style="text-align:right">＿＿</td>
+</tr>
+</tbody>
+</table></div>
+<details><summary>回答财务的问题</summary>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align:right">月</th>
+<th style="text-align:right">月初付完剩</th>
+<th style="text-align:right">月底收到</th>
+<th style="text-align:right">月底剩</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td style="text-align:right">44</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">44</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td style="text-align:right">28</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">28</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td style="text-align:right"><strong>12</strong></td>
+<td style="text-align:right">34</td>
+<td style="text-align:right">46</td>
+</tr>
+</tbody>
+</table></div>
+<p>第三个月付完钱，只剩 <strong>12</strong>，离底线只差 2。</p>
+<p>第 2 月已经卖了 34，生意不错，账上的钱反而变少了，因为货款要到第 3 月底才来。如果只看每个月底，最低是 28，根本发现不了这一天。</p>
+<p><strong>赚钱的店，也可能在月初发不出工资。</strong> 看账要看每次付完钱的那一刻。</p>
+</details>
+<h2>再跟仓库比一比</h2>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>仓库</th>
+<th style="text-align:right">金额</th>
+<th>什么时候</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>工程设备</td>
+<td style="text-align:right">55</td>
+<td>签约当天</td>
+</tr>
+<tr>
+<td>备用货</td>
+<td style="text-align:right">15</td>
+<td>签约当天</td>
+</tr>
+<tr>
+<td>固定开支</td>
+<td style="text-align:right">5</td>
+<td>第 1 到 6 月，每月月初</td>
+</tr>
+<tr>
+<td>省下的外包费</td>
+<td style="text-align:right">17</td>
+<td>第 1 月起，每月月底就省下</td>
+</tr>
+</tbody>
+</table></div>
+<p>合同都在第 6 月底结束。首批货按原价退。店里设备卖 10，拆场花 4。仓库设备卖 8，拆场花 3。新店最后一笔货款第 7 月到。</p>
+<p>打开<a download="" href="../book/capital/forms/25-blank.csv" title="保存 capital/forms/25-blank.csv">投资建议空表</a>，维持现状、扩店、扩仓各走到第 7 月。</p>
+<details><summary>对一对两边的钱</summary>
+<p>每格是“月初付完剩 / 月底剩”。</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align:right">月</th>
+<th style="text-align:right">扩店</th>
+<th style="text-align:right">扩仓</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">0</td>
+<td style="text-align:right">50 / 50</td>
+<td style="text-align:right">60 / 60</td>
+</tr>
+<tr>
+<td style="text-align:right">1</td>
+<td style="text-align:right">44 / 44</td>
+<td style="text-align:right"><strong>55</strong> / 72</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td style="text-align:right">28 / 28</td>
+<td style="text-align:right">67 / 84</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td style="text-align:right"><strong>12</strong> / 46</td>
+<td style="text-align:right">79 / 96</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td style="text-align:right">30 / 64</td>
+<td style="text-align:right">91 / 108</td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td style="text-align:right">48 / 82</td>
+<td style="text-align:right">103 / 120</td>
+</tr>
+<tr>
+<td style="text-align:right">6</td>
+<td style="text-align:right">66 / 126</td>
+<td style="text-align:right">115 / 152</td>
+</tr>
+<tr>
+<td style="text-align:right">7</td>
+<td style="text-align:right">126 / <strong>160</strong></td>
+<td style="text-align:right">152 / <strong>152</strong></td>
+</tr>
+</tbody>
+</table></div>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>方案</th>
+<th style="text-align:right">最后多赚</th>
+<th style="text-align:right">最紧的时候剩</th>
+<th>哪个月回本</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>扩店</td>
+<td style="text-align:right"><strong>30</strong></td>
+<td style="text-align:right">12</td>
+<td>第 7 月</td>
+</tr>
+<tr>
+<td>扩仓</td>
+<td style="text-align:right">22</td>
+<td style="text-align:right">55</td>
+<td>第 6 月</td>
+</tr>
+</tbody>
+</table></div>
+<p>负责人说“每月多留 18”，六个月怎么只多 30？因为只卖了五个月，还有 60 的装修，最后只卖回 10。</p>
+<p>第 6 月撤店时，账上 126，还没回本。门关了，最后那 34 的货款还得有人去收。</p>
+<p>每个月见<a download="" href="../book/capital/forms/25-example.csv" title="保存 capital/forms/25-example.csv">填写示例</a>。</p>
+</details>
+<details><summary>表里几列怎么填</summary>
+<ul>
+<li><strong>付后余额</strong>：期初减去这个月所有付款。</li>
+<li><strong>期末</strong>：付后余额加上收到的、退货的、卖设备的，减去拆场费。</li>
+<li><strong>累计增量</strong>：期末减 130。</li>
+<li><strong>回收期</strong>：付出第一笔钱以后，累计增量第一次回到 0 或更多的月份。</li>
+<li><strong>全程最低</strong>：期初、付后、期末都要比，取最小的。</li>
+<li><strong>未收货款</strong>：只有店有。上月未收的加本月卖的，减本月到账的。</li>
+</ul>
+</details>
+<h2>给总经理的建议</h2>
+<blockquote>
+<p>按现在的工期和账期，签扩店，比扩仓多赚 8。最多还能再垫 2。</p>
+<p>签约前要确认两件事：第 2 月第一天真的能开门卖货；第一笔货款第 3 月底一定到账。有一条不能保证，就改扩仓。</p>
+</blockquote>
+<p>扩店多赚的 8，是拿“只剩 2 的余地”换来的。<strong>工期或者回款晚一点，会怎样？</strong> 分别试试下面两种情况。</p>
+<h2>两种坏消息</h2>
+<p><strong>第一种：装修晚一个月</strong>，第 3 月才开门，销售和补货都跟着推迟，撤店日期不变。</p>
+<p><strong>第二种：每月只卖 27</strong>，不是 34，其他都不变。</p>
+<p>哪种会让钱断掉？哪种是钱没断，最后还是亏？</p>
+<details><summary>答案</summary>
+<p><strong>晚一个月，第 4 月初只剩 6，断了。</strong> 离底线差 4。月底一看有 40，好像没事。就算硬撑过去，最后也只多赚 6。</p>
+<p><strong>少卖一点，钱没断，最低还是 12，最后却亏 5。</strong> 五个月一共少收 35，把原来赚的 30 全吃掉了。</p>
+<p><strong>钱够不够周转，和最后赚不赚，是两个问题，要分开查。</strong></p>
+<p>谈生意时可以记住两个数：每月卖到 28，刚好保本。每月卖到 32.4，才能追平扩仓。只有把握卖 30，这笔钱该给仓库。</p>
+</details>
+<h2>练习　三千元的验收费</h2>
+<p>财务又收到一张 3 千元的验收费单。可以签约那天付，也可以等第 7 月货款到了再付。两种付法，最后都剩 157。</p>
+<ol>
+<li>两种付法都能签吗？</li>
+<li>如果是 2 千元，签约那天付呢？</li>
+<li>第一笔货款晚到一个月，第 4 月底跟第二笔一起到，能撑过去吗？</li>
+</ol>
+<details><summary>答案</summary>
+<p><strong>第 1 题。</strong> 签约那天付，第 3 月最低变成 12 − 3 = <strong>9</strong>，低于 10，不能签。最后再付，最低还是 12，可以签。<strong>钱数一样，日子不一样，结论就不一样。</strong></p>
+<p><strong>第 2 题。</strong> 最低正好是 10，最后剩 158，还是比扩仓多。可以签。</p>
+<p><strong>第 3 题。</strong> 不能。第 3 月底只剩 12，第 4 月初要付 16，会变成 −4。要守住底线还缺 14。</p>
+</details>
+<details><summary>签字前，还要问这三个人</summary>
+<ul>
+<li><strong>工程负责人</strong>：“第 2 月交付”是哪一天？拿到钥匙、通电、能收银、开始卖货，可能是四个日子。这里只认最后一个。</li>
+<li><strong>财务</strong>：第一笔货款哪天对账？能不能把一些付款往后挪？</li>
+<li><strong>仓库主管</strong>：外包费 17 里，有没有不管怎样都要付的保底费？如果有 2 省不掉，扩仓最后只剩 140，少赚 12，而且要靠卖设备才能回本。</li>
+</ul>
+</details>
+<p>这一章用纸笔就能做完。预算、报价和工期都是编出来的，没有算税、利息和坏账。就算有 AI 帮你预测销量，也要另外查钱哪天到。预测准，不代表账上有钱。</p>
+
+<nav class="next" aria-label="翻页"><a href="ch24.html">← 上一篇</a><a href="index.html">目录</a><a href="ch26.html">下一篇 →</a></nav>
+</main>
+</body>
+</html>

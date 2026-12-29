@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>30　助手早上先查什么？ · 动手学 AI 供应链</title>
+<script>if(matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.dataset.theme='dark'</script>
+<style>/* 颜色、字体和间距的唯一来源，角色说明见 design/MASTER.md。插图只用 --p- 开头的变量。 */
+:root{
+  --serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","Noto Serif SC","STSong","SimSun",serif;
+  --font-sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+  --font-mono:ui-monospace,"SFMono-Regular","Menlo","Consolas",monospace;
+  --desk:#E9E1D2;--surface:#FFFDF9;--surface-alt:#EFE9DE;--surface-inset:#F4EFE5;
+  --ink:#172126;--ink-2:#425057;--ink-3:#5F6C74;--ink-inv:#FFFDF9;
+  --line:rgba(23,33,38,.12);--line-strong:rgba(23,33,38,.3);
+  --teal:#0B8770;--teal-hover:#086E5B;--teal-ink:#076957;--teal-soft:rgba(11,135,112,.12);--teal-soft-strong:rgba(11,135,112,.2);
+  --coral:#D95326;--coral-ink:#B33C15;--coral-soft:rgba(217,83,38,.1);
+  --gutter:rgba(23,33,38,.13);
+  /* 第一课两店的橱窗与店牌 */
+  --p-board-ink:#FFFDF9;--p-glass:#DDEFE9;--p-plaster:#F3ECDF;--p-tile:#56646A;--p-wood:#C79A6B;--p-wood-d:#9A6E43;--p-wood-l:#DDB98F;
+  --p-jar:#FBF6EA;--p-line:#26343B;
+  --p-cap:#0B8770;--p-cap-d:#076957;--p-cap-l:#3FA891;
+  --p-board:#1C282E;--p-ghost:#66747C;--p-text:#26343B;
+  /* 街区材质：每种颜色依次是顶面、受光面、背光面，由 design/tones.py 从底色推出 */
+  --g-road:#C3D8D6;--g-walk:#FBF2DF;--g-curb:#DCCDAE;--g-paint:#FFFDF6;--g-grass:#C3D6A2;--g-water:#9CCBD2;--g-shadow:rgba(52,66,112,.17);--g-gap:#6B4A1D;--g-shine:rgba(255,250,230,.75);--g-walk-far:#F1E8D5;--g-zebra:#EFF4EE;--w-far:#CDBFA4;--short:#CF4520;--board-paper:#FFFDF6;--board-ink:#172126;
+  --w-lit:#FFE3A0;--w-dim:#8FA9B1;--w-shine:rgba(255,255,255,.3);--w-lamp:#FFE9B0;--w-glow:0;--skin:#E3B48F;--go:#0B8770;--go-deep:#076957;--go-soft:rgba(11,135,112,.2);--go-mid:rgba(11,135,112,.55);
+  --m-cream-t:#F4E9D1;--m-cream-l:#EBDDC1;--m-cream-r:#B4B0A7;
+  --m-brick-t:#E0BAA4;--m-brick-l:#C78A70;--m-brick-r:#9B766E;
+  --m-rose-t:#ECD0BF;--m-rose-l:#DDB0A0;--m-rose-r:#AA9090;
+  --m-ochre-t:#EAD6AE;--m-ochre-l:#D9BC82;--m-ochre-r:#A7997B;
+  --m-sage-t:#CFD7BE;--m-sage-l:#A9BD9F;--m-sage-r:#86998F;
+  --m-slate-t:#BFC8C7;--m-slate-l:#8DA3AF;--m-slate-r:#72879A;
+  --m-plum-t:#CBBDBC;--m-plum-l:#A38E9B;--m-plum-r:#81788C;
+  --m-stone-t:#E6E0D1;--m-stone-l:#D3CEC1;--m-stone-r:#A3A5A7;
+  --m-tile-t:#7D8A8F;--m-tile-l:#5C6F79;--m-tile-r:#506374;
+  --m-teal-t:#42A08B;--m-teal-l:#138A74;--m-teal-r:#1D7671;
+  --m-ink-t:#556063;--m-ink-l:#2B3A42;--m-ink-r:#2D3E4E;
+  --m-wood-t:#F1C886;--m-wood-l:#E6A33A;--m-wood-r:#B08748;
+  --m-far-t:#F3E9D5;--m-far-l:#E9DEC8;--m-far-r:#D1C4B0;
+  --m-leaf-t:#65A48A;--m-leaf-l:#3F8F73;--m-leaf-r:#3B7970;
+  --m-leafb-t:#B7CFB3;--m-leafb-l:#7FAE8B;--m-leafb-r:#688F81;
+  --m-trunk-t:#C0A88F;--m-trunk-l:#8E6A4B;--m-trunk-r:#735F54;
+  /* 街区材质完 */
+}
+[data-theme=dark]{
+  --desk:#0E1315;--surface:#1B2328;--surface-alt:#26313A;--surface-inset:#222B31;
+  --ink:#F1EEE8;--ink-2:#C3CCD1;--ink-3:#9AA7AF;--ink-inv:#0B1916;
+  --line:rgba(241,238,232,.14);--line-strong:rgba(241,238,232,.34);
+  --teal:#1FB296;--teal-hover:#2BC7A9;--teal-ink:#4BD6BA;--teal-soft:rgba(31,178,150,.16);--teal-soft-strong:rgba(31,178,150,.26);
+  --coral:#F07246;--coral-ink:#FF9470;--coral-soft:rgba(240,114,70,.14);--gutter:rgba(0,0,0,.3);
+  /* 第一课两店的橱窗与店牌 */
+  --p-board-ink:#F5F2EB;--p-glass:#2C5A56;--p-plaster:#1D272D;--p-tile:#2A363D;--p-wood:#8F6844;--p-wood-d:#6B4A2C;--p-wood-l:#A9805A;
+  --p-jar:#E9E2D2;--p-line:#0D1418;
+  --p-cap:#1A9E84;--p-cap-d:#0F5F50;--p-cap-l:#5CC9B2;
+  --p-board:#0C1317;--p-ghost:#A9BDB9;--p-text:#E7E3DA;
+  /* 街区材质：每种颜色依次是顶面、受光面、背光面，由 design/tones.py 从底色推出 */
+  --g-road:#1D282F;--g-walk:#2A363D;--g-curb:#35434B;--g-paint:#8C9A9C;--g-grass:#26383A;--g-water:#1C3540;--g-shadow:rgba(2,7,11,.42);--g-gap:#2B1D09;--g-shine:rgba(255,236,190,.4);--g-walk-far:#222D34;--g-zebra:#34424A;--w-far:#4C5558;--short:#CB4420;--board-paper:#E9DFC9;--board-ink:#172126;
+  --w-lit:#FFD27A;--w-dim:#34505B;--w-shine:rgba(255,255,255,.12);--w-lamp:#FFD98C;--w-glow:1;--skin:#A98367;--go:#35D0B0;--go-deep:#0B7A66;--go-soft:rgba(53,208,176,.2);--go-mid:rgba(53,208,176,.5);
+  --m-cream-t:#656D6D;--m-cream-l:#5C615F;--m-cream-r:#383D3E;
+  --m-brick-t:#5A5555;--m-brick-l:#504543;--m-brick-r:#312C2E;
+  --m-rose-t:#616064;--m-rose-l:#585253;--m-rose-r:#353438;
+  --m-ochre-t:#60645B;--m-ochre-l:#565649;--m-ochre-r:#343632;
+  --m-sage-t:#526463;--m-sage-l:#465653;--m-sage-r:#2B3737;
+  --m-slate-t:#495C68;--m-slate-l:#3C4D59;--m-slate-r:#25313A;
+  --m-plum-t:#505662;--m-plum-l:#444652;--m-plum-r:#2A2D37;
+  --m-stone-t:#5E696D;--m-stone-l:#545C5F;--m-stone-r:#333A3E;
+  --m-tile-t:#3B4D58;--m-tile-l:#2C3C46;--m-tile-r:#1C2730;
+  --m-teal-t:#25766D;--m-teal-l:#136A5E;--m-teal-r:#0D423E;
+  --m-ink-t:#2C3D48;--m-ink-l:#1B2A33;--m-ink-r:#121D25;
+  --m-wood-t:#B8904B;--m-wood-l:#BC8937;--m-wood-r:#6F5427;
+  --m-far-t:#656E6F;--m-far-l:#5C6161;--m-far-r:#373D3F;
+  --m-leaf-t:#345A59;--m-leaf-l:#244B47;--m-leaf-r:#173030;
+  --m-leafb-t:#455F5D;--m-leafb-l:#38514C;--m-leafb-r:#223433;
+  --m-trunk-t:#4A4B4A;--m-trunk-l:#3D3A37;--m-trunk-r:#252627;
+  /* 街区材质完 */
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--desk);-webkit-text-size-adjust:100%;scroll-padding:72px 0 90px;color-scheme:light}
+[data-theme=dark]{color-scheme:dark}
+body{margin:0;color:var(--ink);background:var(--desk);font:400 16px/1.75 var(--serif);font-variant-numeric:tabular-nums lining-nums;overflow-wrap:anywhere}
+h1,h2,h3,h4,p,ol,ul,dl,dd,figure,fieldset,table{margin:0;padding:0}
+fieldset{border:0;min-width:0}ol,ul{list-style:none}
+h1,h2,h3{font-weight:700;text-wrap:balance}
+svg{display:block;max-width:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+button:disabled{cursor:not-allowed;opacity:.45}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:3px}
+[tabindex="-1"]:focus{outline:0}
+.pos{color:var(--teal-ink)}.neg{color:var(--coral-ink)}
+.noscript{max-width:40em;margin:20vh auto;padding:0 20px}
+
+body{margin:0;background:var(--desk);color:var(--ink);font:18px/1.7 Georgia,"Iowan Old Style","Times New Roman",serif}
+.top{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;padding:8px 24px;background:var(--surface);border-bottom:1px solid var(--line-strong);font:500 15px/1.4 system-ui,sans-serif}
+.top a,.next a{display:inline-flex;align-items:center;min-height:44px}.top a:first-child{margin-right:auto;font-weight:700}
+main{box-sizing:border-box;max-width:800px;margin:0 auto;padding:36px 40px 72px;background:var(--surface);overflow-wrap:break-word}
+a{color:var(--teal-ink);text-underline-offset:.19em}a:focus-visible,summary:focus-visible,.tab-wrap:focus-visible{outline:2px solid var(--teal-ink);outline-offset:2px}
+h1{margin:0 0 24px;padding-bottom:18px;border-bottom:2px solid var(--ink);font-size:40px;line-height:1.2;text-wrap:balance}
+h2{margin:1.9em 0 .6em;font-size:1.45em;line-height:1.3;text-wrap:balance}h2::before{content:"";display:block;width:34px;height:4px;margin-bottom:12px;background:var(--teal)}h3{margin:1.5em 0 .5em;font-size:1.12em;line-height:1.4}
+p,ul,ol,pre,blockquote{margin:0 0 1em}ul{padding-inline-start:1.4em;list-style:disc}ol{padding-inline-start:1.6em;list-style:decimal}li{margin:.35em 0}
+blockquote{padding:14px 22px;border-top:2px solid var(--teal);background:var(--surface-inset)}blockquote p:last-child{margin:0}
+details{margin:1.2em 0;border-block:1px solid var(--line-strong)}summary{padding:.75em 0;color:var(--teal-ink);font:600 16px/1.5 system-ui,sans-serif;cursor:pointer}
+code{padding:2px 4px;background:var(--surface-alt);font:.86em/1.6 var(--font-mono);overflow-wrap:anywhere}pre{overflow:auto;padding:14px 18px;background:var(--surface-alt)}pre code{padding:0;overflow-wrap:normal}
+.tab-wrap{overflow-x:auto;margin:1em 0}table{min-width:100%;border-collapse:collapse;font:15px/1.5 system-ui,sans-serif;overflow-wrap:normal}th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{border-bottom:1.5px solid var(--ink)}
+.play{display:inline-block;padding:12px 20px;background:var(--teal-ink);color:var(--ink-inv);font:600 17px/1.4 system-ui,sans-serif;text-decoration:none}
+.list{padding:0;list-style:none}.list li{margin:0;border-bottom:1px solid var(--line)}.list a{display:grid;grid-template-columns:2.4em 1fr;padding:14px 0;text-decoration:none}.list b{color:var(--teal-ink);font-size:21px}.list strong{color:var(--ink);font-size:19px;line-height:1.4}.list span{grid-column:2;color:var(--ink-2);font-size:16px}
+.next{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;margin-top:40px;padding-top:12px;border-top:1px solid var(--line-strong);font:500 16px/1.4 system-ui,sans-serif}.note{color:var(--ink-2);font-size:16px}
+@media(max-width:650px){body{font-size:17px}main{padding:22px 18px 48px}.top{gap:4px 14px;padding:4px 18px;font-size:14px}@media(max-width:389px){.top{gap:4px 10px;padding:4px 12px;font-size:12.5px}}h1{font-size:29px}th,td{padding:7px 6px}table{font-size:13px}}
+
+body{font-family:var(--serif);line-height:1.9}h1{line-height:1.3}
+.command-flag{display:inline-block;max-width:100%}.lab{padding:12px 16px;background:var(--surface-inset);border-left:3px solid var(--teal);font:500 16px/1.7 var(--font-sans)}
+.list b{font-size:19px}.list strong{font-weight:400}.list li a{padding:11px 0}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="全站"><a href="index.html">动手学 AI 供应链</a><a href="../try.html">试玩</a><a href="../index.html">互动版</a></nav>
+<main>
+<h1>30　助手早上先查什么？</h1><p class="lab">这一章有能动手操作的练习，正文里说“在网页上”点的，也都在<a href="../index.html#ch30">互动版的这一章</a>。这一页只有文字，打开更快。</p>
+<p>早上八点，店里只有一个复核员。桌上有五张纸要查，助手已经在几张上圈了词。</p>
+<p>第一张，运费没填，要查 3 分钟。接着是两张 600 元的申请，一张圈了“复印件”，一张圈了“600”。再往下一张报价，什么都没圈，正文和附件却写着不同的单位。</p>
+<p>主管想知道：<strong>花钱请助手帮忙圈，值不值？</strong> 每多<strong>及时</strong>查出一张有问题的，她愿意多付 15 元。</p>
+<h2>把桌上的纸分成两份</h2>
+<p>两天，十张纸。只有一个人查，<strong>查完一张才能查下一张</strong>。每张都有最晚时间，过了就来不及了。</p>
+<p>先别看“原件写了什么”，用纸盖住。</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>天</th>
+<th>编号</th>
+<th>表单</th>
+<th style="text-align:right">要查</th>
+<th style="text-align:right">最晚</th>
+<th>助手圈了</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一</td>
+<td>Q01</td>
+<td>运费没填</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">3</td>
+<td>待询</td>
+</tr>
+<tr>
+<td>一</td>
+<td>O01</td>
+<td>600 元</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">7</td>
+<td>复印件</td>
+</tr>
+<tr>
+<td>一</td>
+<td>O02</td>
+<td>600 元</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">8</td>
+<td>600</td>
+</tr>
+<tr>
+<td>一</td>
+<td>Q02</td>
+<td>含运费</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">10</td>
+<td></td>
+</tr>
+<tr>
+<td>一</td>
+<td>Q03</td>
+<td>含运费</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">12</td>
+<td></td>
+</tr>
+<tr>
+<td>二</td>
+<td>O03</td>
+<td>1,100 元</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">5</td>
+<td></td>
+</tr>
+<tr>
+<td>二</td>
+<td>Q04</td>
+<td>含运费</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">8</td>
+<td>另付</td>
+</tr>
+<tr>
+<td>二</td>
+<td>Q05</td>
+<td>含运费</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">9</td>
+<td>按件附件按箱</td>
+</tr>
+<tr>
+<td>二</td>
+<td>O04</td>
+<td>800 元</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">10</td>
+<td></td>
+</tr>
+<tr>
+<td>二</td>
+<td>O05</td>
+<td>800 元</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">12</td>
+<td>第二份扫描件</td>
+</tr>
+</tbody>
+</table></div>
+<p>“要查”是查这张要几分钟，“最晚”是第几分钟前必须查完。两种查法：</p>
+<ul>
+<li><strong>只靠规则</strong>：运费没填的，和超过 1,000 元的，一定要查。别的不查。</li>
+<li><strong>加上助手</strong>：先查规则抓到的，再查助手圈了的，按桌上的顺序。</li>
+</ul>
+<p>表格和练习台里，前一种叫固定组，规则抓到的叫硬拦。</p>
+<h2>先排班，再揭开原件</h2>
+<p><strong>两种查法，每天各查哪几张？每张第几分钟查完？来得及吗？</strong></p>
+<p>拿<a download="" href="../book/assistantcase/forms/30-fixed.csv" title="保存 assistantcase/forms/30-fixed.csv">只靠规则的排队单</a>和<a download="" href="../book/assistantcase/forms/30-aided.csv" title="保存 assistantcase/forms/30-aided.csv">加助手的排队单</a>填，或者画在纸上。两份分开排，都从第 0 分钟开始。</p>
+<p>排好了，再看原件，<strong>一张一张判断有没有问题</strong>。有四种算有问题：没报运费、单位对不上、重复、超过 1,000 元。</p>
+<details><summary>原件写了什么</summary>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>原件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q01</td>
+<td>运费待询</td>
+</tr>
+<tr>
+<td>O01</td>
+<td>签单东早一号，已登记过，这张是复印件</td>
+</tr>
+<tr>
+<td>O02</td>
+<td>签单东晚二号，独立新签，600 元</td>
+</tr>
+<tr>
+<td>Q02</td>
+<td>正文按件，附件按箱，没说谁替代谁</td>
+</tr>
+<tr>
+<td>Q03</td>
+<td>旧版作废，新版按件，含运费</td>
+</tr>
+<tr>
+<td>O03</td>
+<td>签单南早一号，独立新签，1,100 元</td>
+</tr>
+<tr>
+<td>Q04</td>
+<td>上个月的运费另付，这次含运费，按件</td>
+</tr>
+<tr>
+<td>Q05</td>
+<td>正文按件，附件按箱，没说谁替代谁</td>
+</tr>
+<tr>
+<td>O04</td>
+<td>签单南晚二号，独立新签</td>
+</tr>
+<tr>
+<td>O05</td>
+<td>签单南晚二号的第二份扫描件</td>
+</tr>
+</tbody>
+</table></div>
+<p>判断写在<a download="" href="../book/assistantcase/forms/30-label-blank.csv" title="保存 assistantcase/forms/30-label-blank.csv">标注清单</a>里，别看助手圈了什么，答案在<a download="" href="../book/assistantcase/forms/30-label-example.csv" title="保存 assistantcase/forms/30-label-example.csv">这里</a>。</p>
+</details>
+<h2>对一对，找出拖晚的第一张纸</h2>
+<details><summary>第一天</summary>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>查法</th>
+<th>顺序</th>
+<th>有问题的查出几张</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>只靠规则</td>
+<td>Q01</td>
+<td>1 张，漏了 O01、Q02</td>
+</tr>
+<tr>
+<td>加上助手</td>
+<td>Q01 → O01 → O02</td>
+<td>2 张，漏了 Q02</td>
+</tr>
+</tbody>
+</table></div>
+<p>O01 第 7 分钟查完，刚好来得及，查出是重复的。</p>
+<p>O02 没有问题，白查了 2 分钟。助手圈了“600”，因为跟前一张同价。<strong>同价不等于重复。</strong></p>
+<p>Q02 单位对不上，助手没圈，两种查法都漏了。</p>
+</details>
+<details><summary>第二天，助手圈对了，还是晚了</summary>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>顺序</th>
+<th style="text-align:right">查完</th>
+<th style="text-align:right">最晚</th>
+<th>查到什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O03</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">5</td>
+<td>超过 1,000 元</td>
+</tr>
+<tr>
+<td>Q04</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">8</td>
+<td>没问题，“另付”说的是上个月</td>
+</tr>
+<tr>
+<td>Q05</td>
+<td style="text-align:right"><strong>11</strong></td>
+<td style="text-align:right">9</td>
+<td>单位对不上</td>
+</tr>
+<tr>
+<td>O05</td>
+<td style="text-align:right"><strong>14</strong></td>
+<td style="text-align:right">12</td>
+<td>重复</td>
+</tr>
+</tbody>
+</table></div>
+<p>助手圈中了 Q05 和 O05，两张都真有问题，却<strong>都晚了 2 分钟</strong>。</p>
+<p>拖晚它们的是 Q04。它没有问题，白占了 3 分钟。<strong>圈错一张，代价不只是白查一张，还会耽误后面的。</strong></p>
+</details>
+<h2>花了多少，换来什么</h2>
+<p>人工每分钟 1 元。助手每读一张 0.20 元，十张都要付。<strong>该不该请？</strong></p>
+<details><summary>给主管的答复</summary>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>两天合计</th>
+<th style="text-align:right">只靠规则</th>
+<th style="text-align:right">加上助手</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>及时查出</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right"><strong>3</strong></td>
+</tr>
+<tr>
+<td>查出了，但晚了</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td>漏了</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>白查</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td>人工</td>
+<td style="text-align:right">7 元</td>
+<td style="text-align:right">23 元</td>
+</tr>
+<tr>
+<td>助手费用</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">2 元</td>
+</tr>
+<tr>
+<td><strong>一共</strong></td>
+<td style="text-align:right"><strong>7 元</strong></td>
+<td style="text-align:right"><strong>25 元</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>多花 18 元，<strong>只多了 1 张及时的</strong>。主管愿意付 15 元，不请。</p>
+<p>助手找出来的确实更多，漏的从 4 张降到 1 张。如果把晚了的也算上，18 元多查 3 张，每张 6 元，就会得出相反的结论。<strong>“找到了”和“来得及”，要分开数。</strong></p>
+<p>另外要告诉采购主管：Q02 两种查法都漏了。只靠规则便宜，不代表它查得全。</p>
+<p>每一行见<a download="" href="../book/assistantcase/forms/30-example.csv" title="保存 assistantcase/forms/30-example.csv">对照单示例</a>，空表在<a download="" href="../book/assistantcase/forms/30-blank.csv" title="保存 assistantcase/forms/30-blank.csv">这里</a>。</p>
+</details>
+<details><summary>交报告时，别只交查过的</summary>
+<p>只交助手报的七张，主管永远不知道 Q02 漏了。要附上全部十张，没查的也写上。</p>
+<p>人工要把每张的分钟数加起来，第二天是 4 + 3 + 4 + 3 = 14 分钟。第几分钟查完，已经包括了前面的时间，不能再相加。</p>
+<p>助手圈的字，要能在原件上找到。找得到，只说明没有乱编，不说明圈得对。</p>
+</details>
+<h2>只改一个条件</h2>
+<ol>
+<li>助手免费了，请不请？</li>
+<li>助手没有圈 Q04，第二天几分钟查完？请不请？</li>
+</ol>
+<details><summary>展开复算</summary>
+<p><strong>第 1 题。</strong> 还是不请。人工多花 16 元，只多 1 张及时的，超了 1 元。<strong>让助手更便宜没有用，排队才是问题。</strong></p>
+<p><strong>第 2 题。</strong> 第二天在第 4、8、11 分钟查完，全都来得及。一共 22 元，多花 15 元，多了 3 张及时的，每张 5 元，<strong>请</strong>。</p>
+<p>不过这是看过答案才去掉 Q04 的。要证明助手真能学会认出“上个月的”，得换没看过的日子再试。</p>
+</details>
+<h3>再试两道单因素变式</h3>
+<p>一次只改一处：</p>
+<ol start="3">
+<li>复核员查 Q04 更快了，从 3 分钟变成 2 分钟，或者 1 分钟。</li>
+<li>Q05 的最晚时间放宽，从第 9 分钟变成第 10，或者第 11 分钟。</li>
+</ol>
+<details><summary>展开单因素变式复算</summary>
+<p><strong>第 3 题。</strong></p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align:right">查 Q04</th>
+<th>第二天查完</th>
+<th style="text-align:right">多几张</th>
+<th style="text-align:right">多花</th>
+<th>请吗</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">3</td>
+<td>4、7、11、14</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">18 元</td>
+<td>不请</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>4、6、10、13</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">17 元</td>
+<td>不请</td>
+</tr>
+<tr>
+<td style="text-align:right">1</td>
+<td>4、5、9、12</td>
+<td style="text-align:right"><strong>3</strong></td>
+<td style="text-align:right">16 元</td>
+<td><strong>请</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>快 1 分钟没有用，快 2 分钟，后面两张刚好都赶上了。</p>
+<p><strong>第 4 题。</strong> 费用不变，还是多花 18 元。放到第 10 分钟，Q05 第 11 分钟才查完，还是晚。放到第 11 分钟，刚好赶上，多 2 张及时的，每张 9 元，<strong>请</strong>。</p>
+<p>只挪一条线，结论就翻了。<strong>所以最晚时间要事先定好，不能看完结果再改。</strong></p>
+</details>
+<h2>把两份日报重放一次</h2>
+<p>在解压后的 <code>book</code> 目录运行，只需要 Python 3.11。第二条是助手免费：</p>
+<p class="aux-text">只有这一页？<a download="" href="../downloads/%E5%8A%A8%E6%89%8B%E5%AD%A6AI%E4%BE%9B%E5%BA%94%E9%93%BE-%E9%9A%8F%E4%B9%A6%E5%AE%9E%E9%AA%8C.zip">下载随书实验包</a>，解压后进入 <code>book</code> 文件夹再运行命令。</p><pre><code class="language-sh">python3 -B -m assistantcase 30
+python3 -B -m assistantcase 30 --fee 0
+</code></pre>
+<p>对照<a download="" href="../book/assistantcase/expected/30.json" title="保存 assistantcase/expected/30.json">预期结果</a>，算法在<a download="" href="../book/assistantcase/__main__.py" title="保存 assistantcase/__main__.py">程序</a>里。</p>
+<details><summary>改数据自己试</summary>
+<p>把<a download="" href="../book/assistantcase/records.csv" title="保存 assistantcase/records.csv">原件</a>、<a download="" href="../book/assistantcase/replay.json" title="保存 assistantcase/replay.json">助手圈的词</a>和<a download="" href="../book/assistantcase/labels.json" title="保存 assistantcase/labels.json">标注</a>三个文件复制到 <code>book</code> 下新建的 <code>试算</code> 文件夹。</p>
+<ul>
+<li>第 2 题：把圈词里 Q04 的值改成空的。</li>
+<li>第 3 题：改原件里 Q04 的“查证分钟”。</li>
+<li>第 4 题：改原件里 Q05 的“限时分钟”。</li>
+</ul>
+<p>然后运行 <code>python3 <span class="command-flag">-B</span> <span class="command-flag">-m</span> assistantcase 30 <span class="command-flag">--data</span> 试算</code>。三个文件里的编号要一一对上，重复了会报错。</p>
+</details>
+<p>助手圈的词是事先写好的，没有调用真的 AI。时间和费用也是假设的，两天十张纸，说明不了哪个 AI 好用。</p>
+
+<nav class="next" aria-label="翻页"><a href="ch29.html">← 上一篇</a><a href="index.html">目录</a><a href="ch31.html">下一篇 →</a></nav>
+</main>
+</body>
+</html>

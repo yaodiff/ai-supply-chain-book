@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>28　收一台贵车还是几台便宜车？ · 动手学 AI 供应链</title>
+<script>if(matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.dataset.theme='dark'</script>
+<style>/* 颜色、字体和间距的唯一来源，角色说明见 design/MASTER.md。插图只用 --p- 开头的变量。 */
+:root{
+  --serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","Noto Serif SC","STSong","SimSun",serif;
+  --font-sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+  --font-mono:ui-monospace,"SFMono-Regular","Menlo","Consolas",monospace;
+  --desk:#E9E1D2;--surface:#FFFDF9;--surface-alt:#EFE9DE;--surface-inset:#F4EFE5;
+  --ink:#172126;--ink-2:#425057;--ink-3:#5F6C74;--ink-inv:#FFFDF9;
+  --line:rgba(23,33,38,.12);--line-strong:rgba(23,33,38,.3);
+  --teal:#0B8770;--teal-hover:#086E5B;--teal-ink:#076957;--teal-soft:rgba(11,135,112,.12);--teal-soft-strong:rgba(11,135,112,.2);
+  --coral:#D95326;--coral-ink:#B33C15;--coral-soft:rgba(217,83,38,.1);
+  --gutter:rgba(23,33,38,.13);
+  /* 第一课两店的橱窗与店牌 */
+  --p-board-ink:#FFFDF9;--p-glass:#DDEFE9;--p-plaster:#F3ECDF;--p-tile:#56646A;--p-wood:#C79A6B;--p-wood-d:#9A6E43;--p-wood-l:#DDB98F;
+  --p-jar:#FBF6EA;--p-line:#26343B;
+  --p-cap:#0B8770;--p-cap-d:#076957;--p-cap-l:#3FA891;
+  --p-board:#1C282E;--p-ghost:#66747C;--p-text:#26343B;
+  /* 街区材质：每种颜色依次是顶面、受光面、背光面，由 design/tones.py 从底色推出 */
+  --g-road:#C3D8D6;--g-walk:#FBF2DF;--g-curb:#DCCDAE;--g-paint:#FFFDF6;--g-grass:#C3D6A2;--g-water:#9CCBD2;--g-shadow:rgba(52,66,112,.17);--g-gap:#6B4A1D;--g-shine:rgba(255,250,230,.75);--g-walk-far:#F1E8D5;--g-zebra:#EFF4EE;--w-far:#CDBFA4;--short:#CF4520;--board-paper:#FFFDF6;--board-ink:#172126;
+  --w-lit:#FFE3A0;--w-dim:#8FA9B1;--w-shine:rgba(255,255,255,.3);--w-lamp:#FFE9B0;--w-glow:0;--skin:#E3B48F;--go:#0B8770;--go-deep:#076957;--go-soft:rgba(11,135,112,.2);--go-mid:rgba(11,135,112,.55);
+  --m-cream-t:#F4E9D1;--m-cream-l:#EBDDC1;--m-cream-r:#B4B0A7;
+  --m-brick-t:#E0BAA4;--m-brick-l:#C78A70;--m-brick-r:#9B766E;
+  --m-rose-t:#ECD0BF;--m-rose-l:#DDB0A0;--m-rose-r:#AA9090;
+  --m-ochre-t:#EAD6AE;--m-ochre-l:#D9BC82;--m-ochre-r:#A7997B;
+  --m-sage-t:#CFD7BE;--m-sage-l:#A9BD9F;--m-sage-r:#86998F;
+  --m-slate-t:#BFC8C7;--m-slate-l:#8DA3AF;--m-slate-r:#72879A;
+  --m-plum-t:#CBBDBC;--m-plum-l:#A38E9B;--m-plum-r:#81788C;
+  --m-stone-t:#E6E0D1;--m-stone-l:#D3CEC1;--m-stone-r:#A3A5A7;
+  --m-tile-t:#7D8A8F;--m-tile-l:#5C6F79;--m-tile-r:#506374;
+  --m-teal-t:#42A08B;--m-teal-l:#138A74;--m-teal-r:#1D7671;
+  --m-ink-t:#556063;--m-ink-l:#2B3A42;--m-ink-r:#2D3E4E;
+  --m-wood-t:#F1C886;--m-wood-l:#E6A33A;--m-wood-r:#B08748;
+  --m-far-t:#F3E9D5;--m-far-l:#E9DEC8;--m-far-r:#D1C4B0;
+  --m-leaf-t:#65A48A;--m-leaf-l:#3F8F73;--m-leaf-r:#3B7970;
+  --m-leafb-t:#B7CFB3;--m-leafb-l:#7FAE8B;--m-leafb-r:#688F81;
+  --m-trunk-t:#C0A88F;--m-trunk-l:#8E6A4B;--m-trunk-r:#735F54;
+  /* 街区材质完 */
+}
+[data-theme=dark]{
+  --desk:#0E1315;--surface:#1B2328;--surface-alt:#26313A;--surface-inset:#222B31;
+  --ink:#F1EEE8;--ink-2:#C3CCD1;--ink-3:#9AA7AF;--ink-inv:#0B1916;
+  --line:rgba(241,238,232,.14);--line-strong:rgba(241,238,232,.34);
+  --teal:#1FB296;--teal-hover:#2BC7A9;--teal-ink:#4BD6BA;--teal-soft:rgba(31,178,150,.16);--teal-soft-strong:rgba(31,178,150,.26);
+  --coral:#F07246;--coral-ink:#FF9470;--coral-soft:rgba(240,114,70,.14);--gutter:rgba(0,0,0,.3);
+  /* 第一课两店的橱窗与店牌 */
+  --p-board-ink:#F5F2EB;--p-glass:#2C5A56;--p-plaster:#1D272D;--p-tile:#2A363D;--p-wood:#8F6844;--p-wood-d:#6B4A2C;--p-wood-l:#A9805A;
+  --p-jar:#E9E2D2;--p-line:#0D1418;
+  --p-cap:#1A9E84;--p-cap-d:#0F5F50;--p-cap-l:#5CC9B2;
+  --p-board:#0C1317;--p-ghost:#A9BDB9;--p-text:#E7E3DA;
+  /* 街区材质：每种颜色依次是顶面、受光面、背光面，由 design/tones.py 从底色推出 */
+  --g-road:#1D282F;--g-walk:#2A363D;--g-curb:#35434B;--g-paint:#8C9A9C;--g-grass:#26383A;--g-water:#1C3540;--g-shadow:rgba(2,7,11,.42);--g-gap:#2B1D09;--g-shine:rgba(255,236,190,.4);--g-walk-far:#222D34;--g-zebra:#34424A;--w-far:#4C5558;--short:#CB4420;--board-paper:#E9DFC9;--board-ink:#172126;
+  --w-lit:#FFD27A;--w-dim:#34505B;--w-shine:rgba(255,255,255,.12);--w-lamp:#FFD98C;--w-glow:1;--skin:#A98367;--go:#35D0B0;--go-deep:#0B7A66;--go-soft:rgba(53,208,176,.2);--go-mid:rgba(53,208,176,.5);
+  --m-cream-t:#656D6D;--m-cream-l:#5C615F;--m-cream-r:#383D3E;
+  --m-brick-t:#5A5555;--m-brick-l:#504543;--m-brick-r:#312C2E;
+  --m-rose-t:#616064;--m-rose-l:#585253;--m-rose-r:#353438;
+  --m-ochre-t:#60645B;--m-ochre-l:#565649;--m-ochre-r:#343632;
+  --m-sage-t:#526463;--m-sage-l:#465653;--m-sage-r:#2B3737;
+  --m-slate-t:#495C68;--m-slate-l:#3C4D59;--m-slate-r:#25313A;
+  --m-plum-t:#505662;--m-plum-l:#444652;--m-plum-r:#2A2D37;
+  --m-stone-t:#5E696D;--m-stone-l:#545C5F;--m-stone-r:#333A3E;
+  --m-tile-t:#3B4D58;--m-tile-l:#2C3C46;--m-tile-r:#1C2730;
+  --m-teal-t:#25766D;--m-teal-l:#136A5E;--m-teal-r:#0D423E;
+  --m-ink-t:#2C3D48;--m-ink-l:#1B2A33;--m-ink-r:#121D25;
+  --m-wood-t:#B8904B;--m-wood-l:#BC8937;--m-wood-r:#6F5427;
+  --m-far-t:#656E6F;--m-far-l:#5C6161;--m-far-r:#373D3F;
+  --m-leaf-t:#345A59;--m-leaf-l:#244B47;--m-leaf-r:#173030;
+  --m-leafb-t:#455F5D;--m-leafb-l:#38514C;--m-leafb-r:#223433;
+  --m-trunk-t:#4A4B4A;--m-trunk-l:#3D3A37;--m-trunk-r:#252627;
+  /* 街区材质完 */
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--desk);-webkit-text-size-adjust:100%;scroll-padding:72px 0 90px;color-scheme:light}
+[data-theme=dark]{color-scheme:dark}
+body{margin:0;color:var(--ink);background:var(--desk);font:400 16px/1.75 var(--serif);font-variant-numeric:tabular-nums lining-nums;overflow-wrap:anywhere}
+h1,h2,h3,h4,p,ol,ul,dl,dd,figure,fieldset,table{margin:0;padding:0}
+fieldset{border:0;min-width:0}ol,ul{list-style:none}
+h1,h2,h3{font-weight:700;text-wrap:balance}
+svg{display:block;max-width:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+button:disabled{cursor:not-allowed;opacity:.45}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:3px}
+[tabindex="-1"]:focus{outline:0}
+.pos{color:var(--teal-ink)}.neg{color:var(--coral-ink)}
+.noscript{max-width:40em;margin:20vh auto;padding:0 20px}
+
+body{margin:0;background:var(--desk);color:var(--ink);font:18px/1.7 Georgia,"Iowan Old Style","Times New Roman",serif}
+.top{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;padding:8px 24px;background:var(--surface);border-bottom:1px solid var(--line-strong);font:500 15px/1.4 system-ui,sans-serif}
+.top a,.next a{display:inline-flex;align-items:center;min-height:44px}.top a:first-child{margin-right:auto;font-weight:700}
+main{box-sizing:border-box;max-width:800px;margin:0 auto;padding:36px 40px 72px;background:var(--surface);overflow-wrap:break-word}
+a{color:var(--teal-ink);text-underline-offset:.19em}a:focus-visible,summary:focus-visible,.tab-wrap:focus-visible{outline:2px solid var(--teal-ink);outline-offset:2px}
+h1{margin:0 0 24px;padding-bottom:18px;border-bottom:2px solid var(--ink);font-size:40px;line-height:1.2;text-wrap:balance}
+h2{margin:1.9em 0 .6em;font-size:1.45em;line-height:1.3;text-wrap:balance}h2::before{content:"";display:block;width:34px;height:4px;margin-bottom:12px;background:var(--teal)}h3{margin:1.5em 0 .5em;font-size:1.12em;line-height:1.4}
+p,ul,ol,pre,blockquote{margin:0 0 1em}ul{padding-inline-start:1.4em;list-style:disc}ol{padding-inline-start:1.6em;list-style:decimal}li{margin:.35em 0}
+blockquote{padding:14px 22px;border-top:2px solid var(--teal);background:var(--surface-inset)}blockquote p:last-child{margin:0}
+details{margin:1.2em 0;border-block:1px solid var(--line-strong)}summary{padding:.75em 0;color:var(--teal-ink);font:600 16px/1.5 system-ui,sans-serif;cursor:pointer}
+code{padding:2px 4px;background:var(--surface-alt);font:.86em/1.6 var(--font-mono);overflow-wrap:anywhere}pre{overflow:auto;padding:14px 18px;background:var(--surface-alt)}pre code{padding:0;overflow-wrap:normal}
+.tab-wrap{overflow-x:auto;margin:1em 0}table{min-width:100%;border-collapse:collapse;font:15px/1.5 system-ui,sans-serif;overflow-wrap:normal}th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{border-bottom:1.5px solid var(--ink)}
+.play{display:inline-block;padding:12px 20px;background:var(--teal-ink);color:var(--ink-inv);font:600 17px/1.4 system-ui,sans-serif;text-decoration:none}
+.list{padding:0;list-style:none}.list li{margin:0;border-bottom:1px solid var(--line)}.list a{display:grid;grid-template-columns:2.4em 1fr;padding:14px 0;text-decoration:none}.list b{color:var(--teal-ink);font-size:21px}.list strong{color:var(--ink);font-size:19px;line-height:1.4}.list span{grid-column:2;color:var(--ink-2);font-size:16px}
+.next{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;margin-top:40px;padding-top:12px;border-top:1px solid var(--line-strong);font:500 16px/1.4 system-ui,sans-serif}.note{color:var(--ink-2);font-size:16px}
+@media(max-width:650px){body{font-size:17px}main{padding:22px 18px 48px}.top{gap:4px 14px;padding:4px 18px;font-size:14px}@media(max-width:389px){.top{gap:4px 10px;padding:4px 12px;font-size:12.5px}}h1{font-size:29px}th,td{padding:7px 6px}table{font-size:13px}}
+
+body{font-family:var(--serif);line-height:1.9}h1{line-height:1.3}
+.command-flag{display:inline-block;max-width:100%}.lab{padding:12px 16px;background:var(--surface-inset);border-left:3px solid var(--teal);font:500 16px/1.7 var(--font-sans)}
+.list b{font-size:19px}.list strong{font-weight:400}.list li a{padding:11px 0}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="全站"><a href="index.html">动手学 AI 供应链</a><a href="../try.html">试玩</a><a href="../index.html">互动版</a></nav>
+<main>
+<h1>28　收一台贵车还是几台便宜车？</h1>
+<p>第 1 天早上，一台贵车开进院子。车主只等十分钟。</p>
+<p>收车员说：“车款 9 万 6，账上有 10 万，买得起。”整备师傅递来一张 4,000 元的工单，今天也得付。</p>
+<p>付完这两笔，账上一分不剩。院里还空着一个车位，可今后几天就算来了便宜车，也接不了。</p>
+<p><strong>这台贵车，收不收？</strong></p>
+<h2>两种车</h2>
+<p>你有 10 万元，两个车位，一条整备线。十天后关门，没卖掉的车按批发价清掉。</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th style="text-align:right">贵车</th>
+<th style="text-align:right">便宜车</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>车款</td>
+<td style="text-align:right">96,000</td>
+<td style="text-align:right">43,000</td>
+</tr>
+<tr>
+<td>整备费</td>
+<td style="text-align:right">4,000</td>
+<td style="text-align:right">2,000</td>
+</tr>
+<tr>
+<td>整备几天</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td>几天后卖掉</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">4</td>
+</tr>
+<tr>
+<td>卖掉收回</td>
+<td style="text-align:right">108,000</td>
+<td style="text-align:right">49,500</td>
+</tr>
+<tr>
+<td>关门清掉收回</td>
+<td style="text-align:right">90,000</td>
+<td style="text-align:right">41,000</td>
+</tr>
+</tbody>
+</table></div>
+<p>卖掉一台，贵车赚 8,000 元，便宜车赚 4,500 元。</p>
+<p><strong>车不能收，有三种原因：钱不够，没车位，整备线占着。</strong> 报价当天有效，错过就没了。</p>
+<p>你要先定一条规矩，写在纸上，十天内不改：</p>
+<ul>
+<li><strong>先收</strong>：贵车来了就收。以后便宜车来了，能收也收。</li>
+<li><strong>留钱</strong>：放走贵车。以后便宜车来了，能收就收。</li>
+</ul>
+<p>先选一条。你不知道后面会来几台便宜车。</p>
+<h2>第 2 天到第 8 天，每天来一台便宜车</h2>
+<p>按“留钱”走一遍。每天早上先看有没有车卖掉，再决定今天收不收。拿笔往下填：</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align:right">天</th>
+<th style="text-align:right">早上有</th>
+<th style="text-align:right">车位</th>
+<th>整备线</th>
+<th>收吗</th>
+<th style="text-align:right">晚上剩</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">2</td>
+<td style="text-align:right">100,000</td>
+<td style="text-align:right">2</td>
+<td>空</td>
+<td>收</td>
+<td style="text-align:right">55,000</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td style="text-align:right">55,000</td>
+<td style="text-align:right">1</td>
+<td>占着</td>
+<td>＿＿</td>
+<td style="text-align:right">＿＿</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td style="text-align:right">＿＿</td>
+<td style="text-align:right">＿＿</td>
+<td>＿＿</td>
+<td>＿＿</td>
+<td style="text-align:right">＿＿</td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td style="text-align:right">＿＿</td>
+<td style="text-align:right">＿＿</td>
+<td>＿＿</td>
+<td>＿＿</td>
+<td style="text-align:right">＿＿</td>
+</tr>
+<tr>
+<td style="text-align:right">6</td>
+<td style="text-align:right">＿＿</td>
+<td style="text-align:right">＿＿</td>
+<td>＿＿</td>
+<td>＿＿</td>
+<td style="text-align:right">＿＿</td>
+</tr>
+</tbody>
+</table></div>
+<p>提示：第 2 天收的车，第 2、3 天在整备，第 6 天早上卖掉。</p>
+<details><summary>对一对，再看完后面几天</summary>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align:right">天</th>
+<th style="text-align:right">早上有</th>
+<th style="text-align:right">车位</th>
+<th>整备线</th>
+<th>收吗</th>
+<th style="text-align:right">晚上剩</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">2</td>
+<td style="text-align:right">100,000</td>
+<td style="text-align:right">2</td>
+<td>空</td>
+<td><strong>收</strong></td>
+<td style="text-align:right">55,000</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td style="text-align:right">55,000</td>
+<td style="text-align:right">1</td>
+<td>占着</td>
+<td>不收</td>
+<td style="text-align:right">55,000</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td style="text-align:right">55,000</td>
+<td style="text-align:right">1</td>
+<td>空</td>
+<td><strong>收</strong></td>
+<td style="text-align:right">10,000</td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td style="text-align:right">10,000</td>
+<td style="text-align:right">0</td>
+<td>占着</td>
+<td>不收</td>
+<td style="text-align:right">10,000</td>
+</tr>
+<tr>
+<td style="text-align:right">6</td>
+<td style="text-align:right">59,500</td>
+<td style="text-align:right">1</td>
+<td>空</td>
+<td><strong>收</strong></td>
+<td style="text-align:right">14,500</td>
+</tr>
+<tr>
+<td style="text-align:right">7</td>
+<td style="text-align:right">14,500</td>
+<td style="text-align:right">0</td>
+<td>占着</td>
+<td>不收</td>
+<td style="text-align:right">14,500</td>
+</tr>
+<tr>
+<td style="text-align:right">8</td>
+<td style="text-align:right">64,000</td>
+<td style="text-align:right">1</td>
+<td>空</td>
+<td><strong>收</strong></td>
+<td style="text-align:right">19,000</td>
+</tr>
+<tr>
+<td style="text-align:right">10</td>
+<td style="text-align:right">68,500</td>
+<td style="text-align:right">1</td>
+<td>空</td>
+<td>没有车来</td>
+<td style="text-align:right">109,500</td>
+</tr>
+</tbody>
+</table></div>
+<p>第 3 天有钱、有车位，卡在整备线上。再给店里 4 万 5 也没用。</p>
+<p>第 5 天三样都缺，也只算拒了一台车，不是三台。</p>
+<p>第 8 天收的那台，到第 10 天还没卖掉，晚上清给批发商，亏 4,000 元。</p>
+<p>十天一共赚 <strong>9,500 元</strong>。</p>
+</details>
+<p>“先收”那边，第 1 天花光了钱，一直等到第 9 天贵车卖掉。七台便宜车一台也没接到，赚 <strong>8,000 元</strong>。</p>
+<p>留钱多赚 1,500 元。<strong>那是不是以后都该留钱？</strong></p>
+<h2>换两种来车情况</h2>
+<ul>
+<li><strong>来车少</strong>：只有第 2 天来一台便宜车。</li>
+<li><strong>卖得慢</strong>：还是每天来一台，便宜车要 5 天才卖掉，不是 4 天。</li>
+</ul>
+<details><summary>三种情况放在一起</summary>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>情况</th>
+<th style="text-align:right">先收赚</th>
+<th style="text-align:right">留钱赚</th>
+<th>谁多赚</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>每天来</td>
+<td style="text-align:right">8,000</td>
+<td style="text-align:right">9,500</td>
+<td>留钱 +1,500</td>
+</tr>
+<tr>
+<td>只来一台</td>
+<td style="text-align:right">8,000</td>
+<td style="text-align:right">4,500</td>
+<td>先收 +3,500</td>
+</tr>
+<tr>
+<td>卖得慢</td>
+<td style="text-align:right">8,000</td>
+<td style="text-align:right">5,000</td>
+<td>先收 +3,000</td>
+</tr>
+</tbody>
+</table></div>
+<p>只来一台时，留下的钱大半闲着。</p>
+<p>只慢了一天，第 6 天那台便宜车就接不进来：前一台还没卖掉，钱和车位都没腾出来。后面一步慢，步步慢，十天只收了三台，最后一台还得亏本清掉。</p>
+<p><strong>留钱划不划算，要看两件事：便宜车来得多不多，卖得快不快。</strong> 这正是签字前该去查的旧记录。</p>
+</details>
+<details><summary>“错过七台车”，损失是七台的钱吗</summary>
+<p>不是。先收放走了七台便宜车，可就算钱都留着，也只接得住四台，其中一台还亏钱。</p>
+<p>真正的损失，是两条规矩的差：9,500 − 8,000 = <strong>1,500 元</strong>。这叫<strong>机会损失</strong>。它只用来比较，财务不用付这笔钱。</p>
+</details>
+<h2>填一张能交差的收车单</h2>
+<p>打开<a download="" href="../book/portfolio/forms/28-blank.csv" title="保存 portfolio/forms/28-blank.csv">逐日收车空表</a>。三种情况、两条规矩，每组十行。对一对时用<a download="" href="../book/portfolio/forms/28-example.csv" title="保存 portfolio/forms/28-example.csv">填写示例</a>。</p>
+<details><summary>两个人玩，更像真的</summary>
+<p>一个人记账，看得到后面的来车。另一个人签字，每天只拿到当天的情况，抄在<a download="" href="../book/portfolio/forms/28-daycard-blank.csv" title="保存 portfolio/forms/28-daycard-blank.csv">当日卡</a>上，<a download="" href="../book/portfolio/forms/28-daycard-example.csv" title="保存 portfolio/forms/28-daycard-example.csv">这里有一张写好的</a>。</p>
+<p>签字的人不能知道今天是哪种情况。三种情况的第 1 天一模一样，看到“来车少”三个字才改成先收，就作弊了。</p>
+<p>一个人做，先在纸上写好规矩，再用纸盖住后面的行。</p>
+</details>
+<details><summary>每天按什么顺序记</summary>
+<ol>
+<li>整备到期的，先放出整备线。</li>
+<li>今天早上卖掉的车，收钱，腾出车位。</li>
+<li>看今天的报价，决定收不收。收了当天付清车款和整备费。</li>
+<li>第 10 天晚上，把剩下的车全部清掉。</li>
+</ol>
+<p>如果先收车、后记卖车，第 6 天就会白白少做一单。车整备好了只放出整备线，没卖掉就还占着车位。</p>
+<p>车号里的数字是来的那天，便 6 就是第 6 天来的便宜车。空表里低频、高频、高频慢售，对应来车少、每天来、卖得慢。拒收时，没过的原因要全写上。</p>
+</details>
+<h2>练习</h2>
+<p>都按“每天来一台，4 天卖掉”算。</p>
+<ol>
+<li>批发商压价，便宜车清掉只给 39,000 元。哪条规矩赚得多？</li>
+<li>第 8 天没有便宜车来，留钱能赚多少？</li>
+<li>只在第 10 天来一台便宜车。两边会收吗？各赚多少？</li>
+</ol>
+<details><summary>答案</summary>
+<p><strong>第 1 题。</strong> 留钱少收 2,000 元，剩 7,500 元，不如先收的 8,000 元。清车价要到 39,500 元才打平。</p>
+<p><strong>第 2 题。</strong> 赚 13,500 元，<strong>比原来多 4,000 元</strong>。最后一台车接了反而亏。</p>
+<p>那能不能规定“快关门了就不收”？可以，但要在开始前就写进规矩，再重新比一次。看到结果才删掉亏钱的那台，不算本事。</p>
+<p><strong>第 3 题。</strong> 两边都会收，规矩就是能收就收。这台车当天晚上就要清掉，亏 4,000 元。先收赚 8,000 − 4,000 = 4,000 元，留钱亏 4,000 元。</p>
+</details>
+<h2>在本地重放</h2>
+<p>在解压后的 <code>book</code> 目录运行，只需要 Python 3.11：</p>
+<p class="aux-text">只有这一页？<a download="" href="../downloads/%E5%8A%A8%E6%89%8B%E5%AD%A6AI%E4%BE%9B%E5%BA%94%E9%93%BE-%E9%9A%8F%E4%B9%A6%E5%AE%9E%E9%AA%8C.zip">下载随书实验包</a>，解压后进入 <code>book</code> 文件夹再运行命令。</p><pre><code class="language-sh">python3 -B -m portfolio 28
+python3 -B -m portfolio 28 --exit 39000
+python3 -B -m portfolio 28 --days 2 3 4 5 6 7
+python3 -B -m portfolio 28 --delay 5
+</code></pre>
+<p>依次是三种情况、批发商压价、第 8 天没车来、晚一天卖掉。<code><span class="command-flag">--days</span></code> 后面可以换成自己想要的日子。对照<a download="" href="../book/portfolio/expected/28.json" title="保存 portfolio/expected/28.json">预期结果</a>，算法在<a download="" href="../book/portfolio/__main__.py" title="保存 portfolio/__main__.py">程序</a>里。</p>
+<p>价格和来车日期都是编出来的，也没说哪种情况更常见，不能数一数谁赢得多就下结论。真实的收车场，没买下的车后来卖了多久，自己店里的记录是看不到的。</p>
+
+<nav class="next" aria-label="翻页"><a href="ch27.html">← 上一篇</a><a href="index.html">目录</a><a href="ch29.html">下一篇 →</a></nav>
+</main>
+</body>
+</html>

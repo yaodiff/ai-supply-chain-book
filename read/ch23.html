@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>23　货放仓里还是店里？ · 动手学 AI 供应链</title>
+<script>if(matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.dataset.theme='dark'</script>
+<style>/* 颜色、字体和间距的唯一来源，角色说明见 design/MASTER.md。插图只用 --p- 开头的变量。 */
+:root{
+  --serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","Noto Serif SC","STSong","SimSun",serif;
+  --font-sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+  --font-mono:ui-monospace,"SFMono-Regular","Menlo","Consolas",monospace;
+  --desk:#E9E1D2;--surface:#FFFDF9;--surface-alt:#EFE9DE;--surface-inset:#F4EFE5;
+  --ink:#172126;--ink-2:#425057;--ink-3:#5F6C74;--ink-inv:#FFFDF9;
+  --line:rgba(23,33,38,.12);--line-strong:rgba(23,33,38,.3);
+  --teal:#0B8770;--teal-hover:#086E5B;--teal-ink:#076957;--teal-soft:rgba(11,135,112,.12);--teal-soft-strong:rgba(11,135,112,.2);
+  --coral:#D95326;--coral-ink:#B33C15;--coral-soft:rgba(217,83,38,.1);
+  --gutter:rgba(23,33,38,.13);
+  /* 第一课两店的橱窗与店牌 */
+  --p-board-ink:#FFFDF9;--p-glass:#DDEFE9;--p-plaster:#F3ECDF;--p-tile:#56646A;--p-wood:#C79A6B;--p-wood-d:#9A6E43;--p-wood-l:#DDB98F;
+  --p-jar:#FBF6EA;--p-line:#26343B;
+  --p-cap:#0B8770;--p-cap-d:#076957;--p-cap-l:#3FA891;
+  --p-board:#1C282E;--p-ghost:#66747C;--p-text:#26343B;
+  /* 街区材质：每种颜色依次是顶面、受光面、背光面，由 design/tones.py 从底色推出 */
+  --g-road:#C3D8D6;--g-walk:#FBF2DF;--g-curb:#DCCDAE;--g-paint:#FFFDF6;--g-grass:#C3D6A2;--g-water:#9CCBD2;--g-shadow:rgba(52,66,112,.17);--g-gap:#6B4A1D;--g-shine:rgba(255,250,230,.75);--g-walk-far:#F1E8D5;--g-zebra:#EFF4EE;--w-far:#CDBFA4;--short:#CF4520;--board-paper:#FFFDF6;--board-ink:#172126;
+  --w-lit:#FFE3A0;--w-dim:#8FA9B1;--w-shine:rgba(255,255,255,.3);--w-lamp:#FFE9B0;--w-glow:0;--skin:#E3B48F;--go:#0B8770;--go-deep:#076957;--go-soft:rgba(11,135,112,.2);--go-mid:rgba(11,135,112,.55);
+  --m-cream-t:#F4E9D1;--m-cream-l:#EBDDC1;--m-cream-r:#B4B0A7;
+  --m-brick-t:#E0BAA4;--m-brick-l:#C78A70;--m-brick-r:#9B766E;
+  --m-rose-t:#ECD0BF;--m-rose-l:#DDB0A0;--m-rose-r:#AA9090;
+  --m-ochre-t:#EAD6AE;--m-ochre-l:#D9BC82;--m-ochre-r:#A7997B;
+  --m-sage-t:#CFD7BE;--m-sage-l:#A9BD9F;--m-sage-r:#86998F;
+  --m-slate-t:#BFC8C7;--m-slate-l:#8DA3AF;--m-slate-r:#72879A;
+  --m-plum-t:#CBBDBC;--m-plum-l:#A38E9B;--m-plum-r:#81788C;
+  --m-stone-t:#E6E0D1;--m-stone-l:#D3CEC1;--m-stone-r:#A3A5A7;
+  --m-tile-t:#7D8A8F;--m-tile-l:#5C6F79;--m-tile-r:#506374;
+  --m-teal-t:#42A08B;--m-teal-l:#138A74;--m-teal-r:#1D7671;
+  --m-ink-t:#556063;--m-ink-l:#2B3A42;--m-ink-r:#2D3E4E;
+  --m-wood-t:#F1C886;--m-wood-l:#E6A33A;--m-wood-r:#B08748;
+  --m-far-t:#F3E9D5;--m-far-l:#E9DEC8;--m-far-r:#D1C4B0;
+  --m-leaf-t:#65A48A;--m-leaf-l:#3F8F73;--m-leaf-r:#3B7970;
+  --m-leafb-t:#B7CFB3;--m-leafb-l:#7FAE8B;--m-leafb-r:#688F81;
+  --m-trunk-t:#C0A88F;--m-trunk-l:#8E6A4B;--m-trunk-r:#735F54;
+  /* 街区材质完 */
+}
+[data-theme=dark]{
+  --desk:#0E1315;--surface:#1B2328;--surface-alt:#26313A;--surface-inset:#222B31;
+  --ink:#F1EEE8;--ink-2:#C3CCD1;--ink-3:#9AA7AF;--ink-inv:#0B1916;
+  --line:rgba(241,238,232,.14);--line-strong:rgba(241,238,232,.34);
+  --teal:#1FB296;--teal-hover:#2BC7A9;--teal-ink:#4BD6BA;--teal-soft:rgba(31,178,150,.16);--teal-soft-strong:rgba(31,178,150,.26);
+  --coral:#F07246;--coral-ink:#FF9470;--coral-soft:rgba(240,114,70,.14);--gutter:rgba(0,0,0,.3);
+  /* 第一课两店的橱窗与店牌 */
+  --p-board-ink:#F5F2EB;--p-glass:#2C5A56;--p-plaster:#1D272D;--p-tile:#2A363D;--p-wood:#8F6844;--p-wood-d:#6B4A2C;--p-wood-l:#A9805A;
+  --p-jar:#E9E2D2;--p-line:#0D1418;
+  --p-cap:#1A9E84;--p-cap-d:#0F5F50;--p-cap-l:#5CC9B2;
+  --p-board:#0C1317;--p-ghost:#A9BDB9;--p-text:#E7E3DA;
+  /* 街区材质：每种颜色依次是顶面、受光面、背光面，由 design/tones.py 从底色推出 */
+  --g-road:#1D282F;--g-walk:#2A363D;--g-curb:#35434B;--g-paint:#8C9A9C;--g-grass:#26383A;--g-water:#1C3540;--g-shadow:rgba(2,7,11,.42);--g-gap:#2B1D09;--g-shine:rgba(255,236,190,.4);--g-walk-far:#222D34;--g-zebra:#34424A;--w-far:#4C5558;--short:#CB4420;--board-paper:#E9DFC9;--board-ink:#172126;
+  --w-lit:#FFD27A;--w-dim:#34505B;--w-shine:rgba(255,255,255,.12);--w-lamp:#FFD98C;--w-glow:1;--skin:#A98367;--go:#35D0B0;--go-deep:#0B7A66;--go-soft:rgba(53,208,176,.2);--go-mid:rgba(53,208,176,.5);
+  --m-cream-t:#656D6D;--m-cream-l:#5C615F;--m-cream-r:#383D3E;
+  --m-brick-t:#5A5555;--m-brick-l:#504543;--m-brick-r:#312C2E;
+  --m-rose-t:#616064;--m-rose-l:#585253;--m-rose-r:#353438;
+  --m-ochre-t:#60645B;--m-ochre-l:#565649;--m-ochre-r:#343632;
+  --m-sage-t:#526463;--m-sage-l:#465653;--m-sage-r:#2B3737;
+  --m-slate-t:#495C68;--m-slate-l:#3C4D59;--m-slate-r:#25313A;
+  --m-plum-t:#505662;--m-plum-l:#444652;--m-plum-r:#2A2D37;
+  --m-stone-t:#5E696D;--m-stone-l:#545C5F;--m-stone-r:#333A3E;
+  --m-tile-t:#3B4D58;--m-tile-l:#2C3C46;--m-tile-r:#1C2730;
+  --m-teal-t:#25766D;--m-teal-l:#136A5E;--m-teal-r:#0D423E;
+  --m-ink-t:#2C3D48;--m-ink-l:#1B2A33;--m-ink-r:#121D25;
+  --m-wood-t:#B8904B;--m-wood-l:#BC8937;--m-wood-r:#6F5427;
+  --m-far-t:#656E6F;--m-far-l:#5C6161;--m-far-r:#373D3F;
+  --m-leaf-t:#345A59;--m-leaf-l:#244B47;--m-leaf-r:#173030;
+  --m-leafb-t:#455F5D;--m-leafb-l:#38514C;--m-leafb-r:#223433;
+  --m-trunk-t:#4A4B4A;--m-trunk-l:#3D3A37;--m-trunk-r:#252627;
+  /* 街区材质完 */
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--desk);-webkit-text-size-adjust:100%;scroll-padding:72px 0 90px;color-scheme:light}
+[data-theme=dark]{color-scheme:dark}
+body{margin:0;color:var(--ink);background:var(--desk);font:400 16px/1.75 var(--serif);font-variant-numeric:tabular-nums lining-nums;overflow-wrap:anywhere}
+h1,h2,h3,h4,p,ol,ul,dl,dd,figure,fieldset,table{margin:0;padding:0}
+fieldset{border:0;min-width:0}ol,ul{list-style:none}
+h1,h2,h3{font-weight:700;text-wrap:balance}
+svg{display:block;max-width:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+button:disabled{cursor:not-allowed;opacity:.45}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:3px}
+[tabindex="-1"]:focus{outline:0}
+.pos{color:var(--teal-ink)}.neg{color:var(--coral-ink)}
+.noscript{max-width:40em;margin:20vh auto;padding:0 20px}
+
+body{margin:0;background:var(--desk);color:var(--ink);font:18px/1.7 Georgia,"Iowan Old Style","Times New Roman",serif}
+.top{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;padding:8px 24px;background:var(--surface);border-bottom:1px solid var(--line-strong);font:500 15px/1.4 system-ui,sans-serif}
+.top a,.next a{display:inline-flex;align-items:center;min-height:44px}.top a:first-child{margin-right:auto;font-weight:700}
+main{box-sizing:border-box;max-width:800px;margin:0 auto;padding:36px 40px 72px;background:var(--surface);overflow-wrap:break-word}
+a{color:var(--teal-ink);text-underline-offset:.19em}a:focus-visible,summary:focus-visible,.tab-wrap:focus-visible{outline:2px solid var(--teal-ink);outline-offset:2px}
+h1{margin:0 0 24px;padding-bottom:18px;border-bottom:2px solid var(--ink);font-size:40px;line-height:1.2;text-wrap:balance}
+h2{margin:1.9em 0 .6em;font-size:1.45em;line-height:1.3;text-wrap:balance}h2::before{content:"";display:block;width:34px;height:4px;margin-bottom:12px;background:var(--teal)}h3{margin:1.5em 0 .5em;font-size:1.12em;line-height:1.4}
+p,ul,ol,pre,blockquote{margin:0 0 1em}ul{padding-inline-start:1.4em;list-style:disc}ol{padding-inline-start:1.6em;list-style:decimal}li{margin:.35em 0}
+blockquote{padding:14px 22px;border-top:2px solid var(--teal);background:var(--surface-inset)}blockquote p:last-child{margin:0}
+details{margin:1.2em 0;border-block:1px solid var(--line-strong)}summary{padding:.75em 0;color:var(--teal-ink);font:600 16px/1.5 system-ui,sans-serif;cursor:pointer}
+code{padding:2px 4px;background:var(--surface-alt);font:.86em/1.6 var(--font-mono);overflow-wrap:anywhere}pre{overflow:auto;padding:14px 18px;background:var(--surface-alt)}pre code{padding:0;overflow-wrap:normal}
+.tab-wrap{overflow-x:auto;margin:1em 0}table{min-width:100%;border-collapse:collapse;font:15px/1.5 system-ui,sans-serif;overflow-wrap:normal}th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{border-bottom:1.5px solid var(--ink)}
+.play{display:inline-block;padding:12px 20px;background:var(--teal-ink);color:var(--ink-inv);font:600 17px/1.4 system-ui,sans-serif;text-decoration:none}
+.list{padding:0;list-style:none}.list li{margin:0;border-bottom:1px solid var(--line)}.list a{display:grid;grid-template-columns:2.4em 1fr;padding:14px 0;text-decoration:none}.list b{color:var(--teal-ink);font-size:21px}.list strong{color:var(--ink);font-size:19px;line-height:1.4}.list span{grid-column:2;color:var(--ink-2);font-size:16px}
+.next{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;margin-top:40px;padding-top:12px;border-top:1px solid var(--line-strong);font:500 16px/1.4 system-ui,sans-serif}.note{color:var(--ink-2);font-size:16px}
+@media(max-width:650px){body{font-size:17px}main{padding:22px 18px 48px}.top{gap:4px 14px;padding:4px 18px;font-size:14px}@media(max-width:389px){.top{gap:4px 10px;padding:4px 12px;font-size:12.5px}}h1{font-size:29px}th,td{padding:7px 6px}table{font-size:13px}}
+
+body{font-family:var(--serif);line-height:1.9}h1{line-height:1.3}
+.command-flag{display:inline-block;max-width:100%}.lab{padding:12px 16px;background:var(--surface-inset);border-left:3px solid var(--teal);font:500 16px/1.7 var(--font-sans)}
+.list b{font-size:19px}.list strong{font-weight:400}.list li a{padding:11px 0}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="全站"><a href="index.html">动手学 AI 供应链</a><a href="../try.html">试玩</a><a href="../index.html">互动版</a></nav>
+<main>
+<h1>23　货放仓里还是店里？</h1>
+<p>十家店各在收银台下放 3 件滤芯，防着有人团购。</p>
+<p>仓长说：“十家店不会同一天碰上团购。仓里统一放 6 件，哪家要就送哪家。”财务听见“30 件变 6 件”，已经在算能省下多少钱了。</p>
+<p><strong>这 24 件，能不能撤？</strong> 撤之前，要先问清楚哪两件事？</p>
+<h2>平时每店 4 件，团购再加 3 件</h2>
+<p>每店每天要 4 件。碰到团购，那天要 7 件。每家店五天碰上一次。</p>
+<ul>
+<li><strong>放店里</strong>：每天早上把每家店补到 7 件。</li>
+<li><strong>放仓里</strong>：每天早上把每家店补到 4 件，仓里补到 6 件。店里不够，中午从仓里加送。</li>
+</ul>
+<p>先看好的情况：团购错开了，每天只有两家店碰上，而且中午加送的车下午取货前就能到。</p>
+<details><summary>够不够？每天压多少钱？（每件 10 元）</summary>
+<p>够。两家店各差 3 件，正好用完仓里的 6 件。</p>
+<ul>
+<li>放店里：10 × 7 = 70 件，<strong>700 元</strong>。</li>
+<li>放仓里：10 × 4 + 6 = 46 件，<strong>460 元</strong>。</li>
+</ul>
+<p>少压 240 元，一个顾客也没丢。仓长说得有道理。</p>
+<p>这个办法叫<strong>合并库存</strong>：大家的意外不同时来，就可以共用一份备货。</p>
+</details>
+<h2>两件事会让它失灵</h2>
+<p>现在各改一处，看看会怎样。要求是：一个月里，十家店合起来至少满足 95% 的需求。一个月 1,380 件，最多能少 69 件。</p>
+<p><strong>第一处：团购都挤在同一天。</strong> 每五天有一天，十家店一起要 7 件。</p>
+<p><strong>第二处：中午加送的车，第二天早上才到。</strong></p>
+<p>先猜一猜，哪种更糟？仓里多放几件，能不能救回来？</p>
+<details><summary>看一个月的结果</summary>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>团购</th>
+<th>加送的车</th>
+<th style="text-align:right">放店里</th>
+<th style="text-align:right">放仓里</th>
+<th>行吗</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>错开</td>
+<td>当天到</td>
+<td style="text-align:right">100%</td>
+<td style="text-align:right">100%</td>
+<td><strong>能</strong></td>
+</tr>
+<tr>
+<td>挤在一天</td>
+<td>当天到</td>
+<td style="text-align:right">100%</td>
+<td style="text-align:right">89.57%</td>
+<td>不能</td>
+</tr>
+<tr>
+<td>错开</td>
+<td>第二天到</td>
+<td style="text-align:right">100%</td>
+<td style="text-align:right">86.96%</td>
+<td>不能</td>
+</tr>
+<tr>
+<td>挤在一天</td>
+<td>第二天到</td>
+<td style="text-align:right">100%</td>
+<td style="text-align:right">86.96%</td>
+<td>不能</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>挤在一天</strong>：十家店一共差 30 件，仓里只有 6 件，每次丢 24 件。前四天那 6 件一直闲着，攒不出更多。</p>
+<p><strong>第二天到</strong>：顾客下午就走了，每店当天最多卖 4 件。仓里放再多也没用，<strong>车赶不上，等于没放</strong>。</p>
+</details>
+<p>所以撤掉店里的 3 件之前，要两边都签字：</p>
+<ol>
+<li><strong>运营确认</strong>：各店的团购能错开。</li>
+<li><strong>车队确认</strong>：中午加送，下午取货前一定签收。</li>
+</ol>
+<p>少一条，就把货留在店里。</p>
+<h2>填一张比较表</h2>
+<p>打开<a download="" href="../book/reserve/forms/23-blank.csv" title="保存 reserve/forms/23-blank.csv">备货比较空表</a>，八行，每行从空仓空店重新开始算一个月。</p>
+<details><summary>哪几天有团购，一天按什么顺序算</summary>
+<p>五天一轮，一共六轮。</p>
+<ul>
+<li><strong>错开</strong>：依次是乙庚、丙辛、丁壬、戊癸、甲己。</li>
+<li><strong>挤在一天</strong>：前四天没有，第五天十家一起。</li>
+</ul>
+<p>每天的顺序：</p>
+<ol>
+<li>早上先收昨晚路上的货，再把店和仓补到目标。已经够了就不补。</li>
+<li>顾客报出今天要几件。店里不够的，从仓里加送，按甲到癸的顺序给，给完为止。</li>
+<li>下午顾客来取。当天没拿到就不要了。</li>
+</ol>
+<p><strong>日均占款</strong>在顾客取货前数一次：仓里、店里和路上的件数加起来，乘 10 元，30 天取平均。</p>
+<p>空表里，峰型填错峰或同峰，加单填即达或次晨。</p>
+</details>
+<details><summary>对一对八行</summary>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>情况</th>
+<th>办法</th>
+<th style="text-align:right">卖出</th>
+<th style="text-align:right">压钱</th>
+<th>签批</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>四种情况</td>
+<td>放店里</td>
+<td style="text-align:right">1,380</td>
+<td style="text-align:right">700</td>
+<td>可以</td>
+</tr>
+<tr>
+<td>错开，当天到</td>
+<td>放仓里</td>
+<td style="text-align:right">1,380</td>
+<td style="text-align:right">460</td>
+<td><strong>可以</strong></td>
+</tr>
+<tr>
+<td>挤一天，当天到</td>
+<td>放仓里</td>
+<td style="text-align:right">1,236</td>
+<td style="text-align:right">460</td>
+<td>退回</td>
+</tr>
+<tr>
+<td>错开，次日到</td>
+<td>放仓里</td>
+<td style="text-align:right">1,200</td>
+<td style="text-align:right">460</td>
+<td>退回</td>
+</tr>
+<tr>
+<td>挤一天，次日到</td>
+<td>放仓里</td>
+<td style="text-align:right">1,200</td>
+<td style="text-align:right">460</td>
+<td>退回</td>
+</tr>
+</tbody>
+</table></div>
+<p>后三行也只压 460 元，可它们没完成任务。<strong>没过关的方案，省下的钱不算数。</strong></p>
+<p>240 元是少压的本金，不是赚到的利润。中午加送的车费也还没算。每一格见<a download="" href="../book/reserve/forms/23-example.csv" title="保存 reserve/forms/23-example.csv">填写示例</a>。</p>
+</details>
+<h2>路上的货算谁的</h2>
+<p>第二天才到的情况下，第一天乙店有个团购。仓里发出 3 件，店里还没收到。</p>
+<p>仓管说：“出库了。”店长说：“没收到。”财务该记在哪儿？</p>
+<details><summary>答案</summary>
+<p>记在路上，<strong>还是公司的货</strong>，还压着 30 元。</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>乙店</th>
+<th style="text-align:right">收到昨天的</th>
+<th style="text-align:right">新买</th>
+<th style="text-align:right">要</th>
+<th style="text-align:right">卖</th>
+<th style="text-align:right">路上</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第一天</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">3</td>
+</tr>
+<tr>
+<td>第二天</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>第二天早上收到这 3 件，只要再买 1 件。如果把收到的 3 件又记成采购，就多记了 30 元。</p>
+<p>别把“已发车”当成“能卖”。系统里这两个状态混在一起，就会出现仓里没有、店里也没有、账上却说有的货。</p>
+</details>
+<h2>练习　仓长说再添 12 件就够</h2>
+<p>团购挤在一天，车当天能到。仓里从 6 件加到 18 件。</p>
+<ol>
+<li>够 95% 吗？最少要放几件？</li>
+<li>把最少的那个数拿给癸店长看，他会同意吗？</li>
+</ol>
+<details><summary>答案</summary>
+<p><strong>第 1 题。</strong> 每次团购差 30 件，仓里有 18 件，丢 12 件，六次丢 72 件，超过了 69 件，<strong>还不够</strong>。</p>
+<p>放 <strong>19 件</strong>，每次丢 11 件，一共 66 件，满足 95.22%，过了。每天压 590 元。</p>
+<p><strong>第 2 题。</strong> 他不会同意。仓里按甲到癸的顺序发，甲到己拿走 18 件，庚拿 1 件，后面三家一件也没有。癸店一个月只满足 86.96%。</p>
+<p>全网过了线，癸店每次都落空。如果合同写的是“每家店都要 95%”，19 件也不行。下一章就从最差的那家店看起。</p>
+</details>
+<h2>本地复算</h2>
+<p>在解压后的 <code>book</code> 目录运行，只需要 Python 3.11：</p>
+<p class="aux-text">只有这一页？<a download="" href="../downloads/%E5%8A%A8%E6%89%8B%E5%AD%A6AI%E4%BE%9B%E5%BA%94%E9%93%BE-%E9%9A%8F%E4%B9%A6%E5%AE%9E%E9%AA%8C.zip">下载随书实验包</a>，解压后进入 <code>book</code> 文件夹再运行命令。</p><pre><code class="language-sh">python3 -B -m reserve 23
+python3 -B -m reserve 23 --detail
+python3 -B -m reserve 23 --pool 19
+</code></pre>
+<p>依次是八行汇总、每天的明细、仓里放 19 件。对照<a download="" href="../book/reserve/expected/23.json" title="保存 reserve/expected/23.json">预期结果</a>，算法在<a download="" href="../book/reserve/__main__.py" title="保存 reserve/__main__.py">程序</a>里。</p>
+<p>店、日历和车速都是编出来的。四种情况只是四次压力测试，没有说哪种更常见，不能说“四次过了一次，成功率就是四分之一”。这里的占款在取货前数，第 19 章是打烊后数，两章的钱数不能直接比。</p>
+
+<nav class="next" aria-label="翻页"><a href="ch22.html">← 上一篇</a><a href="index.html">目录</a><a href="ch24.html">下一篇 →</a></nav>
+</main>
+</body>
+</html>

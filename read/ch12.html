@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12　供应商报价便宜五个点，要换吗？ · 动手学 AI 供应链</title>
+<script>if(matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.dataset.theme='dark'</script>
+<style>/* 颜色、字体和间距的唯一来源，角色说明见 design/MASTER.md。插图只用 --p- 开头的变量。 */
+:root{
+  --serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","Noto Serif SC","STSong","SimSun",serif;
+  --font-sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+  --font-mono:ui-monospace,"SFMono-Regular","Menlo","Consolas",monospace;
+  --desk:#E9E1D2;--surface:#FFFDF9;--surface-alt:#EFE9DE;--surface-inset:#F4EFE5;
+  --ink:#172126;--ink-2:#425057;--ink-3:#5F6C74;--ink-inv:#FFFDF9;
+  --line:rgba(23,33,38,.12);--line-strong:rgba(23,33,38,.3);
+  --teal:#0B8770;--teal-hover:#086E5B;--teal-ink:#076957;--teal-soft:rgba(11,135,112,.12);--teal-soft-strong:rgba(11,135,112,.2);
+  --coral:#D95326;--coral-ink:#B33C15;--coral-soft:rgba(217,83,38,.1);
+  --gutter:rgba(23,33,38,.13);
+  /* 第一课两店的橱窗与店牌 */
+  --p-board-ink:#FFFDF9;--p-glass:#DDEFE9;--p-plaster:#F3ECDF;--p-tile:#56646A;--p-wood:#C79A6B;--p-wood-d:#9A6E43;--p-wood-l:#DDB98F;
+  --p-jar:#FBF6EA;--p-line:#26343B;
+  --p-cap:#0B8770;--p-cap-d:#076957;--p-cap-l:#3FA891;
+  --p-board:#1C282E;--p-ghost:#66747C;--p-text:#26343B;
+  /* 街区材质：每种颜色依次是顶面、受光面、背光面，由 design/tones.py 从底色推出 */
+  --g-road:#C3D8D6;--g-walk:#FBF2DF;--g-curb:#DCCDAE;--g-paint:#FFFDF6;--g-grass:#C3D6A2;--g-water:#9CCBD2;--g-shadow:rgba(52,66,112,.17);--g-gap:#6B4A1D;--g-shine:rgba(255,250,230,.75);--g-walk-far:#F1E8D5;--g-zebra:#EFF4EE;--w-far:#CDBFA4;--short:#CF4520;--board-paper:#FFFDF6;--board-ink:#172126;
+  --w-lit:#FFE3A0;--w-dim:#8FA9B1;--w-shine:rgba(255,255,255,.3);--w-lamp:#FFE9B0;--w-glow:0;--skin:#E3B48F;--go:#0B8770;--go-deep:#076957;--go-soft:rgba(11,135,112,.2);--go-mid:rgba(11,135,112,.55);
+  --m-cream-t:#F4E9D1;--m-cream-l:#EBDDC1;--m-cream-r:#B4B0A7;
+  --m-brick-t:#E0BAA4;--m-brick-l:#C78A70;--m-brick-r:#9B766E;
+  --m-rose-t:#ECD0BF;--m-rose-l:#DDB0A0;--m-rose-r:#AA9090;
+  --m-ochre-t:#EAD6AE;--m-ochre-l:#D9BC82;--m-ochre-r:#A7997B;
+  --m-sage-t:#CFD7BE;--m-sage-l:#A9BD9F;--m-sage-r:#86998F;
+  --m-slate-t:#BFC8C7;--m-slate-l:#8DA3AF;--m-slate-r:#72879A;
+  --m-plum-t:#CBBDBC;--m-plum-l:#A38E9B;--m-plum-r:#81788C;
+  --m-stone-t:#E6E0D1;--m-stone-l:#D3CEC1;--m-stone-r:#A3A5A7;
+  --m-tile-t:#7D8A8F;--m-tile-l:#5C6F79;--m-tile-r:#506374;
+  --m-teal-t:#42A08B;--m-teal-l:#138A74;--m-teal-r:#1D7671;
+  --m-ink-t:#556063;--m-ink-l:#2B3A42;--m-ink-r:#2D3E4E;
+  --m-wood-t:#F1C886;--m-wood-l:#E6A33A;--m-wood-r:#B08748;
+  --m-far-t:#F3E9D5;--m-far-l:#E9DEC8;--m-far-r:#D1C4B0;
+  --m-leaf-t:#65A48A;--m-leaf-l:#3F8F73;--m-leaf-r:#3B7970;
+  --m-leafb-t:#B7CFB3;--m-leafb-l:#7FAE8B;--m-leafb-r:#688F81;
+  --m-trunk-t:#C0A88F;--m-trunk-l:#8E6A4B;--m-trunk-r:#735F54;
+  /* 街区材质完 */
+}
+[data-theme=dark]{
+  --desk:#0E1315;--surface:#1B2328;--surface-alt:#26313A;--surface-inset:#222B31;
+  --ink:#F1EEE8;--ink-2:#C3CCD1;--ink-3:#9AA7AF;--ink-inv:#0B1916;
+  --line:rgba(241,238,232,.14);--line-strong:rgba(241,238,232,.34);
+  --teal:#1FB296;--teal-hover:#2BC7A9;--teal-ink:#4BD6BA;--teal-soft:rgba(31,178,150,.16);--teal-soft-strong:rgba(31,178,150,.26);
+  --coral:#F07246;--coral-ink:#FF9470;--coral-soft:rgba(240,114,70,.14);--gutter:rgba(0,0,0,.3);
+  /* 第一课两店的橱窗与店牌 */
+  --p-board-ink:#F5F2EB;--p-glass:#2C5A56;--p-plaster:#1D272D;--p-tile:#2A363D;--p-wood:#8F6844;--p-wood-d:#6B4A2C;--p-wood-l:#A9805A;
+  --p-jar:#E9E2D2;--p-line:#0D1418;
+  --p-cap:#1A9E84;--p-cap-d:#0F5F50;--p-cap-l:#5CC9B2;
+  --p-board:#0C1317;--p-ghost:#A9BDB9;--p-text:#E7E3DA;
+  /* 街区材质：每种颜色依次是顶面、受光面、背光面，由 design/tones.py 从底色推出 */
+  --g-road:#1D282F;--g-walk:#2A363D;--g-curb:#35434B;--g-paint:#8C9A9C;--g-grass:#26383A;--g-water:#1C3540;--g-shadow:rgba(2,7,11,.42);--g-gap:#2B1D09;--g-shine:rgba(255,236,190,.4);--g-walk-far:#222D34;--g-zebra:#34424A;--w-far:#4C5558;--short:#CB4420;--board-paper:#E9DFC9;--board-ink:#172126;
+  --w-lit:#FFD27A;--w-dim:#34505B;--w-shine:rgba(255,255,255,.12);--w-lamp:#FFD98C;--w-glow:1;--skin:#A98367;--go:#35D0B0;--go-deep:#0B7A66;--go-soft:rgba(53,208,176,.2);--go-mid:rgba(53,208,176,.5);
+  --m-cream-t:#656D6D;--m-cream-l:#5C615F;--m-cream-r:#383D3E;
+  --m-brick-t:#5A5555;--m-brick-l:#504543;--m-brick-r:#312C2E;
+  --m-rose-t:#616064;--m-rose-l:#585253;--m-rose-r:#353438;
+  --m-ochre-t:#60645B;--m-ochre-l:#565649;--m-ochre-r:#343632;
+  --m-sage-t:#526463;--m-sage-l:#465653;--m-sage-r:#2B3737;
+  --m-slate-t:#495C68;--m-slate-l:#3C4D59;--m-slate-r:#25313A;
+  --m-plum-t:#505662;--m-plum-l:#444652;--m-plum-r:#2A2D37;
+  --m-stone-t:#5E696D;--m-stone-l:#545C5F;--m-stone-r:#333A3E;
+  --m-tile-t:#3B4D58;--m-tile-l:#2C3C46;--m-tile-r:#1C2730;
+  --m-teal-t:#25766D;--m-teal-l:#136A5E;--m-teal-r:#0D423E;
+  --m-ink-t:#2C3D48;--m-ink-l:#1B2A33;--m-ink-r:#121D25;
+  --m-wood-t:#B8904B;--m-wood-l:#BC8937;--m-wood-r:#6F5427;
+  --m-far-t:#656E6F;--m-far-l:#5C6161;--m-far-r:#373D3F;
+  --m-leaf-t:#345A59;--m-leaf-l:#244B47;--m-leaf-r:#173030;
+  --m-leafb-t:#455F5D;--m-leafb-l:#38514C;--m-leafb-r:#223433;
+  --m-trunk-t:#4A4B4A;--m-trunk-l:#3D3A37;--m-trunk-r:#252627;
+  /* 街区材质完 */
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--desk);-webkit-text-size-adjust:100%;scroll-padding:72px 0 90px;color-scheme:light}
+[data-theme=dark]{color-scheme:dark}
+body{margin:0;color:var(--ink);background:var(--desk);font:400 16px/1.75 var(--serif);font-variant-numeric:tabular-nums lining-nums;overflow-wrap:anywhere}
+h1,h2,h3,h4,p,ol,ul,dl,dd,figure,fieldset,table{margin:0;padding:0}
+fieldset{border:0;min-width:0}ol,ul{list-style:none}
+h1,h2,h3{font-weight:700;text-wrap:balance}
+svg{display:block;max-width:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+button:disabled{cursor:not-allowed;opacity:.45}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:3px}
+[tabindex="-1"]:focus{outline:0}
+.pos{color:var(--teal-ink)}.neg{color:var(--coral-ink)}
+.noscript{max-width:40em;margin:20vh auto;padding:0 20px}
+
+body{margin:0;background:var(--desk);color:var(--ink);font:18px/1.7 Georgia,"Iowan Old Style","Times New Roman",serif}
+.top{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;padding:8px 24px;background:var(--surface);border-bottom:1px solid var(--line-strong);font:500 15px/1.4 system-ui,sans-serif}
+.top a,.next a{display:inline-flex;align-items:center;min-height:44px}.top a:first-child{margin-right:auto;font-weight:700}
+main{box-sizing:border-box;max-width:800px;margin:0 auto;padding:36px 40px 72px;background:var(--surface);overflow-wrap:break-word}
+a{color:var(--teal-ink);text-underline-offset:.19em}a:focus-visible,summary:focus-visible,.tab-wrap:focus-visible{outline:2px solid var(--teal-ink);outline-offset:2px}
+h1{margin:0 0 24px;padding-bottom:18px;border-bottom:2px solid var(--ink);font-size:40px;line-height:1.2;text-wrap:balance}
+h2{margin:1.9em 0 .6em;font-size:1.45em;line-height:1.3;text-wrap:balance}h2::before{content:"";display:block;width:34px;height:4px;margin-bottom:12px;background:var(--teal)}h3{margin:1.5em 0 .5em;font-size:1.12em;line-height:1.4}
+p,ul,ol,pre,blockquote{margin:0 0 1em}ul{padding-inline-start:1.4em;list-style:disc}ol{padding-inline-start:1.6em;list-style:decimal}li{margin:.35em 0}
+blockquote{padding:14px 22px;border-top:2px solid var(--teal);background:var(--surface-inset)}blockquote p:last-child{margin:0}
+details{margin:1.2em 0;border-block:1px solid var(--line-strong)}summary{padding:.75em 0;color:var(--teal-ink);font:600 16px/1.5 system-ui,sans-serif;cursor:pointer}
+code{padding:2px 4px;background:var(--surface-alt);font:.86em/1.6 var(--font-mono);overflow-wrap:anywhere}pre{overflow:auto;padding:14px 18px;background:var(--surface-alt)}pre code{padding:0;overflow-wrap:normal}
+.tab-wrap{overflow-x:auto;margin:1em 0}table{min-width:100%;border-collapse:collapse;font:15px/1.5 system-ui,sans-serif;overflow-wrap:normal}th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{border-bottom:1.5px solid var(--ink)}
+.play{display:inline-block;padding:12px 20px;background:var(--teal-ink);color:var(--ink-inv);font:600 17px/1.4 system-ui,sans-serif;text-decoration:none}
+.list{padding:0;list-style:none}.list li{margin:0;border-bottom:1px solid var(--line)}.list a{display:grid;grid-template-columns:2.4em 1fr;padding:14px 0;text-decoration:none}.list b{color:var(--teal-ink);font-size:21px}.list strong{color:var(--ink);font-size:19px;line-height:1.4}.list span{grid-column:2;color:var(--ink-2);font-size:16px}
+.next{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;margin-top:40px;padding-top:12px;border-top:1px solid var(--line-strong);font:500 16px/1.4 system-ui,sans-serif}.note{color:var(--ink-2);font-size:16px}
+@media(max-width:650px){body{font-size:17px}main{padding:22px 18px 48px}.top{gap:4px 14px;padding:4px 18px;font-size:14px}@media(max-width:389px){.top{gap:4px 10px;padding:4px 12px;font-size:12.5px}}h1{font-size:29px}th,td{padding:7px 6px}table{font-size:13px}}
+
+body{font-family:var(--serif);line-height:1.9}h1{line-height:1.3}
+.command-flag{display:inline-block;max-width:100%}.lab{padding:12px 16px;background:var(--surface-inset);border-left:3px solid var(--teal);font:500 16px/1.7 var(--font-sans)}
+.list b{font-size:19px}.list strong{font-weight:400}.list li a{padding:11px 0}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="全站"><a href="index.html">动手学 AI 供应链</a><a href="../try.html">试玩</a><a href="../index.html">互动版</a></nav>
+<main>
+<h1>12　供应商报价便宜五个点，要换吗？</h1>
+<p>周五下午三点，包装车间来问：下周的促销贴纸，还跟甲买吗？</p>
+<p>甲报每件 10 元。乙肯做到 9.50 元，便宜 5%。采购说：“1,000 件，省 500 元。”</p>
+<p>车间说：“晚到一天，我就得多花 80 元找人赶工。”</p>
+<p><strong>四点前要给建议。换不换？</strong></p>
+<h2>先读原件，再填一张比价单</h2>
+<p>乙的来信是这样写的：</p>
+<blockquote>
+<p>回复：仓库说这回得起订103箱，每箱10件，整票运费90元。</p>
+<p>贴纸给你按单价9.50元/件走，货款另加税1%。</p>
+<p>这批次品率1%，车排在周末，预计晚2天。</p>
+</blockquote>
+<p>甲的条件很简单：每件 10 元，免运费，没有税，准时，没有次品。</p>
+<p>要的是 <strong>1,000 件合格的</strong>。用剩的没有用。<strong>乙的 500 元优势，最后还剩多少？</strong></p>
+<details><summary>一笔一笔扣下去</summary>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>乙要多花的</th>
+<th style="text-align:right">多少钱</th>
+<th style="text-align:right">还比甲便宜</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单价便宜</td>
+<td style="text-align:right"></td>
+<td style="text-align:right">500</td>
+</tr>
+<tr>
+<td>有次品，起订又高，要多买 30 件</td>
+<td style="text-align:right">285</td>
+<td style="text-align:right">215</td>
+</tr>
+<tr>
+<td>税 1%</td>
+<td style="text-align:right">97.85</td>
+<td style="text-align:right">117.15</td>
+</tr>
+<tr>
+<td>运费</td>
+<td style="text-align:right">90</td>
+<td style="text-align:right">27.15</td>
+</tr>
+<tr>
+<td>晚两天，赶工</td>
+<td style="text-align:right">160</td>
+<td style="text-align:right"><strong>−132.85</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>乙反而贵 132.85 元。先留甲。</strong></p>
+<p>给采购的话可以这样写：“运到仓库，乙只便宜 27.15 元。先谈准时到，再谈换。”</p>
+<p>要多买多少件：有 1% 次品，买 100 箱只有 990 件合格，要 102 箱才够。可乙起订 103 箱。</p>
+</details>
+<h2>让 AI 来读这些信</h2>
+<p>一共来了五封信。想省事，可以让 AI 把价格、运费、税这些抄进表里。</p>
+<p><strong>抄错一个数，结论就变了。</strong> 所以先规定三条：</p>
+<ol>
+<li>每个数都要写明在第几行找到的。</li>
+<li>找不到就留空，不能猜。</li>
+<li>同一封信里前后矛盾，就停下来问对方。</li>
+</ol>
+<p>下面三封信里，<strong>哪几封不能直接算？</strong></p>
+<ul>
+<li><strong>丙</strong>：单价 9.20 元/件，每箱 10 件，起订 60 箱。税 1%。“整票运费还在问，回头告诉你。”晚 1 天，次品率 2%。</li>
+<li><strong>丁</strong>：正文写 9.00 元/件，附件写 9.00 元/箱。每箱 10 件，起订 100 箱，运费 30 元。两份没说谁替代谁。</li>
+<li><strong>戊</strong>：“昨天的运费作废。这次整票运费60元。”晚 1 天。起订 85 箱，每箱 20 件，没有次品，不加税。单价 210 元/箱。</li>
+</ul>
+<details><summary>哪几封要停</summary>
+<p><strong>丙要停。</strong> 没说运费，不能当成免运费。</p>
+<p><strong>丁要停。</strong> 每件 9 元，还是每箱 9 元？差了十倍。两个数都抄得到，抄得到不等于能用。</p>
+<p><strong>戊可以算。</strong> 旧运费已经写明作废了。每件只要 10.50 元，看着不贵，可起订 85 箱，1,700 件，一共 17,990 元。我们只要 1,000 件。</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>报价</th>
+<th style="text-align:right">买几箱</th>
+<th style="text-align:right">运到仓库</th>
+<th style="text-align:right">加赶工</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>甲</td>
+<td style="text-align:right">100</td>
+<td style="text-align:right">10,000</td>
+<td style="text-align:right"><strong>10,000</strong></td>
+</tr>
+<tr>
+<td>乙</td>
+<td style="text-align:right">103</td>
+<td style="text-align:right">9,972.85</td>
+<td style="text-align:right">10,132.85</td>
+</tr>
+<tr>
+<td>戊</td>
+<td style="text-align:right">85</td>
+<td style="text-align:right">17,910</td>
+<td style="text-align:right">17,990</td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<h2>AI 读得准吗？值得用吗？</h2>
+<p>我们准备了两份录入结果。一份是人照着填的。另一份模仿 AI 先读、人再核对，<strong>里面故意放了两个错</strong>。</p>
+<p>这里没有调用真的 AI，时间和费用也是假设的，只用来看流程能不能把错找出来。</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>五封信，一共 40 个格子</th>
+<th style="text-align:right">人工填</th>
+<th style="text-align:right">AI 先读，人再核对</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>填对</td>
+<td style="text-align:right">40</td>
+<td style="text-align:right">38</td>
+</tr>
+<tr>
+<td>该停没停，核对前</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>该停没停，核对后</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right"><strong>0</strong></td>
+</tr>
+<tr>
+<td>不该停却停了</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>花多少钱</td>
+<td style="text-align:right">21 元</td>
+<td style="text-align:right"><strong>22 元</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>AI 错在哪两处？核对时是怎么发现的？</strong></p>
+<details><summary>两个错，都被拦下来了</summary>
+<ul>
+<li><strong>丁</strong>：只看了正文的“件”，没看见附件的“箱”。程序扫了全文，发现有两种单位，拦下了。</li>
+<li><strong>戊</strong>：把“60 元”抄成 6 元。行号是对的，数不对，跟原文一比就发现了。</li>
+</ul>
+<p>两个错都没有流出去，靠的是<strong>核对原文这一步</strong>。</p>
+<p>那为什么没省钱？录入快了，省下 5 分钟，可停下来复查多花了 3 分钟。人工一共省 2 元，AI 费用花了 3 元，多花 1 元。</p>
+<p>这批信太少，也看不出 AI 准不准。按这些假设，先用人工填。</p>
+</details>
+<details><summary>复查时，别把功劳记多了</summary>
+<p>戊的运费抄错，差了 54 元。能说“AI 核对帮公司省了 54 元”吗？</p>
+<p>不能。单子还没发出去，这 54 元从来没有花掉。只能记“抄错一次，拦下一次”。</p>
+<p>也要记下多查的那一遍。只看最后有没有发错单，两种办法一模一样，多花的功夫就看不见了。</p>
+<p>两个人看法不同时，先各自留下自己的数和行号，再回去看原文。原文也说不清，就问供应商，别投票。</p>
+</details>
+<h2>只换一个数，决定就变了</h2>
+<p>如果晚一天，车间只多花 10 元，不是 80 元呢？</p>
+<details><summary>答案</summary>
+<p>乙变成 9,992.85 元，比甲便宜 <strong>7.15 元</strong>，可以换了。</p>
+<p>每天 13.57 元，乙便宜一分钱。13.58 元，甲便宜一分钱。</p>
+<p><strong>所以最该问的是车间：“晚两天，你真的要多开一个班吗？”</strong> 比再砍一遍价有用。</p>
+</details>
+<h2>自己填一遍</h2>
+<p>打开<a download="" href="../book/quotes/forms/12-blank.csv" title="保存 quotes/forms/12-blank.csv">空白比价单</a>，五家各一行，填好的在<a download="" href="../book/quotes/forms/12-example.csv" title="保存 quotes/forms/12-example.csv">示例</a>里。想找人一起盲填，把<a download="" href="../book/quotes/blind.json" title="保存 quotes/blind.json">纯原文</a>、空表和<a href="quote-terms.html">计算约定</a>发给他，先别发答案。</p>
+<details><summary>五封信的原文，按行号</summary>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>报价</th>
+<th>第 1 行</th>
+<th>第 2 行</th>
+<th>第 3 行</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>甲</td>
+<td>续供报价｜贴纸同上批，单价10.00元/件，每箱10件。</td>
+<td>货款另加税0%，起订80箱，整票运费0元。</td>
+<td>按演练条件算，预计晚0天，次品率0%。</td>
+</tr>
+<tr>
+<td>乙</td>
+<td>回复：仓库说这回得起订103箱，每箱10件，整票运费90元。</td>
+<td>贴纸给你按单价9.50元/件走，货款另加税1%。</td>
+<td>这批次品率1%，车排在周末，预计晚2天。</td>
+</tr>
+<tr>
+<td>丙</td>
+<td>贴纸单价9.20元/件，每箱10件，起订60箱。</td>
+<td>货款另加税1%。整票运费还在问，回头告诉你。</td>
+<td>预计晚1天，次品率2%。</td>
+</tr>
+<tr>
+<td>丁</td>
+<td>邮件正文写贴纸单价9.00元/件，起订100箱，每箱10件。</td>
+<td>附件同一批却写单价9.00元/箱。货款另加税0%，整票运费30元。</td>
+<td>预计晚0天，次品率1%。两份没有注明谁替代谁。</td>
+</tr>
+<tr>
+<td>戊</td>
+<td>昨天的运费作废。贴纸这次整票运费60元，预计晚1天。</td>
+<td>起订85箱，每箱20件，次品率0%。</td>
+<td>货款另加税0%，单价210.00元/箱。</td>
+</tr>
+</tbody>
+</table></div>
+<p>J 列按顺序写八个行号，一个数有两个出处，用加号连起来。税和次品填百分点，1% 填 1。</p>
+</details>
+<details><summary>表里的公式</summary>
+<p>只给能算的那几行填。空格会被当成 0，丙就会变成免运费。</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>列</th>
+<th>公式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M 需求箱</td>
+<td><code>=ROUNDUP(K2*100/(D2*(100-I2)),0)</code></td>
+</tr>
+<tr>
+<td>N 订箱</td>
+<td><code>=MAX(M2,F2)</code></td>
+</tr>
+<tr>
+<td>O 到件</td>
+<td><code>=N2*D2</code></td>
+</tr>
+<tr>
+<td>P 合格件</td>
+<td><code>=ROUNDDOWN(O2*(100-I2)/100,0)</code></td>
+</tr>
+<tr>
+<td>Q 货款</td>
+<td><code>=IF(C2="件",B2*O2,IF(C2="箱",B2*N2,NA()))</code></td>
+</tr>
+<tr>
+<td>R 税</td>
+<td><code>=ROUND(Q2*E2/100,2)</code></td>
+</tr>
+<tr>
+<td>S 现金</td>
+<td><code>=Q2+R2+G2</code></td>
+</tr>
+<tr>
+<td>T 延误</td>
+<td><code>=H2*L2</code></td>
+</tr>
+<tr>
+<td>U 总成本</td>
+<td><code>=S2+T2</code></td>
+</tr>
+<tr>
+<td>V 每件</td>
+<td><code>=U2/K2</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>每件成本要除以 1,000，不能除以 1,019。多出来的 19 件没有人要。</p>
+</details>
+<h2>练习与答案</h2>
+<ol>
+<li>戊每件只要 10.50 元，为什么不能用 10.50 × 1,000 来算？</li>
+<li>其他不变，AI 每读一封信最多花多少钱，才不比人工贵？</li>
+<li>如果晚到的贴纸一张也用不上，乙还能选吗？</li>
+</ol>
+<details><summary>展开核算依据</summary>
+<p><strong>第 1 题。</strong> 起订 85 箱，少了不卖。货款是 85 × 210 = 17,850 元。</p>
+<p><strong>第 2 题。</strong> 人工省 2 元，除以五封信，每封 <strong>0.40 元</strong>。假设里用的是 0.60 元。</p>
+<p><strong>第 3 题。</strong> 不能选。价格再低也没有用。次品率 1% 也只是估计，真坏了 31 件，就只剩 999 件。要先谈好保底多少件合格、缺了多久补上。</p>
+</details>
+<h2>离线复算与换一份读单结果</h2>
+<p>在解压后的 <code>book</code> 目录运行，只需要 Python 3.11：</p>
+<p class="aux-text">只有这一页？<a download="" href="../downloads/%E5%8A%A8%E6%89%8B%E5%AD%A6AI%E4%BE%9B%E5%BA%94%E9%93%BE-%E9%9A%8F%E4%B9%A6%E5%AE%9E%E9%AA%8C.zip">下载随书实验包</a>，解压后进入 <code>book</code> 文件夹再运行命令。</p><pre class="single-command"><code class="language-sh">python3 <span class="command-flag">-m</span> quotes 12
+</code></pre>
+<p>对照<a download="" href="../book/quotes/expected/12.json" title="保存 quotes/expected/12.json">预期结果</a>。停下来的单，核算是 <code>null</code>。</p>
+<details><summary>把自己的 AI 读出来的结果放进去试</summary>
+<p>只把原文、空表和下面的格式交给 AI，别给它看答案。结果存成 JSON 文件，最外层是甲到戊，每家填八项：</p>
+<pre><code class="language-json">{"单价分":[825,1],"单位":["件",1],"箱规":[12,1],"另税":[2,2],"起订":[45,2],"运费":[35,2],"晚天":[3,3],"次品":[2,3]}
+</code></pre>
+<p>每一项先写数，再写在第几行找到的。单价用分，运费用元。来信说了没报价，写 <code>[null,2]</code>。完全没提，写 <code>[null]</code>。前后矛盾，写 <code>["冲突",1,2]</code>。</p>
+<p>然后运行，把文件名换成自己的：</p>
+<pre class="single-command"><code class="language-sh">python3 <span class="command-flag">-m</span> quotes 12 <span class="command-flag">--replay</span> quotes/form.json
+</code></pre>
+<p>程序仍然按假设的时间和费用算钱。书里用的两份输入是<a download="" href="../book/quotes/form.json" title="保存 quotes/form.json">人工填的</a>和<a download="" href="../book/quotes/replay.json" title="保存 quotes/replay.json">模仿 AI 的</a>，都对照<a download="" href="../book/quotes/labels.json" title="保存 quotes/labels.json">参考答案</a>打分。</p>
+<p>程序只认得这几封信里的说法。“每打”“满额免运”“撤销旧价”，它可能看不懂。换了真的来信，一定要人读完全文。</p>
+</details>
+
+<nav class="next" aria-label="翻页"><a href="ch11.html">← 上一篇</a><a href="index.html">目录</a><a href="ch13.html">下一篇 →</a></nav>
+</main>
+</body>
+</html>

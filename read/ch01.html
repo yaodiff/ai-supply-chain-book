@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>01　两家店卖得一样多，真的一样好卖吗？ · 动手学 AI 供应链</title>
+<script>if(matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.dataset.theme='dark'</script>
+<style>/* 颜色、字体和间距的唯一来源，角色说明见 design/MASTER.md。插图只用 --p- 开头的变量。 */
+:root{
+  --serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","Noto Serif SC","STSong","SimSun",serif;
+  --font-sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+  --font-mono:ui-monospace,"SFMono-Regular","Menlo","Consolas",monospace;
+  --desk:#E9E1D2;--surface:#FFFDF9;--surface-alt:#EFE9DE;--surface-inset:#F4EFE5;
+  --ink:#172126;--ink-2:#425057;--ink-3:#5F6C74;--ink-inv:#FFFDF9;
+  --line:rgba(23,33,38,.12);--line-strong:rgba(23,33,38,.3);
+  --teal:#0B8770;--teal-hover:#086E5B;--teal-ink:#076957;--teal-soft:rgba(11,135,112,.12);--teal-soft-strong:rgba(11,135,112,.2);
+  --coral:#D95326;--coral-ink:#B33C15;--coral-soft:rgba(217,83,38,.1);
+  --gutter:rgba(23,33,38,.13);
+  /* 第一课两店的橱窗与店牌 */
+  --p-board-ink:#FFFDF9;--p-glass:#DDEFE9;--p-plaster:#F3ECDF;--p-tile:#56646A;--p-wood:#C79A6B;--p-wood-d:#9A6E43;--p-wood-l:#DDB98F;
+  --p-jar:#FBF6EA;--p-line:#26343B;
+  --p-cap:#0B8770;--p-cap-d:#076957;--p-cap-l:#3FA891;
+  --p-board:#1C282E;--p-ghost:#66747C;--p-text:#26343B;
+  /* 街区材质：每种颜色依次是顶面、受光面、背光面，由 design/tones.py 从底色推出 */
+  --g-road:#C3D8D6;--g-walk:#FBF2DF;--g-curb:#DCCDAE;--g-paint:#FFFDF6;--g-grass:#C3D6A2;--g-water:#9CCBD2;--g-shadow:rgba(52,66,112,.17);--g-gap:#6B4A1D;--g-shine:rgba(255,250,230,.75);--g-walk-far:#F1E8D5;--g-zebra:#EFF4EE;--w-far:#CDBFA4;--short:#CF4520;--board-paper:#FFFDF6;--board-ink:#172126;
+  --w-lit:#FFE3A0;--w-dim:#8FA9B1;--w-shine:rgba(255,255,255,.3);--w-lamp:#FFE9B0;--w-glow:0;--skin:#E3B48F;--go:#0B8770;--go-deep:#076957;--go-soft:rgba(11,135,112,.2);--go-mid:rgba(11,135,112,.55);
+  --m-cream-t:#F4E9D1;--m-cream-l:#EBDDC1;--m-cream-r:#B4B0A7;
+  --m-brick-t:#E0BAA4;--m-brick-l:#C78A70;--m-brick-r:#9B766E;
+  --m-rose-t:#ECD0BF;--m-rose-l:#DDB0A0;--m-rose-r:#AA9090;
+  --m-ochre-t:#EAD6AE;--m-ochre-l:#D9BC82;--m-ochre-r:#A7997B;
+  --m-sage-t:#CFD7BE;--m-sage-l:#A9BD9F;--m-sage-r:#86998F;
+  --m-slate-t:#BFC8C7;--m-slate-l:#8DA3AF;--m-slate-r:#72879A;
+  --m-plum-t:#CBBDBC;--m-plum-l:#A38E9B;--m-plum-r:#81788C;
+  --m-stone-t:#E6E0D1;--m-stone-l:#D3CEC1;--m-stone-r:#A3A5A7;
+  --m-tile-t:#7D8A8F;--m-tile-l:#5C6F79;--m-tile-r:#506374;
+  --m-teal-t:#42A08B;--m-teal-l:#138A74;--m-teal-r:#1D7671;
+  --m-ink-t:#556063;--m-ink-l:#2B3A42;--m-ink-r:#2D3E4E;
+  --m-wood-t:#F1C886;--m-wood-l:#E6A33A;--m-wood-r:#B08748;
+  --m-far-t:#F3E9D5;--m-far-l:#E9DEC8;--m-far-r:#D1C4B0;
+  --m-leaf-t:#65A48A;--m-leaf-l:#3F8F73;--m-leaf-r:#3B7970;
+  --m-leafb-t:#B7CFB3;--m-leafb-l:#7FAE8B;--m-leafb-r:#688F81;
+  --m-trunk-t:#C0A88F;--m-trunk-l:#8E6A4B;--m-trunk-r:#735F54;
+  /* 街区材质完 */
+}
+[data-theme=dark]{
+  --desk:#0E1315;--surface:#1B2328;--surface-alt:#26313A;--surface-inset:#222B31;
+  --ink:#F1EEE8;--ink-2:#C3CCD1;--ink-3:#9AA7AF;--ink-inv:#0B1916;
+  --line:rgba(241,238,232,.14);--line-strong:rgba(241,238,232,.34);
+  --teal:#1FB296;--teal-hover:#2BC7A9;--teal-ink:#4BD6BA;--teal-soft:rgba(31,178,150,.16);--teal-soft-strong:rgba(31,178,150,.26);
+  --coral:#F07246;--coral-ink:#FF9470;--coral-soft:rgba(240,114,70,.14);--gutter:rgba(0,0,0,.3);
+  /* 第一课两店的橱窗与店牌 */
+  --p-board-ink:#F5F2EB;--p-glass:#2C5A56;--p-plaster:#1D272D;--p-tile:#2A363D;--p-wood:#8F6844;--p-wood-d:#6B4A2C;--p-wood-l:#A9805A;
+  --p-jar:#E9E2D2;--p-line:#0D1418;
+  --p-cap:#1A9E84;--p-cap-d:#0F5F50;--p-cap-l:#5CC9B2;
+  --p-board:#0C1317;--p-ghost:#A9BDB9;--p-text:#E7E3DA;
+  /* 街区材质：每种颜色依次是顶面、受光面、背光面，由 design/tones.py 从底色推出 */
+  --g-road:#1D282F;--g-walk:#2A363D;--g-curb:#35434B;--g-paint:#8C9A9C;--g-grass:#26383A;--g-water:#1C3540;--g-shadow:rgba(2,7,11,.42);--g-gap:#2B1D09;--g-shine:rgba(255,236,190,.4);--g-walk-far:#222D34;--g-zebra:#34424A;--w-far:#4C5558;--short:#CB4420;--board-paper:#E9DFC9;--board-ink:#172126;
+  --w-lit:#FFD27A;--w-dim:#34505B;--w-shine:rgba(255,255,255,.12);--w-lamp:#FFD98C;--w-glow:1;--skin:#A98367;--go:#35D0B0;--go-deep:#0B7A66;--go-soft:rgba(53,208,176,.2);--go-mid:rgba(53,208,176,.5);
+  --m-cream-t:#656D6D;--m-cream-l:#5C615F;--m-cream-r:#383D3E;
+  --m-brick-t:#5A5555;--m-brick-l:#504543;--m-brick-r:#312C2E;
+  --m-rose-t:#616064;--m-rose-l:#585253;--m-rose-r:#353438;
+  --m-ochre-t:#60645B;--m-ochre-l:#565649;--m-ochre-r:#343632;
+  --m-sage-t:#526463;--m-sage-l:#465653;--m-sage-r:#2B3737;
+  --m-slate-t:#495C68;--m-slate-l:#3C4D59;--m-slate-r:#25313A;
+  --m-plum-t:#505662;--m-plum-l:#444652;--m-plum-r:#2A2D37;
+  --m-stone-t:#5E696D;--m-stone-l:#545C5F;--m-stone-r:#333A3E;
+  --m-tile-t:#3B4D58;--m-tile-l:#2C3C46;--m-tile-r:#1C2730;
+  --m-teal-t:#25766D;--m-teal-l:#136A5E;--m-teal-r:#0D423E;
+  --m-ink-t:#2C3D48;--m-ink-l:#1B2A33;--m-ink-r:#121D25;
+  --m-wood-t:#B8904B;--m-wood-l:#BC8937;--m-wood-r:#6F5427;
+  --m-far-t:#656E6F;--m-far-l:#5C6161;--m-far-r:#373D3F;
+  --m-leaf-t:#345A59;--m-leaf-l:#244B47;--m-leaf-r:#173030;
+  --m-leafb-t:#455F5D;--m-leafb-l:#38514C;--m-leafb-r:#223433;
+  --m-trunk-t:#4A4B4A;--m-trunk-l:#3D3A37;--m-trunk-r:#252627;
+  /* 街区材质完 */
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--desk);-webkit-text-size-adjust:100%;scroll-padding:72px 0 90px;color-scheme:light}
+[data-theme=dark]{color-scheme:dark}
+body{margin:0;color:var(--ink);background:var(--desk);font:400 16px/1.75 var(--serif);font-variant-numeric:tabular-nums lining-nums;overflow-wrap:anywhere}
+h1,h2,h3,h4,p,ol,ul,dl,dd,figure,fieldset,table{margin:0;padding:0}
+fieldset{border:0;min-width:0}ol,ul{list-style:none}
+h1,h2,h3{font-weight:700;text-wrap:balance}
+svg{display:block;max-width:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+button:disabled{cursor:not-allowed;opacity:.45}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:3px}
+[tabindex="-1"]:focus{outline:0}
+.pos{color:var(--teal-ink)}.neg{color:var(--coral-ink)}
+.noscript{max-width:40em;margin:20vh auto;padding:0 20px}
+
+body{margin:0;background:var(--desk);color:var(--ink);font:18px/1.7 Georgia,"Iowan Old Style","Times New Roman",serif}
+.top{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;padding:8px 24px;background:var(--surface);border-bottom:1px solid var(--line-strong);font:500 15px/1.4 system-ui,sans-serif}
+.top a,.next a{display:inline-flex;align-items:center;min-height:44px}.top a:first-child{margin-right:auto;font-weight:700}
+main{box-sizing:border-box;max-width:800px;margin:0 auto;padding:36px 40px 72px;background:var(--surface);overflow-wrap:break-word}
+a{color:var(--teal-ink);text-underline-offset:.19em}a:focus-visible,summary:focus-visible,.tab-wrap:focus-visible{outline:2px solid var(--teal-ink);outline-offset:2px}
+h1{margin:0 0 24px;padding-bottom:18px;border-bottom:2px solid var(--ink);font-size:40px;line-height:1.2;text-wrap:balance}
+h2{margin:1.9em 0 .6em;font-size:1.45em;line-height:1.3;text-wrap:balance}h2::before{content:"";display:block;width:34px;height:4px;margin-bottom:12px;background:var(--teal)}h3{margin:1.5em 0 .5em;font-size:1.12em;line-height:1.4}
+p,ul,ol,pre,blockquote{margin:0 0 1em}ul{padding-inline-start:1.4em;list-style:disc}ol{padding-inline-start:1.6em;list-style:decimal}li{margin:.35em 0}
+blockquote{padding:14px 22px;border-top:2px solid var(--teal);background:var(--surface-inset)}blockquote p:last-child{margin:0}
+details{margin:1.2em 0;border-block:1px solid var(--line-strong)}summary{padding:.75em 0;color:var(--teal-ink);font:600 16px/1.5 system-ui,sans-serif;cursor:pointer}
+code{padding:2px 4px;background:var(--surface-alt);font:.86em/1.6 var(--font-mono);overflow-wrap:anywhere}pre{overflow:auto;padding:14px 18px;background:var(--surface-alt)}pre code{padding:0;overflow-wrap:normal}
+.tab-wrap{overflow-x:auto;margin:1em 0}table{min-width:100%;border-collapse:collapse;font:15px/1.5 system-ui,sans-serif;overflow-wrap:normal}th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{border-bottom:1.5px solid var(--ink)}
+.play{display:inline-block;padding:12px 20px;background:var(--teal-ink);color:var(--ink-inv);font:600 17px/1.4 system-ui,sans-serif;text-decoration:none}
+.list{padding:0;list-style:none}.list li{margin:0;border-bottom:1px solid var(--line)}.list a{display:grid;grid-template-columns:2.4em 1fr;padding:14px 0;text-decoration:none}.list b{color:var(--teal-ink);font-size:21px}.list strong{color:var(--ink);font-size:19px;line-height:1.4}.list span{grid-column:2;color:var(--ink-2);font-size:16px}
+.next{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;margin-top:40px;padding-top:12px;border-top:1px solid var(--line-strong);font:500 16px/1.4 system-ui,sans-serif}.note{color:var(--ink-2);font-size:16px}
+@media(max-width:650px){body{font-size:17px}main{padding:22px 18px 48px}.top{gap:4px 14px;padding:4px 18px;font-size:14px}@media(max-width:389px){.top{gap:4px 10px;padding:4px 12px;font-size:12.5px}}h1{font-size:29px}th,td{padding:7px 6px}table{font-size:13px}}
+
+body{font-family:var(--serif);line-height:1.9}h1{line-height:1.3}
+.command-flag{display:inline-block;max-width:100%}.lab{padding:12px 16px;background:var(--surface-inset);border-left:3px solid var(--teal);font:500 16px/1.7 var(--font-sans)}
+.list b{font-size:19px}.list strong{font-weight:400}.list li a{padding:11px 0}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="全站"><a href="index.html">动手学 AI 供应链</a><a href="../try.html">试玩</a><a href="../index.html">互动版</a></nav>
+<main>
+<h1>01　两家店卖得一样多，真的一样好卖吗？</h1><p class="lab">这一章有能动手操作的练习，正文里说“在网页上”点的，也都在<a href="../index.html#ch01">互动版的这一章</a>。这一页只有文字，打开更快。</p>
+<p>6 月 26 日晚上 10 点，店长问你：明早先去哪家店查货？采购也在等回话：今晚要不要给那家店多订一箱？</p>
+<p>两家店今天卖的同一款商品，加起来一样多。</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>当班记录</th>
+<th style="text-align:right">甲店 128</th>
+<th style="text-align:right">乙店 162</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>06–10 时</td>
+<td style="text-align:right">1.1 点</td>
+<td style="text-align:right">1.9 点</td>
+</tr>
+<tr>
+<td>10–22 时</td>
+<td style="text-align:right">0.8 点</td>
+<td style="text-align:right">0 点</td>
+</tr>
+<tr>
+<td>合计</td>
+<td style="text-align:right"><strong>1.9 点</strong></td>
+<td style="text-align:right"><strong>1.9 点</strong></td>
+</tr>
+<tr>
+<td>缺货标记</td>
+<td style="text-align:right">0 小时</td>
+<td style="text-align:right">连续 12 小时</td>
+</tr>
+</tbody>
+</table></div>
+<p>“点”是缩放过的销量，能比大小，不能换成几瓶或几元。两家店都没打折。</p>
+<p>打开<a download="" href="../book/demand/forms/01-shift.csv" title="保存 demand/forms/01-shift.csv">当班流水</a>，填<a download="" href="../book/demand/forms/01-blank.csv" title="保存 demand/forms/01-blank.csv">补货证据单</a>，每店一行。<strong>先查哪家？今晚订不订？还缺什么证据？</strong></p>
+<details><summary>写好后，核对交接单</summary>
+<p><strong>先查乙店，今晚先不订。</strong></p>
+<p>乙店四个小时就卖了 1.9 点，后面 12 小时一直标着缺货。请店长明早先看货架，再看后仓。后仓有货，补上架就行。后仓也空了，再查路上有没有货、最早哪天到。</p>
+<p><strong>后面那 12 个 0，不能当成没人来。</strong> 记账时，“卖出”填 0，“有货的话能卖多少”填未知。也许来了十个人，也许一个都没来，流水里看不出来。</p>
+<p>填好的单子见<a download="" href="../book/demand/forms/01-example.csv" title="保存 demand/forms/01-example.csv">填写示例</a>。表里“可售小时”用 G 列减 H 列，甲店 16 小时，乙店 4 小时。</p>
+</details>
+<h2>能不能帮乙店补上那 12 小时？</h2>
+<p>有人说：“乙店四小时卖 1.9 点，照这个速度，16 小时能卖 1.9 ÷ 4 × 16 = 7.6 点。”</p>
+<p><strong>这个办法准不准？</strong> 甲店全天有货，正好拿来试。它前四小时卖了 1.1 点，照同样的办法，全天该卖几点？</p>
+<details><summary>用甲店验一验</summary>
+<p>算出来是 1.1 ÷ 4 × 16 = <strong>4.4 点</strong>。甲店实际只卖了 <strong>1.9 点</strong>，多估了一倍还多。</p>
+<p>早上卖得快，不代表一整天都这么快。乙店的 7.6 点也靠不住，更不能拿它去订货。</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>起始小时</th>
+<th style="text-align:right">甲店 128</th>
+<th style="text-align:right">乙店 162</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>06 时</td>
+<td style="text-align:right">0.1</td>
+<td style="text-align:right">0.2</td>
+</tr>
+<tr>
+<td>07 时</td>
+<td style="text-align:right">0.3</td>
+<td style="text-align:right">0.5</td>
+</tr>
+<tr>
+<td>08 时</td>
+<td style="text-align:right">0.1</td>
+<td style="text-align:right">0.7</td>
+</tr>
+<tr>
+<td>09 时</td>
+<td style="text-align:right">0.6</td>
+<td style="text-align:right">0.5</td>
+</tr>
+<tr>
+<td>前四格</td>
+<td style="text-align:right">1.1</td>
+<td style="text-align:right">1.9</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>想知道一个补数办法准不准，先拿有答案的日子考它。</strong> 后面都用这个办法。</p>
+</details>
+<h2>对照　第二天的流水能替谁作证？</h2>
+<p>第二天，两家店都有货了。乙店卖了 1.7 点，甲店卖了 2.0 点（早 6 点到晚 10 点）。</p>
+<p><strong>能不能说，乙店前一天如果不断货，也就卖 1.7 点左右？</strong></p>
+<details><summary>答案</summary>
+<p>不能。第二天的客人不是前一天的客人。前一天没买到的人，也未必会再来。</p>
+<p>我们真正想要的，是乙店<strong>在同一个 26 日没断货</strong>的流水。那一天只过了一次，这份流水永远拿不到。</p>
+<p>抄数时还有一个坑：</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>6 月 27 日</th>
+<th style="text-align:right">甲店 128</th>
+<th style="text-align:right">乙店 162</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>06–22 时</td>
+<td style="text-align:right">2.0 点</td>
+<td style="text-align:right">1.7 点</td>
+</tr>
+<tr>
+<td>其余时段</td>
+<td style="text-align:right">0.2 点</td>
+<td style="text-align:right">0.1 点</td>
+</tr>
+<tr>
+<td>全天</td>
+<td style="text-align:right"><strong>2.2 点</strong></td>
+<td style="text-align:right"><strong>1.8 点</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>只看营业时段差 0.3 点，直接抄全天就变成 0.4 点。比较之前，先确认两个数算的是同一段时间。明细见<a download="" href="../book/demand/forms/01-next.csv" title="保存 demand/forms/01-next.csv">次日逐小时流水</a>。</p>
+</details>
+<details><summary>换成四万对店，还是说不清</summary>
+<p>用<a download="" href="../book/demand/pairs.sql" title="保存 demand/pairs.sql">配对查询</a>在公开数据里找：同城、同一天、同一款、卖得一样多，一家全天有货，另一家至少缺货 8 小时。看第二天谁卖得多。</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>比较范围</th>
+<th style="text-align:right">配对数</th>
+<th style="text-align:right">第二天缺货那家多卖</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全部</td>
+<td style="text-align:right">40,994</td>
+<td style="text-align:right">15,723</td>
+</tr>
+<tr>
+<td>只留第二天两家都有货的</td>
+<td style="text-align:right">13,224</td>
+<td style="text-align:right">5,068</td>
+</tr>
+<tr>
+<td>再要求同组只有这一对</td>
+<td style="text-align:right">640</td>
+<td style="text-align:right">273</td>
+</tr>
+</tbody>
+</table></div>
+<p>看着像是“第二天都有货”的那行最公平，可它扔掉了 27,770 对，占 67.74%。哪些店会被扔掉？<strong>第二天还在缺货的店</strong>，里面可能就有送货最慢、最需要帮忙的那些。挑着看数据，结论会跟着歪。</p>
+<p>而且今晚签单时，谁也不知道明天哪家会缺货，这个条件用不上。</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>比较范围</th>
+<th style="text-align:right">少卖</th>
+<th style="text-align:right">一样</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全部</td>
+<td style="text-align:right">20,939</td>
+<td style="text-align:right">4,332</td>
+</tr>
+<tr>
+<td>只留第二天两家都有货的</td>
+<td style="text-align:right">6,678</td>
+<td style="text-align:right">1,478</td>
+</tr>
+<tr>
+<td>再要求同组只有这一对</td>
+<td style="text-align:right">302</td>
+<td style="text-align:right">65</td>
+</tr>
+</tbody>
+</table></div>
+<p>多卖、少卖、一样，加起来等于配对数。扔掉的 27,770 对这样算：甲有缺货标记的 16,955 对，加乙有的 21,726 对，减去两家都有、被数了两次的 10,911 对。</p>
+<p>273 ÷ 640 也不是“多配一箱的成功率”，它数的是配对，不是店。</p>
+</details>
+<h2>离线实验　把看得见的流水遮起来</h2>
+<p>现在来考一考 AI。找一家全天有货的店，<strong>故意遮住三个小时</strong>，让它猜，猜完再揭开。</p>
+<h3>挑两个最像今天的日子</h3>
+<p>7 月 1 日，要猜一款商品 14、15、16 时各卖几点。手里有前四天的完整流水，和今天 14 时以前的流水。</p>
+<p>办法很朴素：<strong>找出前四天里最像今天的两天，取它们的平均数。</strong> 这叫近邻法，是一种简单的 AI。</p>
+<p>怎样算“像”？今天和那天，一个小时一个小时地相减，差多少都算正数，加起来。总数越小越像。一样时，取日期早的。</p>
+<p>打开<a download="" href="../book/demand/forms/01-near.csv" title="保存 demand/forms/01-near.csv">五天的题单</a>，最后一行的三个空格就是要猜的。</p>
+<p>先用 06 到 13 时八个小时去找，再假设 13 时的数还没传来，只用七个小时。<strong>选中的两天会变吗？</strong></p>
+<details><summary>核对选中的两天和三格估计</summary>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>6 月</th>
+<th style="text-align:right">用八小时，差多少</th>
+<th style="text-align:right">用七小时，差多少</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>26 日</td>
+<td style="text-align:right"><strong>1.20</strong></td>
+<td style="text-align:right"><strong>1.00</strong></td>
+</tr>
+<tr>
+<td>27 日</td>
+<td style="text-align:right">2.50</td>
+<td style="text-align:right">2.20</td>
+</tr>
+<tr>
+<td>28 日</td>
+<td style="text-align:right"><strong>1.50</strong></td>
+<td style="text-align:right">1.50</td>
+</tr>
+<tr>
+<td>29 日</td>
+<td style="text-align:right">1.50</td>
+<td style="text-align:right"><strong>1.40</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>26 日一直最像。第二名换了人：用八小时，28 日和 29 日打平，取早的 28 日。少看一个小时，29 日就排到了前面。</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>要猜的时段</th>
+<th style="text-align:right">用八小时</th>
+<th style="text-align:right">用七小时</th>
+<th style="text-align:right">四天的中间数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>14 时</td>
+<td style="text-align:right">0.20</td>
+<td style="text-align:right">0.10</td>
+<td style="text-align:right">0.15</td>
+</tr>
+<tr>
+<td>15 时</td>
+<td style="text-align:right">0.10</td>
+<td style="text-align:right">0.15</td>
+<td style="text-align:right">0.10</td>
+</tr>
+<tr>
+<td>16 时</td>
+<td style="text-align:right">0.35</td>
+<td style="text-align:right">0.25</td>
+<td style="text-align:right">0.20</td>
+</tr>
+</tbody>
+</table></div>
+<p>最后一列更省事：不挑日子，四天同一小时从小到大排好，取中间两个的平均，也就是<strong>中位数</strong>。它用来当对手。<strong>AI 要先赢过最省事的办法，才值得用。</strong></p>
+<p>想用程序核对，在随书实验包的 <code>book</code> 目录运行。把 8 改成 7，就少看一个小时。</p>
+<p class="aux-text">只有这一页？<a download="" href="../downloads/%E5%8A%A8%E6%89%8B%E5%AD%A6AI%E4%BE%9B%E5%BA%94%E9%93%BE-%E9%9A%8F%E4%B9%A6%E5%AE%9E%E9%AA%8C.zip">下载随书实验包</a>，解压后进入 <code>book</code> 文件夹再运行命令。</p><pre class="single-command"><code class="language-sh">python3 <span class="command-flag">-m</span> demand 01 <span class="command-flag">--seen</span> 8
+</code></pre>
+</details>
+<details><summary>揭晓实售，三小时谁更准？</summary>
+<p>三个小时实际卖了 <strong>0.20、0、0.10</strong> 点。</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>做法</th>
+<th style="text-align:right">一共猜偏</th>
+<th style="text-align:right">平均每小时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>近邻，用八小时</td>
+<td style="text-align:right">0.35</td>
+<td style="text-align:right">0.1167</td>
+</tr>
+<tr>
+<td>近邻，用七小时</td>
+<td style="text-align:right">0.40</td>
+<td style="text-align:right">0.1333</td>
+</tr>
+<tr>
+<td>四天中位数</td>
+<td style="text-align:right">0.25</td>
+<td style="text-align:right"><strong>0.0833</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>最省事的中位数反而更准。但只有一道题，说明不了谁更好，下面多考几次。</p>
+<p><strong>如果 16 时多卖一点，谁会更准？</strong> 假设 14、15 时不变，只改 16 时的销量。找一找，卖到多少点时两种办法打平。</p>
+<pre class="single-command"><code class="language-sh">python3 <span class="command-flag">-m</span> demand 01 <span class="command-flag">--seen</span> 8 <span class="command-flag">--assume</span> 0.20 0 0.35
+</code></pre>
+<p>答案是 <strong>0.25 点</strong>。这时两边都一共猜偏 0.20 点。再高，近邻更准。再低，中位数更准。<strong>换一个数，赢家就换了</strong>，所以不能凭一道题选方法。</p>
+<p>想看实际成绩，把 <code><span class="command-flag">--assume</span></code> 和后面的数换成 <code><span class="command-flag">--reveal</span></code>。原始数据在<a download="" href="../book/demand/sample.csv" title="保存 demand/sample.csv">小时样本</a>第 13 到 17 行。</p>
+</details>
+<h3>多试几天，看看结果还一样吗？</h3>
+<p>一家店的一款商品算一组。这回用 15 组、26 天的流水来考，每天都遮住一段。换三种遮法：</p>
+<ul>
+<li><strong>随机遮</strong>：随便挑三个小时，像是记录丢了。</li>
+<li><strong>遮最忙的</strong>：按过去四天，挑最忙的三个小时。</li>
+<li><strong>像真断货一样遮</strong>：先给一个库存数，卖完以后全遮住。</li>
+</ul>
+<p><strong>先猜：近邻能赢几种？</strong></p>
+<details><summary>看成绩</summary>
+<p>平均每小时猜偏多少，越小越好：</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>遮法</th>
+<th style="text-align:right">中位数</th>
+<th style="text-align:right">近邻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>随机遮</td>
+<td style="text-align:right"><strong>0.150</strong></td>
+<td style="text-align:right">0.169</td>
+</tr>
+<tr>
+<td>遮最忙的</td>
+<td style="text-align:right"><strong>0.197</strong></td>
+<td style="text-align:right">0.208</td>
+</tr>
+<tr>
+<td>像真断货</td>
+<td style="text-align:right"><strong>0.157</strong></td>
+<td style="text-align:right">0.165</td>
+</tr>
+</tbody>
+</table></div>
+<p>中位数三种都赢，但赢得不多。这批数据上，先用省事的。</p>
+<p>再看猜偏的方向。正数是猜高了，负数是猜低了：</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>遮法</th>
+<th style="text-align:right">中位数</th>
+<th style="text-align:right">近邻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>随机遮</td>
+<td style="text-align:right">−0.009</td>
+<td style="text-align:right">+0.003</td>
+</tr>
+<tr>
+<td>遮最忙的</td>
+<td style="text-align:right">+0.053</td>
+<td style="text-align:right">+0.039</td>
+</tr>
+<tr>
+<td>像真断货</td>
+<td style="text-align:right"><strong>−0.063</strong></td>
+<td style="text-align:right"><strong>−0.051</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>像真断货那样遮时，两种办法都猜低了。</strong> 照这个数去订货，断货的店会继续订少。</p>
+<p>还要留心：近邻随机遮时平均几乎不偏，不等于猜得准。今天高、明天低，正好抵消了。</p>
+</details>
+<details><summary>想照着重做，规则都在这里</summary>
+<ol>
+<li><strong>过去的四天</strong>：6 月 26 至 29 日。商品 19 不参加。四天都要原价、无活动、营业时段没有缺货，每天至少卖 2 点。按城市、店、商品编号从小到大，取前 24 组，共 96 天。</li>
+<li><strong>考试的三天</strong>：6 月 30 日到 7 月 2 日，只留原价、无活动、没缺货的日子，得到 15 组、26 天。另外 9 组没有符合条件的记录，不参加。过去的四天来自同城 20 家店、7 款商品，考试的来自 13 家店、6 款商品。</li>
+<li><strong>随机遮</strong>：固定种子 101，从 06 至 19 时抽一个开头，连遮三格。</li>
+<li><strong>遮最忙的</strong>：按过去四天合计，挑最高的三格，一样高取早的。考试当天的数不能用来挑。</li>
+<li><strong>像真断货</strong>：库存取过去四天每天销量中位数的 60%，一小时一小时往下扣，卖完后面全遮。卖完的那一小时只看得到剩下的那点货，两种办法都不能猜得比它低。有 3 天没卖完，不计分。</li>
+<li>前两种遮法各有 78 个小时，第三种有 23 天、166 个小时。每个小时一样重。</li>
+</ol>
+<p><strong>跟着算一格。</strong> 店 1 的商品 114，前四天分别卖了 4.0、3.9、2.2、3.8 点，库存就是 (3.8 + 3.9) ÷ 2 × 60% = 2.31 点。6 月 30 日到 11 时前已经卖了 2.2 点，11 时只看得到剩下的 0.11 点。前四天同一小时是 0.3、0、0.2、0.4，中位数猜 0.25。近邻挑中间两天，猜 0.10，因为不能低于看到的货，抬到 0.11。揭开是 0.7，分别猜低 0.45 和 0.59 点。</p>
+<p>在 <code>book</code> 目录运行，只需要 Python 3.11，不联网：</p>
+<pre class="single-command"><code class="language-sh">python3 <span class="command-flag">-m</span> demand 01
+</code></pre>
+<p>对照<a download="" href="../book/demand/expected/01.json" title="保存 demand/expected/01.json">预期结果</a>，算法在<a download="" href="../book/demand/__main__.py" title="保存 demand/__main__.py">实验代码</a>里，数据在<a download="" href="../book/demand/sample.csv" title="保存 demand/sample.csv">小时样本</a>里。</p>
+</details>
+<h2>失败案例　猜对了仍可能买错</h2>
+<p>假设你猜得完全正确：乙店那天本来能多卖不少。<strong>该多订一箱吗？</strong></p>
+<details><summary>先问货在哪儿</summary>
+<p>如果后仓一直有一箱，只是早班忘了上架，再订一箱也救不回那个上午。要做的是补架。</p>
+<p>如果真的没货，还要看新货几点到。客人都走了才到，多订的只会变成报废。</p>
+<p>拿钱算一次（下面的数是编的）：一箱 6 件，每件进价 6 元，卖 10 元，剩下的过期作废。能多卖 4 件，赚 4 × 10 − 36 = <strong>4 元</strong>。只多卖 3 件，就亏 <strong>6 元</strong>。</p>
+<p>差一件，就从赚变成亏。前面猜的是“点”，换不成件数，回答不了这个问题。</p>
+</details>
+<h2>练习　值班交接前再核两笔</h2>
+<ol>
+<li>某组原来有两对店，去掉第二天缺货的一对，只剩一对。今晚能用“同组只有一对”来决定给谁送货吗？</li>
+<li>一段流水原本接着是 0.8、0.2 点，但库存只剩 0.3 点。店里实际能看到什么？</li>
+</ol>
+<details><summary>展开核算依据</summary>
+<p><strong>第 1 题。</strong> 不能。它确实符合条件，可今晚还不知道谁明天会缺货。</p>
+<p><strong>第 2 题。</strong> 只看到第一格卖了 0.3 点，然后售罄，第二格什么都看不到。</p>
+<p>假如模型猜 0.1、0.4，第一格要抬到 0.3，因为已经卖出这么多了。再跟原流水 0.8、0.2 比，差 −0.5 和 +0.2，平均猜偏 0.35，平均方向 −0.15。</p>
+<p>考试的答案要用原流水 0.8。用看得到的 0.3 当答案，就是在奖励把断货当没人要的模型。</p>
+</details>
+<h2>加做一单　两天下午售罄，明天还提醒巡架吗？</h2>
+<p>最后做一个能派上用场的：<strong>每天下午提醒店员，先去看哪几款商品的货架。</strong></p>
+<p>规则是：预计下午 14 到 22 时能卖 1 点以上，就去查一趟。有一款商品，四天的下午是这样：</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align:right">26 日</th>
+<th style="text-align:right">27 日</th>
+<th>28 日</th>
+<th>29 日</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1.6</td>
+<td style="text-align:right">1.1</td>
+<td>中午就卖光</td>
+<td>中午就卖光</td>
+</tr>
+</tbody>
+</table></div>
+<p>两种算法：</p>
+<ul>
+<li><strong>当成 0</strong>：四天加起来，除以 4。</li>
+<li><strong>跳过</strong>：只算看得见的两天，除以 2。</li>
+</ul>
+<p><strong>明天查不查？</strong></p>
+<details><summary>算完再看</summary>
+<ul>
+<li>当成 0：2.7 ÷ 4 = 0.675，<strong>不查</strong>。</li>
+<li>跳过：2.7 ÷ 2 = 1.35，<strong>查</strong>。</li>
+</ul>
+<p>第二天下午实际卖了 2.3 点，该查。卖得最好的货，中午就卖光了。<strong>当成 0，就把它算成了没人要。</strong></p>
+<p>跳过也不是每次都对。有一款商品跳过后算出 1.90，当天只卖了 0.9，白跑一趟。还有一款两种算法都没提醒，实际卖了 1.3。</p>
+<p>自己试就填<a download="" href="../book/demand/forms/01-afternoon.csv" title="保存 demand/forms/01-afternoon.csv">巡架练习单</a>，上面这款是店 59 的商品 834。“遮”是人为盖住的，<a download="" href="../book/demand/sample.csv" title="保存 demand/sample.csv">原始流水</a>里有答案，第 34 到 38 行。</p>
+</details>
+<p>24 组商品，连着排三天，一共 72 趟：</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>怎么派</th>
+<th style="text-align:right">要跑几趟</th>
+<th style="text-align:right">该查没查</th>
+<th style="text-align:right">白跑</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>当成 0</td>
+<td style="text-align:right">18</td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>跳过</td>
+<td style="text-align:right">63</td>
+<td style="text-align:right"><strong>1</strong></td>
+<td style="text-align:right">5</td>
+</tr>
+<tr>
+<td>全都查</td>
+<td style="text-align:right">72</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">5</td>
+</tr>
+</tbody>
+</table></div>
+<p>后两列只数查得到答案的 26 趟，其中 21 趟该查，5 趟不该查。另外 46 趟没有合格的流水，不能猜它们该不该查。</p>
+<h3>每天只能查六单，最后一个名额给谁？</h3>
+<p>同事说：“跳过的算法少漏了 14 趟，说明它更会挑。”</p>
+<p><strong>如果每天只能跑六趟，按估计从高到低挑，两种算法会挑出不一样的六组吗？</strong> 拿<a download="" href="../book/demand/forms/01-quota-blank.csv" title="保存 demand/forms/01-quota-blank.csv">三天排班空表</a>试排第六名和第七名。</p>
+<details><summary>排完再看，谁拿到最后一个名额？</summary>
+<p><strong>一模一样。</strong></p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align:right">名次</th>
+<th>店与商品</th>
+<th style="text-align:right">当成 0</th>
+<th style="text-align:right">跳过</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">6</td>
+<td>1 店 114</td>
+<td style="text-align:right">1.025</td>
+<td style="text-align:right">2.05</td>
+</tr>
+<tr>
+<td style="text-align:right">7</td>
+<td>41 店 834</td>
+<td style="text-align:right">0.975</td>
+<td style="text-align:right">1.95</td>
+</tr>
+</tbody>
+</table></div>
+<p>每组都只看得见两天，跳过算出来的正好都是两倍，谁先谁后没有变。</p>
+<p>跳过少漏了 14 趟，<strong>是因为多跑了 45 趟，不是因为更会挑。</strong> 它只是把门槛降低了一半。比较两种方法，要让它们跑一样多的趟数。</p>
+</details>
+<details><summary>六趟里，查对了几趟</summary>
+<p><a download="" href="../book/demand/forms/01-quota-example.csv" title="保存 demand/forms/01-quota-example.csv">三天排班核对表</a>里，三天跑了 18 趟，只有 6 趟查得到答案，6 趟全对。</p>
+<p>能不能说“百分之百准”？不能。另外 12 趟没有答案。它们可能全错，也可能全对，真实的准确率在 6/18 到 18/18 之间。</p>
+<p>再看漏了多少。已知该查的有 21 趟，只查到 6 趟，约 28.6%。</p>
+<p>每天多给一个名额，第七名三天都入选，能多查对两趟。中间那天没有答案，要空着，别把别的日子的数抄过来。同一家店可能有两款入选，真排人手时要合并。</p>
+<p>两个词以后还会见到：<strong>查准率</strong>，查过的里面有多少是对的。<strong>召回率</strong>，该查的里面查到了多少。</p>
+</details>
+<h3>少漏 14 单，值不值得多查 45 单？</h3>
+<p>每跑一趟扣 1 分，每漏一趟扣 3 分。<strong>换成跳过，划算吗？</strong></p>
+<details><summary>签完再看，缺流水的单子怎样算</summary>
+<p>只看查得到答案的，多跑 19 趟，少漏 14 趟，省 14 × 3 − 19 = <strong>23 分</strong>。很划算。</p>
+<p>可实际多跑了 <strong>45 趟</strong>，另外 26 趟没有答案，路照样要跑。全算进去，14 × 3 − 45 = <strong>−3 分</strong>，又不划算了。</p>
+<p>那 26 趟里，只要有 2 趟是该查的，就能反过来省 3 分。只有 1 趟，正好打平。</p>
+<p>所以该写的是：“<strong>现有的记录判断不了，还差那 26 趟里至少两趟的证据。</strong>” 不能只挑看得到的 23 分去汇报。</p>
+<p>如果漏一趟扣 4 分，就算那 26 趟全白跑，也能省 14 × 4 − 45 = 11 分，可以直接换。</p>
+</details>
+<details><summary>用程序核对巡架单</summary>
+<p>在随书实验包的 <code>book</code> 目录运行。先排班，不看答案：</p>
+<pre class="single-command"><code class="language-sh">python3 <span class="command-flag">-B</span> <span class="command-flag">-m</span> demand.quota 6
+</code></pre>
+<p>排完再看答案。把 6 改成 7，就是每天多一个名额。末尾加 <code><span class="command-flag">--csv</span></code> 可以输出表格。</p>
+<pre class="single-command"><code class="language-sh">python3 <span class="command-flag">-B</span> <span class="command-flag">-m</span> demand.quota 6 <span class="command-flag">--reveal</span>
+</code></pre>
+<p>按 1 点门槛派单的那道题，加 <code><span class="command-flag">--slips</span></code> 能看题面，加 <code><span class="command-flag">--miss</span> 4</code> 就把漏一趟改成扣 4 分：</p>
+<pre class="single-command"><code class="language-sh">python3 <span class="command-flag">-B</span> demand/afternoon.py <span class="command-flag">--miss</span> 3
+</code></pre>
+<p>程序是<a download="" href="../book/demand/quota.py" title="保存 demand/quota.py">排班</a>和<a download="" href="../book/demand/afternoon.py" title="保存 demand/afternoon.py">派单</a>，结果对照<a download="" href="../book/demand/expected/01-afternoon.txt" title="保存 demand/expected/01-afternoon.txt">26 趟的明细</a>。它会把被遮的格子全改成 99 再算一次，确认两种估计都没偷看。挑商品的条件在<a download="" href="../book/demand/sample.sql" title="保存 demand/sample.sql">抽样查询</a>里，挑的时候用过四天完整的销量，所以这里只比两种算法，不能说明断货时该怎么选店。</p><p class="aux-text"><a download="" href="../downloads/%E5%8A%A8%E6%89%8B%E5%AD%A6AI%E4%BE%9B%E5%BA%94%E9%93%BE-%E9%9A%8F%E4%B9%A6%E5%AE%9E%E9%AA%8C.zip">下载随书实验包</a>，解压后进入 <code>book</code>。排班需要练习单和配套程序，单独保存脚本无法运行。</p>
+</details>
+<h2>数据署名与复核</h2>
+<p>Yangyang Wang 等（2025），Dingdong-Inc，<a href="https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-50K" rel="noopener noreferrer" target="_blank">FreshRetailNet-50K</a>，<a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener noreferrer" target="_blank">CC BY 4.0</a>。本章截取了其中一部分，翻译了栏名，加了遮挡、库存和评分规则，都是教学加工。本章的表格和样本沿用同一署名与许可。</p>
+<details><summary>用了哪一版，怎样从原文件重做</summary>
+<p>使用<a href="https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-50K/resolve/main/data/eval.parquet" rel="noopener noreferrer" target="_blank">公开评估文件</a>，2024 年 6 月 26 日至 7 月 2 日，共 350,000 行。SHA-256 校验值为 <code>1b118840664280c6b88bffc84c80ee1f54c05d911e354b7599e5da10995e960e</code>。</p>
+<p>开头的两家店在城市 0，日期是 6 月 26 日。06 时这一格记到 07 时前，最后一格从 21 时记到 22 时前。课堂假定晚上 10 点已经能看到这些数，真实店里要先查报表几点出。缺货标记 1 是缺货，0 是没有。</p>
+<p><a download="" href="../book/demand/sample.sql" title="保存 demand/sample.sql">抽样查询</a>留下 122 行编号、日期和小时销量，保留两位小数。样本偏向一直有货、卖得较多、编号靠前的商品，只有四天历史，不能证明真实门店会有同样的效果。</p>
+<p>想从原文件重做，需要另外下载它，并安装 DuckDB 1.5.6。在 <code>book</code> 目录运行 <code>python3 demand/reproduce.py eval.parquet</code>，<a download="" href="../book/demand/reproduce.py" title="保存 demand/reproduce.py">复核脚本</a>会核对版本、配对结果和随书样本。</p>
+</details>
+
+<nav class="next" aria-label="翻页"><a href="index.html">目录</a><a href="ch02.html">下一篇 →</a></nav>
+</main>
+</body>
+</html>

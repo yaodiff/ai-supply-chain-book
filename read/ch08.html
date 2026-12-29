@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>08　货只到了一半，先给哪家店？ · 动手学 AI 供应链</title>
+<script>if(matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.dataset.theme='dark'</script>
+<style>/* 颜色、字体和间距的唯一来源，角色说明见 design/MASTER.md。插图只用 --p- 开头的变量。 */
+:root{
+  --serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","Noto Serif SC","STSong","SimSun",serif;
+  --font-sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+  --font-mono:ui-monospace,"SFMono-Regular","Menlo","Consolas",monospace;
+  --desk:#E9E1D2;--surface:#FFFDF9;--surface-alt:#EFE9DE;--surface-inset:#F4EFE5;
+  --ink:#172126;--ink-2:#425057;--ink-3:#5F6C74;--ink-inv:#FFFDF9;
+  --line:rgba(23,33,38,.12);--line-strong:rgba(23,33,38,.3);
+  --teal:#0B8770;--teal-hover:#086E5B;--teal-ink:#076957;--teal-soft:rgba(11,135,112,.12);--teal-soft-strong:rgba(11,135,112,.2);
+  --coral:#D95326;--coral-ink:#B33C15;--coral-soft:rgba(217,83,38,.1);
+  --gutter:rgba(23,33,38,.13);
+  /* 第一课两店的橱窗与店牌 */
+  --p-board-ink:#FFFDF9;--p-glass:#DDEFE9;--p-plaster:#F3ECDF;--p-tile:#56646A;--p-wood:#C79A6B;--p-wood-d:#9A6E43;--p-wood-l:#DDB98F;
+  --p-jar:#FBF6EA;--p-line:#26343B;
+  --p-cap:#0B8770;--p-cap-d:#076957;--p-cap-l:#3FA891;
+  --p-board:#1C282E;--p-ghost:#66747C;--p-text:#26343B;
+  /* 街区材质：每种颜色依次是顶面、受光面、背光面，由 design/tones.py 从底色推出 */
+  --g-road:#C3D8D6;--g-walk:#FBF2DF;--g-curb:#DCCDAE;--g-paint:#FFFDF6;--g-grass:#C3D6A2;--g-water:#9CCBD2;--g-shadow:rgba(52,66,112,.17);--g-gap:#6B4A1D;--g-shine:rgba(255,250,230,.75);--g-walk-far:#F1E8D5;--g-zebra:#EFF4EE;--w-far:#CDBFA4;--short:#CF4520;--board-paper:#FFFDF6;--board-ink:#172126;
+  --w-lit:#FFE3A0;--w-dim:#8FA9B1;--w-shine:rgba(255,255,255,.3);--w-lamp:#FFE9B0;--w-glow:0;--skin:#E3B48F;--go:#0B8770;--go-deep:#076957;--go-soft:rgba(11,135,112,.2);--go-mid:rgba(11,135,112,.55);
+  --m-cream-t:#F4E9D1;--m-cream-l:#EBDDC1;--m-cream-r:#B4B0A7;
+  --m-brick-t:#E0BAA4;--m-brick-l:#C78A70;--m-brick-r:#9B766E;
+  --m-rose-t:#ECD0BF;--m-rose-l:#DDB0A0;--m-rose-r:#AA9090;
+  --m-ochre-t:#EAD6AE;--m-ochre-l:#D9BC82;--m-ochre-r:#A7997B;
+  --m-sage-t:#CFD7BE;--m-sage-l:#A9BD9F;--m-sage-r:#86998F;
+  --m-slate-t:#BFC8C7;--m-slate-l:#8DA3AF;--m-slate-r:#72879A;
+  --m-plum-t:#CBBDBC;--m-plum-l:#A38E9B;--m-plum-r:#81788C;
+  --m-stone-t:#E6E0D1;--m-stone-l:#D3CEC1;--m-stone-r:#A3A5A7;
+  --m-tile-t:#7D8A8F;--m-tile-l:#5C6F79;--m-tile-r:#506374;
+  --m-teal-t:#42A08B;--m-teal-l:#138A74;--m-teal-r:#1D7671;
+  --m-ink-t:#556063;--m-ink-l:#2B3A42;--m-ink-r:#2D3E4E;
+  --m-wood-t:#F1C886;--m-wood-l:#E6A33A;--m-wood-r:#B08748;
+  --m-far-t:#F3E9D5;--m-far-l:#E9DEC8;--m-far-r:#D1C4B0;
+  --m-leaf-t:#65A48A;--m-leaf-l:#3F8F73;--m-leaf-r:#3B7970;
+  --m-leafb-t:#B7CFB3;--m-leafb-l:#7FAE8B;--m-leafb-r:#688F81;
+  --m-trunk-t:#C0A88F;--m-trunk-l:#8E6A4B;--m-trunk-r:#735F54;
+  /* 街区材质完 */
+}
+[data-theme=dark]{
+  --desk:#0E1315;--surface:#1B2328;--surface-alt:#26313A;--surface-inset:#222B31;
+  --ink:#F1EEE8;--ink-2:#C3CCD1;--ink-3:#9AA7AF;--ink-inv:#0B1916;
+  --line:rgba(241,238,232,.14);--line-strong:rgba(241,238,232,.34);
+  --teal:#1FB296;--teal-hover:#2BC7A9;--teal-ink:#4BD6BA;--teal-soft:rgba(31,178,150,.16);--teal-soft-strong:rgba(31,178,150,.26);
+  --coral:#F07246;--coral-ink:#FF9470;--coral-soft:rgba(240,114,70,.14);--gutter:rgba(0,0,0,.3);
+  /* 第一课两店的橱窗与店牌 */
+  --p-board-ink:#F5F2EB;--p-glass:#2C5A56;--p-plaster:#1D272D;--p-tile:#2A363D;--p-wood:#8F6844;--p-wood-d:#6B4A2C;--p-wood-l:#A9805A;
+  --p-jar:#E9E2D2;--p-line:#0D1418;
+  --p-cap:#1A9E84;--p-cap-d:#0F5F50;--p-cap-l:#5CC9B2;
+  --p-board:#0C1317;--p-ghost:#A9BDB9;--p-text:#E7E3DA;
+  /* 街区材质：每种颜色依次是顶面、受光面、背光面，由 design/tones.py 从底色推出 */
+  --g-road:#1D282F;--g-walk:#2A363D;--g-curb:#35434B;--g-paint:#8C9A9C;--g-grass:#26383A;--g-water:#1C3540;--g-shadow:rgba(2,7,11,.42);--g-gap:#2B1D09;--g-shine:rgba(255,236,190,.4);--g-walk-far:#222D34;--g-zebra:#34424A;--w-far:#4C5558;--short:#CB4420;--board-paper:#E9DFC9;--board-ink:#172126;
+  --w-lit:#FFD27A;--w-dim:#34505B;--w-shine:rgba(255,255,255,.12);--w-lamp:#FFD98C;--w-glow:1;--skin:#A98367;--go:#35D0B0;--go-deep:#0B7A66;--go-soft:rgba(53,208,176,.2);--go-mid:rgba(53,208,176,.5);
+  --m-cream-t:#656D6D;--m-cream-l:#5C615F;--m-cream-r:#383D3E;
+  --m-brick-t:#5A5555;--m-brick-l:#504543;--m-brick-r:#312C2E;
+  --m-rose-t:#616064;--m-rose-l:#585253;--m-rose-r:#353438;
+  --m-ochre-t:#60645B;--m-ochre-l:#565649;--m-ochre-r:#343632;
+  --m-sage-t:#526463;--m-sage-l:#465653;--m-sage-r:#2B3737;
+  --m-slate-t:#495C68;--m-slate-l:#3C4D59;--m-slate-r:#25313A;
+  --m-plum-t:#505662;--m-plum-l:#444652;--m-plum-r:#2A2D37;
+  --m-stone-t:#5E696D;--m-stone-l:#545C5F;--m-stone-r:#333A3E;
+  --m-tile-t:#3B4D58;--m-tile-l:#2C3C46;--m-tile-r:#1C2730;
+  --m-teal-t:#25766D;--m-teal-l:#136A5E;--m-teal-r:#0D423E;
+  --m-ink-t:#2C3D48;--m-ink-l:#1B2A33;--m-ink-r:#121D25;
+  --m-wood-t:#B8904B;--m-wood-l:#BC8937;--m-wood-r:#6F5427;
+  --m-far-t:#656E6F;--m-far-l:#5C6161;--m-far-r:#373D3F;
+  --m-leaf-t:#345A59;--m-leaf-l:#244B47;--m-leaf-r:#173030;
+  --m-leafb-t:#455F5D;--m-leafb-l:#38514C;--m-leafb-r:#223433;
+  --m-trunk-t:#4A4B4A;--m-trunk-l:#3D3A37;--m-trunk-r:#252627;
+  /* 街区材质完 */
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--desk);-webkit-text-size-adjust:100%;scroll-padding:72px 0 90px;color-scheme:light}
+[data-theme=dark]{color-scheme:dark}
+body{margin:0;color:var(--ink);background:var(--desk);font:400 16px/1.75 var(--serif);font-variant-numeric:tabular-nums lining-nums;overflow-wrap:anywhere}
+h1,h2,h3,h4,p,ol,ul,dl,dd,figure,fieldset,table{margin:0;padding:0}
+fieldset{border:0;min-width:0}ol,ul{list-style:none}
+h1,h2,h3{font-weight:700;text-wrap:balance}
+svg{display:block;max-width:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+button:disabled{cursor:not-allowed;opacity:.45}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:3px}
+[tabindex="-1"]:focus{outline:0}
+.pos{color:var(--teal-ink)}.neg{color:var(--coral-ink)}
+.noscript{max-width:40em;margin:20vh auto;padding:0 20px}
+
+body{margin:0;background:var(--desk);color:var(--ink);font:18px/1.7 Georgia,"Iowan Old Style","Times New Roman",serif}
+.top{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;padding:8px 24px;background:var(--surface);border-bottom:1px solid var(--line-strong);font:500 15px/1.4 system-ui,sans-serif}
+.top a,.next a{display:inline-flex;align-items:center;min-height:44px}.top a:first-child{margin-right:auto;font-weight:700}
+main{box-sizing:border-box;max-width:800px;margin:0 auto;padding:36px 40px 72px;background:var(--surface);overflow-wrap:break-word}
+a{color:var(--teal-ink);text-underline-offset:.19em}a:focus-visible,summary:focus-visible,.tab-wrap:focus-visible{outline:2px solid var(--teal-ink);outline-offset:2px}
+h1{margin:0 0 24px;padding-bottom:18px;border-bottom:2px solid var(--ink);font-size:40px;line-height:1.2;text-wrap:balance}
+h2{margin:1.9em 0 .6em;font-size:1.45em;line-height:1.3;text-wrap:balance}h2::before{content:"";display:block;width:34px;height:4px;margin-bottom:12px;background:var(--teal)}h3{margin:1.5em 0 .5em;font-size:1.12em;line-height:1.4}
+p,ul,ol,pre,blockquote{margin:0 0 1em}ul{padding-inline-start:1.4em;list-style:disc}ol{padding-inline-start:1.6em;list-style:decimal}li{margin:.35em 0}
+blockquote{padding:14px 22px;border-top:2px solid var(--teal);background:var(--surface-inset)}blockquote p:last-child{margin:0}
+details{margin:1.2em 0;border-block:1px solid var(--line-strong)}summary{padding:.75em 0;color:var(--teal-ink);font:600 16px/1.5 system-ui,sans-serif;cursor:pointer}
+code{padding:2px 4px;background:var(--surface-alt);font:.86em/1.6 var(--font-mono);overflow-wrap:anywhere}pre{overflow:auto;padding:14px 18px;background:var(--surface-alt)}pre code{padding:0;overflow-wrap:normal}
+.tab-wrap{overflow-x:auto;margin:1em 0}table{min-width:100%;border-collapse:collapse;font:15px/1.5 system-ui,sans-serif;overflow-wrap:normal}th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{border-bottom:1.5px solid var(--ink)}
+.play{display:inline-block;padding:12px 20px;background:var(--teal-ink);color:var(--ink-inv);font:600 17px/1.4 system-ui,sans-serif;text-decoration:none}
+.list{padding:0;list-style:none}.list li{margin:0;border-bottom:1px solid var(--line)}.list a{display:grid;grid-template-columns:2.4em 1fr;padding:14px 0;text-decoration:none}.list b{color:var(--teal-ink);font-size:21px}.list strong{color:var(--ink);font-size:19px;line-height:1.4}.list span{grid-column:2;color:var(--ink-2);font-size:16px}
+.next{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;margin-top:40px;padding-top:12px;border-top:1px solid var(--line-strong);font:500 16px/1.4 system-ui,sans-serif}.note{color:var(--ink-2);font-size:16px}
+@media(max-width:650px){body{font-size:17px}main{padding:22px 18px 48px}.top{gap:4px 14px;padding:4px 18px;font-size:14px}@media(max-width:389px){.top{gap:4px 10px;padding:4px 12px;font-size:12.5px}}h1{font-size:29px}th,td{padding:7px 6px}table{font-size:13px}}
+
+body{font-family:var(--serif);line-height:1.9}h1{line-height:1.3}
+.command-flag{display:inline-block;max-width:100%}.lab{padding:12px 16px;background:var(--surface-inset);border-left:3px solid var(--teal);font:500 16px/1.7 var(--font-sans)}
+.list b{font-size:19px}.list strong{font-weight:400}.list li a{padding:11px 0}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="全站"><a href="index.html">动手学 AI 供应链</a><a href="../try.html">试玩</a><a href="../index.html">互动版</a></nav>
+<main>
+<h1>08　货只到了一半，先给哪家店？</h1>
+<p>早上九点，仓库打开车门。订了 24 箱海盐饼干，只到了 12 箱。剩下的这一轮不会来，下次到货是第 3 天开卖前。</p>
+<p>十家店都在等。甲店一件也没有。丁店还有 64 件，店长却说：“我至少还要 8 箱。”</p>
+<p><strong>丁在夸大吗？</strong> 这 12 箱，你怎么分？</p>
+<h2>先看丁店要得对不对</h2>
+<p>一箱 8 件。这批货要撑两天。</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>门店</th>
+<th style="text-align:right">甲</th>
+<th style="text-align:right">乙</th>
+<th style="text-align:right">丙</th>
+<th style="text-align:right">丁</th>
+<th style="text-align:right">戊</th>
+<th style="text-align:right">己</th>
+<th style="text-align:right">庚</th>
+<th style="text-align:right">辛</th>
+<th style="text-align:right">壬</th>
+<th style="text-align:right">癸</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>现在有</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">13</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">64</td>
+<td style="text-align:right">48</td>
+<td style="text-align:right">24</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">8</td>
+</tr>
+<tr>
+<td>每天要卖</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">64</td>
+<td style="text-align:right">48</td>
+<td style="text-align:right">24</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">8</td>
+</tr>
+</tbody>
+</table></div>
+<details><summary>算一算丁缺几箱，十家一共缺多少</summary>
+<p>丁两天要 128 件，有 64 件，正好缺 64 件，<strong>8 箱，没有夸大</strong>。它现在有的最多，缺的也最多。</p>
+<p>乙只剩 13 件，看着少，两天要 16 件，只缺 3 件。</p>
+<p>十家两天要 400 件，现有 205 件，加上 12 箱 96 件，一共 301 件。<strong>怎么分都至少缺 99 件。</strong> 最多满足 75.25% 的需求。</p>
+<p>先把这个数告诉大家，就不用再争“能不能都保证 95%”，只剩下“这 12 箱给谁”。</p>
+</details>
+<h2>三种分法</h2>
+<p>总部有一条承诺：两天内缺 8 件以上的店，至少给一箱。现在有三个人各提了一种分法。</p>
+<ul>
+<li><strong>平均分</strong>：每店一样多。</li>
+<li><strong>按缺口分</strong>：缺得多的多给。</li>
+<li><strong>先保底，再按缺口分</strong>：先给每家缺 8 件以上的店一箱，剩下的按还缺多少分。</li>
+</ul>
+<p>箱子不能拆。算出来带小数时，先给整数箱，剩下的箱子按小数从大到小，每店再给一箱。小数一样，按甲到癸的顺序。</p>
+<p>打开<a download="" href="../book/network/forms/08-blank.csv" title="保存 network/forms/08-blank.csv">限量分货空表</a>，三种分法各填十行。<strong>填之前先猜：哪种卖得最多？哪种会让最差的店好过一点？</strong></p>
+<details><summary>表里几列怎么填</summary>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>列</th>
+<th>写法（第二行）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>覆盖需求</td>
+<td><code>=E2*(F2-1)</code>，F 列填下次到货日 3</td>
+</tr>
+<tr>
+<td>净缺件</td>
+<td><code>=MAX(0,G2-D2)</code></td>
+</tr>
+<tr>
+<td>保底箱</td>
+<td><code>=IF(H2&gt;=8,1,0)</code></td>
+</tr>
+<tr>
+<td>售出</td>
+<td><code>=MIN(G2,D2+8*J2)</code></td>
+</tr>
+<tr>
+<td>未满足</td>
+<td><code>=G2-K2</code></td>
+</tr>
+<tr>
+<td>余件</td>
+<td><code>=D2+8*J2-K2</code></td>
+</tr>
+<tr>
+<td>满足率</td>
+<td><code>=IF(G2=0,"",K2/G2)</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>“批次总箱”每行都抄 12，只是为了方便筛选，汇总时算一次。第 3 天早上有新货，所以第 3 天的需求不算。</p>
+</details>
+<details><summary>按缺口分，那一箱小数怎么给</summary>
+<p>十家一共缺 195 件。每店应得的箱数是 12 × 自己缺的 ÷ 195。</p>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>门店</th>
+<th style="text-align:right">缺几件</th>
+<th style="text-align:right">先给</th>
+<th style="text-align:right">余数</th>
+<th style="text-align:right">最后</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>甲</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">192</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>乙</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">36</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>丙</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>丁</td>
+<td style="text-align:right">64</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">183</td>
+<td style="text-align:right">4</td>
+</tr>
+<tr>
+<td>戊</td>
+<td style="text-align:right">48</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">186</td>
+<td style="text-align:right">3</td>
+</tr>
+<tr>
+<td>己</td>
+<td style="text-align:right">24</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">93</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>庚</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">192</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>辛</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">96</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>壬</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">96</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>癸</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">96</td>
+<td style="text-align:right">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>“余数”除以 195，就是剩下的小数。先给出 6 箱，剩 6 箱依次给甲、庚、戊、丁、辛、壬。癸跟辛、壬一模一样，只因为排在后面，就没拿到。</p>
+<p>先保底时，八家店各拿一箱后，每家还缺的件数要减掉 8，再分剩下的 4 箱：丁 1 箱、戊 1 箱，最后两箱给丁和己。</p>
+</details>
+<details><summary>三张单放在一起看</summary>
+<div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>分法</th>
+<th style="text-align:right">卖出</th>
+<th>最差的店</th>
+<th>漏了谁</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>平均</td>
+<td style="text-align:right">280</td>
+<td>丁 56.25%</td>
+<td>无</td>
+</tr>
+<tr>
+<td>按缺口</td>
+<td style="text-align:right">301</td>
+<td>甲、癸 50%</td>
+<td><strong>癸</strong></td>
+</tr>
+<tr>
+<td>先保底</td>
+<td style="text-align:right">301</td>
+<td>甲 50%</td>
+<td>无</td>
+</tr>
+</tbody>
+</table></div>
+<p>甲到癸各分到几箱：</p>
+<ul>
+<li>平均：2、2、1、1、1、1、1、1、1、1</li>
+<li>按缺口：1、0、0、4、3、1、1、1、1、0</li>
+<li>先保底：1、0、0、3、2、2、1、1、1、1</li>
+</ul>
+<p><strong>平均分少卖 21 件，少赚 84 元。</strong> 乙拿到两箱，只用得上 3 件。丙本来就够，也拿到一箱。发出去的箱数平均了，顾客买到的机会没有。</p>
+<p><strong>按缺口分卖得最多，却漏掉了癸店</strong>，违反了总部的承诺。</p>
+<p><strong>先保底，一样卖 301 件，承诺也守住了。</strong> 签这张。</p>
+<p>但如果老板问“哪张能让最差的店好过一点”，答案反而是平均分。<strong>先问清楚要保什么，再选分法。</strong> 完整的格子见<a download="" href="../book/network/forms/08-example.csv" title="保存 network/forms/08-example.csv">填写示例</a>。</p>
+</details>
+<h2>怎么跟丁店长解释</h2>
+<p>先保底这张单，跟按缺口分相比，只动了四家店：</p>
+<ul>
+<li>丁、戊各少一箱，各少卖 8 件。</li>
+<li>己、癸各多一箱，各多卖 8 件。</li>
+</ul>
+<p>总数没变，是丁和戊的顾客替癸店让出了货。跟店长说的时候，把这四家都列出来，别只说“总销量没少”。</p>
+<p>分货前还可以给每家店多算一个数：<strong>再给它一箱，能多卖几件？</strong> 平均分的单子上，丁是 8 件，乙是 0 件。把乙的第二箱换给丁，车都不用多派，马上多卖 8 件。</p>
+<p>练习簿第 08 页也能试从乙调给丁，但它只保证总箱数不变。乙的两箱全让出去，自己会缺 3 件，少赚 12 元，页面不会提醒你。</p>
+<h2>如果只到了 6 箱</h2>
+<p>八家店都该保底，却只有 6 箱。<strong>你怎么填这张单？</strong></p>
+<details><summary>答案</summary>
+<p>先别填。承诺要 8 箱，差 2 箱，<strong>这张单没法签。</strong></p>
+<p>给每店写 0.75 箱，装车员没法执行。按顺序发给前六家，等于你自己取消了两家店的承诺。</p>
+<p>给调度这样写：</p>
+<blockquote>
+<p>暂停发单。甲、丁、戊、己、庚、辛、壬、癸八家店争 6 箱，还差 2 箱。先查能不能补齐。补不齐，请负责人决定哪两家这次不保底。</p>
+</blockquote>
+<p>负责人可能会问：放弃保底，最差的店最好能到多少？答案是 50%。要让每家都超过一半，甲要两箱，丁、戊、己、庚、辛、壬、癸各要一箱，至少 9 箱。</p>
+</details>
+<h2>练习与答案</h2>
+<ol>
+<li>丁的下次到货推迟到第 4 天，其他店不变。先保底这张单会怎么变？</li>
+<li>如果正好到了 8 箱，先保底后最差的是谁？要让十家店都到 60%，至少要几箱？</li>
+</ol>
+<details><summary>答案</summary>
+<p><strong>第 1 题。</strong> 丁要多撑一天，缺口从 64 件变成 128 件。它从 3 箱变成 4 箱，己从 2 箱变成 1 箱。己少卖 8 件。丁多拿了一箱，满足率还是掉到 50%，跟甲一样差。</p>
+<p><strong>第 2 题。</strong> 八家各一箱，甲只有 8 ÷ 16 = 50%，最差。丁 56.25%，戊约 58.33%，也没到 60%。这三家各再加一箱，<strong>至少 11 箱</strong>。</p>
+<p>上面到了 12 箱，甲却还停在 50%。按比例分，不会自动帮你守住 60% 这条线。真要守，得先把每家到 60% 需要的箱数留出来。</p>
+</details>
+<h2>离线复算与依据</h2>
+<p>在解压后的 <code>book</code> 目录运行，只需要 Python 3.11：</p>
+<p class="aux-text">只有这一页？<a download="" href="../downloads/%E5%8A%A8%E6%89%8B%E5%AD%A6AI%E4%BE%9B%E5%BA%94%E9%93%BE-%E9%9A%8F%E4%B9%A6%E5%AE%9E%E9%AA%8C.zip">下载随书实验包</a>，解压后进入 <code>book</code> 文件夹再运行命令。</p><pre class="single-command"><code class="language-sh">python3 <span class="command-flag">-m</span> network 08
+</code></pre>
+<p>对照<a download="" href="../book/network/expected/08.json" title="保存 network/expected/08.json">预期结果</a>时，<code>normal</code> 是正常情况，<code>delayed</code> 是丁晚一天到货，<code>insufficient</code> 是只到 6 箱。算法在<a download="" href="../book/network/__main__.py" title="保存 network/__main__.py">计算步骤</a>里。门店和需求都是编出来的，按每天需求不变来算。</p>
+
+<nav class="next" aria-label="翻页"><a href="ch07.html">← 上一篇</a><a href="index.html">目录</a><a href="ch09.html">下一篇 →</a></nav>
+</main>
+</body>
+</html>
