@@ -450,7 +450,7 @@
       stage.setAttribute('aria-label', '两店 16 小时销量与缺货标记对照')
       summaryWrap.before(stage)
 
-      const landmarks = new Set([6, 10, 14, 18, 21])
+      const landmarks = new Set([6, 8, 10, 12, 14, 16, 18, 20])
       const jumps = [
         {idx: 2, label: '08 时峰值'},
         {idx: 4, label: '10 时缺货起'},
@@ -1076,7 +1076,7 @@
     area.setAttribute('aria-label','比较两种交期的首单')
     wrap.replaceWith(area)
     area.innerHTML = `
-      <p class="first-tip">瓶数可填分数或保留至少两位小数。钱和箱数填准确值，不带单位。练习不签单，刷新后清空。</p>
+      <p class="first-tip">日均用 78/7 往下算，最后再留两位小数，也可以直接填分数。钱和箱数填准确值，不带单位。练习不签单，刷新后清空。</p>
       <div class="first-reasons"></div>
       <div class="first-actions"><button type="button">查第一处问题</button><button type="button" hidden>保存我的表 ↓</button></div>
       <div class="first-note" role="status"></div>`
@@ -1149,7 +1149,11 @@
       // 与 orders.first 一致，仅非零的预计瓶数可相差至多 0.005 瓶。
       const diff = 7n*n-BigInt(want)*d
       const tolerance = row<=2 && want ? 7n*d : 0n
-      return (diff<0n?-diff:diff)*200n>tolerance ? hints[row-1] : ''
+      const off = diff<0n?-diff:diff
+      if (off*200n<=tolerance) return ''
+      // 差不到 0.06 瓶，多半是日均先取了整，不是天数算错。
+      if (row<=2 && want && off*100n<=42n*d) return '很接近了，只差在取整。日均别先写成 11.14，用 78/7 一路算完，最后再留两位小数。'
+      return hints[row-1]
     }
     const warning = document.createElement('div')
     warning.id = 'first-warning'
@@ -1379,6 +1383,8 @@
       trail.length = 0
       current = null
       panel.showModal()
+      // 浏览器的后退键先在书里退，退完才合上书，不会直接离开。
+      if (!history.state?.reading) history.pushState({reading:true}, '')
     }
     if (!goingBack && current && id !== current) {
       const folds = Array.from(article.querySelectorAll('details'), el => el.open)
@@ -1491,6 +1497,8 @@
       read(raw)
     } else if (chapter && +chapter[1] >= 1 && +chapter[1] <= 34) {
       window.openChapter(+chapter[1])
+    } else if (raw === 'toc') {
+      read('toc')
     } else if (raw === 'tree-lab' || raw === 'ch14-tree-lab' || raw === 'tree-lab-heading' || raw === '亲手训练一棵树') {
       window.openChapter(14, '亲手训练一棵树')
     }
@@ -1498,7 +1506,14 @@
   window.addEventListener('hashchange', checkDeepHash)
   if (document.readyState === 'complete') checkDeepHash()
   else window.addEventListener('load', checkDeepHash, {once: true})
+  window.addEventListener('popstate', () => {
+    if (!panel.open) return
+    if (!trail.length) return panel.close()
+    history.pushState({reading:true}, '')
+    get('read-back').click()
+  })
   panel.addEventListener('close', () => {
+    if (!panel.open && history.state?.reading) history.back()
     if (panel.open || !returnPoint) return
     const {trigger, x, y} = returnPoint
     returnPoint = null

@@ -26615,7 +26615,7 @@ window.BookTrail = (() => {
           : `当前已摆 ${ev.canonicalLabel}（${ev.slots} 格 / ${ev.cost} 元）：${ev.infeasibleReason}。须同时满足不超 10 格且不超 100 元才可签单。`;
         constraintAlert = `<div class="shf-alert" role="alert">${escHtml(detail)}</div>`;
       } else if (ev.count === 0) {
-        constraintAlert = `<div class="shf-note">当前为空架（0 格 / 0 元）。请点左侧五款整托试摆，也可直接签空架体验结账。</div>`;
+        constraintAlert = `<div class="shf-note">当前为空架（0 格 / 0 元）。请点清单里的五款整托试摆，也可直接签空架体验结账。</div>`;
       } else {
         const nextHint = otherSigned
           ? `你已封存${sceneLabel(otherScene)}（${otherSigned.canonicalLabel}），签下本单后将同时揭晓两情景最优对照、排序与 32 组合全账。`
@@ -26712,7 +26712,7 @@ window.BookTrail = (() => {
         ? `你签下的 ${signedEv.canonicalLabel} 恰好是本情景的穷举最优（${optEv.gross} 元），比每格排序 ${greedy.pickedCode}（${greedyEv.gross} 元）多挣 ${optEv.gross - greedyEv.gross} 元。`
         : diffVsOpt === 0
           ? `你签下的 ${signedEv.canonicalLabel} 与穷举最优同为 ${optEv.gross} 元（${signedEv.cost} 元 vs ${optEv.cost} 元）。`
-          : `你签下的 ${signedEv.canonicalLabel} 本情景毛利 ${signedEv.gross} 元，与穷举最优 ${optEv.canonicalLabel}（${optEv.gross} 元）相差 ${fmtSigned(diffVsOpt, "元")}。可点下方按钮装入货架对比，或点击「改判重摆」重新签单。`;
+          : `你签下的 ${signedEv.canonicalLabel} 本情景毛利 ${signedEv.gross} 元，与穷举最优 ${optEv.canonicalLabel}（${optEv.gross} 元）相比少 ${-diffVsOpt} 元。可点下方按钮装入货架对比，或点击「改判重摆」重新签单。`;
 
       return `
         <div class="shf-panel-box">
@@ -27145,10 +27145,10 @@ window.BookTrail = (() => {
           const aceAct = rows.find(r => normalizeCode(r.keys) === "ACE").act;
           const abcAct = rows.find(r => normalizeCode(r.keys) === "ABC").act;
           const cmpLine = eVal === 3
-            ? `E 实际降为 3 人（总到店 32 人）时：冻结的 ACE 实际毛利由预计 56 元降为 <b>53 元</b>（−3 元），低于冻结的 ABC 实际 <b>54 元</b>（差 −1 元）；但前四期预测（8、8、7、6、4）与原预计表（ACE 56 / ABC 54）保持不变。`
+            ? `E 实际降为 3 人（总到店 32 人）时：冻结的 ACE 实际毛利由预计 56 元降为 <b>53 元</b>（−3 元），比冻结的 ABC 实际 <b>54 元</b>少 1 元；但前四期预测（8、8、7、6、4）与原预计表（ACE 56 / ABC 54）保持不变。`
             : eVal === 4
               ? `当前为原题基准（实际首选 8、8、7、6、4，与预测恰好相等），用于隔离排架与转购；点上方「追加变式 E ＝ 3 人」即可核对 ACE 53 元对 ABC 54 元。`
-              : `当第五期实际 E 为 ${eVal} 人（其余四款不变，总到店 ${actualDemand.reduce((a, b) => a + b, 0)} 人）时：冻结 ACE 实际 <b>${aceAct.gross} 元</b>，冻结 ABC 实际 <b>${abcAct.gross} 元</b>（差 ${fmtSigned(aceAct.gross - abcAct.gross, "元")}），原预测与原预计毛利锁定不变。`;
+              : `当第五期实际 E 为 ${eVal} 人（其余四款不变，总到店 ${actualDemand.reduce((a, b) => a + b, 0)} 人）时：冻结 ACE 实际 <b>${aceAct.gross} 元</b>，冻结 ABC 实际 <b>${abcAct.gross} 元</b>（${aceAct.gross === abcAct.gross ? "两单打平" : `ACE ${aceAct.gross > abcAct.gross ? "多" : "少"} ${Math.abs(aceAct.gross - abcAct.gross)} 元`}），原预测与原预计毛利锁定不变。`;
           frozenOut.innerHTML = `
             <div class="shf-verdict-note${eVal !== 4 ? " is-changed" : ""}" role="status">
               <strong>实际首选：${actualDemand.join("、")}（原预测仍为 ${forecast.join("、")} 不变）</strong>
@@ -29104,7 +29104,7 @@ window.BookTrail = (() => {
       let pickSummary;
       if (j.mode === "pick") {
         if (!j.picked.length) {
-          pickSummary = "尚未取样：请在上方证据明细中点选 <strong>2 条</strong>封库前有效成交，或改选右侧拒估项。";
+          pickSummary = "尚未取样：请在上方证据明细中点选 <strong>2 条</strong>封库前有效成交，或改选上面的拒估项。";
         } else {
           const names = j.picked.map(u => {
             const ent = ds.preMayEntries.find(x => x.uid === u);
@@ -29467,15 +29467,36 @@ window.BookTrail = (() => {
         const t5Close = ds.detail.T5.close.map(r => `${r.id}（${fmtInt(ds.cars[r.id].km)}公里，差${fmtInt(r.dist)}）`).join("与");
         boundaryNotes.push(`<strong>适用边界示例 · 单边外推：</strong>放宽条件后，T5（75,000 公里）拉入了 ${t5Close}。参考车全部落在 T5 左侧，库里没有七万公里以上的实收样本；即便共同误差账面下降，也只是单辆车碰巧接近，不能把远距外推当成高里程估价可靠的证据。`);
       }
+      // 几项可以叠着改。下面的话都拿「其余条件不变、只还原这一项」的结果作对照。
+      const without = patch => prepareDataset(Object.assign({}, ds.opts, patch));
       if (e.k === 1) {
-        boundaryNotes.push(`<strong>只留 1 辆的脆弱性：</strong>共同误差由 2,333.33 元恶化为 ${fmtMoney(sn.commonMae)} 元；且未售的 T2（距 H5、H6 同差 3,000）与 T6（距 H2、H3 同差 5,000）仅凭车号字典序二选一，单车估值随编号波动 4,000–8,000 元。`);
+        const near2 = without({ k: 2 }).stats.near;
+        const from = near2.commonMae, to = sn.commonMae;
+        const errText = from === null || to === null ? ""
+          : from === to ? `共同误差仍是 ${fmtMoney(to)} 元；`
+          : near2.common.join() !== sn.common.join() ? `共同误差由 ${fmtMoney(from)} 元（${near2.common.length} 车）变为 ${fmtMoney(to)} 元（${sn.common.length} 车），两次比的车不同；`
+          : `共同误差由 ${fmtMoney(from)} 元${to > from ? "恶化" : "降"}为 ${fmtMoney(to)} 元；`;
+        const ties = ds.cohort.map(c => ds.detail[c.id])
+          .filter(d => d.near !== null && d.inWindow.length > 1 && d.inWindow[0].dist === d.inWindow[1].dist);
+        const tieText = ties.length
+          ? `${ties.map(d => `${d.car.id}（距 ${d.inWindow[0].id}、${d.inWindow[1].id} 同差 ${fmtInt(d.inWindow[0].dist)}）`).join("与 ")}只能按车号先后二选一，换成另一辆，估值会差 ${ties.map(d => fmtInt(Math.abs(d.inWindow[0].price - d.inWindow[1].price))).join("、")} 元。`
+          : "一辆车的成交价，碰巧的成分太大。";
+        boundaryNotes.push(`<strong>只留 1 辆的脆弱性：</strong>${errText}${tieText}`);
       }
       if (e.dropId) {
-        const newlyRefused = ds.cohort.filter(c => ds.detail[c.id].reasonCode === "window" && c.id !== "T5").map(c => c.id);
-        boundaryNotes.push(`<strong>剔除 ${e.dropId} 后的连锁反应：</strong>甲级中位数变为 ${fmtMoney(ds.detail.T1.base)} 元${newlyRefused.length ? `，且 ${newlyRefused.join("、")} 因窗内只剩 1 辆转为拒估` : ""}，近邻覆盖降至 ${sn.covered.length}/8，跌破 6/8 试用线。`);
+        const full = without({ dropId: "" });
+        const refused = ds.cohort.map(c => c.id).filter(id => full.detail[id].near !== null && ds.detail[id].near === null);
+        const was = full.stats.near.covered.length, now = sn.covered.length;
+        const line = now >= 6 ? "仍达到" : was >= 6 ? "跌破" : "仍低于";
+        boundaryNotes.push(`<strong>剔除 ${e.dropId} 后的连锁反应：</strong>甲级中位数变为 ${fmtMoney(ds.detail.T3.base)} 元${refused.length ? `，且 ${refused.join("、")} 因窗内不足 ${e.k} 辆转为拒估` : ""}，近邻覆盖${was === now ? "仍为" : `由 ${was}/8 降至`} ${now}/8，${line} 6/8 试用线。`);
       }
       if (e.varT3Low) {
-        boundaryNotes.push(`<strong>小样本脆弱性：</strong>仅把 T3 一张凭证从 94,000 改作 89,000 元，三车结论就从保留基准翻成试用近邻；说明 3 辆已售样本不足以单独支撑长期规则切换，且假设改数不得写回历史账。`);
+        const passes = set => {
+          const n = set.stats.near, b = set.stats.base;
+          return n.covered.length * 4 >= set.total * 3 && n.commonMae !== null && n.commonMae < b.commonMae;
+        };
+        const flipped = passes(ds) !== passes(without({ t3Sale: null }));
+        boundaryNotes.push(`<strong>小样本脆弱性：</strong>把 T3 一张凭证从 94,000 改作 89,000 元，${flipped ? `${sn.common.length} 车的结论就从保留基准翻成试用近邻；说明 ${sn.common.length} 辆已售样本不足以单独支撑长期规则切换，且` : "在当前这组条件下结论没有翻转。"}假设改数不得写回历史账。`);
       }
       if (!boundaryNotes.length) {
         boundaryNotes.push(`<strong>提示：</strong>试着点上方「±21,000 公里」「只留 1 辆」或「剔除 H1」，即可现场看到覆盖率、共同误差与单边外推边界如何联动变化。`);
@@ -29541,7 +29562,7 @@ window.BookTrail = (() => {
           <div class="nb-ctrl-group">
             <div class="nb-ctrl-label">4 · 单车假设联动<span>对照正文改级与改凭证假设</span></div>
             <div class="nb-opts" role="group" aria-label="单车假设开关">
-              ${optBtn("varT1Eth", "toggle", "T1 首检改乙（基准/近邻→82,000）", e.varT1Eth)}
+              ${optBtn("varT1Eth", "toggle", "T1 首检改乙", e.varT1Eth)}
               ${optBtn("varT3Low", "toggle", "假设 T3 实售改为 89,000 元", e.varT3Low)}
             </div>
           </div>
@@ -31095,7 +31116,7 @@ window.BookTrail = (() => {
     if (item.id === "Q05") {
       if (groupKey === "fixed") return "表单写「含运」，固定组未进队列（完=空），属漏报。";
       if (item.isLate) {
-        return `助手圈词「按件附件按箱」入队，但被前面 Q04 占去工时，排到 ${item.start}→${item.end} 分才查完，超限时 ${item.limit} 分 ${item.overBy} 分钟（报出太晚，记逾期命中）。`;
+        return `助手圈词「按件附件按箱」入队，但被前面 Q04 占去工时，排到 ${item.start}→${item.end} 分才查完，限时 ${item.limit} 分，晚了 ${item.overBy} 分钟（记逾期命中）。`;
       }
       if (item.isExact) {
         return `助手圈词入队，于 ${item.start}→${item.end} 分查完，与限时 ${item.limit} 分刚好到点，记按时命中。`;
@@ -31108,7 +31129,7 @@ window.BookTrail = (() => {
     if (item.id === "O05") {
       if (groupKey === "fixed") return "表单 800 元未超限，固定组未进队列（完=空），属漏报。";
       if (item.isLate) {
-        return `助手圈词「第二份扫描件」入队，排在第 ${item.queueRank} 位，于 ${item.start}→${item.end} 分查完，超限时 ${item.limit} 分 ${item.overBy} 分钟（报出太晚，记逾期命中）。`;
+        return `助手圈词「第二份扫描件」入队，排在第 ${item.queueRank} 位，于 ${item.start}→${item.end} 分查完，限时 ${item.limit} 分，晚了 ${item.overBy} 分钟（记逾期命中）。`;
       }
       if (item.isExact) {
         return `助手圈词入队，于 ${item.start}→${item.end} 分查完，与限时 ${item.limit} 分刚好到点，记按时命中。`;
@@ -31426,7 +31447,7 @@ window.BookTrail = (() => {
       const openId = qState.openId && aidDay.byId[qState.openId] ? qState.openId : null;
 
       const dayCallout = day === "二"
-        ? `<div class="q-callout is-warn"><strong>第二天拖晚链条：</strong>加助手组第 2 张 <strong>Q04</strong>（圈词「另付」，实为正常件误报）占用 <code>4→7</code> 分，把后续 <strong>Q05</strong> 推到 <code>7→11</code> 分（超限时 9 分 2 分钟，报出太晚）、<strong>O05</strong> 推到 <code>11→14</code> 分（超限时 12 分 2 分钟，报出太晚）。原装订夹在中间的 <strong>O04</strong> 未进队列（完=空，正确静默）。</div>`
+        ? `<div class="q-callout is-warn"><strong>第二天拖晚链条：</strong>加助手组第 2 张 <strong>Q04</strong>（圈词「另付」，实为正常件误报）占用 <code>4→7</code> 分，把后续 <strong>Q05</strong> 推到 <code>7→11</code> 分（限时 9 分，晚 2 分钟）、<strong>O05</strong> 推到 <code>11→14</code> 分（限时 12 分，晚 2 分钟）。原装订夹在中间的 <strong>O04</strong> 未进队列（完=空，正确静默）。</div>`
         : `<div class="q-callout"><strong>第一天核对要点：</strong>固定组与加助手组先查硬拦 <strong>Q01</strong>（<code>0→3</code> 分，限 3 分<strong>刚好到点</strong>）。加助手组随后查 <strong>O01</strong>（<code>3→7</code> 分，限 7 分<strong>刚好到点</strong>），再查 <strong>O02</strong>（<code>7→9</code> 分，正常件白花 2 分钟记误报）；<strong>Q02</strong> 两组均未进队列，属漏报（完=空）。</div>`;
 
       const legendHtml = `<div class="q-legend" aria-label="图例说明">
@@ -31470,6 +31491,13 @@ window.BookTrail = (() => {
       if (e.target.closest("[data-q-reveal-toggle]")) {
         e.stopPropagation();
         qState.revealed = !qState.revealed;
+        if (!qState.revealed) {
+          // 重练从空白开始，不留上一遍的作答和批改。
+          for (const id of Object.keys(choices)) delete choices[id];
+          qState.errors = {};
+          qState.statusMsg = "";
+          qState.statusWarn = false;
+        }
         if (qState.revealed && !qState.openId) {
           qState.openId = qState.day === "二" ? "Q05" : "O01";
         }
@@ -31615,7 +31643,7 @@ window.BookTrail = (() => {
       return Math.max(f.min, Math.min(f.max, v));
     }
 
-    function renderVar(focusSel) {
+    function renderVar(focusSel, dragging) {
       const f = FACTORS[qState.varFactor];
       const val = clampVal(f, qState.varVal);
       qState.varVal = val;
@@ -31665,7 +31693,7 @@ window.BookTrail = (() => {
 
       const maxScale = Math.max(MAX_MIN, Math.ceil(curAid.counts.minutes / 3) * 3);
 
-      box.innerHTML = `<header class="q-head">
+      const html = `<header class="q-head">
           <h3 class="q-title">单因素受控变式试算</h3>
           <span class="q-meta">一次只改 1 项 · 其余 9 份原件与费率锁定原值</span>
         </header>
@@ -31694,11 +31722,30 @@ window.BookTrail = (() => {
         </div>
         <div class="q-lanes-head">
           <h4>${DAY_NAMES[day]}重排后逐单完成时与限时对齐</h4>
-          <span>原装订顺 #1–#5 · 同比例分钟尺</span>
+          <span>原装订顺序 #1–#5 · 同比例分钟尺</span>
         </div>
         <div class="q-lanes">${renderLanes(curFix, curAid, maxScale, null, false)}</div>
         ${renderSummary(curEval, isBase ? "原版基线" : `变式（${f.title}=${val}分）`)}
         <p class="q-var-foot">离线回放计算（调用费始终覆盖全部 10 份共 2 元），未接入任何模型；仅用于手算核对与敏感度试算，不代表真实门店收益或损失节省。</p>`;
+
+      if (dragging) {
+        // 拖动时滑块留在原处，只换读数和结果。整块重画会打断这次拖动。
+        const next = document.createElement("section");
+        next.innerHTML = html;
+        const ctrl = box.querySelector(".q-var-ctrl");
+        const fresh = next.querySelector(".q-var-ctrl");
+        for (const sel of [".q-var-ctrl-head", ".q-var-diff"]) {
+          ctrl.querySelector(sel).replaceWith(fresh.querySelector(sel));
+        }
+        for (const dir of ["-1", "1"]) {
+          const sel = `[data-q-var-step="${dir}"]`;
+          ctrl.querySelector(sel).disabled = fresh.querySelector(sel).disabled;
+        }
+        while (ctrl.nextElementSibling) ctrl.nextElementSibling.remove();
+        while (fresh.nextElementSibling) box.append(fresh.nextElementSibling);
+        return;
+      }
+      box.innerHTML = html;
 
       restoreFocus(box, focusSel);
     }
@@ -31715,7 +31762,7 @@ window.BookTrail = (() => {
       if (e.target.id === "q-var-range") {
         e.stopPropagation();
         qState.varVal = Number(e.target.value);
-        renderVar("#q-var-range");
+        renderVar(null, true);
       }
     });
 
@@ -31723,7 +31770,7 @@ window.BookTrail = (() => {
       if (e.target.id === "q-var-range") {
         e.stopPropagation();
         qState.varVal = Number(e.target.value);
-        renderVar("#q-var-range");
+        renderVar(null, true);
       }
     });
 
@@ -32090,7 +32137,7 @@ window.BookTrail = (() => {
       } else {
         const other = ev.best.key === "B" ? ev.C : ev.B;
         const policyDiff = ev.best.weightedQ - other.weightedQ;
-        verdictSub = `当前条件下，全网最高为${ev.best.name}（${fmtQuarter(ev.best.weightedQ)} 元），相比${other.name}（${fmtQuarter(other.weightedQ)} 元）相差 ${fmtQuarter(Math.abs(policyDiff))} 元。${ev.tieNote}`;
+        verdictSub = `当前条件下，全网最高为${ev.best.name}（${fmtQuarter(ev.best.weightedQ)} 元），相比${other.name}（${fmtQuarter(other.weightedQ)} 元）多 ${(policyDiff / TRIPS).toFixed(2)} 元。${ev.tieNote}`;
       }
 
       let flipBanner = "";
@@ -32098,7 +32145,7 @@ window.BookTrail = (() => {
         const flipped = ev.best.key !== baseEv.best.key;
         const flipWord = flipped
           ? `结论已反转：由新城初始的「${baseEv.best.name}」改为「${ev.best.name}」`
-          : `结论未反转（仍以「${ev.best.name}」最高），但收益与打平门槛已变`;
+          : `结论未反转（仍以「${ev.best.name}」最高），各线数字见下方`;
         flipBanner = `<div class="city-flip-banner">相对新城初始已改动：${diffs.join("、")} · ${flipWord}</div>`;
       }
 
@@ -32279,7 +32326,7 @@ window.BookTrail = (() => {
           <span class="city-source">合成练习 · 1 箱 = ${BOX} 件 · 勿把历史频率当真实概率</span>
         </div>
         <div class="city-old-clue">
-          <p><strong>保留老城线索（售 ${oldCity.price} / 进 ${oldCity.cost}，贡献 ${oldCity.price - oldCity.cost} 元/件）：</strong>乙线费 ${oldCity.bFee} 元（${oldCity.bOn}/${TRIPS} 准，少卖 ${oldEval.B.M} 件）净增 <strong class="neg">${fmtInt(oldEval.B.onTime)} 元</strong>；丙线费 ${oldCity.cFee} 元（${oldCity.cOn}/${TRIPS} 准，少卖 ${oldEval.C.M} 件）净增 <strong class="pos">${fmtInt(oldEval.C.onTime)} 元</strong>。</p>
+          <p><strong>保留老城线索（售 ${oldCity.price} / 进 ${oldCity.cost}，贡献 ${oldCity.price - oldCity.cost} 元/件）：</strong>乙线费 ${oldCity.bFee} 元（${oldCity.bOn}/${TRIPS} 准${signed ? `，少卖 ${oldEval.B.M} 件）净增 <strong class="neg">${fmtInt(oldEval.B.onTime)} 元</strong>` : "）"}；丙线费 ${oldCity.cFee} 元（${oldCity.cOn}/${TRIPS} 准${signed ? `，少卖 ${oldEval.C.M} 件）净增 <strong class="pos">${fmtInt(oldEval.C.onTime)} 元</strong>` : "）"}。${signed ? "" : "两条线的净增先自己算，签单后再核对。"}</p>
           <button type="button" class="city-link-btn" data-go="ch07">回看第 07 章</button>
         </div>
         ${renderStage(p, ev)}
@@ -32967,7 +33014,7 @@ window.BookFirstOrder = (() => {
             ? "left:calc(100% - 2px)"
             : `left:calc(${threshPos.toFixed(4)}% - 1px)`;
       const threshLabel = res.reachable
-        ? `回本线：至少提前 ${res.threshold} 天（第 ${R - res.threshold} 天前售出）`
+        ? `回本线：至少提前 ${res.threshold} 天（最晚第 ${R - res.threshold} 天售出）`
         : res.threshold === null
           ? "当前日抵回额不大于 0，不可回本"
           : `期内不可回本：最快需提前 ${res.threshold} 天（已超原余 ${R} 天）`;
@@ -33329,7 +33376,8 @@ window.BookFirstOrder = (() => {
 
     function applyPreset(name) {
       if (name === "zero") {
-        st.d = 0; st.dRaw = "0";
+        st.d = 0; st.dRaw = "0"; st.w = 0; st.wRaw = "0";
+        st.R = cfg.remaining; st.RRaw = String(cfg.remaining);
       } else if (name === "immed14") {
         st.mode = "confirmed"; st.R = cfg.remaining; st.RRaw = String(cfg.remaining);
         st.d = 14; st.dRaw = "14"; st.w = 0; st.wRaw = "0";
@@ -33800,7 +33848,7 @@ window.BookFirstOrder = (() => {
       if (!mf.empty && mf.ok) {
         const val = mf.cents;
         const cmp = val <= 2323
-          ? "低于每天更新上限（23.23 元），两列在该价下都愿发。"
+          ? "没有超过每天更新上限（23.23 元），两列在该价下都愿发。"
           : val <= 2439
             ? "落在两列之间：固定八成愿发（上限 24.39 元），每天更新停发（上限 23.23 元）。"
             : val === 2440
@@ -34407,7 +34455,9 @@ window.BookFirstOrder = (() => {
       if (step) {
         e.stopPropagation();
         const delta = Number(step.dataset.fcStep);
-        const next = Math.max(0, Math.min(MAX_FARE_CENTS, state.lastFareCents + delta));
+        // 手填后没点重算就按加减，从读者填的数接着算。
+        const typed = parseFareInput(state.fareInput);
+        const next = Math.max(0, Math.min(MAX_FARE_CENTS, (typed.ok ? typed.cents : state.lastFareCents) + delta));
         state.lastFareCents = next;
         state.fareInput = fmtCents(next, false, false);
         state.fareError = "";
@@ -34525,6 +34575,8 @@ window.BookFirstOrder = (() => {
 
   function fmtYuanRaw(cents, fixed2) {
     const abs = Math.abs(cents);
+    // 摊到八次时会出现半分钱，多留一位，免得 0.005 显示成 0.01。
+    if (!Number.isInteger(cents)) return (abs / 100).toFixed(3);
     if (!fixed2 && abs % 100 === 0) return String(abs / 100);
     return (abs / 100).toFixed(2);
   }
@@ -35166,22 +35218,27 @@ window.BookFirstOrder = (() => {
       renderB(focusKey || "b-fare-apply");
     }
 
-    function resetAll(focusKey) {
-      const fresh = defaultState();
-      for (const k of Object.keys(fresh)) state[k] = fresh[k];
-      renderA(focusKey === "reset-a" ? "reset-a" : null);
-      renderB(focusKey === "reset-b" ? "reset-b" : null);
+    function resetBatch(focusKey) {
+      // 两批各自重来，另一批的作答留着。
+      const batch = focusKey === "reset-a" ? "a" : "b";
+      for (const [k, v] of Object.entries(defaultState())) if (k[0] === batch) state[k] = v;
+      if (batch === "a") renderA(focusKey); else renderB(focusKey);
+    }
+
+    function clearAlert(box, key) {
+      state[key] = "";
+      box.querySelector(".ms-gate .ms-alert")?.remove();
     }
 
     boxA.addEventListener("change", e => {
       const el = e.target;
       if (el.name === "ms-a-q1") {
         state.aQ1 = el.value;
-        state.aError = "";
+        clearAlert(boxA, "aError");
         if (state.aUnlocked) renderA(el.dataset.msFocus);
       } else if (el.name === "ms-a-q2") {
         state.aQ2 = el.value;
-        state.aError = "";
+        clearAlert(boxA, "aError");
         if (state.aUnlocked) renderA(el.dataset.msFocus);
       }
     });
@@ -35207,7 +35264,7 @@ window.BookFirstOrder = (() => {
         state.aK = Number(btn.dataset.msK);
         renderA(btn.dataset.msFocus);
       } else if (act === "reset-all") {
-        resetAll("reset-a");
+        resetBatch("reset-a");
       }
     });
 
@@ -35215,7 +35272,7 @@ window.BookFirstOrder = (() => {
       const el = e.target;
       if (el.name === "ms-b-div") {
         state.bDivPick = el.value;
-        state.bError = "";
+        clearAlert(boxB, "bError");
         if (state.bOpened) renderB(el.dataset.msFocus);
       }
     });
@@ -35282,7 +35339,7 @@ window.BookFirstOrder = (() => {
         state.bFareError = "";
         renderB("b-fare-reset");
       } else if (act === "reset-all") {
-        resetAll("reset-b");
+        resetBatch("reset-b");
       }
     });
 
@@ -35747,7 +35804,7 @@ window.BookFirstOrder = (() => {
       stage.setAttribute('aria-label', '两店 16 小时销量与缺货标记对照')
       summaryWrap.before(stage)
 
-      const landmarks = new Set([6, 10, 14, 18, 21])
+      const landmarks = new Set([6, 8, 10, 12, 14, 16, 18, 20])
       const jumps = [
         {idx: 2, label: '08 时峰值'},
         {idx: 4, label: '10 时缺货起'},
@@ -36373,7 +36430,7 @@ window.BookFirstOrder = (() => {
     area.setAttribute('aria-label','比较两种交期的首单')
     wrap.replaceWith(area)
     area.innerHTML = `
-      <p class="first-tip">瓶数可填分数或保留至少两位小数。钱和箱数填准确值，不带单位。练习不签单，刷新后清空。</p>
+      <p class="first-tip">日均用 78/7 往下算，最后再留两位小数，也可以直接填分数。钱和箱数填准确值，不带单位。练习不签单，刷新后清空。</p>
       <div class="first-reasons"></div>
       <div class="first-actions"><button type="button">查第一处问题</button><button type="button" hidden>保存我的表 ↓</button></div>
       <div class="first-note" role="status"></div>`
@@ -36446,7 +36503,11 @@ window.BookFirstOrder = (() => {
       // 与 orders.first 一致，仅非零的预计瓶数可相差至多 0.005 瓶。
       const diff = 7n*n-BigInt(want)*d
       const tolerance = row<=2 && want ? 7n*d : 0n
-      return (diff<0n?-diff:diff)*200n>tolerance ? hints[row-1] : ''
+      const off = diff<0n?-diff:diff
+      if (off*200n<=tolerance) return ''
+      // 差不到 0.06 瓶，多半是日均先取了整，不是天数算错。
+      if (row<=2 && want && off*100n<=42n*d) return '很接近了，只差在取整。日均别先写成 11.14，用 78/7 一路算完，最后再留两位小数。'
+      return hints[row-1]
     }
     const warning = document.createElement('div')
     warning.id = 'first-warning'
@@ -36676,6 +36737,8 @@ window.BookFirstOrder = (() => {
       trail.length = 0
       current = null
       panel.showModal()
+      // 浏览器的后退键先在书里退，退完才合上书，不会直接离开。
+      if (!history.state?.reading) history.pushState({reading:true}, '')
     }
     if (!goingBack && current && id !== current) {
       const folds = Array.from(article.querySelectorAll('details'), el => el.open)
@@ -36788,6 +36851,8 @@ window.BookFirstOrder = (() => {
       read(raw)
     } else if (chapter && +chapter[1] >= 1 && +chapter[1] <= 34) {
       window.openChapter(+chapter[1])
+    } else if (raw === 'toc') {
+      read('toc')
     } else if (raw === 'tree-lab' || raw === 'ch14-tree-lab' || raw === 'tree-lab-heading' || raw === '亲手训练一棵树') {
       window.openChapter(14, '亲手训练一棵树')
     }
@@ -36795,7 +36860,14 @@ window.BookFirstOrder = (() => {
   window.addEventListener('hashchange', checkDeepHash)
   if (document.readyState === 'complete') checkDeepHash()
   else window.addEventListener('load', checkDeepHash, {once: true})
+  window.addEventListener('popstate', () => {
+    if (!panel.open) return
+    if (!trail.length) return panel.close()
+    history.pushState({reading:true}, '')
+    get('read-back').click()
+  })
   panel.addEventListener('close', () => {
+    if (!panel.open && history.state?.reading) history.back()
     if (panel.open || !returnPoint) return
     const {trigger, x, y} = returnPoint
     returnPoint = null
