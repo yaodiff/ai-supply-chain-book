@@ -347,7 +347,7 @@ code{padding:2px 4px;background:var(--surface-alt);font:.86em/1.6 var(--font-mon
 <details><summary>Check group A</summary>
 <p>End: 2,722 + 54 − 216 = ¥2,560. Start: 1,000 + 48 = ¥1,048. Net gain: <strong>¥1,512</strong>.</p>
 <p>Now get there another way. The shop sold 381 bottles at a ¥4 margin: ¥1,524. It ended with 3 more bottles in stock than it started with, and each is valued ¥4 below cost: take off ¥12. That is ¥1,512 again.</p>
-<p>Another 25 people wanted a bottle and couldn't get one. Serving them might have earned about ¥100 more. But that money never came in, so you can't subtract it again.</p>
+<p>Demand for another 25 bottles went unmet, worth about ¥100 at ¥4 a bottle. But that money never came in, so you can't subtract it again.</p>
 </details>
 <details><summary>How to fill in each column of the scorecard</summary>
 <p>The first row of data is row 2. After the nine columns you met earlier come 需求瓶 (J, bottles wanted), 实售瓶 (K, bottles sold), 缺货天 (L, days short), 报废瓶 (M, bottles wasted), 最低现金元 (N, lowest cash), 期末现金元 (O, closing cash), 在架瓶 (P, bottles on the shelf), 在途瓶 (Q, bottles in transit), 应付元 (R, bills owed), 期初净资产元 (S, opening net worth), 期末净资产元 (T, closing net worth), 增量元 (U, net gain), 较A差元 (V, difference from A), 满足率 (W, fill rate), 违规次数 (X, rule violations), 服务下限 (Y, fill-rate target) and 处理 (Z, action).</p>
@@ -498,7 +498,7 @@ code{padding:2px 4px;background:var(--surface-alt);font:.86em/1.6 var(--font-mon
 <p>Read down a column and only the forecast changes. Read across a row and only the ordering rule changes. <strong>Which one helped, and which one hurt?</strong></p>
 <details><summary>Give each its own share of the credit</summary>
 <p><strong>Switching to the AI forecast earned more.</strong> The gain was ¥109.50 when rounding up, and ¥122.80 when ordering case by case.</p>
-<p><strong>Switching to case by case earned less.</strong> The loss was ¥160.80 with the average, and ¥147.50 with the tree. This rule looks only at the arrival day. It doesn't know that leftover bottles can still sell the next day, so it turns away good orders too.</p>
+<p><strong>Switching to case by case earned less.</strong> The loss was ¥160.80 with the average, and ¥147.50 with the tree. This rule counts only the arrival day and leaves out that leftover bottles can still sell later. The monthly books alone can't tell you how much each refused order would have made.</p>
 <p>Make both changes, from A to D, and the shop earns ¥38 less. <strong>The AI made money, and the ordering rule lost all of it and more.</strong> The manager saw only the missing ¥38 and blamed the wrong one.</p>
 <p>One more point: what a new forecast is worth depends on the ordering rule it works with. ¥109.50 and ¥122.80 are not the same. So you can't take the separate effect of each change and simply add them up.</p>
 </details>
@@ -684,11 +684,11 @@ code{padding:2px 4px;background:var(--surface-alt);font:.86em/1.6 var(--font-mon
 <p>The first case adds ¥24. The second sells only 3 more bottles and recovers ¥2 on each of the other 3, so it adds 30 + 6 − 36 = <strong>¥0</strong>. The two orders come out level, and ties go to the smaller order. D moves from 0 cases to 1. Only the opening stock on day 1 changes here; the monthly accounts that follow keep the original five-day shelf life.</p>
 </details>
 <h2>Replay a failure: the case H02 didn't order on day 1</h2>
-<p>In twenty months, the tree lost to the average only in H02, by ¥40. On day 1 the average ordered 2 cases and the tree ordered just 1.</p>
+<p>When both round up, the tree lost to the average in only one of the twenty months, H02, by ¥40. On day 1 the average ordered 2 cases and the tree ordered just 1.</p>
 <p><strong>Was that missing case to blame?</strong> Suppose the tree copied the average on day 1 only, ordering one extra case, then went back to its own forecasts. Would that rescue the month?</p>
 <details><summary>It doesn't. It makes things worse</summary>
 <p>With just that one case added on day 1, the month ends at ¥1,424. That is ¥48 below the original ¥1,472.</p>
-<p>Because day 1 brought in an extra case, the tree saw goods in transit on day 2 and ordered one case less. Then on day 4 there wasn't enough to sell. <strong>Change one order and every later order can change with it.</strong> That is why you can't blame the whole month's gap on day 1.</p>
+<p>On day 2 the forecast was the same, but with an extra case already in transit the shop ordered one case less. On day 4 it then sold fewer than before. <strong>Change one order and later orders can change with it.</strong> That is why you can't blame the whole month's gap on day 1.</p>
 </details>
 <details><summary>Want to trace it day by day?</summary>
 <p>A uses the average and B uses the tree. Both round up.</p>
@@ -728,7 +728,7 @@ code{padding:2px 4px;background:var(--surface-alt);font:.86em/1.6 var(--font-mon
 </tr>
 </tbody>
 </table></div>
-<p>On day 3, 12 bottles arrive for A and only 6 for B. By day 4, A has sold 6 more bottles in total. It took in ¥60 more and paid ¥36 more for goods. That case earned <strong>¥24</strong>.</p>
+<p>On day 3, 12 bottles arrive for A and only 6 for B. By day 4, A has sold 6 more bottles in total. It took in ¥60 more and used ¥36 more worth of goods. Over these four days, A made <strong>¥24</strong> more on what it sold.</p>
 <p>If the books closed at the end of day 4, A would lead by <strong>¥48</strong>: ¥24 more in cash and ¥36 less in debt, minus ¥12 less in goods in transit.</p>
 <p>By month end, A has sold 381 bottles and B 367. Selling 14 fewer costs B ¥56. Holding 4 fewer bottles saves it ¥16. B finishes <strong>¥40</strong> behind.</p>
 <p>Give B that one extra case on day 1 and it can sell 14 bottles on day 3, but only 8 on day 4. It ends the month with 361 sold and 29 bottles left.</p>
@@ -949,7 +949,7 @@ code{padding:2px 4px;background:var(--surface-alt);font:.86em/1.6 var(--font-mon
     return history[-7:-4]
 </code></pre>
 <p><code>history</code> holds sales up to yesterday, and yesterday is <code>-1</code>. Return three numbers: today, tomorrow and the day after. The function can't see which month it is, and it can't see the future.</p>
-<p>Finally, run <code>python3 -B -m match.swap</code> and compare with the <a download="" href="../book/match/expected/swap.txt">saved output</a> (in Chinese). The program quietly changes demand on day 15 from 8 to 0. Orders for the first 15 days shouldn't change at all. If they do, your forecast has peeked at the future.</p>
+<p>Finally, run <code>python3 -B -m match.swap</code> and compare with the <a download="" href="../book/match/expected/swap.txt">saved output</a> (in Chinese). The program quietly changes demand on day 15 from 8 to 0. Orders for the first 15 days shouldn't change at all. If they do, first check that the same history always gives the same forecast, then check whether it has peeked at the future.</p>
 <p>In the <a download="" href="../book/match/pair.py">comparison program</a>, <code>AB</code> and <code>CD</code> change only the forecast, <code>AC</code> and <code>BD</code> change only the ordering rule, and <code>XA</code> and <code>XB</code> set your forecast against the average and the tree.</p>
 <p>DEV and H02 are for practice. Once you have changed your code after seeing their results, you need months you haven't seen for the real test.</p>
 </details>

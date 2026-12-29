@@ -203,8 +203,8 @@ code{padding:2px 4px;background:var(--surface-alt);font:.86em/1.6 var(--font-mon
 <h2>Two ways to estimate a price</h2>
 <p>The lot has two ways to estimate a price and wants to compare them:</p>
 <ul>
-<li><strong>Old method</strong>: line up sold cars of the same grade by sale price and take the middle one. If two are in the middle, average them.</li>
-<li><strong>New method</strong>: average the two cars of the same grade with the nearest mileage. Ignore any car more than 10,000 km away. If you can't find two, give no estimate.</li>
+<li><strong>Old method</strong>: line up sold cars of the same model and grade by sale price and take the middle one. You need at least two. If two are in the middle, average them.</li>
+<li><strong>New method</strong>: take the two sold cars of the same model and grade with the nearest mileage and average their sale prices. If two are equally near, go by car number. Ignore any car more than 10,000 km away. If you can't find two, give no estimate.</li>
 </ul>
 <p>The new method is a simple kind of AI called <strong>nearest neighbors</strong>: find the past examples that look most like this one and see how they turned out. In the forms, the old method is called 基准 (baseline) and the new one 近邻 (neighbors).</p>
 <p>Eight cars arrived in May. Each was priced on the morning it came in:</p>
@@ -270,7 +270,7 @@ code{padding:2px 4px;background:var(--surface-alt);font:.86em/1.6 var(--font-mon
 </table></div>
 <p>Grade C means the car may have structural damage. Neither method prices it; it goes for a specialist inspection.</p>
 <p>Start with the <a download="" href="../book/appraisal/forms/26-blank.csv">blank review sheet</a> and leave the last three columns until month end. Its headers are 车号 (car), 预测日 (estimate date), 检测 (grade: 甲 = A, 乙 = B, 丙 = C), 公里 (km), 挂牌元 (list price, ¥), 基准元 (baseline estimate, ¥), 近邻候选及公里差 (neighbors chosen and km apart), 近邻元 (neighbor estimate, ¥), 近邻判定 (reason for the neighbor result), 月底回填成交元 (sale price, filled in at month end, ¥), 基准绝对误差元 (baseline error, ¥) and 近邻绝对误差元 (neighbor error, ¥). <strong>For which cars will the new method say "no estimate"?</strong></p>
-<p>The manager's terms: switch only if the new method can price at least six of the eight cars <strong>and is more accurate than the old method on the same cars</strong>.</p>
+<p>The manager's terms: switch only if the new method can price at least six of the eight cars <strong>and its average error is smaller on the cars that both methods priced and that have sold by month end</strong>.</p>
 <details><summary>Rules for registering cars and sealing the records</summary>
 <ul>
 <li>A car advertised twice counts once, using the details from its first registration. H1 was listed again in April at ¥103,000, and T2 again in late May at ¥86,000. Neither is a new car.</li>
@@ -360,7 +360,7 @@ code{padding:2px 4px;background:var(--surface-alt);font:.86em/1.6 var(--font-mon
 <p><strong>Don't sign yet. What's wrong here?</strong></p>
 </details>
 <details><summary>Look again, and the new method loses</summary>
-<p>T5 was the hardest to price. It had 75,000 km on it, and no car in the old records had gone that far. The old method gave a number anyway and was off by ¥9,000. The new method said "no estimate" and got out of it.</p>
+<p>Of the cars that sold, T5 is where the old method missed by the most. It had 75,000 km on it, and no car in the old records had gone that far. The old method gave a number anyway and was off by ¥9,000. The new method said "no estimate" and got out of it.</p>
 <p><strong>Compare only the three cars that both methods priced:</strong></p>
 <div aria-label="Table" class="tab-wrap" role="region" tabindex="0"><table>
 <thead>
@@ -394,7 +394,7 @@ code{padding:2px 4px;background:var(--surface-alt);font:.86em/1.6 var(--font-mon
 <p>The reviewer checks three things. People have slipped up on every one of them:</p>
 <ol>
 <li><strong>Counting one car twice.</strong> H1 was advertised twice. Count it twice and the estimate for T1 goes from ¥99,000 to ¥100,000.</li>
-<li><strong>Using something you only learned later.</strong> Cover up every May sale and price the cars again. None of the eight results should change. If one does, you peeked.</li>
+<li><strong>Using something you only learned later.</strong> Cover up every May sale and price the cars again. None of the eight results, including the ones marked "no estimate", should change. If one does, you peeked.</li>
 <li><strong>Dropping the cars that didn't sell.</strong> If you count only from the payment records, you will never know how many cars came in during May.</li>
 </ol>
 <details><summary>How many cars in all? Let's reconcile</summary>

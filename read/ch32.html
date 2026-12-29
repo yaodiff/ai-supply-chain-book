@@ -320,7 +320,7 @@ body{font-family:var(--serif);line-height:1.9}h1{line-height:1.3}
 <p>准时赚 8 元，晚到亏 10 元，准时的把握要超过 5/9，大约 56%，才值得派。最近四趟都准时，也不能保证这趟一定准。</p>
 </details>
 <h2>让推荐系统也交一张单</h2>
-<p>如果推荐是 AI 给的，<strong>它为什么会推荐丙？</strong> 因为它记住的是“上次丙赢了”，没有重新算。</p>
+<p>如果推荐是 AI 给的，<strong>它为什么会推荐丙？</strong> 它可能只记住了“上次丙赢了”。要查它用过哪些数据、怎么算的，才能判断。</p>
 <p>让它先在旁边出建议，签字的还是店长。每次都记下：它当时看到了什么，推荐了谁，店长听没听，最后货几点到、卖了几件。</p>
 <details><summary>只看被店长否决的建议，够不够</summary>
 <p>不够。店长否决的，可能特别离谱，也可能碰巧都是好的。只看这些，AI 会显得比实际更差，或者更好，都有可能。</p>
@@ -336,12 +336,12 @@ body{font-family:var(--serif);line-height:1.9}h1{line-height:1.3}
 <details><summary>展开核对与适用范围</summary>
 <p><strong>第 1 题。</strong> 不派。(6 × 3/4 − 2) × 3 − 10 = −2.50 元。</p>
 <p><strong>第 2 题。</strong> 能多赚 0.50 元，可以考虑，但还是不如乙的 8 元。</p>
-<p><strong>第 3 题。</strong> 不能。中午卖光，只说明至少有 6 个人要。下午来的人没有记下来，看<a href="ch01.html">第 01 章</a>。</p>
+<p><strong>第 3 题。</strong> 不能。中午卖光，只说明需求至少有 6 件。下午来的人没有记下来，看<a href="ch01.html">第 01 章</a>。</p>
 <p>这里只算了一天。调走的货会不会影响明天，去看<a href="chain90.html">十店九十天</a>。</p>
 </details>
 <h2>需求只给区间时，派车门槛怎么变</h2>
-<p>实际上，店长常常说不准。甲说：“学生还没点清，<strong>4 到 7 个</strong>吧。”</p>
-<p>还是新城的乙店，车费 10 元，乙自己要 5 件。<strong>甲至少要确认几件，你才敢派？</strong> 取个中间数 5.5 件，行不行？</p>
+<p>实际上，店长常常说不准。甲说：“学生要几件还没点清，<strong>4 到 7 件</strong>吧。”</p>
+<p>还是新城的乙店，车费 10 元，乙自己要 5 件。这次假设四趟里三趟准时。<strong>甲至少要确认几件，你才敢派？</strong> 取个中间数 5.5 件，行不行？</p>
 <p>如果乙也说不准，“5 到 7 件”，最坏的情况还能派吗？</p>
 <p>打开<a download="" href="../book/migration/forms/32-range-blank.csv" title="保存 migration/forms/32-range-blank.csv">需求区间门槛练习单</a>，六行都填上。</p>
 <details><summary>展开区间门槛核对与适用边界</summary>
@@ -351,7 +351,7 @@ body{font-family:var(--serif);line-height:1.9}h1{line-height:1.3}
 <tr>
 <th style="text-align:right">甲要</th>
 <th style="text-align:right">准时赚</th>
-<th style="text-align:right">把握至少</th>
+<th style="text-align:right">打平准时率（约）</th>
 <th style="text-align:right">平均</th>
 </tr>
 </thead>
@@ -382,13 +382,13 @@ body{font-family:var(--serif);line-height:1.9}h1{line-height:1.3}
 </tr>
 </tbody>
 </table></div>
-<p>“平均”按四趟里三趟准时算。<strong>甲至少要确认 5 件。</strong> 取中间数 5.5 件，看着赚钱，可真来了 4 个人就亏。</p>
+<p>“平均”按四趟里三趟准时算。<strong>甲至少要确认 5 件。</strong> 取中间数 5.5 件，看着赚钱，可甲只要 4 件时，按三准一晚算平均就亏。</p>
 <p>乙也说不准时：</p>
 <ul>
 <li>最坏，甲 4 件、乙 7 件：准时也亏 4 元，<strong>别派</strong>。</li>
 <li>甲 5 件、乙 6 件：四趟三准时，平均亏 1.75 元，也别派。</li>
 </ul>
-<p>所以发车前打两个电话：问甲，“<strong>至少 5 个，定了吗？</strong>”问乙，“<strong>不会超过 5 件吧？</strong>”乙要是 6 件，甲就得至少 6 件，平均才多赚 0.50 元。</p>
+<p>所以发车前打两个电话：问甲，“<strong>至少 5 件，定了吗？</strong>”问乙，“<strong>不会超过 5 件吧？</strong>”乙要是 6 件，甲就得至少 6 件，平均才多赚 0.50 元。</p>
 <p>填好的在<a download="" href="../book/migration/forms/32-range-example.csv" title="保存 migration/forms/32-range-example.csv">示例</a>里。</p>
 </details>
 <details><summary>别把三处的派车公式弄混</summary>

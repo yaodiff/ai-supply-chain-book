@@ -141,7 +141,7 @@ body{font-family:var(--serif);line-height:1.9}h1{line-height:1.3}
 <p>我们从里面取了这几份，都做过加工：</p>
 <ul>
 <li><strong>正文与单据</strong>选取两家店的商品 19，翻译了字段，把小时数组拆成一格一格的记录。<a download="" href="../book/demand/forms/01-shift.csv" title="保存 demand/forms/01-shift.csv">当班流水</a>只留 26 日 06 时到 22 时前的 32 格。<a download="" href="../book/demand/forms/01-next.csv" title="保存 demand/forms/01-next.csv">次日流水</a>保留 27 日两店全天的 48 格，用来核对观察窗外的成交。缺货标记 1 表示该小时有标记，0 表示没有。两份表按上述署名和 CC BY 4.0 使用。销量指数经过缩放，不能换成件数或收入。</li>
-<li><strong>配对分析</strong>用<a download="" href="../book/demand/pairs.sql" title="保存 demand/pairs.sql">查询</a>比较当日同销量的两店。一共 40,994 对。要求次日双方都没有缺货标记，剩 13,224 对。再只取恰好一对的组，剩 640 对。同一门店可以多次入选。筛选会改变样本构成，不能由此断定多配货就能多赚钱。</li>
+<li><strong>配对分析</strong>用<a download="" href="../book/demand/pairs.sql" title="保存 demand/pairs.sql">查询</a>比较当日同销量的两店。一共 40,994 对。要求次日双方在 06 时到 22 时前都没有缺货标记，剩 13,224 对。再只取恰好一对的组，剩 640 对。同一门店可以多次入选。筛选会改变样本构成，不能由此断定多配货就能多赚钱。</li>
 <li><strong>遮挡实验</strong>用<a download="" href="../book/demand/sample.sql" title="保存 demand/sample.sql">抽样查询</a>保留<a download="" href="../book/demand/sample.csv" title="保存 demand/sample.csv">122 行小时样本</a>，只留编号、日期和 16 个小时的销量，保留两位小数。前四天用来选样和学习，后三天用来检验。人为遮挡和虚拟库存都是教学加工。遮住的是已知销量，所以能算恢复误差。真实断货时，想买却没买到的有多少，仍然不知道。</li>
 <li><strong>近邻题单</strong>从小时样本第 13 到 17 行取店 19 商品 117，做成<a download="" href="../book/demand/forms/01-near.csv" title="保存 demand/forms/01-near.csv">五天的题单</a>。6 月 26 至 29 日保留从 06 至 16 时起的 11 格，7 月 1 日从 14 时起留空。翻译识别列、截取时段和人工遮挡，沿用上面的署名及 CC BY 4.0 许可。七格实验假设 13 时流水晚到，其他条件不改，不能用来推断真实缺货量。</li>
 <li><strong>巡架排班</strong>的<a download="" href="../book/demand/forms/01-quota-blank.csv" title="保存 demand/forms/01-quota-blank.csv">空表</a>与<a download="" href="../book/demand/forms/01-quota-example.csv" title="保存 demand/forms/01-quota-example.csv">核对表</a>沿用上述样本署名和 CC BY 4.0。按固定名单组合三天的 72 单，假设两个下午被遮、每天只查六单。26 单可以核对，46 单未入样。未入样，不能推断缺货原因或销量。排名、派单和扣分是教学加工，没有观察到真实巡架效果。</li>
@@ -168,7 +168,7 @@ body{font-family:var(--serif);line-height:1.9}h1{line-height:1.3}
 <tr>
 <td>05、06</td>
 <td>面包按只，批次货按箱，都是人工设定</td>
-<td>第 05 章按卖剩成本选数量，第 06 章按末售日排出库顺序。</td>
+<td>第 05 章同时看少烤和卖剩的损失，第 06 章按末售日排出库顺序。</td>
 </tr>
 <tr>
 <td>07–09</td>
@@ -243,7 +243,7 @@ body{font-family:var(--serif);line-height:1.9}h1{line-height:1.3}
 <tr>
 <td>33</td>
 <td><a download="" href="../book/arrival/receipts.csv" title="保存 arrival/receipts.csv">合成试运签收</a>，十趟都有记录</td>
-<td>先报再揭晓，每天独立重置。两列都用全部十天评概率，净增只计建议发车的日子。</td>
+<td>先报再揭晓，每天重新备货，更新法保留此前的签收记录。两列都用全部十天评概率，净增只计建议发车的日子。</td>
 </tr>
 <tr>
 <td>34</td>

@@ -190,7 +190,7 @@ body{font-family:var(--serif);line-height:1.9}h1{line-height:1.3}
 </tr>
 </tbody>
 </table></div>
-<p>店里的补货办法很简单：<strong>卖掉几支，当晚就订几支。</strong> 这样架上的加路上的，永远是同一个数。我们叫它<strong>目标库存</strong>。</p>
+<p>店里的补货办法很简单：<strong>卖掉几支，当晚就订几支。</strong> 每天晚上订完货，架上的加路上的，都是同一个数。我们叫它<strong>目标库存</strong>。</p>
 <p>快线两天到，意思是周一晚上订的，周三早上到。所以找一找：连续两天，最多卖过几支？</p>
 <details><summary>对一对</summary>
 <p>第二周的周五、周六，7 + 10 = <strong>17 支</strong>。</p>
@@ -254,11 +254,11 @@ body{font-family:var(--serif);line-height:1.9}h1{line-height:1.3}
 <li>两天到：14 − 10 = <strong>4 支</strong>，合 0.8 天。</li>
 <li>四天到：23 − 20 = <strong>3 支</strong>，合 0.6 天。</li>
 </ul>
-<p>等得更久，安全库存反而少一支。因为四天的窗口里，周六的高峰常常跟周日的低谷凑在一起，互相抵掉一些。这是这组数据的特点，不是规律。</p>
+<p>等得更久，安全库存反而少一支。按两条达标的线回放，缺货都出在周六。四天线往前多算了周三和周四，这两天每周合起来都不到十支，抵掉了周五、周六的一部分高峰。这是这组数据的特点，不是规律。</p>
 <p>可以记住的是：<strong>安全库存不能拍脑袋说“留两天”，要拿过去的日子一天天试。</strong></p>
 </details>
 <details><summary>想自己走一遍，草稿这样画</summary>
-<p>每天一行，按这个顺序填：</p>
+<p>开头架上放满目标库存，路上没货。每天一行，按这个顺序填：</p>
 <ol>
 <li><strong>到货</strong>：两天前（或四天前）卖掉的数。最开始没有，填 0。</li>
 <li><strong>卖出</strong>：“昨晚架上的 + 今天到货”和“今天想买的”，取小的。</li>
@@ -275,9 +275,9 @@ body{font-family:var(--serif);line-height:1.9}h1{line-height:1.3}
 <li>两天到：14 × 12 = <strong>168 元</strong></li>
 <li>四天到：23 × 12 = <strong>276 元</strong></li>
 </ul>
-<p>选两天到的。填好<a download="" href="../book/buffer/forms/19-blank.csv" title="保存 buffer/forms/19-blank.csv">补货点清单</a>左半边，写上签字日期和理由，约好两周后再查。</p>
+<p>选两天到的。填好<a download="" href="../book/buffer/forms/19-blank.csv" title="保存 buffer/forms/19-blank.csv">补货点清单</a>左半边，另记签字日期和理由，约好两周后再查。</p>
 <h2>两周后，验收</h2>
-<p>新的两周来了 70 个人，最多能缺 3 支。</p>
+<p>接着第四周末的现货和在途往下算。新的两周来了 70 个人，最多能缺 3 支。</p>
 <div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -415,7 +415,7 @@ python3 -B -m buffer 19 --detail
 python3 -B -m buffer 19 --goal 98
 python3 -B -m buffer 19 --leads 3 --future 4 8 2 6
 </code></pre>
-<p>依次是默认结果、每天的流水、98% 的练习、换成三天到货。最后一条还换了自己编的四天需求。用 <code><span class="command-flag">--history</span></code> 可以换掉过去的销量，用 <code><span class="command-flag">--cost</span></code> 可以改进价。结果对照<a download="" href="../book/buffer/expected/19.json" title="保存 buffer/expected/19.json">预期输出</a>，算法在<a download="" href="../book/buffer/__main__.py" title="保存 buffer/__main__.py">程序</a>里。</p>
+<p>依次是默认结果、每天的流水、98% 的练习、换成三天到货。最后一条还换了自己编的四天需求。用 <code><span class="command-flag">--history</span></code> 可以换掉过去的需求，用 <code><span class="command-flag">--cost</span></code> 可以改进价。结果对照<a download="" href="../book/buffer/expected/19.json" title="保存 buffer/expected/19.json">预期输出</a>，算法在<a download="" href="../book/buffer/__main__.py" title="保存 buffer/__main__.py">程序</a>里。</p>
 <p>数据是编出来的，而且假设知道每个没买到的人。真实的店通常只记卖出的，缺货那几天看起来像是没人要，算出来的安全库存会偏低。四周也只有四个周六，猜不出节前会涨多少。</p>
 
 <nav class="next" aria-label="翻页"><a href="ch18.html">← 上一篇</a><a href="index.html">目录</a><a href="ch20.html">下一篇 →</a></nav>

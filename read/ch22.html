@@ -263,7 +263,7 @@ body{font-family:var(--serif);line-height:1.9}h1{line-height:1.3}
 <li>“一家都不能少。”你怎么回？</li>
 </ol>
 <details><summary>答案</summary>
-<p><strong>九成</strong>：要三个都租，多送 7 号店，一共 44 元，比 37 元多 7 元。</p>
+<p><strong>九成</strong>：要三个都租，比上表最后一行多送 7 号店，一共 44 元，比最便宜的 37 元多 7 元。</p>
 <p><strong>一家不少</strong>：做不到。10 号店离最近的仓 7 公里，超过了 5 公里。多花钱、换个顺序，都缩短不了这 7 公里。</p>
 <p>要么谈成多跑 2 公里，要么另想办法送 10 号店。<strong>回绝的时候，把卡在哪里说清楚。</strong></p>
 </details>
@@ -325,8 +325,8 @@ body{font-family:var(--serif);line-height:1.9}h1{line-height:1.3}
 <p>有时排不下，就要换。程序的办法是一箱一箱加，每次都允许把前面的分配拆掉重来，看能不能更省，叫<strong>最小费用流</strong>。十家店那组，程序还把每一种送法全试了一遍，结果一样。</p>
 </details>
 <h2>填一张选址表</h2>
-<p>打开<a download="" href="../book/hub/forms/22-blank.csv" title="保存 hub/forms/22-blank.csv">选址空表</a>，填好的在<a download="" href="../book/hub/forms/22-example.csv" title="保存 hub/forms/22-example.csv">示例</a>里。送不够的行写“拒绝”，箱数和运费留空，不能写 0。送不到的店号要全写上。</p>
-<p>示例里“最多能送店数”只数到目标为止。千店目标 800 时，三个都租也写 800，其实能送 900。</p>
+<p>打开<a download="" href="../book/hub/forms/22-blank.csv" title="保存 hub/forms/22-blank.csv">选址空表</a>，填好的在<a download="" href="../book/hub/forms/22-example.csv" title="保存 hub/forms/22-example.csv">示例</a>里。送不够的行写“拒绝”，箱数和运费留空，不能写 0。排得出的行，未送的店号要全写上。</p>
+<p>示例里“最多能送店数”在十店部分写实际最多能送几家，千店部分只数到目标为止。千店目标 800 时，三个都租也写 800，其实能送 900。</p>
 <h2>自己改一条签约条件</h2>
 <p>在解压后的 <code>book</code> 目录运行，只需要 Python 3.11。先猜结果，再看答案：</p>
 <p class="aux-text">只有这一页？<a download="" href="../downloads/%E5%8A%A8%E6%89%8B%E5%AD%A6AI%E4%BE%9B%E5%BA%94%E9%93%BE-%E9%9A%8F%E4%B9%A6%E5%AE%9E%E9%AA%8C.zip">下载随书实验包</a>，解压后进入 <code>book</code> 文件夹再运行命令。</p><pre><code class="language-sh">python3 -B -m hub 22

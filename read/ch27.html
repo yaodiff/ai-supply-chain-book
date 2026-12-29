@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>27　没卖掉的车怎么算周转？ · 动手学 AI 供应链</title>
-<meta name="description" content="五月三十一日，销售主管把四张收款单拍在桌上：“平均不到 13 天就卖掉一辆！六月照这个速度排车位。” 财务没说话，拿出四串钥匙。最早的一串，从五月一日就挂在墙上。 店里的规矩是：新车平均占车位超过 15 天，就要重新排。">
+<meta name="description" content="五月三十一日，销售主管把四张收款单拍在桌上：“平均不到 13 天就卖掉一辆！六月照这个速度排车位。” 财务没说话，拿出四串钥匙。最早的一串，从五月一日就挂在墙上。 店里的规矩是：新车只算到店后的头二十天，平均占车位超过 ">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23FFFDF9'/%3E%3Crect x='7' y='4' width='18' height='7' rx='2' fill='%23076957'/%3E%3Cpath d='M8 12h16l-1 16H9z' fill='%230B8770'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:title" content="27　没卖掉的车怎么算周转？ · 动手学 AI 供应链">
-<meta property="og:description" content="五月三十一日，销售主管把四张收款单拍在桌上：“平均不到 13 天就卖掉一辆！六月照这个速度排车位。” 财务没说话，拿出四串钥匙。最早的一串，从五月一日就挂在墙上。 店里的规矩是：新车平均占车位超过 15 天，就要重新排。">
+<meta property="og:description" content="五月三十一日，销售主管把四张收款单拍在桌上：“平均不到 13 天就卖掉一辆！六月照这个速度排车位。” 财务没说话，拿出四串钥匙。最早的一串，从五月一日就挂在墙上。 店里的规矩是：新车只算到店后的头二十天，平均占车位超过 ">
 <meta property="og:url" content="https://yaodiff.github.io/ai-supply-chain-book/read/ch27.html">
 <meta property="og:image" content="https://yaodiff.github.io/ai-supply-chain-book/assets/share-zh.png">
 <meta property="og:image:width" content="1200">
@@ -130,7 +130,7 @@ body{font-family:var(--serif);line-height:1.9}h1{line-height:1.3}
 <h1>27　没卖掉的车怎么算周转？</h1><p class="lab">这一章有能动手操作的练习，正文里说“在网页上”点的，也都在<a href="../index.html#ch27">互动版的这一章</a>。这一页只有文字，打开更快。</p>
 <p>五月三十一日，销售主管把四张收款单拍在桌上：“平均不到 13 天就卖掉一辆！六月照这个速度排车位。”</p>
 <p>财务没说话，拿出四串钥匙。最早的一串，从五月一日就挂在墙上。</p>
-<p>店里的规矩是：新车平均占车位超过 15 天，就要重新排。<strong>六月能照原来的排吗？</strong></p>
+<p>店里的规矩是：新车只算到店后的头二十天，平均占车位超过 15 天，就要重新排。<strong>六月能照原来的排吗？</strong></p>
 <h2>先把车和钱数清楚</h2>
 <p>五月一共来了八辆，卖了四辆：</p>
 <div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
@@ -257,7 +257,7 @@ body{font-family:var(--serif);line-height:1.9}h1{line-height:1.3}
 <details><summary>纸笔自查：压着多少钱，平均几天</summary>
 <p>没卖的四辆，压着 70,000 + 82,000 + 55,000 + 75,000 = <strong>282,000 元</strong>。</p>
 <p>也有人算：付出去 587,000 元，收回 358,000 元，还差 229,000 元。这是账上少了多少现金。钥匙对应的钱仍然是 282,000 元。差的 53,000 元，是卖掉四辆赚的。</p>
-<p>12.5 天，只说了卖得快的四辆。把没卖的也直接平均，是 13.75 天，说的是“到今天平均已经停了多久”。两个都答不了“一辆车要停多久”。</p>
+<p>12.5 天，只说了月底前卖掉的四辆。把没卖的也直接平均，是 13.75 天，说的是“到今天平均已经停了多久”。两个都答不了“一辆车要停多久”。</p>
 </details>
 <details><summary>纸笔自查：每一天还剩几成没卖</summary>
 <div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
@@ -305,7 +305,7 @@ body{font-family:var(--serif);line-height:1.9}h1{line-height:1.3}
 <p><strong>第 5 天要数 T8。</strong> 它这一天在场，没卖掉，这是真的。所以是 8 辆里卖了 1 辆。第 6 天起没有它的消息了，才拿掉。</p>
 <p>第 10 天剩 6 辆：八辆去掉卖掉的 T1，再去掉 T8。</p>
 <p>一天一天乘下去，得到一条往下走的台阶。它叫<strong>卡普兰–迈耶曲线</strong>，医院用它来算病人能活多久，也是因为有人还活着，不知道最后能活多久。像 T8 这样只知道“至少多久”的，叫<strong>删失</strong>。</p>
-<p>院子里现在还剩一半，曲线到第 20 天只剩 27.3%。不矛盾：院子里有的车才来 5 天，曲线说的是每辆都满 20 天以后。</p>
+<p>院子里现在还剩一半，曲线到第 20 天只剩 27.3%。不矛盾：院子里有的车才来 5 天，曲线估计的是从到店算起，到第 20 天结束时还没卖掉的比例。</p>
 </details>
 <details><summary>纸笔自查：头二十天，平均占几天车位</summary>
 <p>只看每辆车的头 20 天。停了 30 天，也只算 20 天。</p>

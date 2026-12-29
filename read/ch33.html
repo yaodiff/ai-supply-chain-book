@@ -177,7 +177,7 @@ body{font-family:var(--serif);line-height:1.9}h1{line-height:1.3}
 </details>
 <details><summary>核对第十天，看看便宜两角后签的单赚了吗</summary>
 <p>九趟里七趟准时。更新的办法报 11/14，按原价预期为 −1/7 元，仍然停发。降两角后预期变为 2/35 元，约 +0.057 元，改发。店长的办法两次都发。</p>
-<p>第十天晚到了，派的亏 29.80 元。<strong>算着平均能赚，这一趟还是可能亏。</strong> 早上签单的时候不知道会晚到，不能拿结果说早上签错了。</p>
+<p>第十天晚到了，按降价后的车费派车，亏 29.80 元。<strong>算着平均能赚，这一趟还是可能亏。</strong> 早上签单的时候不知道会晚到，不能拿结果说早上签错了。</p>
 </details>
 <h2>把预报和派车分开记分</h2>
 <p>谁猜得准，和谁赚得多，要分两张成绩单。</p>
@@ -232,14 +232,14 @@ body{font-family:var(--serif);line-height:1.9}h1{line-height:1.3}
 <p>而且两种都不如一趟都不派，那是 0 元。只有十天，换一段日子可能又不一样，别急着选。</p>
 </details>
 <h2>自己把一天换掉</h2>
-<p>先在派车单上填「我的决定」和「最高可付运费」两格。示例采用每天更新的概率，按分报价、打平停发。再下载<a download="" href="../book/workbook/%E7%BB%8F%E8%90%A5%E7%BB%83%E4%B9%A0%E7%B0%BF.xlsx" title="保存 workbook/经营练习簿.xlsx">经营练习簿</a>，打开「33 十日试运」。把 B5 从 23.85 元改成 23.86 元，哪条规则改签了？</p>
+<p>先在派车单上填「我的决定」和「最高可付运费」两格。示例采用每天更新的概率，按分报价、打平停发。再下载<a download="" href="../book/workbook/%E7%BB%8F%E8%90%A5%E7%BB%83%E4%B9%A0%E7%B0%BF.xlsx" title="保存 workbook/经营练习簿.xlsx">经营练习簿</a>，打开「33 十日试运」。把 B5 先填成 23.85 元，再改成 23.86 元，哪条规则改签了？</p>
 <p>下载<a download="" href="../book/arrival/receipts.csv" title="保存 arrival/receipts.csv">十张试运签收单</a>和<a download="" href="../book/arrival/forms/33-example.csv" title="保存 arrival/forms/33-example.csv">填写示例</a>。用 Python 3.11 在解压后的 book 目录先跑原价。</p>
 <p class="aux-text">只有这一页？<a download="" href="../downloads/%E5%8A%A8%E6%89%8B%E5%AD%A6AI%E4%BE%9B%E5%BA%94%E9%93%BE-%E9%9A%8F%E4%B9%A6%E5%AE%9E%E9%AA%8C.zip">下载随书实验包</a>，解压后进入 <code>book</code> 文件夹再运行命令。</p><pre class="single-command"><code class="language-sh">python3 <span class="command-flag">-m</span> arrival 33
 </code></pre>
 <p>只改最后一天的运费。</p>
 <pre class="single-command"><code class="language-sh">python3 <span class="command-flag">-m</span> arrival 33 <span class="command-flag">--fare</span> 23.80
 </code></pre>
-<p>按<a download="" href="../book/arrival/expected/33.json" title="保存 arrival/expected/33.json">默认结果</a>核对<a download="" href="../book/arrival/__main__.py" title="保存 arrival/__main__.py">程序</a>的逐日记录。程序按分数比较，只在输出时舍入。再在副本里把第九天签收换成另一种结果，核对第九天早上的两份建议是否保持原样、第十天的更新值怎样变动（具体核对数见上方总账折叠）。</p>
+<p>按<a download="" href="../book/arrival/expected/33.json" title="保存 arrival/expected/33.json">默认结果</a>核对<a download="" href="../book/arrival/__main__.py" title="保存 arrival/__main__.py">程序</a>的逐日记录。程序按分数比较，只在输出时舍入。再在副本里把第九天签收换成另一种结果，核对第九天早上的两份建议是否保持原样、第十天的更新值怎样变动（重新运行原价命令，看“更新”的逐日记录）。</p>
 <h2>撤掉试运车，还发吗？</h2>
 <p>假设前八天照旧，第九天起只剩店里这一辆车。经理第九天决定停发。第十天司机报价 23.80 元，晚到仍另收 6 元。只用有签收的趟次更新筹码。</p>
 <p>在纸上写两格。第九天的派车净增填什么？签收栏又填什么？数一数第十天早晨罐里还有几枚白筹码、几枚黑筹码，签一次单。司机再把车费降到 23 元，你会改签吗？</p>

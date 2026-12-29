@@ -301,7 +301,7 @@ body{font-family:var(--serif);line-height:1.9}h1{line-height:1.3}
 </tbody>
 </table></div>
 <p>每次试遍所有分法，挑让两堆“误差平方和”降得最多的。每堆至少 3 天。一样好时，先看靠前的列，再看小的分界。猜今天、明天、后天，各学一棵树。</p>
-<p>猜今天的那棵：位置不超过 4，剩 15 天。不超过 3，剩 12 天。最近一天卖了 9 瓶以上，剩 4 天。</p>
+<p>猜今天的那棵：位置不超过 4，剩 15 天。不超过 3，剩 12 天。最近一天销量超过 9 瓶，剩 4 天。</p>
 <p>练习题不能偷看。练“猜明天”时，第 10 天那道题，只能用第 8 天和更早的数。</p>
 <p>代码在<a download="" href="../book/orders/policies.py" title="保存 orders/policies.py">预测代码</a>和<a download="" href="../book/match/grow.py" title="保存 match/grow.py">完整训练程序</a>里，平手怎么办见<a download="" href="../book/match/grow.md" title="保存 match/grow.md">分组与平手规则</a>。在 <code>book</code> 目录运行，可以看到每一次怎么分：</p>
 <p class="aux-text">只有这一页？<a download="" href="../downloads/%E5%8A%A8%E6%89%8B%E5%AD%A6AI%E4%BE%9B%E5%BA%94%E9%93%BE-%E9%9A%8F%E4%B9%A6%E5%AE%9E%E9%AA%8C.zip">下载随书实验包</a>，解压后进入 <code>book</code> 文件夹再运行命令。</p><pre class="single-command"><code class="language-sh">python3 <span class="command-flag">-B</span> <span class="command-flag">-m</span> match.grow <span class="command-flag">--depth</span> 3 <span class="command-flag">--case</span> H02 <span class="command-flag">--distance</span> 3
@@ -350,7 +350,7 @@ body{font-family:var(--serif);line-height:1.9}h1{line-height:1.3}
 <details><summary>对一对 A 组</summary>
 <p>期末 2,722 + 54 − 216 = 2,560 元。开局 1,000 + 48 = 1,048 元。多赚 <strong>1,512 元</strong>。</p>
 <p>换一条路再算：卖了 381 瓶，每瓶赚 4 元，1,524 元。月底比开局多压 3 瓶货，每瓶少算 4 元，减 12 元。也是 1,512 元。</p>
-<p>有 25 个人没买到，本来能多赚约 100 元。这笔钱没进来过，不能再扣一次。</p>
+<p>有 25 瓶需求没满足，按每瓶 4 元算，对应约 100 元毛利。这笔钱没进来过，不能再扣一次。</p>
 </details>
 <details><summary>成绩单每一列怎么填</summary>
 <p>第一行数据在第 2 行。</p>
@@ -468,7 +468,7 @@ body{font-family:var(--serif);line-height:1.9}h1{line-height:1.3}
 </tbody>
 </table></div>
 <p><strong>合计达标，不代表每个月都达标。</strong> 签合同前，先看清楚是哪一种。</p>
-<p>还有一个常见的错：只挑 B 达标的 7 个月，去跟 A 的二十个月比谁赚得多。挑出来的那几个月，客人本来就不一样，比出来的不是办法的好坏。</p>
+<p>还有一个常见的错：只挑 B 达到 95% 的 7 个月，去跟 A 的二十个月比谁赚得多。挑出来的那几个月，客人本来就不一样，比出来的不是办法的好坏。</p>
 </details>
 <details><summary>达标怎么判，缺货天怎么数</summary>
 <p>卖出 × 100 和需求 × 门槛百分数相比，相等也算达标。一整月没人来，不评。</p>
@@ -501,7 +501,7 @@ body{font-family:var(--serif);line-height:1.9}h1{line-height:1.3}
 <p>竖着看，是只换预测。横着看，是只换订法。<strong>哪个帮了忙，哪个帮了倒忙？</strong></p>
 <details><summary>把功劳分开记</summary>
 <p><strong>换成 AI 预测，多赚。</strong> 补整箱时多 109.50 元，逐箱算收益时多 122.80 元。</p>
-<p><strong>换成逐箱算收益，少赚。</strong> 用均值时少 160.80 元，用树时少 147.50 元。它只看到货那一天，不知道明天还能接着卖，把好订单也挡掉了。</p>
+<p><strong>换成逐箱算收益，少赚。</strong> 用均值时少 160.80 元，用树时少 147.50 元。它只算到货当天的收益，没算余货以后还能卖。单看月账，分不出每张被挡下的订单能赚多少。</p>
 <p>两样一起换，从 A 到 D，少赚 38 元。<strong>AI 立了功，又被订法赔了进去。</strong> 店长只看到少赚 38 元，就冤枉了 AI。</p>
 <p>还有一点：换预测值多少钱，要看配哪种订法，109.50 元和 122.80 元不一样。所以不能把两样单独的效果直接加起来。</p>
 </details>
@@ -597,7 +597,7 @@ body{font-family:var(--serif);line-height:1.9}h1{line-height:1.3}
 </tr>
 </tbody>
 </table></div>
-<p>树比均值，二十个月里赢了 19 个，只输了 1 个（H02，少 40 元）。逐箱算收益，二十个月全输。</p>
+<p>按缺口补整箱时，树比均值，二十个月里赢了 19 个，只输了 1 个（H02，少 40 元）。逐箱算收益，二十个月全输。</p>
 </details>
 <h2>只改一个条件，判断还稳吗？</h2>
 <p>剩货按 2 元算，还是按进价 6 元算？30 天关账，还是 24 天？换了这些，B 还比 A 强吗？</p>
@@ -687,11 +687,11 @@ body{font-family:var(--serif);line-height:1.9}h1{line-height:1.3}
 <p>第一箱贡献 24 元。第二箱只能多卖 3 瓶，另 3 瓶按每瓶 2 元回收，新增 30 + 6 − 36 = <strong>0 元</strong>。两张订单总额打平，按少订优先，D 从 0 箱改成 1 箱。这里只换了第一天的旧货批次，后面的月账仍用原来的五天效期。</p>
 </details>
 <h2>失败回放，H02 首日少签的那一箱</h2>
-<p>二十个月里，树只在 H02 输给了均值，少赚 40 元。第一天，均值订 2 箱，树只订 1 箱。</p>
+<p>按缺口补整箱时，二十个月里树只在 H02 输给了均值，少赚 40 元。第一天，均值订 2 箱，树只订 1 箱。</p>
 <p><strong>是第一天少订的那一箱害的吗？</strong> 如果只让第一天照均值多订一箱，后面还用树，能救回来吗？</p>
 <details><summary>救不回来，反而更差</summary>
 <p>只补第一天那一箱，月底赚 1,424 元，比原来的 1,472 元还少 48 元。</p>
-<p>第一天多订了一箱，第二天的树看到路上有货，就少订了一箱。第四天反而不够卖。<strong>改一张单，后面的单都会跟着变。</strong> 所以不能把整个月的差额，都算在第一天头上。</p>
+<p>第一天多订了一箱，第二天的预测没变，订货时算上路上多出的货，就少订了一箱。第四天比原来卖得更少。<strong>改一张单，后面的单也可能跟着变。</strong> 所以不能把整个月的差额，都算在第一天头上。</p>
 </details>
 <details><summary>想逐天查这笔账</summary>
 <p>A 用均值，B 用树，都补整箱。</p>
@@ -731,7 +731,7 @@ body{font-family:var(--serif);line-height:1.9}h1{line-height:1.3}
 </tr>
 </tbody>
 </table></div>
-<p>第 3 天，A 到了 12 瓶，B 只到 6 瓶。到第 4 天，A 一共多卖 6 瓶，多收 60 元，多花 36 元进货。那一箱赚了 <strong>24 元</strong>。</p>
+<p>第 3 天，A 到了 12 瓶，B 只到 6 瓶。到第 4 天，A 一共多卖 6 瓶，多收 60 元，多花 36 元进货。这四天，A 比 B 多赚了 <strong>24 元</strong>销售毛利。</p>
 <p>如果第 4 天打烊就关账，A 领先 <strong>48 元</strong>：现金多 24 元，欠款少 36 元，路上的货少值 12 元。</p>
 <p>到月底，A 卖了 381 瓶，B 卖了 367 瓶。少卖 14 瓶，少赚 56 元，少压 4 瓶货，省回 16 元，B 最后少 <strong>40 元</strong>。</p>
 <p>只补 B 第一天那一箱，第 3 天能卖 14 瓶，第 4 天却只卖得出 8 瓶。月底卖 361 瓶，还剩 29 瓶货。</p>
@@ -814,7 +814,7 @@ body{font-family:var(--serif);line-height:1.9}h1{line-height:1.3}
 </tbody>
 </table></div>
 <p>X 正好缺 6 瓶，一箱刚好。B 多缺了 0.192 瓶，就得多订一整箱。</p>
-<p><strong>猜的数只差一点点，订单差了一倍。</strong> 因为货是整箱卖的。先把 6.192 四舍五入成 6，就会漏订这一箱。</p>
+<p><strong>猜的数只差一点点，订单差了一倍。</strong> 因为店里得整箱进货。先把 6.192 四舍五入成 6，就会漏订这一箱。</p>
 <p><a download="" href="../book/match/forms/14-day2-example.csv" title="保存 match/forms/14-day2-example.csv">填好的两张单</a>在这里。也可以在 <code>book</code> 目录运行，2 是签单日，能换成 1 到 30：</p>
 <pre class="single-command"><code class="language-sh">python3 <span class="command-flag">-B</span> <span class="command-flag">-m</span> match.pair DEV XB 2 <span class="command-flag">--check</span>
 </code></pre>
@@ -952,7 +952,7 @@ body{font-family:var(--serif);line-height:1.9}h1{line-height:1.3}
     return history[-7:-4]
 </code></pre>
 <p><code>history</code> 里是到昨天为止的销量，昨天是 <code>-1</code>。返回今天、明天、后天三个数。它看不到月份，也看不到未来。</p>
-<p>最后运行 <code>python3 <span class="command-flag">-B</span> <span class="command-flag">-m</span> match.swap</code>，对照<a download="" href="../book/match/expected/swap.txt" title="保存 match/expected/swap.txt">运行记录</a>。它会偷偷把第 15 天的需求从 8 改成 0，前 15 天的订单应该一点不变。变了，就是你的预测偷看了未来。</p>
+<p>最后运行 <code>python3 <span class="command-flag">-B</span> <span class="command-flag">-m</span> match.swap</code>，对照<a download="" href="../book/match/expected/swap.txt" title="保存 match/expected/swap.txt">运行记录</a>。它会偷偷把第 15 天的需求从 8 改成 0，前 15 天的订单应该一点不变。变了，先看同样的历史能不能每次算出同样的预测，再查有没有偷看未来。</p>
 <p><a download="" href="../book/match/pair.py" title="保存 match/pair.py">对照程序</a>里，<code>AB</code>、<code>CD</code> 只换预测，<code>AC</code>、<code>BD</code> 只换订法，<code>XA</code>、<code>XB</code> 拿你的预测去比均值和树。</p>
 <p>DEV 和 H02 是练习用的。看着它们的成绩改过代码，就要换没见过的月份来考。</p>
 </details>
