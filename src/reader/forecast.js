@@ -318,7 +318,7 @@
       if (!mf.empty && mf.ok) {
         const val = mf.cents;
         const cmp = val <= 2323
-          ? "低于每天更新上限（23.23 元），两列在该价下都愿发。"
+          ? "没有超过每天更新上限（23.23 元），两列在该价下都愿发。"
           : val <= 2439
             ? "落在两列之间：固定八成愿发（上限 24.39 元），每天更新停发（上限 23.23 元）。"
             : val === 2440
@@ -925,7 +925,9 @@
       if (step) {
         e.stopPropagation();
         const delta = Number(step.dataset.fcStep);
-        const next = Math.max(0, Math.min(MAX_FARE_CENTS, state.lastFareCents + delta));
+        // 手填后没点重算就按加减，从读者填的数接着算。
+        const typed = parseFareInput(state.fareInput);
+        const next = Math.max(0, Math.min(MAX_FARE_CENTS, (typed.ok ? typed.cents : state.lastFareCents) + delta));
         state.lastFareCents = next;
         state.fareInput = fmtCents(next, false, false);
         state.fareError = "";

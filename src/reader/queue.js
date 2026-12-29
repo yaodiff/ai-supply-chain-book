@@ -181,7 +181,7 @@
     if (item.id === "Q05") {
       if (groupKey === "fixed") return "表单写「含运」，固定组未进队列（完=空），属漏报。";
       if (item.isLate) {
-        return `助手圈词「按件附件按箱」入队，但被前面 Q04 占去工时，排到 ${item.start}→${item.end} 分才查完，超限时 ${item.limit} 分 ${item.overBy} 分钟（报出太晚，记逾期命中）。`;
+        return `助手圈词「按件附件按箱」入队，但被前面 Q04 占去工时，排到 ${item.start}→${item.end} 分才查完，限时 ${item.limit} 分，晚了 ${item.overBy} 分钟（记逾期命中）。`;
       }
       if (item.isExact) {
         return `助手圈词入队，于 ${item.start}→${item.end} 分查完，与限时 ${item.limit} 分刚好到点，记按时命中。`;
@@ -194,7 +194,7 @@
     if (item.id === "O05") {
       if (groupKey === "fixed") return "表单 800 元未超限，固定组未进队列（完=空），属漏报。";
       if (item.isLate) {
-        return `助手圈词「第二份扫描件」入队，排在第 ${item.queueRank} 位，于 ${item.start}→${item.end} 分查完，超限时 ${item.limit} 分 ${item.overBy} 分钟（报出太晚，记逾期命中）。`;
+        return `助手圈词「第二份扫描件」入队，排在第 ${item.queueRank} 位，于 ${item.start}→${item.end} 分查完，限时 ${item.limit} 分，晚了 ${item.overBy} 分钟（记逾期命中）。`;
       }
       if (item.isExact) {
         return `助手圈词入队，于 ${item.start}→${item.end} 分查完，与限时 ${item.limit} 分刚好到点，记按时命中。`;
@@ -512,7 +512,7 @@
       const openId = qState.openId && aidDay.byId[qState.openId] ? qState.openId : null;
 
       const dayCallout = day === "二"
-        ? `<div class="q-callout is-warn"><strong>第二天拖晚链条：</strong>加助手组第 2 张 <strong>Q04</strong>（圈词「另付」，实为正常件误报）占用 <code>4→7</code> 分，把后续 <strong>Q05</strong> 推到 <code>7→11</code> 分（超限时 9 分 2 分钟，报出太晚）、<strong>O05</strong> 推到 <code>11→14</code> 分（超限时 12 分 2 分钟，报出太晚）。原装订夹在中间的 <strong>O04</strong> 未进队列（完=空，正确静默）。</div>`
+        ? `<div class="q-callout is-warn"><strong>第二天拖晚链条：</strong>加助手组第 2 张 <strong>Q04</strong>（圈词「另付」，实为正常件误报）占用 <code>4→7</code> 分，把后续 <strong>Q05</strong> 推到 <code>7→11</code> 分（限时 9 分，晚 2 分钟）、<strong>O05</strong> 推到 <code>11→14</code> 分（限时 12 分，晚 2 分钟）。原装订夹在中间的 <strong>O04</strong> 未进队列（完=空，正确静默）。</div>`
         : `<div class="q-callout"><strong>第一天核对要点：</strong>固定组与加助手组先查硬拦 <strong>Q01</strong>（<code>0→3</code> 分，限 3 分<strong>刚好到点</strong>）。加助手组随后查 <strong>O01</strong>（<code>3→7</code> 分，限 7 分<strong>刚好到点</strong>），再查 <strong>O02</strong>（<code>7→9</code> 分，正常件白花 2 分钟记误报）；<strong>Q02</strong> 两组均未进队列，属漏报（完=空）。</div>`;
 
       const legendHtml = `<div class="q-legend" aria-label="图例说明">
@@ -556,6 +556,13 @@
       if (e.target.closest("[data-q-reveal-toggle]")) {
         e.stopPropagation();
         qState.revealed = !qState.revealed;
+        if (!qState.revealed) {
+          // 重练从空白开始，不留上一遍的作答和批改。
+          for (const id of Object.keys(choices)) delete choices[id];
+          qState.errors = {};
+          qState.statusMsg = "";
+          qState.statusWarn = false;
+        }
         if (qState.revealed && !qState.openId) {
           qState.openId = qState.day === "二" ? "Q05" : "O01";
         }
@@ -701,7 +708,7 @@
       return Math.max(f.min, Math.min(f.max, v));
     }
 
-    function renderVar(focusSel) {
+    function renderVar(focusSel, dragging) {
       const f = FACTORS[qState.varFactor];
       const val = clampVal(f, qState.varVal);
       qState.varVal = val;
@@ -751,7 +758,7 @@
 
       const maxScale = Math.max(MAX_MIN, Math.ceil(curAid.counts.minutes / 3) * 3);
 
-      box.innerHTML = `<header class="q-head">
+      const html = `<header class="q-head">
           <h3 class="q-title">单因素受控变式试算</h3>
           <span class="q-meta">一次只改 1 项 · 其余 9 份原件与费率锁定原值</span>
         </header>
@@ -780,11 +787,30 @@
         </div>
         <div class="q-lanes-head">
           <h4>${DAY_NAMES[day]}重排后逐单完成时与限时对齐</h4>
-          <span>原装订顺 #1–#5 · 同比例分钟尺</span>
+          <span>原装订顺序 #1–#5 · 同比例分钟尺</span>
         </div>
         <div class="q-lanes">${renderLanes(curFix, curAid, maxScale, null, false)}</div>
         ${renderSummary(curEval, isBase ? "原版基线" : `变式（${f.title}=${val}分）`)}
         <p class="q-var-foot">离线回放计算（调用费始终覆盖全部 10 份共 2 元），未接入任何模型；仅用于手算核对与敏感度试算，不代表真实门店收益或损失节省。</p>`;
+
+      if (dragging) {
+        // 拖动时滑块留在原处，只换读数和结果。整块重画会打断这次拖动。
+        const next = document.createElement("section");
+        next.innerHTML = html;
+        const ctrl = box.querySelector(".q-var-ctrl");
+        const fresh = next.querySelector(".q-var-ctrl");
+        for (const sel of [".q-var-ctrl-head", ".q-var-diff"]) {
+          ctrl.querySelector(sel).replaceWith(fresh.querySelector(sel));
+        }
+        for (const dir of ["-1", "1"]) {
+          const sel = `[data-q-var-step="${dir}"]`;
+          ctrl.querySelector(sel).disabled = fresh.querySelector(sel).disabled;
+        }
+        while (ctrl.nextElementSibling) ctrl.nextElementSibling.remove();
+        while (fresh.nextElementSibling) box.append(fresh.nextElementSibling);
+        return;
+      }
+      box.innerHTML = html;
 
       restoreFocus(box, focusSel);
     }
@@ -801,7 +827,7 @@
       if (e.target.id === "q-var-range") {
         e.stopPropagation();
         qState.varVal = Number(e.target.value);
-        renderVar("#q-var-range");
+        renderVar(null, true);
       }
     });
 
@@ -809,7 +835,7 @@
       if (e.target.id === "q-var-range") {
         e.stopPropagation();
         qState.varVal = Number(e.target.value);
-        renderVar("#q-var-range");
+        renderVar(null, true);
       }
     });
 

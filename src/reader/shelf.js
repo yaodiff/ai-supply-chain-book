@@ -562,7 +562,7 @@
           : `当前已摆 ${ev.canonicalLabel}（${ev.slots} 格 / ${ev.cost} 元）：${ev.infeasibleReason}。须同时满足不超 10 格且不超 100 元才可签单。`;
         constraintAlert = `<div class="shf-alert" role="alert">${escHtml(detail)}</div>`;
       } else if (ev.count === 0) {
-        constraintAlert = `<div class="shf-note">当前为空架（0 格 / 0 元）。请点左侧五款整托试摆，也可直接签空架体验结账。</div>`;
+        constraintAlert = `<div class="shf-note">当前为空架（0 格 / 0 元）。请点清单里的五款整托试摆，也可直接签空架体验结账。</div>`;
       } else {
         const nextHint = otherSigned
           ? `你已封存${sceneLabel(otherScene)}（${otherSigned.canonicalLabel}），签下本单后将同时揭晓两情景最优对照、排序与 32 组合全账。`
@@ -659,7 +659,7 @@
         ? `你签下的 ${signedEv.canonicalLabel} 恰好是本情景的穷举最优（${optEv.gross} 元），比每格排序 ${greedy.pickedCode}（${greedyEv.gross} 元）多挣 ${optEv.gross - greedyEv.gross} 元。`
         : diffVsOpt === 0
           ? `你签下的 ${signedEv.canonicalLabel} 与穷举最优同为 ${optEv.gross} 元（${signedEv.cost} 元 vs ${optEv.cost} 元）。`
-          : `你签下的 ${signedEv.canonicalLabel} 本情景毛利 ${signedEv.gross} 元，与穷举最优 ${optEv.canonicalLabel}（${optEv.gross} 元）相差 ${fmtSigned(diffVsOpt, "元")}。可点下方按钮装入货架对比，或点击「改判重摆」重新签单。`;
+          : `你签下的 ${signedEv.canonicalLabel} 本情景毛利 ${signedEv.gross} 元，与穷举最优 ${optEv.canonicalLabel}（${optEv.gross} 元）相比少 ${-diffVsOpt} 元。可点下方按钮装入货架对比，或点击「改判重摆」重新签单。`;
 
       return `
         <div class="shf-panel-box">
@@ -1092,10 +1092,10 @@
           const aceAct = rows.find(r => normalizeCode(r.keys) === "ACE").act;
           const abcAct = rows.find(r => normalizeCode(r.keys) === "ABC").act;
           const cmpLine = eVal === 3
-            ? `E 实际降为 3 人（总到店 32 人）时：冻结的 ACE 实际毛利由预计 56 元降为 <b>53 元</b>（−3 元），低于冻结的 ABC 实际 <b>54 元</b>（差 −1 元）；但前四期预测（8、8、7、6、4）与原预计表（ACE 56 / ABC 54）保持不变。`
+            ? `E 实际降为 3 人（总到店 32 人）时：冻结的 ACE 实际毛利由预计 56 元降为 <b>53 元</b>（−3 元），比冻结的 ABC 实际 <b>54 元</b>少 1 元；但前四期预测（8、8、7、6、4）与原预计表（ACE 56 / ABC 54）保持不变。`
             : eVal === 4
               ? `当前为原题基准（实际首选 8、8、7、6、4，与预测恰好相等），用于隔离排架与转购；点上方「追加变式 E ＝ 3 人」即可核对 ACE 53 元对 ABC 54 元。`
-              : `当第五期实际 E 为 ${eVal} 人（其余四款不变，总到店 ${actualDemand.reduce((a, b) => a + b, 0)} 人）时：冻结 ACE 实际 <b>${aceAct.gross} 元</b>，冻结 ABC 实际 <b>${abcAct.gross} 元</b>（差 ${fmtSigned(aceAct.gross - abcAct.gross, "元")}），原预测与原预计毛利锁定不变。`;
+              : `当第五期实际 E 为 ${eVal} 人（其余四款不变，总到店 ${actualDemand.reduce((a, b) => a + b, 0)} 人）时：冻结 ACE 实际 <b>${aceAct.gross} 元</b>，冻结 ABC 实际 <b>${abcAct.gross} 元</b>（${aceAct.gross === abcAct.gross ? "两单打平" : `ACE ${aceAct.gross > abcAct.gross ? "多" : "少"} ${Math.abs(aceAct.gross - abcAct.gross)} 元`}），原预测与原预计毛利锁定不变。`;
           frozenOut.innerHTML = `
             <div class="shf-verdict-note${eVal !== 4 ? " is-changed" : ""}" role="status">
               <strong>实际首选：${actualDemand.join("、")}（原预测仍为 ${forecast.join("、")} 不变）</strong>

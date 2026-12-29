@@ -314,7 +314,7 @@
       } else {
         const other = ev.best.key === "B" ? ev.C : ev.B;
         const policyDiff = ev.best.weightedQ - other.weightedQ;
-        verdictSub = `当前条件下，全网最高为${ev.best.name}（${fmtQuarter(ev.best.weightedQ)} 元），相比${other.name}（${fmtQuarter(other.weightedQ)} 元）相差 ${fmtQuarter(Math.abs(policyDiff))} 元。${ev.tieNote}`;
+        verdictSub = `当前条件下，全网最高为${ev.best.name}（${fmtQuarter(ev.best.weightedQ)} 元），相比${other.name}（${fmtQuarter(other.weightedQ)} 元）多 ${(policyDiff / TRIPS).toFixed(2)} 元。${ev.tieNote}`;
       }
 
       let flipBanner = "";
@@ -322,7 +322,7 @@
         const flipped = ev.best.key !== baseEv.best.key;
         const flipWord = flipped
           ? `结论已反转：由新城初始的「${baseEv.best.name}」改为「${ev.best.name}」`
-          : `结论未反转（仍以「${ev.best.name}」最高），但收益与打平门槛已变`;
+          : `结论未反转（仍以「${ev.best.name}」最高），各线数字见下方`;
         flipBanner = `<div class="city-flip-banner">相对新城初始已改动：${diffs.join("、")} · ${flipWord}</div>`;
       }
 
@@ -503,7 +503,7 @@
           <span class="city-source">合成练习 · 1 箱 = ${BOX} 件 · 勿把历史频率当真实概率</span>
         </div>
         <div class="city-old-clue">
-          <p><strong>保留老城线索（售 ${oldCity.price} / 进 ${oldCity.cost}，贡献 ${oldCity.price - oldCity.cost} 元/件）：</strong>乙线费 ${oldCity.bFee} 元（${oldCity.bOn}/${TRIPS} 准，少卖 ${oldEval.B.M} 件）净增 <strong class="neg">${fmtInt(oldEval.B.onTime)} 元</strong>；丙线费 ${oldCity.cFee} 元（${oldCity.cOn}/${TRIPS} 准，少卖 ${oldEval.C.M} 件）净增 <strong class="pos">${fmtInt(oldEval.C.onTime)} 元</strong>。</p>
+          <p><strong>保留老城线索（售 ${oldCity.price} / 进 ${oldCity.cost}，贡献 ${oldCity.price - oldCity.cost} 元/件）：</strong>乙线费 ${oldCity.bFee} 元（${oldCity.bOn}/${TRIPS} 准${signed ? `，少卖 ${oldEval.B.M} 件）净增 <strong class="neg">${fmtInt(oldEval.B.onTime)} 元</strong>` : "）"}；丙线费 ${oldCity.cFee} 元（${oldCity.cOn}/${TRIPS} 准${signed ? `，少卖 ${oldEval.C.M} 件）净增 <strong class="pos">${fmtInt(oldEval.C.onTime)} 元</strong>` : "）"}。${signed ? "" : "两条线的净增先自己算，签单后再核对。"}</p>
           <button type="button" class="city-link-btn" data-go="ch07">回看第 07 章</button>
         </div>
         ${renderStage(p, ev)}

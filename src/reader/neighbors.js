@@ -391,7 +391,7 @@
       let pickSummary;
       if (j.mode === "pick") {
         if (!j.picked.length) {
-          pickSummary = "尚未取样：请在上方证据明细中点选 <strong>2 条</strong>封库前有效成交，或改选右侧拒估项。";
+          pickSummary = "尚未取样：请在上方证据明细中点选 <strong>2 条</strong>封库前有效成交，或改选上面的拒估项。";
         } else {
           const names = j.picked.map(u => {
             const ent = ds.preMayEntries.find(x => x.uid === u);
@@ -754,15 +754,36 @@
         const t5Close = ds.detail.T5.close.map(r => `${r.id}（${fmtInt(ds.cars[r.id].km)}公里，差${fmtInt(r.dist)}）`).join("与");
         boundaryNotes.push(`<strong>适用边界示例 · 单边外推：</strong>放宽条件后，T5（75,000 公里）拉入了 ${t5Close}。参考车全部落在 T5 左侧，库里没有七万公里以上的实收样本；即便共同误差账面下降，也只是单辆车碰巧接近，不能把远距外推当成高里程估价可靠的证据。`);
       }
+      // 几项可以叠着改。下面的话都拿「其余条件不变、只还原这一项」的结果作对照。
+      const without = patch => prepareDataset(Object.assign({}, ds.opts, patch));
       if (e.k === 1) {
-        boundaryNotes.push(`<strong>只留 1 辆的脆弱性：</strong>共同误差由 2,333.33 元恶化为 ${fmtMoney(sn.commonMae)} 元；且未售的 T2（距 H5、H6 同差 3,000）与 T6（距 H2、H3 同差 5,000）仅凭车号字典序二选一，单车估值随编号波动 4,000–8,000 元。`);
+        const near2 = without({ k: 2 }).stats.near;
+        const from = near2.commonMae, to = sn.commonMae;
+        const errText = from === null || to === null ? ""
+          : from === to ? `共同误差仍是 ${fmtMoney(to)} 元；`
+          : near2.common.join() !== sn.common.join() ? `共同误差由 ${fmtMoney(from)} 元（${near2.common.length} 车）变为 ${fmtMoney(to)} 元（${sn.common.length} 车），两次比的车不同；`
+          : `共同误差由 ${fmtMoney(from)} 元${to > from ? "恶化" : "降"}为 ${fmtMoney(to)} 元；`;
+        const ties = ds.cohort.map(c => ds.detail[c.id])
+          .filter(d => d.near !== null && d.inWindow.length > 1 && d.inWindow[0].dist === d.inWindow[1].dist);
+        const tieText = ties.length
+          ? `${ties.map(d => `${d.car.id}（距 ${d.inWindow[0].id}、${d.inWindow[1].id} 同差 ${fmtInt(d.inWindow[0].dist)}）`).join("与 ")}只能按车号先后二选一，换成另一辆，估值会差 ${ties.map(d => fmtInt(Math.abs(d.inWindow[0].price - d.inWindow[1].price))).join("、")} 元。`
+          : "一辆车的成交价，碰巧的成分太大。";
+        boundaryNotes.push(`<strong>只留 1 辆的脆弱性：</strong>${errText}${tieText}`);
       }
       if (e.dropId) {
-        const newlyRefused = ds.cohort.filter(c => ds.detail[c.id].reasonCode === "window" && c.id !== "T5").map(c => c.id);
-        boundaryNotes.push(`<strong>剔除 ${e.dropId} 后的连锁反应：</strong>甲级中位数变为 ${fmtMoney(ds.detail.T1.base)} 元${newlyRefused.length ? `，且 ${newlyRefused.join("、")} 因窗内只剩 1 辆转为拒估` : ""}，近邻覆盖降至 ${sn.covered.length}/8，跌破 6/8 试用线。`);
+        const full = without({ dropId: "" });
+        const refused = ds.cohort.map(c => c.id).filter(id => full.detail[id].near !== null && ds.detail[id].near === null);
+        const was = full.stats.near.covered.length, now = sn.covered.length;
+        const line = now >= 6 ? "仍达到" : was >= 6 ? "跌破" : "仍低于";
+        boundaryNotes.push(`<strong>剔除 ${e.dropId} 后的连锁反应：</strong>甲级中位数变为 ${fmtMoney(ds.detail.T3.base)} 元${refused.length ? `，且 ${refused.join("、")} 因窗内不足 ${e.k} 辆转为拒估` : ""}，近邻覆盖${was === now ? "仍为" : `由 ${was}/8 降至`} ${now}/8，${line} 6/8 试用线。`);
       }
       if (e.varT3Low) {
-        boundaryNotes.push(`<strong>小样本脆弱性：</strong>仅把 T3 一张凭证从 94,000 改作 89,000 元，三车结论就从保留基准翻成试用近邻；说明 3 辆已售样本不足以单独支撑长期规则切换，且假设改数不得写回历史账。`);
+        const passes = set => {
+          const n = set.stats.near, b = set.stats.base;
+          return n.covered.length * 4 >= set.total * 3 && n.commonMae !== null && n.commonMae < b.commonMae;
+        };
+        const flipped = passes(ds) !== passes(without({ t3Sale: null }));
+        boundaryNotes.push(`<strong>小样本脆弱性：</strong>把 T3 一张凭证从 94,000 改作 89,000 元，${flipped ? `${sn.common.length} 车的结论就从保留基准翻成试用近邻；说明 ${sn.common.length} 辆已售样本不足以单独支撑长期规则切换，且` : "在当前这组条件下结论没有翻转。"}假设改数不得写回历史账。`);
       }
       if (!boundaryNotes.length) {
         boundaryNotes.push(`<strong>提示：</strong>试着点上方「±21,000 公里」「只留 1 辆」或「剔除 H1」，即可现场看到覆盖率、共同误差与单边外推边界如何联动变化。`);
@@ -828,7 +849,7 @@
           <div class="nb-ctrl-group">
             <div class="nb-ctrl-label">4 · 单车假设联动<span>对照正文改级与改凭证假设</span></div>
             <div class="nb-opts" role="group" aria-label="单车假设开关">
-              ${optBtn("varT1Eth", "toggle", "T1 首检改乙（基准/近邻→82,000）", e.varT1Eth)}
+              ${optBtn("varT1Eth", "toggle", "T1 首检改乙", e.varT1Eth)}
               ${optBtn("varT3Low", "toggle", "假设 T3 实售改为 89,000 元", e.varT3Low)}
             </div>
           </div>
