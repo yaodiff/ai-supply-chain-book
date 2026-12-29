@@ -151,6 +151,25 @@ def model_rows(files, *, contract=False):
     return months
 
 
+# 网页自己要读的几份账。在线版只内嵌这些，其余附件点了才下载。
+READ_IN_PAGE = ('demand/forms/01-shift.csv','demand/forms/01-near.csv','orders/forms/03-resign-1.csv','orders/forms/03-resign-2.csv')
+
+def online_book(data):
+    """从离线版的数据里拿掉附件，返回在线版数据和要单独存放的压缩包。"""
+    data = dict(data)
+    blobs = data['attachments']
+    kept = {name: blobs[name] for name in READ_IN_PAGE}
+    name = 'match/expected/14.json'
+    runs = json.loads(base64.b64decode(blobs[name]))['tests']['30_liquidation']['runs']
+    fields = ('demand','sold','delta_cents','violations')
+    slim = {'tests':{'30_liquidation':{'runs':{k:{g:{f:run[g][f] for f in fields} for g in 'ABCD'} for k,run in runs.items() if k.startswith('H')}}}}
+    kept[name] = base64.b64encode(json.dumps(slim,separators=(',',':')).encode()).decode('ascii')
+    data['attachments'], data['remote'] = kept, True
+    return data, {k: base64.b64decode(v) for k, v in blobs.items() if k in (KIT, MODEL_KIT)}
+
+def pack(data):
+    return json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
+
 def embedded_book(files=None):
     if files is None:
         files = read_book()
@@ -277,7 +296,7 @@ def embedded_book(files=None):
             blobs[name] = base64.b64encode(payload).decode('ascii')
     # 每 1000 字符留一个空格，避免超长行；atob 会忽略空格，下载内容不变
     blobs = {name: ' '.join(text[i:i+1000] for i in range(0, len(text), 1000)) for name, text in blobs.items()}
-    return json.dumps(dict(pages=pages,attachments=blobs,labs=labs),ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
+    return dict(pages=pages,attachments=blobs,labs=labs)
 
 
 def lab_tables(files):
@@ -690,7 +709,9 @@ def tree_lab_data(files):
 def build():
     files = read_book()
     page = source('shell/index.html')
-    code = source('reader/reader.js').replace('/*BOOK_DATA*/', embedded_book(files))
+    full = embedded_book(files)
+    online, archives = online_book(full)
+    code = source('reader/reader.js')
     libs = ['shop/engine.js','chain/data.js','chain/engine.js','lot/data.js','lot/engine.js','replay/explain.js']
     lessons = [
         source('reader/labs.js'),
@@ -717,8 +738,9 @@ def build():
     lesson_css = ''.join(source('reader/' + name + '.css') for name in ('practice', 'carton', 'ledger', 'shelf', 'bread', 'neighbors', 'turnover', 'queue', 'city', 'vacancy', 'forecast', 'missing', 'tree-lab', 'first-order'))
     lesson_css += ''.join(source('reader/'+name+'.css') for name in ('labs','lab-chain','lab-shop','lab-lot','lab-duel','models','contract'))
     changes = [
-        ('</head>', '<style>\n'+source('shell/tokens.css')+source('shell/book.css')+source('shell/handset.css')+source('shell/comparison.css')+source('shell/opening.css')+source('shell/shelves.css')+source('shell/polish.css')+source('shell/dispatch.css')+source('shell/pricing.css')+source('shell/bays.css')+source('shell/evening.css')+source('shell/fares.css')+source('shell/closing.css')+source('reader/reader.css')+lesson_css+'</style>\n</head>'),
-        ('<!--ENGINES-->',source('reader/panel.html')+'\n'+'\n'.join(js(source(name)) for name in libs)),
+        ('</head>', '<style>\n'+source('shell/tokens.css')+source('shell/book.css')+source('shell/handset.css')+source('shell/comparison.css')+source('shell/opening.css')+source('shell/shelves.css')+source('shell/polish.css')+source('shell/dispatch.css')+source('shell/pricing.css')+source('shell/bays.css')+source('shell/evening.css')+source('shell/fares.css')+source('shell/closing.css')+source('reader/reader.css')+'</style>\n</head>'),
+        # 章节样式放在开头画面之后，慢网络下先看到页面再等其余内容。
+        ('<!--ENGINES-->','<style>\n'+lesson_css+'</style>\n'+source('reader/panel.html')+'\n'+'\n'.join(js(source(name)) for name in libs)),
         ('<!--APP-->','\n'.join(js(script) for script in lessons)+'\n'+'\n'.join(shell(n) for n in ('art.js','iso.js','goods.js','town.js','streets.js','dairy.js','yard.js','plates.js','miniatures.js','review.js','comparison.js','shelves.js','progress.js','dispatch.js','pricing.js','bays.js','evening.js','fares.js','app.js','opening.js')))]
     for mark, body in changes:
         assert page.count(mark) == 1
@@ -726,7 +748,13 @@ def build():
     volume = BOOK / BUNDLE
     if not volume.exists() or volume.read_bytes() != files[BUNDLE]:
         volume.write_bytes(files[BUNDLE])
-    (ROOT/'index.html').write_bytes(page.encode('utf-8'))
+    assert page.count('/*BOOK_DATA*/') == 1
+    (ROOT/'index.html').write_bytes(page.replace('/*BOOK_DATA*/',pack(online)).encode('utf-8'))
+    (ROOT/'dist').mkdir(exist_ok=True)
+    (ROOT/'dist'/'动手学AI供应链-离线版.html').write_bytes(page.replace('/*BOOK_DATA*/',pack(full)).encode('utf-8'))
+    (ROOT/'downloads').mkdir(exist_ok=True)
+    for name, body in archives.items():
+        (ROOT/'downloads'/name).write_bytes(body)
     print(f'已同步合订稿和 index.html，含三场对局、{len(CHAPTERS)} 章正文和 {len(READING)} 份阅读资料。')
 
 if __name__ == '__main__':

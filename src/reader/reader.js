@@ -1,6 +1,6 @@
 ;(function (data) {
   "use strict";
-  const {pages, attachments} = data
+  const {pages, attachments, remote} = data
   const get = id => document.getElementById(id)
   const panel = get("textbook"), scroll = get("read-scroll"), article = get("article")
   const order = Object.keys(pages).filter(k => k !== 'toc')
@@ -19,6 +19,21 @@
     link.click()
     link.remove()
     setTimeout(() => URL.revokeObjectURL(url), 60000)
+  }
+  // 在线版不内嵌附件，点了才取。解压后双击打开时没有网络请求权限，改为直接打开旁边的文件。
+  async function fetchFile(link, name) {
+    const url = (name.endsWith('.zip') ? 'downloads/' : 'book/')+name.split('/').map(encodeURIComponent).join('/')
+    if (location.protocol === 'file:') return window.open(url, '_blank', 'noopener')
+    if (link.dataset.load === 'wait') return
+    link.dataset.load = 'wait'
+    try {
+      const reply = await fetch(url)
+      if (!reply.ok) throw Error(reply.status)
+      download(name, await reply.arrayBuffer(), 'application/octet-stream')
+      delete link.dataset.load
+    } catch {
+      link.dataset.load = 'fail'
+    }
   }
   // 第 14 章只查随书结账记录。选合同不会触碰经营挑战的引擎和未签草稿。
   function serviceLesson(state) {
@@ -1536,6 +1551,7 @@
       return read(link.dataset.go)
     }
     const name = link.dataset.file
+    if (remote) return fetchFile(link, name)
     const bytes = Uint8Array.from(atob(attachments[name]), c => c.charCodeAt(0))
     download(name, bytes, 'application/octet-stream')
   })

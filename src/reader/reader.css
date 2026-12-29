@@ -46,6 +46,8 @@ html:has(#textbook[open]){overflow:hidden}
 #article pre code{padding:0;overflow-wrap:normal}
 #article a{color:var(--teal-ink);text-decoration:underline;text-underline-offset:.19em;text-decoration-thickness:1px;cursor:pointer}
 #article a[data-file]::after{content:" ↓";font-size:.82em}
+#article a[data-load=wait]::after{content:" 正在下载…"}
+#article a[data-load=fail]::after{content:" 没下载成，再点一次"}
 #article a[target]::after{content:" ↗";font-size:.8em}
 #article .tab-wrap{overflow-x:auto;margin:1em 0;-webkit-overflow-scrolling:touch}
 #article table{border-collapse:collapse;min-width:100%;margin:0;font:400 15px/1.65 var(--font-sans);line-height:1.65;overflow-wrap:normal}
