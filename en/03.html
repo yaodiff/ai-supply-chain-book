@@ -133,10 +133,10 @@ code{padding:2px 4px;background:var(--surface-alt);font:.86em/1.6 var(--font-mon
 <ol>
 <li><strong>About how many bottles sell each day?</strong> Use the average of the seven days.</li>
 <li><strong>How many are left when you open on day 3?</strong> Take 24 bottles and subtract what you'll sell today and tomorrow.</li>
-<li><strong>How many are you short on day 3?</strong> Take that day's sales and subtract what's left.</li>
+<li><strong>How many are you short on day 3?</strong> Take that day's sales and subtract what's left. If what's left or what's short comes out negative, call it zero.</li>
 <li><strong>How many cases?</strong> Divide the shortfall by 6. Any remainder means one more case.</li>
 </ol>
-<p>A case costs ¥36. You have ¥1,000. Signing sets the money aside at once, but you don't pay until the morning of day 4.</p>
+<p>A case costs ¥36, and a bottle sells for ¥10. You have ¥1,000. Signing sets the money aside at once, but you don't pay until the morning of day 4.</p>
 <p>Then one more question: <strong>if the supplier says it can arrive tomorrow morning instead, how many cases do you order now?</strong></p>
 <p>Copy the table onto paper, or download the <a download="" href="../book/orders/forms/03-first-blank.csv">first-order comparison sheet</a>. Work out the two columns separately. Each starts with ¥1,000.</p>
 <div aria-label="Table" class="tab-wrap" role="region" tabindex="0"><table>
@@ -268,7 +268,7 @@ code{padding:2px 4px;background:var(--surface-alt);font:.86em/1.6 var(--font-mon
 </details>
 <details><summary>Want to fix your own mistakes? Look only at the first cell that's wrong</summary>
 <p>On paper, compare your table with the answer above from the top down. Stop at the first cell that differs, fix it, and rework everything below it. (The Chinese edition can check the table and save it for you. This edition can't.)</p>
-<p>If you filled in the sheet with spreadsheet software, save it as a UTF-8 CSV named <code>my-first-order.csv</code>. Leave the Chinese labels as they are. Put it in the <code>book</code> folder that comes with the book and run <code>python3 -B -m orders.first my-first-order.csv</code>. You can enter bottles as fractions, or as decimals with two or more places. The <a download="" href="../book/orders/first.py">checker</a> replies in Chinese and tests only the numbers. Whether your reason holds up is for you to judge.</p>
+<p>If you filled in the sheet with spreadsheet software, save it as a UTF-8 CSV named <code>my-first-order.csv</code>. Leave the Chinese labels as they are. Put it in the <code>book</code> folder that comes with the book and run <code>python3 -B -m orders.first my-first-order.csv</code>. You can enter bottles as fractions, or as decimals with two or more places. The <a download="" href="../book/orders/first.py">checker</a> replies in Chinese and tests the numbers and that you gave a reason. Whether your reason holds up is for you to judge.</p>
 </details>
 <details><summary>Why keep the fractions instead of rounding as you go?</summary>
 <p>No fridge ever holds 12/7 bottles. It's an average over many possible days. If you round up at every step, the extra piles up. So wait until the last step, where you have to fill whole cases.</p>
@@ -332,7 +332,7 @@ code{padding:2px 4px;background:var(--surface-alt);font:.86em/1.6 var(--font-mon
 </table></div>
 <p>The small tree guessed best and earned the most.</p>
 <p><strong>Did it win by ordering one case less on day 1?</strong> No. Make "Average" order just 1 case on day 1 too, and leave the rest alone. It still ends the month with ¥1,192, not a cent more. On day 3 it simply ordered that case back.</p>
-<p>The tree's extra ¥152 comes from ordering better every day for thirty days. It sold 34 more bottles, worth ¥136, and ended with 4 fewer bottles left over, which saved another ¥16.</p>
+<p>Over the whole month, the tree's extra ¥152 splits into two parts. It sold 34 more bottles, worth ¥136, and ended with 4 fewer bottles left over, which saved another ¥16.</p>
 </details>
 <details><summary>Where does ¥1,192 come from?</summary>
 <p>Net gain is what you're worth at the end of the month, minus what you were worth at the start. What you're worth, your net worth, is cash + leftover stock × ¥2 − what you still owe.</p>
@@ -341,7 +341,7 @@ code{padding:2px 4px;background:var(--surface-alt);font:.86em/1.6 var(--font-mon
 <li>End of month: ¥2,370 in cash, 7 bottles on hand, 18 in transit, and ¥180 still owed. 2,370 + 25 × 2 − 180 = ¥2,240.</li>
 <li>Net gain: 2,240 − 1,048 = <strong>¥1,192</strong>.</li>
 </ul>
-<p>The 41 bottles customers couldn't buy would have earned another ¥164. That money never came in, so don't subtract it from the 1,192 again.</p>
+<p>At ¥4 margin each, the 41 bottles customers couldn't buy come to ¥164. That money never came in, so don't subtract it from the 1,192 again.</p>
 <div aria-label="Table" class="tab-wrap" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -403,7 +403,7 @@ code{padding:2px 4px;background:var(--surface-alt);font:.86em/1.6 var(--font-mon
 <p>To do the grouping by hand, go to <a href="14.html">Chapter 14</a>.</p>
 </details>
 <h2>Why you can't trust AI blindly</h2>
-<p>The tree won because those four weeks followed a steady pattern. In the next two situations it stumbles like everyone else.</p>
+<p>In that game the past four weeks followed a pattern, and the tree won. Watch out for the next two situations.</p>
 <p><strong>A sellout looks just like no demand.</strong> The "Like yesterday" buyer had no stock on day 13 and sold nothing, though demand was 19 bottles. On day 14 the buyer saw a 0 for yesterday and <strong>ordered nothing at all</strong>. The more you run out, the less you dare to order. The tree can't see the people who left empty-handed either.</p>
 <p><strong>The pattern suddenly breaks.</strong> Start another game in which no customers come for eight days. The average still orders 2 cases on day 1 and another 1 on day 5. In the end it throws out 36 bottles and is ¥144 poorer.</p>
 <p>When you see a 0, ask first: <strong>did nobody come, or was there nothing to sell?</strong></p>
@@ -442,7 +442,7 @@ code{padding:2px 4px;background:var(--surface-alt);font:.86em/1.6 var(--font-mon
 </tbody>
 </table></div>
 <p>The change cost another ¥48.</p>
-<p>With an extra case from day 1 already in transit, the shop ordered one case less on day 2. It sold 4 more bottles on day 3, then ran short on day 4 and sold 4 fewer. <strong>Change one order and every order after it changes too.</strong></p>
+<p>With an extra case from day 1 already in transit, the shop ordered one case less on day 2. It sold 4 more bottles on day 3, then ran short on day 4 and sold 4 fewer. <strong>Change one order and the orders after it may change too.</strong></p>
 <p>You can replay this yourself in the <code>book</code> directory. The program prints in Chinese:</p>
 <pre><code class="language-sh">python3 -B demo.py --case H02 --day 1 --boxes 2
 </code></pre>
@@ -528,7 +528,7 @@ code{padding:2px 4px;background:var(--surface-alt);font:.86em/1.6 var(--font-mon
 <li><strong>Day 6: now ¥24 behind.</strong> You ran short and sold 6 fewer bottles.</li>
 <li><strong>Month end: ¥40 behind.</strong> From ¥1,424 down to ¥1,384.</li>
 </ul>
-<p>Order one case less and that day's books always look better, because the money hasn't been spent. The price shows up two days later.</p>
+<p>Order one case less and that day's books always look better, because the debt you avoid is bigger than the stock value you give up. The price, if there is one, comes two days later, when less arrives and you may sell less.</p>
 <p>If you had signed for 1 case on day 1, the same cut on day 4 would leave you ¥64 behind at month end. <strong>What a move is worth depends on what you already have.</strong> Both daily ledgers are here: <a download="" href="../book/orders/forms/03-resign-1.csv">first order of one case</a> and <a download="" href="../book/orders/forms/03-resign-2.csv">first order of two cases</a>.</p>
 <p>Their headers are 局号 game, 估值 valuation basis, 重签日 day re-signed and 日 day; then old (原) and new (新) pairs for 订箱 cases ordered, 到瓶 bottles received, 售瓶 bottles sold, 报废瓶 bottles wasted and 累计净增元 net gain so far in ¥; then 实售影响元 effect of sales, 订货折价影响元 effect of marking down ordered stock, 报废影响元 effect of waste, 当天差元 difference that day and 累计差元 difference so far, all in ¥.</p>
 <p>To replay it with the program, <code>--keep 1=2</code> keeps the 2 cases on day 1. Leave it out and day 1 follows the tree, with 1 case:</p>
@@ -578,7 +578,7 @@ code{padding:2px 4px;background:var(--surface-alt);font:.86em/1.6 var(--font-mon
 <p>Compare with the <a download="" href="../book/orders/expected/03.json">expected output</a>. <code>rule</code> has the three buyers' results. <code>faster</code> is delivery tomorrow. <code>first_box_only</code> is the average with only day 1 changed. <code>no_customers</code> is the eight days with nobody. Money is in cents.</p>
 <p>If goods could arrive the next day all month long, the average would earn ¥72 more, for a total of ¥1,264. If the supplier wants a rush fee, that's the most you should pay in a month.</p>
 <p>The programs are the <a download="" href="../book/orders/__main__.py">experiment entry point</a>, the <a download="" href="../book/orders/policies.py">ordering methods</a> and the <a download="" href="../book/ledger/engine.py">shared ledger</a>. The data is invented: a <a download="" href="../book/common.py">synthetic shop</a> and the <a download="" href="../book/match/demand.json">H02 month</a>. It doesn't show that a real store would earn this much.</p>
-<p>Run <code>python3 -B -m orders.check03</code> and the <a download="" href="../book/orders/check03.py">check script</a> creates two games. Their customers are the same for the first five days and completely different from day six. It confirms that the first six orders are identical too, which proves there was no peeking.</p>
+<p>Run <code>python3 -B -m orders.check03</code> and the <a download="" href="../book/orders/check03.py">check script</a> creates two games. Their customers are the same for the first five days and completely different from day six. It confirms that the first six orders are identical too, which shows that this change didn't affect the first six orders.</p>
 </details>
 
 <p class="note">Forms, ledgers and programs for every chapter: <a href="../downloads/%E5%8A%A8%E6%89%8B%E5%AD%A6AI%E4%BE%9B%E5%BA%94%E9%93%BE-%E9%9A%8F%E4%B9%A6%E5%AE%9E%E9%AA%8C.zip" download>download the lab pack</a> (0.9 MB). File contents are in Chinese.</p>

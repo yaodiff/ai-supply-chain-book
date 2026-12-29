@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>02　账上有货，顾客怎么还买不到？ · 动手学 AI 供应链</title>
-<meta name="description" content="傍晚六点，顾客站在酸奶价签前。冷柜前排是空的。店员已经打开订货单，可供应商最快明早才到。 顾客说：“我只等两分钟。” 先让店员去哪儿找？今天要不要再订一箱？ 这是两个问题，分开写。 店里有 8 瓶还在账上，交班条是这样写">
+<meta name="description" content="傍晚六点，顾客站在酸奶价签前。冷柜前排是空的。店员已经打开订货单，可供应商最快明早才到。 顾客说：“我只等两分钟。” 先让店员去哪儿找？今天要不要再订一箱？ 这是两个问题，分开写。 假设两分钟内能从后仓搬货上架。店里有 ">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23FFFDF9'/%3E%3Crect x='7' y='4' width='18' height='7' rx='2' fill='%23076957'/%3E%3Cpath d='M8 12h16l-1 16H9z' fill='%230B8770'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
 <meta property="og:title" content="02　账上有货，顾客怎么还买不到？ · 动手学 AI 供应链">
-<meta property="og:description" content="傍晚六点，顾客站在酸奶价签前。冷柜前排是空的。店员已经打开订货单，可供应商最快明早才到。 顾客说：“我只等两分钟。” 先让店员去哪儿找？今天要不要再订一箱？ 这是两个问题，分开写。 店里有 8 瓶还在账上，交班条是这样写">
+<meta property="og:description" content="傍晚六点，顾客站在酸奶价签前。冷柜前排是空的。店员已经打开订货单，可供应商最快明早才到。 顾客说：“我只等两分钟。” 先让店员去哪儿找？今天要不要再订一箱？ 这是两个问题，分开写。 假设两分钟内能从后仓搬货上架。店里有 ">
 <meta property="og:url" content="https://yaodiff.github.io/ai-supply-chain-book/read/ch02.html">
 <meta property="og:image" content="https://yaodiff.github.io/ai-supply-chain-book/assets/share-zh.png">
 <meta property="og:image:width" content="1200">
@@ -132,7 +132,7 @@ body{font-family:var(--serif);line-height:1.9}h1{line-height:1.3}
 <p>顾客说：“我只等两分钟。”</p>
 <p><strong>先让店员去哪儿找？今天要不要再订一箱？</strong> 这是两个问题，分开写。</p>
 <h2>先看柜子，再看交班条</h2>
-<p>店里有 8 瓶还在账上，交班条是这样写的：</p>
+<p>假设两分钟内能从后仓搬货上架。店里有 8 瓶还在账上，交班条是这样写的：</p>
 <div aria-label="表格" class="tab-wrap" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -321,7 +321,7 @@ body{font-family:var(--serif);line-height:1.9}h1{line-height:1.3}
 <li>实盘写 <code>=IF(COUNT(K2:N2)=4,SUM(K2:N2),"")</code>，差异写 <code>=IF(ISNUMBER(S2),S2-R2,"")</code>，空白就不会被当成 0。</li>
 <li>货架一共 6 格。点出超过 6 瓶，说明点错了，重新点。</li>
 <li>只有看得清、有人核过、差异为 0，才能算可售和订货。不然写“人工复点”，箱数留空。</li>
-<li>订几箱：6 减去可售，再减去能按时到的，除以 6 往上取整。</li>
+<li>订几箱：6 减去可售，再减去能按时到的。不缺就不用订。还缺时，先核清未上架、冻结或异常清零的原因，再把缺口除以 6 往上取整。</li>
 <li>新增订货按瓶数记，分批收货也按实际瓶数记。</li>
 </ul>
 <p>乙的两次点数各写一行，最后用复点的那行。填好的在<a download="" href="../book/shelf/forms/02-example.csv" title="保存 shelf/forms/02-example.csv">示例</a>里。</p>
@@ -341,7 +341,7 @@ body{font-family:var(--serif);line-height:1.9}h1{line-height:1.3}
 <p>在解压后的 <code>book</code> 目录运行，只需要 Python 3.11：</p>
 <p class="aux-text">只有这一页？<a download="" href="../downloads/%E5%8A%A8%E6%89%8B%E5%AD%A6AI%E4%BE%9B%E5%BA%94%E9%93%BE-%E9%9A%8F%E4%B9%A6%E5%AE%9E%E9%AA%8C.zip">下载随书实验包</a>，解压后进入 <code>book</code> 文件夹再运行命令。</p><pre class="single-command"><code class="language-sh">python3 <span class="command-flag">-m</span> shelf 02
 </code></pre>
-<p>对照<a download="" href="../book/shelf/expected/02.json" title="保存 shelf/expected/02.json">预期结果</a>，<code>null</code> 就是留空。想试试，把丙的“新增订货”改成 6，再看还要不要订。</p>
+<p>对照<a download="" href="../book/shelf/expected/02.json" title="保存 shelf/expected/02.json">预期结果</a>，<code>null</code> 就是留空。想试试，在示例的副本里把丙的“新增订货瓶”改成 6，手算后对照程序输出的己这一行，再看还要不要订。</p>
 <p>数据是编出来的，假定路上的货都能按时到。如果用 AI 看照片找空架，也要让人按同样的四个地方去点一遍，数清楚它漏了几次、多报了几次。这一章没有测试过图像识别。</p>
 
 <nav class="next" aria-label="翻页"><a href="ch01.html">← 上一篇</a><a href="index.html">目录</a><a href="ch03.html">下一篇 →</a></nav>
