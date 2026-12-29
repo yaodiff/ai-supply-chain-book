@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>14 · Did the forecast make the money, or the ordering rule? · Hands-On AI for Supply Chains</title>
+<script>if(matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.dataset.theme='dark'</script>
+<style>/* 颜色、字体和间距的唯一来源，角色说明见 design/MASTER.md。插图只用 --p- 开头的变量。 */
+:root{
+  --serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","Noto Serif SC","STSong","SimSun",serif;
+  --font-sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+  --font-mono:ui-monospace,"SFMono-Regular","Menlo","Consolas",monospace;
+  --desk:#E9E1D2;--surface:#FFFDF9;--surface-alt:#EFE9DE;--surface-inset:#F4EFE5;
+  --ink:#172126;--ink-2:#425057;--ink-3:#5F6C74;--ink-inv:#FFFDF9;
+  --line:rgba(23,33,38,.12);--line-strong:rgba(23,33,38,.3);
+  --teal:#0B8770;--teal-hover:#086E5B;--teal-ink:#076957;--teal-soft:rgba(11,135,112,.12);--teal-soft-strong:rgba(11,135,112,.2);
+  --coral:#D95326;--coral-ink:#B33C15;--coral-soft:rgba(217,83,38,.1);
+  --gutter:rgba(23,33,38,.13);
+  /* 第一课两店的橱窗与店牌 */
+  --p-board-ink:#FFFDF9;--p-glass:#DDEFE9;--p-plaster:#F3ECDF;--p-tile:#56646A;--p-wood:#C79A6B;--p-wood-d:#9A6E43;--p-wood-l:#DDB98F;
+  --p-jar:#FBF6EA;--p-line:#26343B;
+  --p-cap:#0B8770;--p-cap-d:#076957;--p-cap-l:#3FA891;
+  --p-board:#1C282E;--p-ghost:#66747C;--p-text:#26343B;
+  /* 街区材质：每种颜色依次是顶面、受光面、背光面，由 design/tones.py 从底色推出 */
+  --g-road:#C3D8D6;--g-walk:#FBF2DF;--g-curb:#DCCDAE;--g-paint:#FFFDF6;--g-grass:#C3D6A2;--g-water:#9CCBD2;--g-shadow:rgba(52,66,112,.17);--g-gap:#6B4A1D;--g-shine:rgba(255,250,230,.75);--g-walk-far:#F1E8D5;--g-zebra:#EFF4EE;--w-far:#CDBFA4;--short:#CF4520;--board-paper:#FFFDF6;--board-ink:#172126;
+  --w-lit:#FFE3A0;--w-dim:#8FA9B1;--w-shine:rgba(255,255,255,.3);--w-lamp:#FFE9B0;--w-glow:0;--skin:#E3B48F;--go:#0B8770;--go-deep:#076957;--go-soft:rgba(11,135,112,.2);--go-mid:rgba(11,135,112,.55);
+  --m-cream-t:#F4E9D1;--m-cream-l:#EBDDC1;--m-cream-r:#B4B0A7;
+  --m-brick-t:#E0BAA4;--m-brick-l:#C78A70;--m-brick-r:#9B766E;
+  --m-rose-t:#ECD0BF;--m-rose-l:#DDB0A0;--m-rose-r:#AA9090;
+  --m-ochre-t:#EAD6AE;--m-ochre-l:#D9BC82;--m-ochre-r:#A7997B;
+  --m-sage-t:#CFD7BE;--m-sage-l:#A9BD9F;--m-sage-r:#86998F;
+  --m-slate-t:#BFC8C7;--m-slate-l:#8DA3AF;--m-slate-r:#72879A;
+  --m-plum-t:#CBBDBC;--m-plum-l:#A38E9B;--m-plum-r:#81788C;
+  --m-stone-t:#E6E0D1;--m-stone-l:#D3CEC1;--m-stone-r:#A3A5A7;
+  --m-tile-t:#7D8A8F;--m-tile-l:#5C6F79;--m-tile-r:#506374;
+  --m-teal-t:#42A08B;--m-teal-l:#138A74;--m-teal-r:#1D7671;
+  --m-ink-t:#556063;--m-ink-l:#2B3A42;--m-ink-r:#2D3E4E;
+  --m-wood-t:#F1C886;--m-wood-l:#E6A33A;--m-wood-r:#B08748;
+  --m-far-t:#F3E9D5;--m-far-l:#E9DEC8;--m-far-r:#D1C4B0;
+  --m-leaf-t:#65A48A;--m-leaf-l:#3F8F73;--m-leaf-r:#3B7970;
+  --m-leafb-t:#B7CFB3;--m-leafb-l:#7FAE8B;--m-leafb-r:#688F81;
+  --m-trunk-t:#C0A88F;--m-trunk-l:#8E6A4B;--m-trunk-r:#735F54;
+  /* 街区材质完 */
+}
+[data-theme=dark]{
+  --desk:#0E1315;--surface:#1B2328;--surface-alt:#26313A;--surface-inset:#222B31;
+  --ink:#F1EEE8;--ink-2:#C3CCD1;--ink-3:#9AA7AF;--ink-inv:#0B1916;
+  --line:rgba(241,238,232,.14);--line-strong:rgba(241,238,232,.34);
+  --teal:#1FB296;--teal-hover:#2BC7A9;--teal-ink:#4BD6BA;--teal-soft:rgba(31,178,150,.16);--teal-soft-strong:rgba(31,178,150,.26);
+  --coral:#F07246;--coral-ink:#FF9470;--coral-soft:rgba(240,114,70,.14);--gutter:rgba(0,0,0,.3);
+  /* 第一课两店的橱窗与店牌 */
+  --p-board-ink:#F5F2EB;--p-glass:#2C5A56;--p-plaster:#1D272D;--p-tile:#2A363D;--p-wood:#8F6844;--p-wood-d:#6B4A2C;--p-wood-l:#A9805A;
+  --p-jar:#E9E2D2;--p-line:#0D1418;
+  --p-cap:#1A9E84;--p-cap-d:#0F5F50;--p-cap-l:#5CC9B2;
+  --p-board:#0C1317;--p-ghost:#A9BDB9;--p-text:#E7E3DA;
+  /* 街区材质：每种颜色依次是顶面、受光面、背光面，由 design/tones.py 从底色推出 */
+  --g-road:#1D282F;--g-walk:#2A363D;--g-curb:#35434B;--g-paint:#8C9A9C;--g-grass:#26383A;--g-water:#1C3540;--g-shadow:rgba(2,7,11,.42);--g-gap:#2B1D09;--g-shine:rgba(255,236,190,.4);--g-walk-far:#222D34;--g-zebra:#34424A;--w-far:#4C5558;--short:#CB4420;--board-paper:#E9DFC9;--board-ink:#172126;
+  --w-lit:#FFD27A;--w-dim:#34505B;--w-shine:rgba(255,255,255,.12);--w-lamp:#FFD98C;--w-glow:1;--skin:#A98367;--go:#35D0B0;--go-deep:#0B7A66;--go-soft:rgba(53,208,176,.2);--go-mid:rgba(53,208,176,.5);
+  --m-cream-t:#656D6D;--m-cream-l:#5C615F;--m-cream-r:#383D3E;
+  --m-brick-t:#5A5555;--m-brick-l:#504543;--m-brick-r:#312C2E;
+  --m-rose-t:#616064;--m-rose-l:#585253;--m-rose-r:#353438;
+  --m-ochre-t:#60645B;--m-ochre-l:#565649;--m-ochre-r:#343632;
+  --m-sage-t:#526463;--m-sage-l:#465653;--m-sage-r:#2B3737;
+  --m-slate-t:#495C68;--m-slate-l:#3C4D59;--m-slate-r:#25313A;
+  --m-plum-t:#505662;--m-plum-l:#444652;--m-plum-r:#2A2D37;
+  --m-stone-t:#5E696D;--m-stone-l:#545C5F;--m-stone-r:#333A3E;
+  --m-tile-t:#3B4D58;--m-tile-l:#2C3C46;--m-tile-r:#1C2730;
+  --m-teal-t:#25766D;--m-teal-l:#136A5E;--m-teal-r:#0D423E;
+  --m-ink-t:#2C3D48;--m-ink-l:#1B2A33;--m-ink-r:#121D25;
+  --m-wood-t:#B8904B;--m-wood-l:#BC8937;--m-wood-r:#6F5427;
+  --m-far-t:#656E6F;--m-far-l:#5C6161;--m-far-r:#373D3F;
+  --m-leaf-t:#345A59;--m-leaf-l:#244B47;--m-leaf-r:#173030;
+  --m-leafb-t:#455F5D;--m-leafb-l:#38514C;--m-leafb-r:#223433;
+  --m-trunk-t:#4A4B4A;--m-trunk-l:#3D3A37;--m-trunk-r:#252627;
+  /* 街区材质完 */
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--desk);-webkit-text-size-adjust:100%;scroll-padding:72px 0 90px;color-scheme:light}
+[data-theme=dark]{color-scheme:dark}
+body{margin:0;color:var(--ink);background:var(--desk);font:400 16px/1.75 var(--serif);font-variant-numeric:tabular-nums lining-nums;overflow-wrap:anywhere}
+h1,h2,h3,h4,p,ol,ul,dl,dd,figure,fieldset,table{margin:0;padding:0}
+fieldset{border:0;min-width:0}ol,ul{list-style:none}
+h1,h2,h3{font-weight:700;text-wrap:balance}
+svg{display:block;max-width:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+button:disabled{cursor:not-allowed;opacity:.45}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:3px}
+[tabindex="-1"]:focus{outline:0}
+.pos{color:var(--teal-ink)}.neg{color:var(--coral-ink)}
+.noscript{max-width:40em;margin:20vh auto;padding:0 20px}
+
+body{margin:0;background:var(--desk);color:var(--ink);font:18px/1.7 Georgia,"Iowan Old Style","Times New Roman",serif}
+.top{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;padding:8px 24px;background:var(--surface);border-bottom:1px solid var(--line-strong);font:500 15px/1.4 system-ui,sans-serif}
+.top a,.next a{display:inline-flex;align-items:center;min-height:44px}.top a:first-child{margin-right:auto;font-weight:700}
+main{box-sizing:border-box;max-width:800px;margin:0 auto;padding:36px 40px 72px;background:var(--surface);overflow-wrap:break-word}
+a{color:var(--teal-ink);text-underline-offset:.19em}a:focus-visible,summary:focus-visible,.tab-wrap:focus-visible{outline:2px solid var(--teal-ink);outline-offset:2px}
+h1{margin:0 0 24px;padding-bottom:18px;border-bottom:2px solid var(--ink);font-size:40px;line-height:1.2;text-wrap:balance}
+h2{margin:1.9em 0 .6em;font-size:1.45em;line-height:1.3;text-wrap:balance}h2::before{content:"";display:block;width:34px;height:4px;margin-bottom:12px;background:var(--teal)}h3{margin:1.5em 0 .5em;font-size:1.12em;line-height:1.4}
+p,ul,ol,pre,blockquote{margin:0 0 1em}ul{padding-inline-start:1.4em;list-style:disc}ol{padding-inline-start:1.6em;list-style:decimal}li{margin:.35em 0}
+blockquote{padding:14px 22px;border-top:2px solid var(--teal);background:var(--surface-inset)}blockquote p:last-child{margin:0}
+details{margin:1.2em 0;border-block:1px solid var(--line-strong)}summary{padding:.75em 0;color:var(--teal-ink);font:600 16px/1.5 system-ui,sans-serif;cursor:pointer}
+code{padding:2px 4px;background:var(--surface-alt);font:.86em/1.6 var(--font-mono);overflow-wrap:anywhere}pre{overflow:auto;padding:14px 18px;background:var(--surface-alt)}pre code{padding:0;overflow-wrap:normal}
+.tab-wrap{overflow-x:auto;margin:1em 0}table{min-width:100%;border-collapse:collapse;font:15px/1.5 system-ui,sans-serif;overflow-wrap:normal}th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{border-bottom:1.5px solid var(--ink)}
+.play{display:inline-block;padding:12px 20px;background:var(--teal-ink);color:var(--ink-inv);font:600 17px/1.4 system-ui,sans-serif;text-decoration:none}
+.list{padding:0;list-style:none}.list li{margin:0;border-bottom:1px solid var(--line)}.list a{display:grid;grid-template-columns:2.4em 1fr;padding:14px 0;text-decoration:none}.list b{color:var(--teal-ink);font-size:21px}.list strong{color:var(--ink);font-size:19px;line-height:1.4}.list span{grid-column:2;color:var(--ink-2);font-size:16px}
+.next{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;margin-top:40px;padding-top:12px;border-top:1px solid var(--line-strong);font:500 16px/1.4 system-ui,sans-serif}.note{color:var(--ink-2);font-size:16px}
+@media(max-width:650px){body{font-size:17px}main{padding:22px 18px 48px}.top{gap:4px 14px;padding:4px 18px;font-size:14px}@media(max-width:389px){.top{gap:4px 10px;padding:4px 12px;font-size:12.5px}}h1{font-size:29px}th,td{padding:7px 6px}table{font-size:13px}}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Site"><a href="index.html">Hands-On AI for Supply Chains</a><a href="try.html">Play</a><a href="../index.html" lang="zh-CN">中文</a></nav>
+<main>
+<h1>14 · Did the forecast make the money, or the ordering rule?</h1>
+<p><em>From</em> Hands-On AI for Supply Chains. <em>This is the static reading edition: pencil and paper will do. The interactive workbench is <a href="../index.html#ch14">in the Chinese edition</a>.</em></p>
+<p>Huaiyin Corner Shop started using AI to forecast sales. At the same time, it changed the way it places orders. Over twenty months, the shop earned ¥38 a month <em>less</em> on average.</p>
+<p>The manager says the AI can't forecast. The buyer says the new ordering rule is too timid. <strong>Who should answer for the loss?</strong></p>
+<p>Comparing "before" with "after" can't tell you, because two things changed at once. You have to change one at a time.</p>
+<h2>First, sign four orders</h2>
+<p>Before opening, there are 24 bottles of yogurt in the fridge, all good to sell until closing time on day 5. The shop has ¥1,000 in cash, nothing in transit and no debts. Over the past seven days it sold 8, 10, 8, 9, 12, 16 and 15 bottles. Order today and the goods arrive on the morning of day 3; you pay on day 4. A case holds 6 bottles. Each bottle costs ¥6 and sells for ¥10.</p>
+<p>There are two forecasts:</p>
+<ul>
+<li><strong>7-day average</strong>: about 11.14 bottles every day.</li>
+<li><strong>Regression tree</strong>: 7.75 bottles today, 9 tomorrow, 9 the day after. This is a simple kind of AI. It searches past sales for the days most like the one you are asking about, then averages them.</li>
+</ul>
+<p>And two ordering rules:</p>
+<ul>
+<li><strong>Round up</strong>: work out how many bottles you will be short the day after tomorrow, and order enough full cases to cover the gap, even if the last one is only partly needed.</li>
+<li><strong>Case by case</strong>: add one case at a time, asking only whether it makes money on the day it arrives. Stop when it doesn't. Each unsold bottle counts as ¥2.</li>
+</ul>
+<p>Pair them up and you get four orders. <strong>How many cases does each one buy on day 1?</strong></p>
+<div aria-label="Table" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Cases ordered on day 1</th>
+<th style="text-align:right">Round up</th>
+<th style="text-align:right">Case by case</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7-day average</td>
+<td style="text-align:right">A ____</td>
+<td style="text-align:right">C ____</td>
+</tr>
+<tr>
+<td>Regression tree</td>
+<td style="text-align:right">B ____</td>
+<td style="text-align:right">D ____</td>
+</tr>
+</tbody>
+</table></div>
+<p>To keep a full record, fill in the first nine columns of the <a download="" href="../book/match/forms/14-blank.csv">blank scorecard for the four groups</a>. Its headers are in Chinese; the first nine are 情景 (scenario), 截止日 (closing day), 估值元每瓶 (value of a leftover bottle, ¥), 组别 (group), 决策日 (decision day), 当日订箱 (cases ordered that day), 当日订货款元 (cost of that order, ¥), 到货日 (arrival day) and 付款日 (payment day). Enter H02 as the scenario, 30 as the closing day, 2 as the bottle value and 1 as the decision day.</p>
+<h2>One order, two separate decisions</h2>
+<details><summary>Signed all four? Check the cases and the cost</summary>
+<div aria-label="Table" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Day 1</th>
+<th style="text-align:right">Round up</th>
+<th style="text-align:right">Case by case</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7-day average</td>
+<td style="text-align:right">A 2 cases, ¥72</td>
+<td style="text-align:right">C 2 cases, ¥72</td>
+</tr>
+<tr>
+<td>Regression tree</td>
+<td style="text-align:right">B 1 case, ¥36</td>
+<td style="text-align:right">D 0 cases, ¥0</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Round up looks at the gap.</strong> The average expects 11.14 bottles a day, so only 1.71 bottles are left when the shop opens the day after tomorrow. That is 9.43 short: order 2 cases. The tree expects fewer sales, so 7.25 bottles are left. That is only 1.75 short: order 1 case.</p>
+<p><strong>Case by case asks whether the last case pays.</strong> A case costs ¥36. A bottle sold brings in ¥10 and a bottle left over counts as ¥2, so a case has to sell at least 3 bottles to avoid a loss. At exactly 3, the rule doesn't add it. C's second case would sell 3.43 bottles, so it goes in. D's first case would sell only 1.75 and lose ¥10, so D orders nothing.</p>
+<p>D looked at a single day, the day after tomorrow. Bottles that don't sell then can still sell the day after that, but D left this out. Remember it. It matters later.</p>
+<p>Each group's results for the whole month are in the <a download="" href="../book/match/forms/14-example.csv">completed scorecard</a>.</p>
+</details>
+<p>From now on, the sums are redone every morning, using only sales up to yesterday. One warning: if there were just 10 bottles yesterday and they sold out, the AI sees 10. <strong>It never sees the people who left empty-handed.</strong></p>
+<h2>Where do the three forecasts come from?</h2>
+<p>Start with the crudest method there is: <strong>however many you sold on the same day last week, guess that number again.</strong> Here are the past four weeks. Today is position 0 of a new week.</p>
+<div aria-label="Table" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Past week</th>
+<th style="text-align:right">0</th>
+<th style="text-align:right">1</th>
+<th style="text-align:right">2</th>
+<th style="text-align:right">3</th>
+<th style="text-align:right">4</th>
+<th style="text-align:right">5</th>
+<th style="text-align:right">6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Week 1</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">15</td>
+</tr>
+<tr>
+<td>Week 2</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">14</td>
+</tr>
+<tr>
+<td>Week 3</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">17</td>
+<td style="text-align:right">16</td>
+</tr>
+<tr>
+<td>Week 4</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">15</td>
+</tr>
+</tbody>
+</table></div>
+<p>What do you guess for today, tomorrow and the day after? Rounding up, how many cases do you order?</p>
+<details><summary>Check your answer, then see how the tree guesses</summary>
+<p>The guesses are 8, 10 and 8 bottles. You open the day after tomorrow with 6 left, so you are 2 short: order <strong>1 case</strong>.</p>
+<p>The tree guesses 7.75, 9 and 9. It is 1.75 short, and also orders <strong>1 case</strong>. <strong>Different guesses can lead to the same order.</strong></p>
+<p>Here is how the tree does it. It splits the past days into two piles, then splits again, each time trying to make sales within a pile as similar as possible. It splits three times at most. Whichever pile today lands in, the forecast is that pile's average.</p>
+<ul>
+<li>For today, 4 days remain in the pile, with sales of 8, 7, 8 and 8. The average is <strong>7.75 bottles</strong>.</li>
+<li>For tomorrow and for the day after, the same 9 days remain, with 81 bottles sold in total. The average is <strong>9 bottles</strong>.</li>
+</ul>
+</details>
+<details><summary>Want to do the splitting by hand? Here are the rules</summary>
+<p>Number the 28 days from 1 to 28. The first week serves only as a reference; the 21 days after it are the practice questions. To forecast a given day, you may split on three things:</p>
+<ul>
+<li>the day's position in the week</li>
+<li>the most recent day's sales visible on the morning you sign the order</li>
+<li>sales on the same day last week</li>
+</ul>
+<div aria-label="Table" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Day to forecast</th>
+<th style="text-align:right">Position</th>
+<th style="text-align:right">Most recent day</th>
+<th style="text-align:right">Same day last week</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Today</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">8</td>
+</tr>
+<tr>
+<td>Tomorrow</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">10</td>
+</tr>
+<tr>
+<td>Day after tomorrow</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">8</td>
+</tr>
+</tbody>
+</table></div>
+<p>At each step, try every possible split and choose the one that cuts the piles' total squared error the most. Each pile must keep at least 3 days. If splits tie, take the earlier column in the table, then the smaller cut-off. Today, tomorrow and the day after each get their own tree.</p>
+<p>For today's tree: position no higher than 4 leaves 15 days. No higher than 3 leaves 12. Most recent day above 9 bottles leaves 4.</p>
+<p>No peeking at the answers in practice, either. When the tree is learning to forecast "tomorrow", the question for day 10 may use only sales from day 8 and earlier.</p>
+<p>The code is in the <a download="" href="../book/orders/policies.py">forecasting code</a> and the <a download="" href="../book/match/grow.py">full training program</a>, and the <a download="" href="../book/match/grow.md">splitting and tie-break rules</a> (in Chinese) cover ties. Run this from the <code>book</code> folder to see every split; the program prints in Chinese, but the numbers are easy to follow:</p>
+<pre><code class="language-sh">python3 -B -m match.grow --depth 3 --case H02 --distance 3
+</code></pre>
+</details>
+<p><strong>What does the tree do better than the crude method?</strong> It works out for itself which past days resemble today, and it can show you what it went by. Its weakness is just as plain: on a day that sold out, all it learns is the number sold.</p>
+<h2>Order one case less: better or worse by month end?</h2>
+<p>Open two identical shops. On day 1, one orders one case and the other orders two. From day 2 on, both follow the same method. <strong>First let both use the average, then let both use the tree. Which shop earns more by month end?</strong></p>
+<details><summary>Compare four H02 ledgers to see what one case less does</summary>
+<div aria-label="Table" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>From day 2 on</th>
+<th style="text-align:right">First order: two cases</th>
+<th style="text-align:right">First order: one case</th>
+<th style="text-align:right">Difference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7-day average</td>
+<td style="text-align:right">¥1,512</td>
+<td style="text-align:right">¥1,392</td>
+<td style="text-align:right"><strong>−¥120</strong></td>
+</tr>
+<tr>
+<td>Three-level tree</td>
+<td style="text-align:right">¥1,424</td>
+<td style="text-align:right">¥1,472</td>
+<td style="text-align:right"><strong>+¥48</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>If both follow the average, ordering one case less costs ¥120. Over the month the shop sells 30 fewer bottles and takes in ¥300 less, while buying 5 fewer cases saves ¥180.</p>
+<p>If both follow the tree, ordering one case less <em>earns</em> ¥48. The shop sells 6 more bottles and takes in ¥60 more, but ends the month with 6 fewer bottles, worth ¥12.</p>
+<p><strong>What a decision is worth depends on what you do next.</strong> "You should order one case on day 1" means nothing by itself.</p>
+<p>Subtract the top-left figure from the bottom-right one and you get −¥40. But that compares two methods over a whole month. You can't pin it on day 1.</p>
+</details>
+<details><summary>Change one line of code and try it yourself</summary>
+<p><a download="" href="../book/match/first_tree.ipynb">Download the notebook</a> · <a download="" href="../book/match/first_tree.py">Download the Python script</a></p>
+<p>The notes and output are in Chinese, but you only need to change two settings near the top. Run the notebook one cell at a time in Jupyter, or run <code>python3 -B first_tree.py</code> with Python 3.11. Change <code>DEPTH = 1</code> to 3 and start again from the top. Look first at the cases ordered in step 3, then at the month-end result in step 6. Then set <code>MONTH</code> to <code>"H01"</code> and see whether the plus or minus sign flips.</p>
+</details>
+<h2>How to reconcile a month in one row</h2>
+<p>What you "earned" by month end is simply what the shop is worth at the end minus what it was worth at the start. Worth = cash + goods left (at ¥2 a bottle) − bills not yet paid.</p>
+<p>At month end, group A has ¥2,722 in cash and ¥54 of goods on the shelf and in transit, and still owes ¥216. How much did it earn this month? Count the opening 24 bottles at ¥2 each as well.</p>
+<details><summary>Check group A</summary>
+<p>End: 2,722 + 54 − 216 = ¥2,560. Start: 1,000 + 48 = ¥1,048. Net gain: <strong>¥1,512</strong>.</p>
+<p>Now get there another way. The shop sold 381 bottles at a ¥4 margin: ¥1,524. It ended with 3 more bottles in stock than it started with, and each is valued ¥4 below cost: take off ¥12. That is ¥1,512 again.</p>
+<p>Another 25 people wanted a bottle and couldn't get one. Serving them might have earned about ¥100 more. But that money never came in, so you can't subtract it again.</p>
+</details>
+<details><summary>How to fill in each column of the scorecard</summary>
+<p>The first row of data is row 2. After the nine columns you met earlier come 需求瓶 (J, bottles wanted), 实售瓶 (K, bottles sold), 缺货天 (L, days short), 报废瓶 (M, bottles wasted), 最低现金元 (N, lowest cash), 期末现金元 (O, closing cash), 在架瓶 (P, bottles on the shelf), 在途瓶 (Q, bottles in transit), 应付元 (R, bills owed), 期初净资产元 (S, opening net worth), 期末净资产元 (T, closing net worth), 增量元 (U, net gain), 较A差元 (V, difference from A), 满足率 (W, fill rate), 违规次数 (X, rule violations), 服务下限 (Y, fill-rate target) and 处理 (Z, action).</p>
+<div aria-label="Table" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Column to fill in</th>
+<th>How to work it out</th>
+<th style="text-align:right">A in H02</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G Order cost</td>
+<td>F2 × 6 × 6</td>
+<td style="text-align:right">72</td>
+</tr>
+<tr>
+<td>L Days short</td>
+<td>Days when someone couldn't buy</td>
+<td style="text-align:right">8</td>
+</tr>
+<tr>
+<td>S Opening net worth</td>
+<td>1000 + 24 × C2</td>
+<td style="text-align:right">1,048</td>
+</tr>
+<tr>
+<td>T Closing net worth</td>
+<td>O2 + (P2 + Q2) × C2 − R2</td>
+<td style="text-align:right">2,560</td>
+</tr>
+<tr>
+<td>U Net gain</td>
+<td>T2 − S2</td>
+<td style="text-align:right">1,512</td>
+</tr>
+<tr>
+<td>V Difference from A</td>
+<td>U2 − $U$2</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>W Fill rate</td>
+<td>K2 ÷ J2; leave blank if demand is zero</td>
+<td style="text-align:right">93.84%</td>
+</tr>
+</tbody>
+</table></div>
+<p>The ¥216 still owed falls due on days 31, 32 and 33, in payments of ¥108, ¥72 and ¥36. Of the 18 bottles in transit, 12 arrive on day 31 and 6 on day 32.</p>
+<p>If your figures don't match, first check whether you left out the goods in transit. Then check whether you are still counting expired goods as money.</p>
+</details>
+<h2>Same customers, but first clear the fill-rate target</h2>
+<p>Head office offers you two contracts. The first adds up sales over all twenty months and asks you to meet at least 90% of demand. The second asks for 90% <strong>every single month</strong>. Group B uses the regression tree and rounds up. Which contract can it sign?</p>
+<p>This time we use H01 to H20, twenty months that were never used to tune any method. All four groups start out the same and see the same customers, and each runs its shop for 30 days a month. Across the twenty months, customers wanted 6,660 bottles.</p>
+<div aria-label="Table" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Group</th>
+<th style="text-align:right">Bottles sold</th>
+<th style="text-align:right">Overall fill rate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td style="text-align:right">5,590</td>
+<td style="text-align:right">83.93%</td>
+</tr>
+<tr>
+<td>B</td>
+<td style="text-align:right">6,134</td>
+<td style="text-align:right">92.10%</td>
+</tr>
+<tr>
+<td>C</td>
+<td style="text-align:right">4,636</td>
+<td style="text-align:right">69.61%</td>
+</tr>
+<tr>
+<td>D</td>
+<td style="text-align:right">5,228</td>
+<td style="text-align:right">78.50%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Start with two of B's months.</strong> In H16, customers wanted 360 bottles and B sold 324. In H18, they wanted 388 and B sold 348. How many bottles does 90% require in each?</p>
+<details><summary>Check all twenty months, then decide again with a different target</summary>
+<p>Pick a target of your own and test it on paper: multiply a month's demand by the target, then see whether bottles sold reach that number. Every month's figures are in the <a download="" href="../book/match/expected/14.json">full ledger for the twenty months</a>. For B in H16, for example, follow <code>tests → 30_liquidation → runs → H16 → B</code> and read <code>demand</code> and <code>sold</code>. (The version where you click through the months exists only in the Chinese web edition.)</p>
+<p><strong>B can sign the first contract but not the second.</strong> In total it sold 6,134 bottles, above the 5,994 that 90% requires. But H18 needed at least 350, and B fell 2 bottles short. That alone rules out the second contract. Five months missed the line in all: H01, H09, H10, H11 and H18.</p>
+<div aria-label="Table" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Fill-rate target</th>
+<th style="text-align:right">Months B passed</th>
+<th>Other three groups</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>90%</td>
+<td style="text-align:right">15 / 20</td>
+<td>A and D 1 each, C 0</td>
+</tr>
+<tr>
+<td>95%</td>
+<td style="text-align:right">7 / 20</td>
+<td>0 for all</td>
+</tr>
+<tr>
+<td>98%</td>
+<td style="text-align:right">2 / 20</td>
+<td>0 for all</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Passing overall doesn't mean passing every month.</strong> Before you sign a contract, find out which one it asks for.</p>
+<p>There is another common mistake: taking only the 7 months where B reached 95% and comparing its earnings with A's over all twenty. Those hand-picked months had different customers to begin with. The comparison says nothing about which method is better.</p>
+</details>
+<details><summary>What counts as passing, and how days short are counted</summary>
+<p>Compare bottles sold × 100 with demand × the target percentage. A tie passes. A month with no customers at all isn't scored.</p>
+<p>Over the twenty months, A, B, C and D ran short on 217, 163, 368 and 323 days. Only B threw anything away: 1 bottle.</p>
+<p>An order that exceeds the budget is blocked. Ordering stops from that day on, while earlier orders still arrive and still get paid. Months that miss the target stay in the average. You can't delete them.</p>
+</details>
+<h2>Separate the average month from the bad months</h2>
+<p>Now you can answer the opening question. Averaged over twenty months, this is what each group earned per month:</p>
+<div aria-label="Table" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Average monthly net gain (¥)</th>
+<th style="text-align:right">Round up</th>
+<th style="text-align:right">Case by case</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7-day average</td>
+<td style="text-align:right">A 1,133.20</td>
+<td style="text-align:right">C 972.40</td>
+</tr>
+<tr>
+<td>Regression tree</td>
+<td style="text-align:right">B 1,242.70</td>
+<td style="text-align:right">D 1,095.20</td>
+</tr>
+</tbody>
+</table></div>
+<p>Read down a column and only the forecast changes. Read across a row and only the ordering rule changes. <strong>Which one helped, and which one hurt?</strong></p>
+<details><summary>Give each its own share of the credit</summary>
+<p><strong>Switching to the AI forecast earned more.</strong> The gain was ¥109.50 when rounding up, and ¥122.80 when ordering case by case.</p>
+<p><strong>Switching to case by case earned less.</strong> The loss was ¥160.80 with the average, and ¥147.50 with the tree. This rule looks only at the arrival day. It doesn't know that leftover bottles can still sell the next day, so it turns away good orders too.</p>
+<p>Make both changes, from A to D, and the shop earns ¥38 less. <strong>The AI made money, and the ordering rule lost all of it and more.</strong> The manager saw only the missing ¥38 and blamed the wrong one.</p>
+<p>One more point: what a new forecast is worth depends on the ordering rule it works with. ¥109.50 and ¥122.80 are not the same. So you can't take the separate effect of each change and simply add them up.</p>
+</details>
+<p>A method can earn more on average and still have a few terrible months.</p>
+<details><summary>Look at the worst months</summary>
+<div aria-label="Table" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Group</th>
+<th style="text-align:right">Average</th>
+<th style="text-align:right">Median</th>
+<th style="text-align:right">Worst five</th>
+<th>Worst month</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td style="text-align:right">1,133.20</td>
+<td style="text-align:right">1,148</td>
+<td style="text-align:right">902.40</td>
+<td>H17, 856</td>
+</tr>
+<tr>
+<td>B</td>
+<td style="text-align:right">1,242.70</td>
+<td style="text-align:right">1,260</td>
+<td style="text-align:right">1,081.20</td>
+<td>H09, 1,008</td>
+</tr>
+<tr>
+<td>C</td>
+<td style="text-align:right">972.40</td>
+<td style="text-align:right">968</td>
+<td style="text-align:right">795.20</td>
+<td>H17, 744</td>
+</tr>
+<tr>
+<td>D</td>
+<td style="text-align:right">1,095.20</td>
+<td style="text-align:right">1,096</td>
+<td style="text-align:right">992.00</td>
+<td>H09, 904</td>
+</tr>
+</tbody>
+</table></div>
+<p>"Worst five" means: sort the twenty months from lowest to highest and average the first five. To compare two groups, subtract month by month first, because their worst months may not be the same ones.</p>
+<div aria-label="Table" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Comparison</th>
+<th style="text-align:right">Average</th>
+<th style="text-align:right">Median</th>
+<th style="text-align:right">Worst five</th>
+<th>Won / tied / lost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B − A</td>
+<td style="text-align:right">109.50</td>
+<td style="text-align:right">112</td>
+<td style="text-align:right">20.80</td>
+<td>19 / 0 / 1</td>
+</tr>
+<tr>
+<td>D − C</td>
+<td style="text-align:right">122.80</td>
+<td style="text-align:right">148</td>
+<td style="text-align:right">−72</td>
+<td>16 / 1 / 3</td>
+</tr>
+<tr>
+<td>C − A</td>
+<td style="text-align:right">−160.80</td>
+<td style="text-align:right">−144</td>
+<td style="text-align:right">−254.40</td>
+<td>0 / 0 / 20</td>
+</tr>
+<tr>
+<td>D − B</td>
+<td style="text-align:right">−147.50</td>
+<td style="text-align:right">−120</td>
+<td style="text-align:right">−256</td>
+<td>0 / 0 / 20</td>
+</tr>
+<tr>
+<td>D − A</td>
+<td style="text-align:right">−38</td>
+<td style="text-align:right">−8</td>
+<td style="text-align:right">−214.40</td>
+<td>9 / 1 / 10</td>
+</tr>
+</tbody>
+</table></div>
+<p>When both round up, the tree beat the average in 19 of the twenty months and lost just 1 (H02, by ¥40). Case by case lost all twenty.</p>
+</details>
+<h2>Change one condition. Does the verdict hold?</h2>
+<p>Should a leftover bottle count as ¥2, or as the ¥6 it cost? Should the books close after 30 days, or after 24? With those changed, is B still ahead of A?</p>
+<details><summary>Four ways to close the books, side by side</summary>
+<div aria-label="Table" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Closing day and bottle value</th>
+<th style="text-align:right">A</th>
+<th style="text-align:right">B</th>
+<th style="text-align:right">C</th>
+<th style="text-align:right">D</th>
+<th style="text-align:right">B − A</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Day 30, clearance value ¥2</td>
+<td style="text-align:right">1,133.20</td>
+<td style="text-align:right">1,242.70</td>
+<td style="text-align:right">972.40</td>
+<td style="text-align:right">1,095.20</td>
+<td style="text-align:right">109.50</td>
+</tr>
+<tr>
+<td>Day 30, cost ¥6</td>
+<td style="text-align:right">1,118</td>
+<td style="text-align:right">1,226.50</td>
+<td style="text-align:right">927.20</td>
+<td style="text-align:right">1,045.60</td>
+<td style="text-align:right">108.50</td>
+</tr>
+<tr>
+<td>Day 24, clearance value ¥2</td>
+<td style="text-align:right">909.20</td>
+<td style="text-align:right">983.90</td>
+<td style="text-align:right">820.40</td>
+<td style="text-align:right">883.20</td>
+<td style="text-align:right">74.70</td>
+</tr>
+<tr>
+<td>Day 24, cost ¥6</td>
+<td style="text-align:right">900.40</td>
+<td style="text-align:right">978.90</td>
+<td style="text-align:right">775</td>
+<td style="text-align:right">844.80</td>
+<td style="text-align:right">78.50</td>
+</tr>
+</tbody>
+</table></div>
+<p>On average, B always earns the most and C the least. The order doesn't change, though it can still flip in a single month. The 24-day version trades for six fewer days, so don't compare its totals directly with the 30-day ones.</p>
+<p>An extreme pattern of customers does overturn the result. Say demand starts at 10 bottles a day, jumps to 28 a day for eight days, then crashes to 2. B sells 12 more bottles than A but throws away 28. It earns only ¥760, less than A's ¥784. The harder you chase the rush, the more you are left with when it ends.</p>
+</details>
+<p><strong>Try once more, changing just one thing: the opening stock now has only two days of shelf life left.</strong> Leave the forecasts and the shelf life of new goods alone. By opening time on day 3, the old bottles are off the shelf. First write down how many cases A, B, C and D order on day 1. Then work out how much D's second case would add.</p>
+<details><summary>Check the second case and the whole order</summary>
+<p>The average is now about 11.14 bottles short, so A and C still order 2 cases. The tree is 9 bottles short, so B, which rounds up, goes from 1 case to 2. D has to work out the net amount one case at a time.</p>
+<div aria-label="Table" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Cases ordered</th>
+<th style="text-align:right">Expected sales</th>
+<th style="text-align:right">Left over</th>
+<th style="text-align:right">Expected net for the whole order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td style="text-align:right">0 bottles</td>
+<td style="text-align:right">0 bottles</td>
+<td style="text-align:right">¥0</td>
+</tr>
+<tr>
+<td>1</td>
+<td style="text-align:right">6 bottles</td>
+<td style="text-align:right">0 bottles</td>
+<td style="text-align:right">60 − 36 = ¥24</td>
+</tr>
+<tr>
+<td>2</td>
+<td style="text-align:right">9 bottles</td>
+<td style="text-align:right">3 bottles</td>
+<td style="text-align:right">90 + 6 − 72 = ¥24</td>
+</tr>
+</tbody>
+</table></div>
+<p>The first case adds ¥24. The second sells only 3 more bottles and recovers ¥2 on each of the other 3, so it adds 30 + 6 − 36 = <strong>¥0</strong>. The two orders come out level, and ties go to the smaller order. D moves from 0 cases to 1. Only the opening stock on day 1 changes here; the monthly accounts that follow keep the original five-day shelf life.</p>
+</details>
+<h2>Replay a failure: the case H02 didn't order on day 1</h2>
+<p>In twenty months, the tree lost to the average only in H02, by ¥40. On day 1 the average ordered 2 cases and the tree ordered just 1.</p>
+<p><strong>Was that missing case to blame?</strong> Suppose the tree copied the average on day 1 only, ordering one extra case, then went back to its own forecasts. Would that rescue the month?</p>
+<details><summary>It doesn't. It makes things worse</summary>
+<p>With just that one case added on day 1, the month ends at ¥1,424. That is ¥48 below the original ¥1,472.</p>
+<p>Because day 1 brought in an extra case, the tree saw goods in transit on day 2 and ordered one case less. Then on day 4 there wasn't enough to sell. <strong>Change one order and every later order can change with it.</strong> That is why you can't blame the whole month's gap on day 1.</p>
+</details>
+<details><summary>Want to trace it day by day?</summary>
+<p>A uses the average and B uses the tree. Both round up.</p>
+<div aria-label="Table" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align:right">Day</th>
+<th style="text-align:right">Bottles wanted</th>
+<th style="text-align:right">A sold</th>
+<th style="text-align:right">B sold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">12</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">8</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td style="text-align:right">14</td>
+<td style="text-align:right"><strong>14</strong></td>
+<td style="text-align:right">10</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right"><strong>14</strong></td>
+<td style="text-align:right">12</td>
+</tr>
+</tbody>
+</table></div>
+<p>On day 3, 12 bottles arrive for A and only 6 for B. By day 4, A has sold 6 more bottles in total. It took in ¥60 more and paid ¥36 more for goods. That case earned <strong>¥24</strong>.</p>
+<p>If the books closed at the end of day 4, A would lead by <strong>¥48</strong>: ¥24 more in cash and ¥36 less in debt, minus ¥12 less in goods in transit.</p>
+<p>By month end, A has sold 381 bottles and B 367. Selling 14 fewer costs B ¥56. Holding 4 fewer bottles saves it ¥16. B finishes <strong>¥40</strong> behind.</p>
+<p>Give B that one extra case on day 1 and it can sell 14 bottles on day 3, but only 8 on day 4. It ends the month with 361 sold and 29 bottles left.</p>
+</details>
+<h2>Swap the forecast yourself: will day 2's orders still match?</h2>
+<p>Open the shop afresh, in a different month called DEV. Both sides round up. <strong>Only the forecast differs</strong>: X uses the same day last week, and B uses the tree.</p>
+<p>On day 1, both shops ordered one case and both sold 9 bottles. It is now the morning of day 2, and you are signing for goods that arrive on day 4:</p>
+<ul>
+<li>There are 15 bottles in the fridge, good to sell until day 5.</li>
+<li>6 more arrive tomorrow morning.</li>
+<li>You have ¥1,090 in cash and owe ¥36.</li>
+</ul>
+<div aria-label="Table" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Morning of day 2</th>
+<th style="text-align:right">X Same day last week</th>
+<th style="text-align:right">B Tree</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Forecast for today</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">9.125</td>
+</tr>
+<tr>
+<td>Forecast for tomorrow</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">8.4</td>
+</tr>
+<tr>
+<td>Forecast for the day after</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">9.667</td>
+</tr>
+<tr>
+<td>Left at opening the day after tomorrow</td>
+<td style="text-align:right">____</td>
+<td style="text-align:right">____</td>
+</tr>
+<tr>
+<td>Bottles short</td>
+<td style="text-align:right">____</td>
+<td style="text-align:right">____</td>
+</tr>
+<tr>
+<td>Cases to order</td>
+<td style="text-align:right">____</td>
+<td style="text-align:right">____</td>
+</tr>
+</tbody>
+</table></div>
+<p>Keep the decimals until the very end, then round up to full cases. You can also use the <a download="" href="../book/match/forms/14-day2-blank.csv">blank form for the two day-2 orders</a>. Its columns are DEV 第 2 天开门前 (DEV, before opening on day 2), X 上周同期 (X, same day last week) and B 回归树 (B, regression tree); the last five rows are yours to fill in: bottles left before opening on day 4, bottles short on day 4, cases ordered on day 2, order cost in ¥, and your reason.</p>
+<details><summary>Sign first, then look: which order tips over into another case?</summary>
+<div aria-label="Table" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Morning of day 2</th>
+<th style="text-align:right">X Same day last week</th>
+<th style="text-align:right">B Tree</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Left at opening the day after tomorrow</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">3.475</td>
+</tr>
+<tr>
+<td>Bottles short</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">6.192</td>
+</tr>
+<tr>
+<td>Cases to order</td>
+<td style="text-align:right"><strong>1</strong></td>
+<td style="text-align:right"><strong>2</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>X is exactly 6 short, so one case is just right. B is 0.192 of a bottle further short, and has to order a whole extra case.</p>
+<p><strong>The guesses are almost the same, yet one order is twice the other.</strong> That is because goods come in full cases. Round 6.192 down to 6 too early and you would miss that case.</p>
+<p>Here are <a download="" href="../book/match/forms/14-day2-example.csv">the two orders, filled in</a>. You can also run this from the <code>book</code> folder. The 2 is the day you sign, and can be anything from 1 to 30:</p>
+<pre><code class="language-sh">python3 -B -m match.pair DEV XB 2 --check
+</code></pre>
+<p>Leave off <code>--check</code> to see the question without the answer.</p>
+</details>
+<h3>Now swap the ordering rule, but give both shops the same stock first</h3>
+<p>This time both shops forecast with the tree. B rounds up and D goes case by case. On day 1, B ordered one case and D ordered none.</p>
+<p>On the morning of day 2, both sign for 2 cases. <strong>Does that mean the two rules are no different?</strong></p>
+<details><summary>Check each shop's own order, then compare them in the same shop</summary>
+<p>No. The two shops don't have the same goods. B has 6 bottles arriving tomorrow. D has nothing on the way, so D is shorter of stock.</p>
+<p>Put D in B's position, with the same 6 bottles in transit, and let it sign again: <strong>B orders 2 cases and D orders only 1.</strong> The second case is expected to sell just 0.192 of a bottle more and lose ¥22.47, so D refuses it.</p>
+<p><strong>To compare two methods, start them from the same position.</strong> Look only at the orders each shop placed and you would think the methods were the same.</p>
+<p>The ordering rule also feeds back into the forecast. On day 3, 10 people come in. B sells 10 bottles, but D has only 7 to sell. On day 4, the same tree learns "yesterday's sales" as 10 in one shop and 7 in the other, so its forecasts differ too.</p>
+<pre><code class="language-sh">python3 -B -m match.pair DEV BD 2 --check
+</code></pre>
+</details>
+<h3>Close the books and ask again: does a smaller error earn more?</h3>
+<p>Go back to X and B and run the whole DEV month. The tree is off by 0.845 bottles a day on average, and same day last week is off by 1.107. <strong>Does the tree earn more?</strong></p>
+<details><summary>See two months of results, then track down the three days that differ</summary>
+<div aria-label="Table" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>DEV</th>
+<th style="text-align:right">Average error</th>
+<th style="text-align:right">Sold</th>
+<th style="text-align:right">Fill rate</th>
+<th style="text-align:right">Net gain</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>X Same day last week</td>
+<td style="text-align:right">1.107</td>
+<td style="text-align:right">335</td>
+<td style="text-align:right">98.53%</td>
+<td style="text-align:right"><strong>¥1,360</strong></td>
+</tr>
+<tr>
+<td>B Tree</td>
+<td style="text-align:right"><strong>0.845</strong></td>
+<td style="text-align:right">333</td>
+<td style="text-align:right">97.94%</td>
+<td style="text-align:right">¥1,344</td>
+</tr>
+<tr>
+<td>A 7-day average</td>
+<td style="text-align:right">3.026</td>
+<td style="text-align:right">299</td>
+<td style="text-align:right">87.94%</td>
+<td style="text-align:right">¥1,192</td>
+</tr>
+</tbody>
+</table></div>
+<p>It doesn't. "Average error" is how many bottles the forecast misses by on a typical day. The tree guesses best, yet earns <strong>¥16</strong> less than the crudest method. It sells 2 fewer bottles, which costs ¥8. It also has 2 more bottles left at month end, which costs another ¥8.</p>
+<p>The gap comes from three days:</p>
+<div aria-label="Table" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Day and demand</th>
+<th style="text-align:right">X sold</th>
+<th style="text-align:right">B sold</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Day 20, 18 bottles</td>
+<td style="text-align:right">18</td>
+<td style="text-align:right">14</td>
+</tr>
+<tr>
+<td>Day 21, 17 bottles</td>
+<td style="text-align:right">14</td>
+<td style="text-align:right">17</td>
+</tr>
+<tr>
+<td>Day 22, 8 bottles</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">7</td>
+</tr>
+</tbody>
+</table></div>
+<p>It traces back to the orders signed on day 18. X guessed high, and 18 bottles arrived on day 20. B guessed low and received only 12, right on a busy day.</p>
+<p><strong>Being right on average is not the same as being right on the day that matters most.</strong></p>
+<p>Another month, H02, tells the same story:</p>
+<div aria-label="Table" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>H02</th>
+<th style="text-align:right">Average error</th>
+<th style="text-align:right">Sold</th>
+<th style="text-align:right">Fill rate</th>
+<th style="text-align:right">Net gain</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>X Same day last week</td>
+<td style="text-align:right"><strong>1.929</strong></td>
+<td style="text-align:right">376</td>
+<td style="text-align:right">92.61%</td>
+<td style="text-align:right">¥1,496</td>
+</tr>
+<tr>
+<td>B Tree</td>
+<td style="text-align:right">2.602</td>
+<td style="text-align:right">367</td>
+<td style="text-align:right">90.39%</td>
+<td style="text-align:right">¥1,472</td>
+</tr>
+<tr>
+<td>A 7-day average</td>
+<td style="text-align:right">2.173</td>
+<td style="text-align:right">381</td>
+<td style="text-align:right">93.84%</td>
+<td style="text-align:right"><strong>¥1,512</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>This time same day last week guesses best, and the average earns the most. None of the three reaches 95%, though, so if the contract asks for 95%, none of them can sign.</p>
+<p>To check the accounts yourself, change DEV to H02. You can also add <code>--floor 90</code> at the end to use a different fill-rate target:</p>
+<pre><code class="language-sh">python3 -B -m match.pair DEV XB 2 --close
+</code></pre>
+<p>Compare your output with the <a download="" href="../book/match/expected/pair.txt">month-end record</a> (in Chinese). The error covers orders signed on days 1 to 28. It compares each forecast with real demand on the day the goods arrive.</p>
+</details>
+<details><summary>Want to plug in your own forecast? Run this check first</summary>
+<p>Open <a download="" href="../book/match/swap.py">match/swap.py</a> and change only the <code>forecast</code> function. First have it return the average, to make sure the program is wired up correctly:</p>
+<pre><code class="language-python">def forecast(history):
+    return mean7(history)
+</code></pre>
+<pre><code class="language-sh">python3 -B -m match.pair DEV XA 2 --close
+</code></pre>
+<p>X and A are now the same method. They should order the same number of cases every day and finish ¥0 apart. <strong>First confirm that "the same" gives the same result. Only then compare things that are different.</strong></p>
+<p>Next, put in your own. The original same-day-last-week version looks like this:</p>
+<pre><code class="language-python">def forecast(history):
+    return history[-7:-4]
+</code></pre>
+<p><code>history</code> holds sales up to yesterday, and yesterday is <code>-1</code>. Return three numbers: today, tomorrow and the day after. The function can't see which month it is, and it can't see the future.</p>
+<p>Finally, run <code>python3 -B -m match.swap</code> and compare with the <a download="" href="../book/match/expected/swap.txt">saved output</a> (in Chinese). The program quietly changes demand on day 15 from 8 to 0. Orders for the first 15 days shouldn't change at all. If they do, your forecast has peeked at the future.</p>
+<p>In the <a download="" href="../book/match/pair.py">comparison program</a>, <code>AB</code> and <code>CD</code> change only the forecast, <code>AC</code> and <code>BD</code> change only the ordering rule, and <code>XA</code> and <code>XB</code> set your forecast against the average and the tree.</p>
+<p>DEV and H02 are for practice. Once you have changed your code after seeing their results, you need months you haven't seen for the real test.</p>
+</details>
+<h2>Exercises and answers</h2>
+<ol>
+<li>In H02, customers wanted 406 bottles. A, B, C and D sold 381, 367, 345 and 282. Who passes if the target is 90%? What if it is 95%?</li>
+<li>The tree costs ¥120 a month to maintain. Averaged over twenty months, it earns ¥109.50 a month more than the average. Should you roll it out to every shop?</li>
+</ol>
+<details><summary>Check your answers</summary>
+<p><strong>Question 1.</strong> 90% takes 366 bottles, so A and B pass. 95% takes 386, and nobody passes. Even A is 5 bottles short.</p>
+<p><strong>Question 2.</strong> No. 109.50 − 120 = <strong>−¥10.50</strong>. You would be paying to use it.</p>
+<p>Do the sums again if maintenance gets cheaper, or if you find a way to stop the tree running short on busy days. And remember that all twenty months were made up by the same recipe. A real shop has to test this on its own data.</p>
+</details>
+<h2>Look up the accounts by number</h2>
+<p>Run this from the <code>book</code> folder of the unzipped download. All you need is Python 3.11:</p>
+<pre><code class="language-sh">python3 -m match 14
+</code></pre>
+<details><summary>Look up one month, change the closing day, check your results</summary>
+<p>To see only H02 and retry "change day 1 only":</p>
+<pre><code class="language-sh">python3 -m match 14 H02 --first-from-a
+</code></pre>
+<p>To close H08 on day 24, with leftover goods valued at cost:</p>
+<pre><code class="language-sh">python3 -m match 14 H08 --days 24 --valuation cost
+</code></pre>
+<p>To check whether your results match the book:</p>
+<pre><code class="language-sh">python3 -m match 14 | python3 -m match.check
+</code></pre>
+<p>To go straight to the results, download the <a download="" href="../book/match/expected/14.json">full results and daily records</a>. The main results are under <code>tests → 30_liquidation</code>. For month-by-month differences, see <code>paired_cents</code>. Daily accounts are in the same section, under <code>runs → H02 → B → daily</code>, listing in order: day, cases ordered, demand, sold, wasted, on hand, in transit, cash and bills owed. Money is in cents (100 to ¥1).</p>
+<p>Demand for the twenty months was <a download="" href="../book/match/demand.json">made up in advance and never changed</a>, following these <a download="" href="../book/match/freeze.py">generation rules</a>. The rest of the program consists of the <a download="" href="../book/common.py">shop settings</a>, the <a download="" href="../book/orders/policies.py">ordering rules</a>, the <a download="" href="../book/ledger/engine.py">ledger</a> and the <a download="" href="../book/match/score.py">scoring</a>.</p>
+</details>
+
+<p class="note">Forms, ledgers and programs for every chapter: <a href="../downloads/%E5%8A%A8%E6%89%8B%E5%AD%A6AI%E4%BE%9B%E5%BA%94%E9%93%BE-%E9%9A%8F%E4%B9%A6%E5%AE%9E%E9%AA%8C.zip" download>download the lab pack</a> (0.9 MB). File contents are in Chinese.</p>
+<nav class="next" aria-label="Chapters"><a href="04.html">← Chapter 4</a><a href="26.html">Chapter 26 →</a></nav>
+</main>
+</body>
+</html>

@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>04 · Sales were good. So where did the money go? · Hands-On AI for Supply Chains</title>
+<script>if(matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.dataset.theme='dark'</script>
+<style>/* 颜色、字体和间距的唯一来源，角色说明见 design/MASTER.md。插图只用 --p- 开头的变量。 */
+:root{
+  --serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","Noto Serif SC","STSong","SimSun",serif;
+  --font-sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+  --font-mono:ui-monospace,"SFMono-Regular","Menlo","Consolas",monospace;
+  --desk:#E9E1D2;--surface:#FFFDF9;--surface-alt:#EFE9DE;--surface-inset:#F4EFE5;
+  --ink:#172126;--ink-2:#425057;--ink-3:#5F6C74;--ink-inv:#FFFDF9;
+  --line:rgba(23,33,38,.12);--line-strong:rgba(23,33,38,.3);
+  --teal:#0B8770;--teal-hover:#086E5B;--teal-ink:#076957;--teal-soft:rgba(11,135,112,.12);--teal-soft-strong:rgba(11,135,112,.2);
+  --coral:#D95326;--coral-ink:#B33C15;--coral-soft:rgba(217,83,38,.1);
+  --gutter:rgba(23,33,38,.13);
+  /* 第一课两店的橱窗与店牌 */
+  --p-board-ink:#FFFDF9;--p-glass:#DDEFE9;--p-plaster:#F3ECDF;--p-tile:#56646A;--p-wood:#C79A6B;--p-wood-d:#9A6E43;--p-wood-l:#DDB98F;
+  --p-jar:#FBF6EA;--p-line:#26343B;
+  --p-cap:#0B8770;--p-cap-d:#076957;--p-cap-l:#3FA891;
+  --p-board:#1C282E;--p-ghost:#66747C;--p-text:#26343B;
+  /* 街区材质：每种颜色依次是顶面、受光面、背光面，由 design/tones.py 从底色推出 */
+  --g-road:#C3D8D6;--g-walk:#FBF2DF;--g-curb:#DCCDAE;--g-paint:#FFFDF6;--g-grass:#C3D6A2;--g-water:#9CCBD2;--g-shadow:rgba(52,66,112,.17);--g-gap:#6B4A1D;--g-shine:rgba(255,250,230,.75);--g-walk-far:#F1E8D5;--g-zebra:#EFF4EE;--w-far:#CDBFA4;--short:#CF4520;--board-paper:#FFFDF6;--board-ink:#172126;
+  --w-lit:#FFE3A0;--w-dim:#8FA9B1;--w-shine:rgba(255,255,255,.3);--w-lamp:#FFE9B0;--w-glow:0;--skin:#E3B48F;--go:#0B8770;--go-deep:#076957;--go-soft:rgba(11,135,112,.2);--go-mid:rgba(11,135,112,.55);
+  --m-cream-t:#F4E9D1;--m-cream-l:#EBDDC1;--m-cream-r:#B4B0A7;
+  --m-brick-t:#E0BAA4;--m-brick-l:#C78A70;--m-brick-r:#9B766E;
+  --m-rose-t:#ECD0BF;--m-rose-l:#DDB0A0;--m-rose-r:#AA9090;
+  --m-ochre-t:#EAD6AE;--m-ochre-l:#D9BC82;--m-ochre-r:#A7997B;
+  --m-sage-t:#CFD7BE;--m-sage-l:#A9BD9F;--m-sage-r:#86998F;
+  --m-slate-t:#BFC8C7;--m-slate-l:#8DA3AF;--m-slate-r:#72879A;
+  --m-plum-t:#CBBDBC;--m-plum-l:#A38E9B;--m-plum-r:#81788C;
+  --m-stone-t:#E6E0D1;--m-stone-l:#D3CEC1;--m-stone-r:#A3A5A7;
+  --m-tile-t:#7D8A8F;--m-tile-l:#5C6F79;--m-tile-r:#506374;
+  --m-teal-t:#42A08B;--m-teal-l:#138A74;--m-teal-r:#1D7671;
+  --m-ink-t:#556063;--m-ink-l:#2B3A42;--m-ink-r:#2D3E4E;
+  --m-wood-t:#F1C886;--m-wood-l:#E6A33A;--m-wood-r:#B08748;
+  --m-far-t:#F3E9D5;--m-far-l:#E9DEC8;--m-far-r:#D1C4B0;
+  --m-leaf-t:#65A48A;--m-leaf-l:#3F8F73;--m-leaf-r:#3B7970;
+  --m-leafb-t:#B7CFB3;--m-leafb-l:#7FAE8B;--m-leafb-r:#688F81;
+  --m-trunk-t:#C0A88F;--m-trunk-l:#8E6A4B;--m-trunk-r:#735F54;
+  /* 街区材质完 */
+}
+[data-theme=dark]{
+  --desk:#0E1315;--surface:#1B2328;--surface-alt:#26313A;--surface-inset:#222B31;
+  --ink:#F1EEE8;--ink-2:#C3CCD1;--ink-3:#9AA7AF;--ink-inv:#0B1916;
+  --line:rgba(241,238,232,.14);--line-strong:rgba(241,238,232,.34);
+  --teal:#1FB296;--teal-hover:#2BC7A9;--teal-ink:#4BD6BA;--teal-soft:rgba(31,178,150,.16);--teal-soft-strong:rgba(31,178,150,.26);
+  --coral:#F07246;--coral-ink:#FF9470;--coral-soft:rgba(240,114,70,.14);--gutter:rgba(0,0,0,.3);
+  /* 第一课两店的橱窗与店牌 */
+  --p-board-ink:#F5F2EB;--p-glass:#2C5A56;--p-plaster:#1D272D;--p-tile:#2A363D;--p-wood:#8F6844;--p-wood-d:#6B4A2C;--p-wood-l:#A9805A;
+  --p-jar:#E9E2D2;--p-line:#0D1418;
+  --p-cap:#1A9E84;--p-cap-d:#0F5F50;--p-cap-l:#5CC9B2;
+  --p-board:#0C1317;--p-ghost:#A9BDB9;--p-text:#E7E3DA;
+  /* 街区材质：每种颜色依次是顶面、受光面、背光面，由 design/tones.py 从底色推出 */
+  --g-road:#1D282F;--g-walk:#2A363D;--g-curb:#35434B;--g-paint:#8C9A9C;--g-grass:#26383A;--g-water:#1C3540;--g-shadow:rgba(2,7,11,.42);--g-gap:#2B1D09;--g-shine:rgba(255,236,190,.4);--g-walk-far:#222D34;--g-zebra:#34424A;--w-far:#4C5558;--short:#CB4420;--board-paper:#E9DFC9;--board-ink:#172126;
+  --w-lit:#FFD27A;--w-dim:#34505B;--w-shine:rgba(255,255,255,.12);--w-lamp:#FFD98C;--w-glow:1;--skin:#A98367;--go:#35D0B0;--go-deep:#0B7A66;--go-soft:rgba(53,208,176,.2);--go-mid:rgba(53,208,176,.5);
+  --m-cream-t:#656D6D;--m-cream-l:#5C615F;--m-cream-r:#383D3E;
+  --m-brick-t:#5A5555;--m-brick-l:#504543;--m-brick-r:#312C2E;
+  --m-rose-t:#616064;--m-rose-l:#585253;--m-rose-r:#353438;
+  --m-ochre-t:#60645B;--m-ochre-l:#565649;--m-ochre-r:#343632;
+  --m-sage-t:#526463;--m-sage-l:#465653;--m-sage-r:#2B3737;
+  --m-slate-t:#495C68;--m-slate-l:#3C4D59;--m-slate-r:#25313A;
+  --m-plum-t:#505662;--m-plum-l:#444652;--m-plum-r:#2A2D37;
+  --m-stone-t:#5E696D;--m-stone-l:#545C5F;--m-stone-r:#333A3E;
+  --m-tile-t:#3B4D58;--m-tile-l:#2C3C46;--m-tile-r:#1C2730;
+  --m-teal-t:#25766D;--m-teal-l:#136A5E;--m-teal-r:#0D423E;
+  --m-ink-t:#2C3D48;--m-ink-l:#1B2A33;--m-ink-r:#121D25;
+  --m-wood-t:#B8904B;--m-wood-l:#BC8937;--m-wood-r:#6F5427;
+  --m-far-t:#656E6F;--m-far-l:#5C6161;--m-far-r:#373D3F;
+  --m-leaf-t:#345A59;--m-leaf-l:#244B47;--m-leaf-r:#173030;
+  --m-leafb-t:#455F5D;--m-leafb-l:#38514C;--m-leafb-r:#223433;
+  --m-trunk-t:#4A4B4A;--m-trunk-l:#3D3A37;--m-trunk-r:#252627;
+  /* 街区材质完 */
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--desk);-webkit-text-size-adjust:100%;scroll-padding:72px 0 90px;color-scheme:light}
+[data-theme=dark]{color-scheme:dark}
+body{margin:0;color:var(--ink);background:var(--desk);font:400 16px/1.75 var(--serif);font-variant-numeric:tabular-nums lining-nums;overflow-wrap:anywhere}
+h1,h2,h3,h4,p,ol,ul,dl,dd,figure,fieldset,table{margin:0;padding:0}
+fieldset{border:0;min-width:0}ol,ul{list-style:none}
+h1,h2,h3{font-weight:700;text-wrap:balance}
+svg{display:block;max-width:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+button:disabled{cursor:not-allowed;opacity:.45}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:3px}
+[tabindex="-1"]:focus{outline:0}
+.pos{color:var(--teal-ink)}.neg{color:var(--coral-ink)}
+.noscript{max-width:40em;margin:20vh auto;padding:0 20px}
+
+body{margin:0;background:var(--desk);color:var(--ink);font:18px/1.7 Georgia,"Iowan Old Style","Times New Roman",serif}
+.top{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;padding:8px 24px;background:var(--surface);border-bottom:1px solid var(--line-strong);font:500 15px/1.4 system-ui,sans-serif}
+.top a,.next a{display:inline-flex;align-items:center;min-height:44px}.top a:first-child{margin-right:auto;font-weight:700}
+main{box-sizing:border-box;max-width:800px;margin:0 auto;padding:36px 40px 72px;background:var(--surface);overflow-wrap:break-word}
+a{color:var(--teal-ink);text-underline-offset:.19em}a:focus-visible,summary:focus-visible,.tab-wrap:focus-visible{outline:2px solid var(--teal-ink);outline-offset:2px}
+h1{margin:0 0 24px;padding-bottom:18px;border-bottom:2px solid var(--ink);font-size:40px;line-height:1.2;text-wrap:balance}
+h2{margin:1.9em 0 .6em;font-size:1.45em;line-height:1.3;text-wrap:balance}h2::before{content:"";display:block;width:34px;height:4px;margin-bottom:12px;background:var(--teal)}h3{margin:1.5em 0 .5em;font-size:1.12em;line-height:1.4}
+p,ul,ol,pre,blockquote{margin:0 0 1em}ul{padding-inline-start:1.4em;list-style:disc}ol{padding-inline-start:1.6em;list-style:decimal}li{margin:.35em 0}
+blockquote{padding:14px 22px;border-top:2px solid var(--teal);background:var(--surface-inset)}blockquote p:last-child{margin:0}
+details{margin:1.2em 0;border-block:1px solid var(--line-strong)}summary{padding:.75em 0;color:var(--teal-ink);font:600 16px/1.5 system-ui,sans-serif;cursor:pointer}
+code{padding:2px 4px;background:var(--surface-alt);font:.86em/1.6 var(--font-mono);overflow-wrap:anywhere}pre{overflow:auto;padding:14px 18px;background:var(--surface-alt)}pre code{padding:0;overflow-wrap:normal}
+.tab-wrap{overflow-x:auto;margin:1em 0}table{min-width:100%;border-collapse:collapse;font:15px/1.5 system-ui,sans-serif;overflow-wrap:normal}th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{border-bottom:1.5px solid var(--ink)}
+.play{display:inline-block;padding:12px 20px;background:var(--teal-ink);color:var(--ink-inv);font:600 17px/1.4 system-ui,sans-serif;text-decoration:none}
+.list{padding:0;list-style:none}.list li{margin:0;border-bottom:1px solid var(--line)}.list a{display:grid;grid-template-columns:2.4em 1fr;padding:14px 0;text-decoration:none}.list b{color:var(--teal-ink);font-size:21px}.list strong{color:var(--ink);font-size:19px;line-height:1.4}.list span{grid-column:2;color:var(--ink-2);font-size:16px}
+.next{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;margin-top:40px;padding-top:12px;border-top:1px solid var(--line-strong);font:500 16px/1.4 system-ui,sans-serif}.note{color:var(--ink-2);font-size:16px}
+@media(max-width:650px){body{font-size:17px}main{padding:22px 18px 48px}.top{gap:4px 14px;padding:4px 18px;font-size:14px}@media(max-width:389px){.top{gap:4px 10px;padding:4px 12px;font-size:12.5px}}h1{font-size:29px}th,td{padding:7px 6px}table{font-size:13px}}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Site"><a href="index.html">Hands-On AI for Supply Chains</a><a href="try.html">Play</a><a href="../index.html" lang="zh-CN">中文</a></nav>
+<main>
+<h1>04 · Sales were good. So where did the money go?</h1>
+<p><em>From</em> Hands-On AI for Supply Chains. <em>This is the static reading edition: pencil and paper will do. The interactive workbench is <a href="../index.html#ch04">in the Chinese edition</a>.</em></p>
+<p>It's closing time on day 30, and there's ¥2,456 in the cash box. The month began with just ¥1,000.</p>
+<p>The store manager is delighted. "That's ¥1,456 extra. Let's share it all out!"</p>
+<p>The buyer brings over two unpaid orders. For one of them, the goods haven't even arrived.</p>
+<p><strong>How much can you share out? And how much did the shop really make this month?</strong> Write down a number for each.</p>
+<h2>Start with one entry on day 1</h2>
+<p>The month opens with 24 bottles of yogurt, already paid for. On the morning of day 1, the manager orders 10 cases: 60 bottles, ¥360. The terms are: sign today, receive on day 3, pay on the morning of day 4.</p>
+<p>That day the shop sells 9 bottles at ¥10 each.</p>
+<p>How much is in the cash box at closing time? <strong>And how much of it can you actually use?</strong></p>
+<details><summary>Check yours</summary>
+<p>The cash box holds 1,000 + 90 = <strong>¥1,090</strong>.</p>
+<p>But ¥360 is due on day 4. You can really use only <strong>¥730</strong>.</p>
+<p>If the manager looks at ¥1,090 and orders again, that seems enough for 30 cases. Set aside what's owed, and it's only 20. <strong>Some of the money in your cash box already belongs to someone else.</strong></p>
+</details>
+<h2>The first four days: goods and money go their own ways</h2>
+<div aria-label="Table" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align:right">Day</th>
+<th style="text-align:right">Cases ordered</th>
+<th style="text-align:right">Bottles received</th>
+<th style="text-align:right">Bottles sold</th>
+<th style="text-align:right">Payment due (¥)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">60</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">360</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each day you pay and receive goods first, then open and sell. <strong>Over these four days, what's the lowest the cash box gets?</strong></p>
+<details><summary>Fill it in, then look</summary>
+<div aria-label="Table" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align:right">Day</th>
+<th style="text-align:right">Cash after paying (¥)</th>
+<th style="text-align:right">Cash at closing (¥)</th>
+<th style="text-align:right">Still owed (¥)</th>
+<th style="text-align:right">In the shop</th>
+<th style="text-align:right">In transit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1,000</td>
+<td style="text-align:right">1,090</td>
+<td style="text-align:right">360</td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">60</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td style="text-align:right">1,090</td>
+<td style="text-align:right">1,170</td>
+<td style="text-align:right">360</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">60</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td style="text-align:right">1,170</td>
+<td style="text-align:right">1,270</td>
+<td style="text-align:right">360</td>
+<td style="text-align:right">57</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td style="text-align:right"><strong>910</strong></td>
+<td style="text-align:right">980</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">50</td>
+<td style="text-align:right">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>"In the shop" and "in transit" count bottles. Cash is lowest on the morning of day 4: <strong>¥910</strong> after paying. Look only at closing figures and you'd think day 4 never went below ¥980.</p>
+<p>Signing, receiving and paying happen on three different days:</p>
+<ul>
+<li><strong>Sign</strong>: the goods are yours, and so is the debt. The cash box doesn't move.</li>
+<li><strong>Receive</strong>: goods move from the road into the shop. You don't owe more, and you don't own more.</li>
+<li><strong>Pay</strong>: cash goes down, and so does the debt. You're no poorer.</li>
+</ul>
+</details>
+<h2>On to the end of the month</h2>
+<p>From here on, follow this ordering plan. The demand column is only for doing the books. The buyer couldn't see it at the time.</p>
+<div aria-label="Table" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Days</th>
+<th>Demand each day (bottles)</th>
+<th>Cases ordered</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1–5</td>
+<td>9, 8, 10, 7, 12</td>
+<td>10 on day 1, otherwise 0</td>
+</tr>
+<tr>
+<td>6–10</td>
+<td>17, 15, 8, 9, 9</td>
+<td>2 every day</td>
+</tr>
+<tr>
+<td>11–15</td>
+<td>10, 13, 19, 15, 8</td>
+<td>2 every day</td>
+</tr>
+<tr>
+<td>16–20</td>
+<td>10, 7, 11, 13, 18</td>
+<td>2 every day</td>
+</tr>
+<tr>
+<td>21–25</td>
+<td>17, 8, 8, 9, 10</td>
+<td>2 every day</td>
+</tr>
+<tr>
+<td>26–30</td>
+<td>12, 16, 15, 9, 8</td>
+<td>2 on each of the first four days, 0 on day 30</td>
+</tr>
+</tbody>
+</table></div>
+<p>The day yogurt arrives counts as its first day, and it can be sold for five days. Sell what expires soonest first. At month end, anything unexpired, in the shop or in transit, is passed on to someone else at ¥2 a bottle.</p>
+<p>To fill in every day, use the <a download="" href="../book/ledger/forms/04-blank.csv">month-end and cash worksheet</a>. The <a download="" href="../book/ledger/forms/04-example.csv">completed one is here</a>. Its Chinese headers, columns A to Q, are 日 day, 需求瓶 demand, 订箱 cases ordered, 新赊元 new credit, 到货瓶 received, 报废瓶 waste, 实售瓶 sold, 店存瓶 in the shop, 在途瓶 in transit, 付款元 paid, 付款后现金元 cash after paying, 收款元 cash taken in, 日末现金元 closing cash, 应付元 owed, 未承诺现金元 uncommitted cash, 清算净资产元 net worth at clearance value and 成本净资产元 net worth at cost (瓶 means bottles, 箱 cases, 元 ¥). If you'd rather not fill it in, skip straight to month end.</p>
+<details><summary>Filling it in day by day: what goes in each column</summary>
+<p>Row 2 is the start of the month. Row 3 is day 1.</p>
+<div aria-label="Table" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>How to fill it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D New credit</td>
+<td>C × 36</td>
+</tr>
+<tr>
+<td>E Received</td>
+<td>C from two days ago × 6</td>
+</tr>
+<tr>
+<td>F Waste</td>
+<td>Track by batch: bottles that expired</td>
+</tr>
+<tr>
+<td>G Sold</td>
+<td>Demand or what's available to sell, whichever is smaller</td>
+</tr>
+<tr>
+<td>H In the shop</td>
+<td>Yesterday's H + E − F − G</td>
+</tr>
+<tr>
+<td>I In transit</td>
+<td>Yesterday's I + C × 6 − E</td>
+</tr>
+<tr>
+<td>J Paid</td>
+<td>D from three days ago</td>
+</tr>
+<tr>
+<td>K Cash after paying</td>
+<td>Yesterday's M − J</td>
+</tr>
+<tr>
+<td>M Closing cash</td>
+<td>K + G × 10</td>
+</tr>
+<tr>
+<td>N Owed</td>
+<td>Yesterday's N + D − J</td>
+</tr>
+<tr>
+<td>O Uncommitted cash</td>
+<td>M − N</td>
+</tr>
+<tr>
+<td>P Net worth at clearance value</td>
+<td>O + (H + I) × 2</td>
+</tr>
+<tr>
+<td>Q Net worth at cost</td>
+<td>O + (H + I) × 6</td>
+</tr>
+</tbody>
+</table></div>
+<p>The last row closes the month. Add up the flows: ordered, received, sold, paid. For stock, in transit, cash and owed, copy the last day. For K and O, take the lowest of the month. For P and Q, take the last day minus the start of the month.</p>
+<p><strong>Day 8 is the easiest one to get wrong.</strong> The batch that arrived on day 3 can be sold through day 7. On the morning of day 8, 6 bottles are left, and they go in the bin. The same morning, 12 new bottles arrive. Don't throw those out with them.</p>
+</details>
+<h2>Answer the manager's two questions</h2>
+<p>At the month-end count there's ¥2,456 in the cash box, 14 bottles in the shop and 12 in transit. Two orders are unpaid:</p>
+<div aria-label="Table" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align:right">Signed</th>
+<th style="text-align:right">Arrives</th>
+<th style="text-align:right">Paid</th>
+<th style="text-align:right">Amount</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">Day 28</td>
+<td style="text-align:right">Day 30</td>
+<td style="text-align:right">Day 31</td>
+<td style="text-align:right">¥72</td>
+</tr>
+<tr>
+<td style="text-align:right">Day 29</td>
+<td style="text-align:right">Day 31</td>
+<td style="text-align:right">Day 32</td>
+<td style="text-align:right">¥72</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>How much can you share out? How much did you make?</strong></p>
+<details><summary>First question: how much can you share out?</summary>
+<p>First hold back ¥144 to pay these two orders. That leaves 2,456 − 144 = <strong>¥2,312</strong>, which still includes the ¥1,000 you started with.</p>
+<p>If you're opening tomorrow, you also need money for new stock. So you <strong>can't share out the whole</strong> extra ¥1,456.</p>
+<p>The goods on the first order have already arrived, but you still have to hold back the money. Go only by "goods in transit" and you'll hold back ¥72 too little.</p>
+</details>
+<details><summary>Second question: how much did you make?</summary>
+<p>Pretend you close for good tonight. Pass on all the stock, pay off everything you owe, and see what's left. That's your <strong>net worth</strong>.</p>
+<div aria-label="Table" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th></th>
+<th style="text-align:right">Start of month (¥)</th>
+<th style="text-align:right">End of month (¥)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cash box</td>
+<td style="text-align:right">1,000</td>
+<td style="text-align:right">2,456</td>
+</tr>
+<tr>
+<td>Stock, at ¥2 a bottle</td>
+<td style="text-align:right">48</td>
+<td style="text-align:right">52</td>
+</tr>
+<tr>
+<td>Owed</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">−144</td>
+</tr>
+<tr>
+<td><strong>Net worth</strong></td>
+<td style="text-align:right"><strong>1,048</strong></td>
+<td style="text-align:right"><strong>2,364</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>That's 2,364 − 1,048 = <strong>¥1,316</strong> more. This is the month's net gain.</p>
+<p>The cash box grew by ¥1,456, but net worth grew by only ¥1,316. Here's the ¥140 between them: you owe ¥144, and your stock is worth ¥4 more.</p>
+</details>
+<details><summary>Another way: count again from the bottles sold</summary>
+<p>You sold 340 bottles and made ¥4 on each, for ¥1,360. You threw out 6 bottles and lost ¥36. That leaves ¥1,324.</p>
+<p>You also hold 2 more bottles than at the start. Each cost ¥6 and counts for only ¥2, so take off another ¥8. You get <strong>¥1,316</strong>. It matches.</p>
+<p>¥1,324 isn't wrong either. It values leftover stock at cost. Both methods work, <strong>but use the same one at the start and the end of the month.</strong></p>
+</details>
+<h2>Three things to check when you reconcile</h2>
+<ul>
+<li><strong>Count the goods</strong>: 24 bottles at the start plus 348 bought makes 372. 340 sold, 6 wasted, 14 in the shop and 12 in transit also makes 372.</li>
+<li><strong>Count the cash</strong>: 1,000 + 3,400 taken in − 1,944 paid = ¥2,456.</li>
+<li><strong>Count the debt</strong>: ¥2,088 of goods bought, ¥1,944 paid, ¥144 still owed. That's exactly the two orders.</li>
+</ul>
+<p>If something doesn't match, <strong>start from day 1 and find the first thing that's wrong</strong>. Look only at the month-end totals, and two mistakes may happen to cancel out and look like none.</p>
+<details><summary>Three common mistakes</summary>
+<ul>
+<li>60 bottles too many on day 3: you added the delivery to the shop and forgot to cross it off as in transit.</li>
+<li>¥360 off on day 4: you treated the money as paid on the day you signed.</li>
+<li>The total owed is right but the payment dates are scrambled: when every day's amount is the same, it's easy to tick off yesterday's order as today's.</li>
+</ul>
+</details>
+<h2>Sign a day later: do the books look better?</h2>
+<p>The manager has another idea. What if the ¥72 order from day 29 is signed on day 30 instead? Will net worth be a little higher?</p>
+<details><summary>Answer</summary>
+<p><strong>Not by a cent.</strong> The moment you sign, the goods are yours and you owe the money. A day sooner or later, the month still ends with 12 bottles in transit and ¥144 owed.</p>
+<p>If your books show an extra ¥72, you recorded the goods and forgot the debt.</p>
+<p>There is one downside: the goods arrive a day later. Say 18 people come on day 31. You would have had 26 bottles to sell. Now you have only 14, so you sell 4 fewer.</p>
+</details>
+<h2>You made sales. Why did net worth fall?</h2>
+<p>On day 1 the shop sold 9 bottles. Yet with stock at ¥2 a bottle, net worth at closing is 730 + 75 × 2 = ¥880. That's ¥168 less than the opening ¥1,048. <strong>Is the shop losing money?</strong></p>
+<details><summary>Answer</summary>
+<p>No. You just ordered 60 bottles that cost ¥6 each. Passed on tonight, they'd fetch only ¥2, so ¥240 vanishes at once. Each of the 9 bottles you sold went from ¥2 to ¥10, adding ¥72. Together that's ¥168 less.</p>
+<p>That ¥240 is only the cost of "closing for good tonight". Sell the stock over the next few days and it gradually comes back.</p>
+<p><strong>Net worth always looks its worst on the day you've just stocked up.</strong> Stop restocking because of that number, and you'll miss the sales that come next.</p>
+</details>
+<h2>Practice, with the working</h2>
+<ol>
+<li>Suppose you close the books early, at the end of day 29. How much has net worth grown? That day there's ¥2,448 in the cash box, 10 bottles in the shop, 24 in transit and ¥216 owed.</li>
+<li>Suppose the stock in transit can't be passed on at all. How much lower is net worth on day 30? Can you pay any less of what you owe?</li>
+<li>For five days nobody comes and you order nothing. All 24 bottles expire. The cash box still holds ¥1,000. Has net worth changed?</li>
+</ol>
+<details><summary>Show the working</summary>
+<p><strong>Question 1.</strong> 2,448 + 34 × 2 − 216 − 1,048 = <strong>¥1,252</strong>, which is ¥64 less than closing on day 30. On day 30 you sold 8 bottles, each going from ¥2 to ¥10. That's exactly the ¥64.</p>
+<p><strong>Question 2.</strong> It's 12 × 2 = ¥24 lower, so the net gain becomes ¥1,292. You still have to pay the full ¥144.</p>
+<p><strong>Question 3.</strong> It's ¥48 lower. The cash didn't move, but the goods are gone. Leave the fill rate blank for these five days. Nobody came, so you can't write 100%.</p>
+</details>
+<h2>Check the books offline</h2>
+<p>Unzip the lab pack and run this in its <code>book</code> directory. All you need is Python 3.11:</p>
+<pre><code class="language-sh">python3 -m ledger 04
+</code></pre>
+<details><summary>How to read the results</summary>
+<p>Compare with the <a download="" href="../book/ledger/expected/04.json">expected ledger</a>. Money fields end in <code>_cents</code>, so divide by 100 to get ¥. <code>daily</code> is the daily ledger. <code>base</code> is the month-end result with stock at ¥2, and the <code>cost</code> inside it uses the purchase price. <code>last_order_day30</code> signs a day later. <code>close_day29</code> closes the books early.</p>
+<p>The order of entries is in the <a download="" href="../book/ledger/engine.py">daily bookkeeping code</a>, the ordering plan is <a download="" href="../book/ledger/__main__.py">here</a>, and the shop's settings are in the <a download="" href="../book/common.py">shared scenario</a>. Run <code>python3 -m ledger.checks month</code> to check both worksheets line by line.</p>
+<p>The shop's name, prices and contract are all made up. Rent, wages, tax and delivery costs aren't included.</p>
+</details>
+<h2>Rebuild the net gain from a daily ledger</h2>
+<p>Now check a real daily ledger. The interactive games that produce your own ledger exist only in the Chinese edition, so here we use saved ones. Start with either H02 file in the table below. Cover the net gain columns and work it out yourself. The opening net worth is ¥1,048, and each bottle counts at ¥2.</p>
+<p><strong>Net gain so far = cash + value of stock − what you owe − opening net worth.</strong> Stock in transit counts too.</p>
+<p>Subtract yesterday's figure and you have what you gained today. For the other two games, the program below prints the full sum, including the opening net worth.</p>
+<p>These ledgers have Chinese headers: 日 day, 决定 decision, 结账明细 closing details, 现金（元） cash in ¥, 在库 stock on hand (in 瓶 bottles, 件 items or 辆 cars), 我的累计净增（元） my net gain so far in ¥. The two columns after that show the same figure for other ways of running the business. In the closing details, 在途 is in transit and 应付 is owed.</p>
+<h3>Change only the last order. What is it worth?</h3>
+<p>Sign two different orders on the same day. How much do they differ? Pick a row and work out <strong>revised order B minus original order A</strong>. First guess: positive, negative or zero?</p>
+<div aria-label="Table" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Game and day</th>
+<th>Original order A</th>
+<th>Revised order B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H02, day 1</td>
+<td><a download="" href="../book/ledger/forms/H02-d1-one.csv">Order one case</a></td>
+<td><a download="" href="../book/ledger/forms/H02-d1-two.csv">Order two cases</a></td>
+</tr>
+<tr>
+<td>C07, day 4</td>
+<td><a download="" href="../book/ledger/forms/C07-d4-hold.csv">Hold</a></td>
+<td><a download="" href="../book/ledger/forms/C07-d4-send.csv">Send G to E</a></td>
+</tr>
+<tr>
+<td>L05, day 14</td>
+<td><a download="" href="../book/ledger/forms/L05-d14-slow.csv">Slow markdown</a></td>
+<td><a download="" href="../book/ledger/forms/L05-d14-fast.csv">Fast markdown</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>H02 is the yogurt shop, C07 is ten stores sharing one truck, and L05 is a used-car lot. In the C07 files, stores A to J appear as 甲, 乙, 丙, 丁, 戊, 己, 庚, 辛, 壬, 癸, and 不发车 means hold.</p>
+<p>Download both files and save them as <code>A.csv</code> and <code>B.csv</code>. Put them next to the <a download="" href="../book/ledger/cash.py">recalculation program</a> and run:</p>
+<pre><code class="language-sh">python3 cash.py A.csv B.csv
+</code></pre>
+<details><summary>Compare another day, or check just one ledger</summary>
+<p>To check one ledger:</p>
+<pre><code class="language-sh">python3 cash.py A.csv
+</code></pre>
+<p>By default the program compares the last day, and both files must cover the same number of days. To compare only day 4, add <code>--day 4</code> at the end. It prints in Chinese.</p>
+<p>The files don't say which game they come from, so once you rename them you have to remember. Two ledgers that both balance don't have to come from the same game.</p>
+<p>If you play the Chinese edition, you can export your own daily ledger there. Save it as <code>A.csv</code>, undo the last order, decide differently, and export again as <code>B.csv</code>. The two downloads may have the same name, so rename the first one right away. If your last move was a fast-forward, undo takes back the whole stretch. Check which day you've landed on.</p>
+</details>
+<h3>Yogurt shop: same cash taken in, so why a different net gain?</h3>
+<p>On day 1 of H02, whether you order one case or two, you sell 12 bottles, the cash box holds ¥1,120 and 12 bottles are left on hand. <strong>Yet with two cases, the net gain is ¥24 lower. Why?</strong></p>
+<details><summary>Compare what you own with what you owe</summary>
+<p>One more case puts 6 more bottles in transit, worth ¥12 at ¥2 each. It also adds ¥36 to what you owe. So you're ¥24 lower.</p>
+<ul>
+<li>One case: 1,120 + 18 × 2 − 36 − 1,048 = <strong>¥72</strong></li>
+<li>Two cases: 1,120 + 24 × 2 − 72 − 1,048 = <strong>¥48</strong></li>
+</ul>
+<p>This doesn't mean ordering less is better. Once the extra case arrives, selling just 3 more bottles wins back the ¥24. With that number in hand, go back to <a href="03.html">Chapter 03</a> and sign again.</p>
+</details>
+<h3>Ten stores: one truck, three differences</h3>
+<p>On day 4 of C07, a truck takes one case from Store G to Store E. Net gain so far is ¥1,030 at the end of the day. Yesterday it was ¥267. Without today's truck it would be ¥986. With no trucks at all since day 1, it would be ¥1,034.</p>
+<p><strong>So did this truck make money or lose it?</strong></p>
+<details><summary>Write one line for each subtraction</summary>
+<ul>
+<li>1,030 − 267 = <strong>¥763</strong>: what all ten stores gained today. Most of it has nothing to do with this truck.</li>
+<li>1,030 − 986 = <strong>¥44</strong>: <strong>this is the truck's doing.</strong> It sold 8 more items and took in ¥80 more, paid ¥12 for the trip, and left ¥24 less in stock.</li>
+<li>1,030 − 1,034 = <strong>−¥4</strong>: the first three days were different too, so you can't blame today's truck.</li>
+</ul>
+<p>All three numbers are right. They answer three different questions. To judge today's decision, compare it with "not doing this today".</p>
+<p>If the trip cost ¥44 more, sending the truck or holding it would come out the same.</p>
+</details>
+<h3>Car lot: list it two thousand lower. Do you lose two thousand today?</h3>
+<p>On day 14 of L05, there's a car in bay 1. One order lists it high, and the other lists it ¥2,000 lower. Nobody makes an offer today. <strong>How much less does the lower listing earn today?</strong></p>
+<details><summary>Check whether any sale brought in cash</summary>
+<p><strong>¥0.</strong> The car didn't sell, and a list price is just a piece of paper. Both orders cost the same today: ¥90 to hold the cars.</p>
+<p>An unsold car counts at 95% of what you paid for it, whatever the list price. Either way, net gain so far is 20,345 + 122,550 − 155,000 = <strong>−¥12,105</strong>.</p>
+<p>Suppose someone had offered ¥83,000 that day. Listed at ¥82,600, the car sells. Listed at ¥84,600, it doesn't. Now there's a difference. The sale brings in ¥82,600 and removes 72,000 × 95% = ¥68,400 from the books, so you're ¥14,200 better off that evening. What's the empty bay worth? See <a href="../index.html#ch11">Chapter 11 (in Chinese)</a>.</p>
+</details>
+<h2>One truck: which day do you count to?</h2>
+<p>Ten stores, with the first three days exactly alike. On day 4, one side holds the truck. The other sends one case from Store G to Store E. From then on, both run the business the same way. On the day itself, sending is ¥44 ahead. <strong>By day 90, which side has made more?</strong></p>
+<p>Pick a side first. Then follow it twice. The first time, both sides use the book's transfer rule from day 5 on. The second time, both follow a model, the "demand-and-delay estimate". Each time, take <strong>the ledger that sent the truck minus the ledger that held it</strong>. Write down your guess for the difference on days 4, 5, 6, 12 and 90. These are saved sample ledgers, so there's nothing to play.</p>
+<details><summary>With the book's rule, which day does the first turn come?</summary>
+<p>On day 4 it sells 8 more items. Each brings in ¥10 more and leaves ¥3 less in stock. Take off the ¥12 trip cost, and the side that sent the truck is <strong>¥44</strong> ahead.</p>
+<p>On day 5 both sides sell 200 items. The side that held yesterday now sends G to H and buys 24 cases. The side that sent yesterday now sends I to H and buys 25 cases. The extra case costs ¥48 and adds 8 × 3 = ¥24 in stock, so the lead shrinks to <strong>¥20</strong>.</p>
+<p>On day 6 both sides send E to D, and both buy 25 cases. The side that sent a truck two days ago sells 112 items. The other sells 116, so it's 4 behind. 20 − 4 × 7 = <strong>−¥8</strong>. By day 12 it's ¥12 ahead again. No single day tells you the story of the whole season.</p>
+<p>By day 90, the side that sent the truck has sold 24 fewer items, bought 3 fewer cases, made 1 more trip and had 2 more late arrivals. Lost sales cost ¥168. Buying less saves ¥72 in markdown. The extra trip and the late fees cost ¥12 each. The total is <strong>−¥120</strong>, which is 57,968 − 58,088. Both sides end with 462 items, counting both kinds of transit, so the whole gap is ¥120 in cash.</p>
+</details>
+<details><summary>Switch to the demand-and-delay estimate. Which entry changes?</summary>
+<p>The first three days and the two day-4 orders stay as they were. On day 6, the side that sent the truck transfers from F to D, and the side that held it transfers from E to D. That day the first side sells 6 fewer items, and the difference goes from +¥20 to <strong>−¥22</strong>. On day 12 it's −¥44.</p>
+<p>By day 90, the side that sent the truck has sold 8 fewer items, bought 1 fewer case and made 1 more trip, with the same number of late arrivals. −8 × 7 + 24 − 12 = <strong>−¥44</strong>, which matches 57,975 − 58,019. This compares two ledgers that start following the model only on day 5. The ledgers also have a column for a model that ran things from day 1. Don't swap that in for either side.</p>
+<p>Both methods can redirect the next truck when stock changes. In the <a href="../index.html#ch33">separate trial run in Chapter 33 (in Chinese)</a>, stock is reset every day, so today's truck can't change what you can sell tomorrow. Think about it: in which of the two can you judge each day's truck on its own?</p>
+</details>
+<details><summary>Check it yourself with the four original ledgers</summary>
+<p>The four ledgers below are ready to use. All of them come from the same synthetic stream of customers.</p>
+<div aria-label="Table" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>From day 5 on</th>
+<th>Held on day 4</th>
+<th>Sent on day 4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The book's rule</td>
+<td><a download="" href="../book/ledger/replay/C07-rule-hold.csv">Held ledger</a></td>
+<td><a download="" href="../book/ledger/replay/C07-rule-send.csv">Sent ledger</a></td>
+</tr>
+<tr>
+<td>Follow the model</td>
+<td><a download="" href="../book/ledger/replay/C07-model-hold.csv">Held ledger</a></td>
+<td><a download="" href="../book/ledger/replay/C07-model-send.csv">Sent ledger</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The two ledgers already differ from day 4.</strong> The two-order program above compares only the last order. To carry on to day 90, use the <a download="" href="../book/ledger/trail.py">day-by-day program</a>.</p>
+<p>Unzip the lab pack and go to <code>book/ledger</code>. Keep the program together with the <code>forms</code> and <code>replay</code> directories. Change the day to any whole number from 4 to 90.</p>
+<pre><code class="language-sh">python3 trail.py 6
+</code></pre>
+<pre><code class="language-sh">python3 trail.py 90 --model
+</code></pre>
+<p>Each item sold contributes ¥7. Each new case bought is marked down by ¥24. Each trip costs ¥12, and a late arrival costs another ¥6. Take the difference in each of the four, and you can get from last night to tonight, or all the way from the opening to today. If the contract prices, the customers or the delivery terms change, you have to rebuild both ledgers.</p>
+<p>To regenerate the ledgers yourself, you need the game in the Chinese edition. Its progress menu loads a saved game: <a download="" href="../book/ledger/replay/C07-d4-hold.json">held on day 4</a> or <a download="" href="../book/ledger/replay/C07-d4-send.json">sent on day 4</a>. Move on to day 5, then fast-forward to the end with either the book's transfer rule or the demand-and-delay estimate. Export the daily ledger each time, and save anything you want to keep before loading the other file.</p>
+</details>
+
+<p class="note">Forms, ledgers and programs for every chapter: <a href="../downloads/%E5%8A%A8%E6%89%8B%E5%AD%A6AI%E4%BE%9B%E5%BA%94%E9%93%BE-%E9%9A%8F%E4%B9%A6%E5%AE%9E%E9%AA%8C.zip" download>download the lab pack</a> (0.9 MB). File contents are in Chinese.</p>
+<nav class="next" aria-label="Chapters"><a href="03.html">← Chapter 3</a><a href="14.html">Chapter 14 →</a></nav>
+</main>
+</body>
+</html>

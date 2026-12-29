@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>03 · Before opening: how many cases should you order today? · Hands-On AI for Supply Chains</title>
+<script>if(matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.dataset.theme='dark'</script>
+<style>/* 颜色、字体和间距的唯一来源，角色说明见 design/MASTER.md。插图只用 --p- 开头的变量。 */
+:root{
+  --serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","Noto Serif SC","STSong","SimSun",serif;
+  --font-sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+  --font-mono:ui-monospace,"SFMono-Regular","Menlo","Consolas",monospace;
+  --desk:#E9E1D2;--surface:#FFFDF9;--surface-alt:#EFE9DE;--surface-inset:#F4EFE5;
+  --ink:#172126;--ink-2:#425057;--ink-3:#5F6C74;--ink-inv:#FFFDF9;
+  --line:rgba(23,33,38,.12);--line-strong:rgba(23,33,38,.3);
+  --teal:#0B8770;--teal-hover:#086E5B;--teal-ink:#076957;--teal-soft:rgba(11,135,112,.12);--teal-soft-strong:rgba(11,135,112,.2);
+  --coral:#D95326;--coral-ink:#B33C15;--coral-soft:rgba(217,83,38,.1);
+  --gutter:rgba(23,33,38,.13);
+  /* 第一课两店的橱窗与店牌 */
+  --p-board-ink:#FFFDF9;--p-glass:#DDEFE9;--p-plaster:#F3ECDF;--p-tile:#56646A;--p-wood:#C79A6B;--p-wood-d:#9A6E43;--p-wood-l:#DDB98F;
+  --p-jar:#FBF6EA;--p-line:#26343B;
+  --p-cap:#0B8770;--p-cap-d:#076957;--p-cap-l:#3FA891;
+  --p-board:#1C282E;--p-ghost:#66747C;--p-text:#26343B;
+  /* 街区材质：每种颜色依次是顶面、受光面、背光面，由 design/tones.py 从底色推出 */
+  --g-road:#C3D8D6;--g-walk:#FBF2DF;--g-curb:#DCCDAE;--g-paint:#FFFDF6;--g-grass:#C3D6A2;--g-water:#9CCBD2;--g-shadow:rgba(52,66,112,.17);--g-gap:#6B4A1D;--g-shine:rgba(255,250,230,.75);--g-walk-far:#F1E8D5;--g-zebra:#EFF4EE;--w-far:#CDBFA4;--short:#CF4520;--board-paper:#FFFDF6;--board-ink:#172126;
+  --w-lit:#FFE3A0;--w-dim:#8FA9B1;--w-shine:rgba(255,255,255,.3);--w-lamp:#FFE9B0;--w-glow:0;--skin:#E3B48F;--go:#0B8770;--go-deep:#076957;--go-soft:rgba(11,135,112,.2);--go-mid:rgba(11,135,112,.55);
+  --m-cream-t:#F4E9D1;--m-cream-l:#EBDDC1;--m-cream-r:#B4B0A7;
+  --m-brick-t:#E0BAA4;--m-brick-l:#C78A70;--m-brick-r:#9B766E;
+  --m-rose-t:#ECD0BF;--m-rose-l:#DDB0A0;--m-rose-r:#AA9090;
+  --m-ochre-t:#EAD6AE;--m-ochre-l:#D9BC82;--m-ochre-r:#A7997B;
+  --m-sage-t:#CFD7BE;--m-sage-l:#A9BD9F;--m-sage-r:#86998F;
+  --m-slate-t:#BFC8C7;--m-slate-l:#8DA3AF;--m-slate-r:#72879A;
+  --m-plum-t:#CBBDBC;--m-plum-l:#A38E9B;--m-plum-r:#81788C;
+  --m-stone-t:#E6E0D1;--m-stone-l:#D3CEC1;--m-stone-r:#A3A5A7;
+  --m-tile-t:#7D8A8F;--m-tile-l:#5C6F79;--m-tile-r:#506374;
+  --m-teal-t:#42A08B;--m-teal-l:#138A74;--m-teal-r:#1D7671;
+  --m-ink-t:#556063;--m-ink-l:#2B3A42;--m-ink-r:#2D3E4E;
+  --m-wood-t:#F1C886;--m-wood-l:#E6A33A;--m-wood-r:#B08748;
+  --m-far-t:#F3E9D5;--m-far-l:#E9DEC8;--m-far-r:#D1C4B0;
+  --m-leaf-t:#65A48A;--m-leaf-l:#3F8F73;--m-leaf-r:#3B7970;
+  --m-leafb-t:#B7CFB3;--m-leafb-l:#7FAE8B;--m-leafb-r:#688F81;
+  --m-trunk-t:#C0A88F;--m-trunk-l:#8E6A4B;--m-trunk-r:#735F54;
+  /* 街区材质完 */
+}
+[data-theme=dark]{
+  --desk:#0E1315;--surface:#1B2328;--surface-alt:#26313A;--surface-inset:#222B31;
+  --ink:#F1EEE8;--ink-2:#C3CCD1;--ink-3:#9AA7AF;--ink-inv:#0B1916;
+  --line:rgba(241,238,232,.14);--line-strong:rgba(241,238,232,.34);
+  --teal:#1FB296;--teal-hover:#2BC7A9;--teal-ink:#4BD6BA;--teal-soft:rgba(31,178,150,.16);--teal-soft-strong:rgba(31,178,150,.26);
+  --coral:#F07246;--coral-ink:#FF9470;--coral-soft:rgba(240,114,70,.14);--gutter:rgba(0,0,0,.3);
+  /* 第一课两店的橱窗与店牌 */
+  --p-board-ink:#F5F2EB;--p-glass:#2C5A56;--p-plaster:#1D272D;--p-tile:#2A363D;--p-wood:#8F6844;--p-wood-d:#6B4A2C;--p-wood-l:#A9805A;
+  --p-jar:#E9E2D2;--p-line:#0D1418;
+  --p-cap:#1A9E84;--p-cap-d:#0F5F50;--p-cap-l:#5CC9B2;
+  --p-board:#0C1317;--p-ghost:#A9BDB9;--p-text:#E7E3DA;
+  /* 街区材质：每种颜色依次是顶面、受光面、背光面，由 design/tones.py 从底色推出 */
+  --g-road:#1D282F;--g-walk:#2A363D;--g-curb:#35434B;--g-paint:#8C9A9C;--g-grass:#26383A;--g-water:#1C3540;--g-shadow:rgba(2,7,11,.42);--g-gap:#2B1D09;--g-shine:rgba(255,236,190,.4);--g-walk-far:#222D34;--g-zebra:#34424A;--w-far:#4C5558;--short:#CB4420;--board-paper:#E9DFC9;--board-ink:#172126;
+  --w-lit:#FFD27A;--w-dim:#34505B;--w-shine:rgba(255,255,255,.12);--w-lamp:#FFD98C;--w-glow:1;--skin:#A98367;--go:#35D0B0;--go-deep:#0B7A66;--go-soft:rgba(53,208,176,.2);--go-mid:rgba(53,208,176,.5);
+  --m-cream-t:#656D6D;--m-cream-l:#5C615F;--m-cream-r:#383D3E;
+  --m-brick-t:#5A5555;--m-brick-l:#504543;--m-brick-r:#312C2E;
+  --m-rose-t:#616064;--m-rose-l:#585253;--m-rose-r:#353438;
+  --m-ochre-t:#60645B;--m-ochre-l:#565649;--m-ochre-r:#343632;
+  --m-sage-t:#526463;--m-sage-l:#465653;--m-sage-r:#2B3737;
+  --m-slate-t:#495C68;--m-slate-l:#3C4D59;--m-slate-r:#25313A;
+  --m-plum-t:#505662;--m-plum-l:#444652;--m-plum-r:#2A2D37;
+  --m-stone-t:#5E696D;--m-stone-l:#545C5F;--m-stone-r:#333A3E;
+  --m-tile-t:#3B4D58;--m-tile-l:#2C3C46;--m-tile-r:#1C2730;
+  --m-teal-t:#25766D;--m-teal-l:#136A5E;--m-teal-r:#0D423E;
+  --m-ink-t:#2C3D48;--m-ink-l:#1B2A33;--m-ink-r:#121D25;
+  --m-wood-t:#B8904B;--m-wood-l:#BC8937;--m-wood-r:#6F5427;
+  --m-far-t:#656E6F;--m-far-l:#5C6161;--m-far-r:#373D3F;
+  --m-leaf-t:#345A59;--m-leaf-l:#244B47;--m-leaf-r:#173030;
+  --m-leafb-t:#455F5D;--m-leafb-l:#38514C;--m-leafb-r:#223433;
+  --m-trunk-t:#4A4B4A;--m-trunk-l:#3D3A37;--m-trunk-r:#252627;
+  /* 街区材质完 */
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--desk);-webkit-text-size-adjust:100%;scroll-padding:72px 0 90px;color-scheme:light}
+[data-theme=dark]{color-scheme:dark}
+body{margin:0;color:var(--ink);background:var(--desk);font:400 16px/1.75 var(--serif);font-variant-numeric:tabular-nums lining-nums;overflow-wrap:anywhere}
+h1,h2,h3,h4,p,ol,ul,dl,dd,figure,fieldset,table{margin:0;padding:0}
+fieldset{border:0;min-width:0}ol,ul{list-style:none}
+h1,h2,h3{font-weight:700;text-wrap:balance}
+svg{display:block;max-width:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+button:disabled{cursor:not-allowed;opacity:.45}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:3px}
+[tabindex="-1"]:focus{outline:0}
+.pos{color:var(--teal-ink)}.neg{color:var(--coral-ink)}
+.noscript{max-width:40em;margin:20vh auto;padding:0 20px}
+
+body{margin:0;background:var(--desk);color:var(--ink);font:18px/1.7 Georgia,"Iowan Old Style","Times New Roman",serif}
+.top{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;padding:8px 24px;background:var(--surface);border-bottom:1px solid var(--line-strong);font:500 15px/1.4 system-ui,sans-serif}
+.top a,.next a{display:inline-flex;align-items:center;min-height:44px}.top a:first-child{margin-right:auto;font-weight:700}
+main{box-sizing:border-box;max-width:800px;margin:0 auto;padding:36px 40px 72px;background:var(--surface);overflow-wrap:break-word}
+a{color:var(--teal-ink);text-underline-offset:.19em}a:focus-visible,summary:focus-visible,.tab-wrap:focus-visible{outline:2px solid var(--teal-ink);outline-offset:2px}
+h1{margin:0 0 24px;padding-bottom:18px;border-bottom:2px solid var(--ink);font-size:40px;line-height:1.2;text-wrap:balance}
+h2{margin:1.9em 0 .6em;font-size:1.45em;line-height:1.3;text-wrap:balance}h2::before{content:"";display:block;width:34px;height:4px;margin-bottom:12px;background:var(--teal)}h3{margin:1.5em 0 .5em;font-size:1.12em;line-height:1.4}
+p,ul,ol,pre,blockquote{margin:0 0 1em}ul{padding-inline-start:1.4em;list-style:disc}ol{padding-inline-start:1.6em;list-style:decimal}li{margin:.35em 0}
+blockquote{padding:14px 22px;border-top:2px solid var(--teal);background:var(--surface-inset)}blockquote p:last-child{margin:0}
+details{margin:1.2em 0;border-block:1px solid var(--line-strong)}summary{padding:.75em 0;color:var(--teal-ink);font:600 16px/1.5 system-ui,sans-serif;cursor:pointer}
+code{padding:2px 4px;background:var(--surface-alt);font:.86em/1.6 var(--font-mono);overflow-wrap:anywhere}pre{overflow:auto;padding:14px 18px;background:var(--surface-alt)}pre code{padding:0;overflow-wrap:normal}
+.tab-wrap{overflow-x:auto;margin:1em 0}table{min-width:100%;border-collapse:collapse;font:15px/1.5 system-ui,sans-serif;overflow-wrap:normal}th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{border-bottom:1.5px solid var(--ink)}
+.play{display:inline-block;padding:12px 20px;background:var(--teal-ink);color:var(--ink-inv);font:600 17px/1.4 system-ui,sans-serif;text-decoration:none}
+.list{padding:0;list-style:none}.list li{margin:0;border-bottom:1px solid var(--line)}.list a{display:grid;grid-template-columns:2.4em 1fr;padding:14px 0;text-decoration:none}.list b{color:var(--teal-ink);font-size:21px}.list strong{color:var(--ink);font-size:19px;line-height:1.4}.list span{grid-column:2;color:var(--ink-2);font-size:16px}
+.next{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;margin-top:40px;padding-top:12px;border-top:1px solid var(--line-strong);font:500 16px/1.4 system-ui,sans-serif}.note{color:var(--ink-2);font-size:16px}
+@media(max-width:650px){body{font-size:17px}main{padding:22px 18px 48px}.top{gap:4px 14px;padding:4px 18px;font-size:14px}@media(max-width:389px){.top{gap:4px 10px;padding:4px 12px;font-size:12.5px}}h1{font-size:29px}th,td{padding:7px 6px}table{font-size:13px}}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Site"><a href="index.html">Hands-On AI for Supply Chains</a><a href="try.html">Play</a><a href="../index.html" lang="zh-CN">中文</a></nav>
+<main>
+<h1>03 · Before opening: how many cases should you order today?</h1>
+<p><em>From</em> Hands-On AI for Supply Chains. <em>This is the static reading edition: pencil and paper will do. The interactive workbench is <a href="../index.html#ch03">in the Chinese edition</a>.</em></p>
+<p>Huaiyin Corner Shop hasn't opened yet, and the supplier is here to collect the order. There are <strong>24 bottles</strong> of yogurt on hand and nothing in transit. Whatever you order today arrives <strong>the morning after next</strong>, on day 3.</p>
+<p>Over the past seven days the shop sold <strong>8, 10, 8, 9, 12, 16 and 15 bottles</strong>.</p>
+<p><strong>How many cases do you order today?</strong> A case holds 6 bottles. Write down a number on instinct first.</p>
+<h2>Sign a full-case order</h2>
+<p>Work through these steps:</p>
+<ol>
+<li><strong>About how many bottles sell each day?</strong> Use the average of the seven days.</li>
+<li><strong>How many are left when you open on day 3?</strong> Take 24 bottles and subtract what you'll sell today and tomorrow.</li>
+<li><strong>How many are you short on day 3?</strong> Take that day's sales and subtract what's left.</li>
+<li><strong>How many cases?</strong> Divide the shortfall by 6. Any remainder means one more case.</li>
+</ol>
+<p>A case costs ¥36. You have ¥1,000. Signing sets the money aside at once, but you don't pay until the morning of day 4.</p>
+<p>Then one more question: <strong>if the supplier says it can arrive tomorrow morning instead, how many cases do you order now?</strong></p>
+<p>Copy the table onto paper, or download the <a download="" href="../book/orders/forms/03-first-blank.csv">first-order comparison sheet</a>. Work out the two columns separately. Each starts with ¥1,000.</p>
+<div aria-label="Table" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>7-day average</th>
+<th style="text-align:right">Arrives day 3</th>
+<th style="text-align:right">Arrives tomorrow</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Left before delivery (bottles)</td>
+<td style="text-align:right">____</td>
+<td style="text-align:right">____</td>
+</tr>
+<tr>
+<td>Short on delivery day (bottles)</td>
+<td style="text-align:right">____</td>
+<td style="text-align:right">____</td>
+</tr>
+<tr>
+<td>Order (cases)</td>
+<td style="text-align:right">____</td>
+<td style="text-align:right">____</td>
+</tr>
+<tr>
+<td>Cost of order (¥)</td>
+<td style="text-align:right">____</td>
+<td style="text-align:right">____</td>
+</tr>
+<tr>
+<td>Free cash after signing (¥)</td>
+<td style="text-align:right">____</td>
+<td style="text-align:right">____</td>
+</tr>
+<tr>
+<td>Reason</td>
+<td style="text-align:right">____</td>
+<td style="text-align:right">____</td>
+</tr>
+</tbody>
+</table></div>
+<p>The file has the same layout with Chinese labels: 七日均值 7-day average, 后天到 arrives day 3, 明天到 arrives tomorrow; and down the side, 到货前余量（瓶） left before delivery, 到货日缺口（瓶） short on delivery day, 签单（箱） order in cases, 货款（元） cost of order in ¥, 签后可用（元） free cash after signing in ¥, 理由 reason.</p>
+<details><summary>The first four days: in what order do goods and money move?</summary>
+<p>Every morning, in this order: pay what's due, receive deliveries, throw out what has expired, sign the new order. Then open the doors.</p>
+<div aria-label="Table" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Before opening</th>
+<th>During the day</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Sign the first order</td>
+<td>Sell what's on hand</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Sign the second order</td>
+<td>Sell what's on hand</td>
+</tr>
+<tr>
+<td>3</td>
+<td>The first order arrives</td>
+<td>Sell the old stock, then the new</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Pay for the first order; the second order arrives</td>
+<td>Keep selling</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>The 24 bottles on hand can be sold through day 5. Bottles arriving on day 3 can be sold through day 7.</li>
+<li>Whatever expires first sells first. Customers who can't buy leave that day. They don't wait.</li>
+<li>There's no delivery fee, and you can't borrow. Leftover stock counts at ¥2 a bottle. Expired stock counts at ¥0.</li>
+</ul>
+</details>
+<hr/>
+<h2>Check your order: redo it with the 7-day average</h2>
+<p>Start with the reason you wrote. The goods came a day earlier. <strong>Did your guess of daily sales change? Did the number of days your old stock must cover change?</strong></p>
+<details><summary>Both columns filled in? Check the lead time and the cost</summary>
+<p>Daily sales are 78 ÷ 7 bottles, about 11.14.</p>
+<div aria-label="Table" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>7-day average</th>
+<th style="text-align:right">Arrives day 3</th>
+<th style="text-align:right">Arrives tomorrow</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Left before delivery</td>
+<td style="text-align:right">12/7 bottles</td>
+<td style="text-align:right">90/7 bottles</td>
+</tr>
+<tr>
+<td>Short on delivery day</td>
+<td style="text-align:right">66/7 bottles</td>
+<td style="text-align:right">0 bottles</td>
+</tr>
+<tr>
+<td>Order</td>
+<td style="text-align:right">2 cases</td>
+<td style="text-align:right">0 cases</td>
+</tr>
+<tr>
+<td>Cost of order</td>
+<td style="text-align:right">¥72</td>
+<td style="text-align:right">¥0</td>
+</tr>
+<tr>
+<td>Free cash after signing</td>
+<td style="text-align:right">¥928</td>
+<td style="text-align:right">¥1,000</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Arrives day 3: order 2 cases.</strong> After two days, only 1.71 bottles are left. Day 3 will sell 11.14, so you're 9.43 short. One case isn't enough.</p>
+<p><strong>Arrives tomorrow: order nothing.</strong> After one day you still have 12.86 bottles, enough for tomorrow. For the day after that, you can order tomorrow morning and still be in time.</p>
+<p>Your sales guess didn't change at all. The goods came one day sooner, and the answer went from 2 cases to 0. <strong>How much to order depends on how fast you sell, and also on how soon you can restock.</strong></p>
+<p>The completed table is in the <a download="" href="../book/orders/forms/03-first-example.csv">first-order answer sheet</a>.</p>
+</details>
+<details><summary>Want to fix your own mistakes? Look only at the first cell that's wrong</summary>
+<p>On paper, compare your table with the answer above from the top down. Stop at the first cell that differs, fix it, and rework everything below it. (The Chinese edition can check the table and save it for you. This edition can't.)</p>
+<p>If you filled in the sheet with spreadsheet software, save it as a UTF-8 CSV named <code>my-first-order.csv</code>. Leave the Chinese labels as they are. Put it in the <code>book</code> folder that comes with the book and run <code>python3 -B -m orders.first my-first-order.csv</code>. You can enter bottles as fractions, or as decimals with two or more places. The <a download="" href="../book/orders/first.py">checker</a> replies in Chinese and tests only the numbers. Whether your reason holds up is for you to judge.</p>
+</details>
+<details><summary>Why keep the fractions instead of rounding as you go?</summary>
+<p>No fridge ever holds 12/7 bottles. It's an average over many possible days. If you round up at every step, the extra piles up. So wait until the last step, where you have to fill whole cases.</p>
+<p>In spreadsheet software, open the <a download="" href="../book/orders/forms/03-blank.csv">full-case order sheet</a>. The shortfall is in W2, bottles per case in J2, and the budget limit in X2. For the number of cases, enter <code>=MIN(X2,ROUNDUP(W2/J2,0))</code>. The <a download="" href="../book/orders/forms/03-example.csv">four completed rows</a> are four alternatives. You can sign only one.</p>
+<p>The headers from column A to column AE are: 店名 shop, 商品 product, 下单日 order day, 预测法 forecast method, 近七日实售瓶从早到晚 bottles sold in the last seven days, oldest first, 可售瓶 bottles on hand, 剩余可售天 days they can still be sold, 已承诺给顾客瓶 bottles promised to customers, 旧在途瓶及到货日 bottles already in transit and when they arrive, 每箱瓶 bottles per case, 起订箱 minimum order in cases, 进价元每瓶 cost per bottle in ¥, 售价元每瓶 price per bottle in ¥, 回收估值元每瓶 leftover value per bottle in ¥, 现金元 cash in ¥, 已有应付元 already owed in ¥, 交期天 lead time in days, 账期天 payment term in days, 到货起可售天 shelf life in days from arrival, 日预测瓶 forecast bottles per day, 候选到货日 planned arrival day, 到货前余瓶 bottles left before delivery, 到货日缺口瓶 bottles short on delivery day, 预算上限箱 most cases the budget allows, 订货箱 cases ordered, 订货瓶 bottles ordered, 货款元 cost of order in ¥, 实际约定到货日 agreed arrival day, 最后可售日 last day it can be sold, 付款日 payment day, 下单后可用元 free cash after ordering in ¥.</p>
+<p><strong>When money runs short, change the number of cases, not the forecast.</strong> If you have only ¥100 and owe ¥40, you can use only ¥60, so you can afford just 1 case. Paying a few days later doesn't let you sign for a second one.</p>
+<p>In the <a download="" href="../book/workbook/经营练习簿.xlsx">practice workbook</a> (in Chinese), open the sheet whose tab starts with "03". Change the blue cell B6 from 2 to 1, and watch the number of cases go from 2 to 0.</p>
+</details>
+<details><summary>One case is already in transit. How many more do you order?</summary>
+<p>It depends on when it arrives.</p>
+<ul>
+<li><strong>Arrives day 3</strong>: what's left becomes 12/7 + 6 = 7.71 bottles. You're only 3.43 short, so <strong>order 1 case</strong>.</li>
+<li><strong>Arrives day 4</strong>: it can't help on day 3, so you <strong>still order 2 cases</strong>.</li>
+</ul>
+<p>If customers have paid to reserve bottles, set those aside first. You can't count them for anyone else.</p>
+</details>
+<h2>Same ledger, new forecast, same way of ordering</h2>
+<p>Three buyers run the same shop, with the same customers, for 30 days each. They all order the way you just did. Only their way of guessing sales differs:</p>
+<ul>
+<li><strong>Like yesterday</strong>: whatever sold yesterday is the guess for every day ahead.</li>
+<li><strong>Average</strong>: the 7-day average.</li>
+<li><strong>Small regression tree</strong>: a simple kind of AI. It finds the most similar days in the past four weeks and averages them.</li>
+</ul>
+<p>On day 1 they ordered 3 cases, 2 cases and 1 case. <strong>Who made the most by the end of the month?</strong></p>
+<details><summary>See how the three did</summary>
+<div aria-label="Table" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>30 days</th>
+<th style="text-align:right">Like yesterday</th>
+<th style="text-align:right">Average</th>
+<th style="text-align:right">Small tree</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Average daily miss (bottles)</td>
+<td style="text-align:right">5.86</td>
+<td style="text-align:right">3.03</td>
+<td style="text-align:right"><strong>0.84</strong></td>
+</tr>
+<tr>
+<td>Sold (bottles)</td>
+<td style="text-align:right">200</td>
+<td style="text-align:right">299</td>
+<td style="text-align:right">333</td>
+</tr>
+<tr>
+<td>Customers couldn't buy (bottles)</td>
+<td style="text-align:right">140</td>
+<td style="text-align:right">41</td>
+<td style="text-align:right"><strong>7</strong></td>
+</tr>
+<tr>
+<td>Net gain (¥)</td>
+<td style="text-align:right">856</td>
+<td style="text-align:right">1,192</td>
+<td style="text-align:right"><strong>1,344</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The small tree guessed best and earned the most.</p>
+<p><strong>Did it win by ordering one case less on day 1?</strong> No. Make "Average" order just 1 case on day 1 too, and leave the rest alone. It still ends the month with ¥1,192, not a cent more. On day 3 it simply ordered that case back.</p>
+<p>The tree's extra ¥152 comes from ordering better every day for thirty days. It sold 34 more bottles, worth ¥136, and ended with 4 fewer bottles left over, which saved another ¥16.</p>
+</details>
+<details><summary>Where does ¥1,192 come from?</summary>
+<p>Net gain is what you're worth at the end of the month, minus what you were worth at the start. What you're worth, your net worth, is cash + leftover stock × ¥2 − what you still owe.</p>
+<ul>
+<li>Start of month: 1,000 + 24 × 2 = ¥1,048.</li>
+<li>End of month: ¥2,370 in cash, 7 bottles on hand, 18 in transit, and ¥180 still owed. 2,370 + 25 × 2 − 180 = ¥2,240.</li>
+<li>Net gain: 2,240 − 1,048 = <strong>¥1,192</strong>.</li>
+</ul>
+<p>The 41 bottles customers couldn't buy would have earned another ¥164. That money never came in, so don't subtract it from the 1,192 again.</p>
+<div aria-label="Table" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>30 days</th>
+<th style="text-align:right">Like yesterday</th>
+<th style="text-align:right">Average</th>
+<th style="text-align:right">Small tree</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Total ordered (cases)</td>
+<td style="text-align:right">31</td>
+<td style="text-align:right">50</td>
+<td style="text-align:right">55</td>
+</tr>
+<tr>
+<td>Fill rate (share of demand met)</td>
+<td style="text-align:right">58.82%</td>
+<td style="text-align:right">87.94%</td>
+<td style="text-align:right">97.94%</td>
+</tr>
+<tr>
+<td>Cash at month end (¥)</td>
+<td style="text-align:right">1,992</td>
+<td style="text-align:right">2,370</td>
+<td style="text-align:right">2,494</td>
+</tr>
+<tr>
+<td>Still owed (¥)</td>
+<td style="text-align:right">108</td>
+<td style="text-align:right">180</td>
+<td style="text-align:right">144</td>
+</tr>
+<tr>
+<td>On hand (bottles)</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">3</td>
+</tr>
+<tr>
+<td>In transit (bottles)</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">18</td>
+<td style="text-align:right">18</td>
+</tr>
+</tbody>
+</table></div>
+<p>None of the three had any waste, and none ever dropped below ¥1,000 in cash. The average miss counts only the 28 orders that arrive on days 3 to 30.</p>
+</details>
+<details><summary>Day 1 was right. Why does it still run out on day 7?</summary>
+<p>"Average" first runs out on day 7. Demand was 15 bottles and there were only 9, so 6 customers left empty-handed.</p>
+<p>The first order only looks after day 3. You have to work it out again every day. What arrives on the morning of day 7 is the case ordered on day 5, and back then the average had no idea so many people would come.</p>
+</details>
+<details><summary>How does the tree guess? Could it be peeking at tomorrow?</summary>
+<p>It lays out the past four weeks and sorts the days into groups: by day of the week, by how much sold lately, and by sales on the same day last week. For today, it lands on days 8, 15, 22 and 24, which sold 8, 7, 8 and 8 bottles. The average is 7.75. For tomorrow and the day after, it guesses 9 bottles each.</p>
+<p>So when the shop opens on day 3, 24 − 7.75 − 9 = 7.25 bottles are left. It's 1.75 short, and orders 1 case.</p>
+<p>It sees sales only through yesterday. Nobody tells it about tomorrow's customers, when the month ends, or which days ran out. Each night the day's figures are added, and the next day it learns all over again.</p>
+<p>To do the grouping by hand, go to <a href="14.html">Chapter 14</a>.</p>
+</details>
+<h2>Why you can't trust AI blindly</h2>
+<p>The tree won because those four weeks followed a steady pattern. In the next two situations it stumbles like everyone else.</p>
+<p><strong>A sellout looks just like no demand.</strong> The "Like yesterday" buyer had no stock on day 13 and sold nothing, though demand was 19 bottles. On day 14 the buyer saw a 0 for yesterday and <strong>ordered nothing at all</strong>. The more you run out, the less you dare to order. The tree can't see the people who left empty-handed either.</p>
+<p><strong>The pattern suddenly breaks.</strong> Start another game in which no customers come for eight days. The average still orders 2 cases on day 1 and another 1 on day 5. In the end it throws out 36 bottles and is ¥144 poorer.</p>
+<p>When you see a 0, ask first: <strong>did nobody come, or was there nothing to sell?</strong></p>
+<h2>H02 replay: same game, change only the first order</h2>
+<p>Now take a new month, called H02. This time the tree lost, earning ¥40 less than the average. On day 1 it ordered only 1 case, while the average ordered 2.</p>
+<p><strong>Make the tree order 2 cases on day 1 as well, then let it decide the rest. Does it win?</strong></p>
+<details><summary>No. It does even worse</summary>
+<div aria-label="Table" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>H02</th>
+<th style="text-align:right">Average</th>
+<th style="text-align:right">Small tree</th>
+<th style="text-align:right">Small tree, first order raised to 2 cases</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sold (bottles)</td>
+<td style="text-align:right">381</td>
+<td style="text-align:right">367</td>
+<td style="text-align:right">361</td>
+</tr>
+<tr>
+<td>Customers couldn't buy (bottles)</td>
+<td style="text-align:right">25</td>
+<td style="text-align:right">39</td>
+<td style="text-align:right">45</td>
+</tr>
+<tr>
+<td>Net gain (¥)</td>
+<td style="text-align:right"><strong>1,512</strong></td>
+<td style="text-align:right">1,472</td>
+<td style="text-align:right"><strong>1,424</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The change cost another ¥48.</p>
+<p>With an extra case ordered on day 1, the tree saw stock in transit on day 2 and ordered one case less. It sold 4 more bottles on day 3, then ran short on day 4 and sold 4 fewer. <strong>Change one order and every order after it changes too.</strong></p>
+<p>You can replay this yourself in the <code>book</code> directory. The program prints in Chinese:</p>
+<pre><code class="language-sh">python3 -B demo.py --case H02 --day 1 --boxes 2
+</code></pre>
+</details>
+<details><summary>Day by day: how the lead came, and how it went</summary>
+<p>Net gain so far, in ¥, as of each day:</p>
+<div aria-label="Table" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Day</th>
+<th style="text-align:right">Small tree</th>
+<th style="text-align:right">First order raised to 2 cases</th>
+<th style="text-align:right">Difference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td style="text-align:right">72</td>
+<td style="text-align:right">48</td>
+<td style="text-align:right">−24</td>
+</tr>
+<tr>
+<td>2</td>
+<td style="text-align:right">88</td>
+<td style="text-align:right">88</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>3</td>
+<td style="text-align:right">120</td>
+<td style="text-align:right">152</td>
+<td style="text-align:right"><strong>+32</strong></td>
+</tr>
+<tr>
+<td>4</td>
+<td style="text-align:right">144</td>
+<td style="text-align:right">144</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>11</td>
+<td style="text-align:right">480</td>
+<td style="text-align:right">504</td>
+<td style="text-align:right">+24</td>
+</tr>
+<tr>
+<td>13</td>
+<td style="text-align:right">600</td>
+<td style="text-align:right">576</td>
+<td style="text-align:right">−24</td>
+</tr>
+<tr>
+<td>21</td>
+<td style="text-align:right">1,048</td>
+<td style="text-align:right">1,008</td>
+<td style="text-align:right">−40</td>
+</tr>
+<tr>
+<td>30</td>
+<td style="text-align:right">1,472</td>
+<td style="text-align:right">1,424</td>
+<td style="text-align:right"><strong>−48</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>On day 3 it leads by ¥32.</strong> It sold 4 more bottles, worth ¥16. It also held 4 fewer bottles, each marked down by ¥4, which is another ¥16.</p>
+<p><strong>On day 4 the lead is gone.</strong> It sold 4 fewer bottles, worth ¥16, and the ¥16 from holding less stock disappeared too.</p>
+<p>Look only at day 3 and the extra case seems clever. Look only at day 13 and it seems foolish. <strong>When you add up the money, say which day you're counting to.</strong></p>
+<p>Here is the ¥48 at month end: 6 fewer bottles sold is ¥24 less, and 6 more bottles in stock is ¥24 more in markdown.</p>
+</details>
+<details><summary>On day 4 there's ¥36 less cash. Why is the net worth the same?</summary>
+<p>On the evening of day 4, the shop that raised its first order to 2 cases has ¥1,348 in cash. The other has ¥1,384, so it's ¥36 behind.</p>
+<p>But it also owes ¥36 less: ¥216 against ¥252. Both hold the same stock. One cancels the other, and their net worth is equal.</p>
+<p>Less cash doesn't always mean poorer. You may just have paid a debt sooner.</p>
+</details>
+<h3>Sign again: one case less. Do day 4 and month end agree?</h3>
+<p>Stay with H02. On day 1 you sign for 2 cases, then follow the tree to the end of the month. Now go back to day 4 and cut that day's order from 3 cases to 2. After that, keep following the tree.</p>
+<p>You can play this out on screen only in the Chinese edition. Here, write down your guess, then check it below. <strong>As of day 4, are you ahead or behind? And at month end?</strong></p>
+<details><summary>Check both orders and the difference over the month</summary>
+<ul>
+<li><strong>Day 4: ¥24 ahead.</strong> You owe ¥36 less, and the stock in transit is worth ¥12 less.</li>
+<li><strong>Day 6: now ¥24 behind.</strong> You ran short and sold 6 fewer bottles.</li>
+<li><strong>Month end: ¥40 behind.</strong> From ¥1,424 down to ¥1,384.</li>
+</ul>
+<p>Order one case less and that day's books always look better, because the money hasn't been spent. The price shows up two days later.</p>
+<p>If you had signed for 1 case on day 1, the same cut on day 4 would leave you ¥64 behind at month end. <strong>What a move is worth depends on what you already have.</strong> Both daily ledgers are here: <a download="" href="../book/orders/forms/03-resign-1.csv">first order of one case</a> and <a download="" href="../book/orders/forms/03-resign-2.csv">first order of two cases</a>.</p>
+<p>Their headers are 局号 game, 估值 valuation basis, 重签日 day re-signed and 日 day; then old (原) and new (新) pairs for 订箱 cases ordered, 到瓶 bottles received, 售瓶 bottles sold, 报废瓶 bottles wasted and 累计净增元 net gain so far in ¥; then 实售影响元 effect of sales, 订货折价影响元 effect of marking down ordered stock, 报废影响元 effect of waste, 当天差元 difference that day and 累计差元 difference so far, all in ¥.</p>
+<p>To replay it with the program, <code>--keep 1=2</code> keeps the 2 cases on day 1. Leave it out and day 1 follows the tree, with 1 case:</p>
+<pre><code class="language-sh">python3 -B demo.py --case H02 --keep 1=2 --day 4 --boxes 2
+</code></pre>
+<p>Always compare against yourself before the re-sign. Compare against the plain tree, and you mix in the difference from day 1 as well.</p>
+</details>
+<h2>Practice: is the last case worth buying?</h2>
+<p>The tree worked out that day 3 is only 1.75 bottles short, yet it had to order a full case of 6. That's more than 4 bottles extra. Is it worth it?</p>
+<p><strong>Look only at delivery day.</strong> Each bottle sold brings in ¥10. Each one unsold counts as ¥2. A case costs ¥36.</p>
+<ol>
+<li>If you can sell 1.75 bottles, do you order?</li>
+<li>What if you can sell 4?</li>
+<li>How many must you sell to avoid a loss?</li>
+</ol>
+<details><summary>Show the answers, and when they apply</summary>
+<ol>
+<li>1.75 × 10 + 4.25 × 2 − 36 = <strong>−¥10</strong>. Don't order.</li>
+<li>4 × 10 + 2 × 2 − 36 = <strong>+¥8</strong>. Order.</li>
+<li>Sell <strong>3 bottles</strong> and you break even. At break-even, order less.</li>
+</ol>
+<p>But this looks at a single day. What doesn't sell today can still sell tomorrow, so the rule is often too cautious. If a group order is coming in three days, it's even less of a reason to say no.</p>
+<p>Try one more. Suppose leftovers can be returned at the ¥6 you paid. Selling 1.75 bottles now gives 17.5 + 25.5 − 36 = <strong>+¥7</strong>, and you should order after all. <strong>Whether you can return goods changes how much you should order.</strong></p>
+</details>
+<h3>Both stores are four bottles short on average. Do they sign the same order?</h3>
+<p>Again, look only at delivery day. You can order one case or nothing.</p>
+<ul>
+<li><strong>Store A</strong>: 4 bottles short every time.</li>
+<li><strong>Store B</strong>: no shortage on half the days, 8 bottles short on the other half.</li>
+</ul>
+<p>Both average 4 bottles short. <strong>Do both order?</strong></p>
+<details><summary>Check both decisions, then make the quiet days one bottle short</summary>
+<p><strong>Store A orders.</strong> It gains ¥8 every time.</p>
+<p><strong>Store B doesn't.</strong> On quiet days it sells none of the case and loses ¥24. On busy days it's 8 bottles short, but a case holds only 6, so the most it can gain is ¥24. Half and half, that averages ¥0. At break-even, don't order.</p>
+<p>On a busy day, you still can't serve the 7th or 8th customer. <strong>So "4 bottles short on average" isn't "4 more bottles sold on average".</strong> Store B sells only 3 more on average.</p>
+<p>Now make Store B 1 bottle short on quiet days and 7 on busy days. The average is still 4. Quiet days lose ¥16, busy days gain ¥24, and the average gain is <strong>¥4</strong>. Now you should order.</p>
+<p>So don't let AI hand you just an average. Ask it too: <strong>how often will it be really busy, and how often will nobody come?</strong></p>
+</details>
+<p>In the <code>book</code> directory, run the <a download="" href="../book/orders/carton.py">case-by-case program</a>. Then change the final 0 to 1, 2 and 4:</p>
+<pre><code class="language-sh">python3 -m orders.carton --low 0
+</code></pre>
+<h2>Run the numbers offline</h2>
+<p>Unzip the lab pack and run this in its <code>book</code> directory. All you need is Python 3.11:</p>
+<pre><code class="language-sh">python3 -m orders 03
+</code></pre>
+<details><summary>How to read the results, and what else to check</summary>
+<p>Compare with the <a download="" href="../book/orders/expected/03.json">expected output</a>. <code>rule</code> has the three buyers' results. <code>faster</code> is delivery tomorrow. <code>first_box_only</code> is the average with only day 1 changed. <code>no_customers</code> is the eight days with nobody. Money is in cents.</p>
+<p>If goods could arrive the next day all month long, the average would earn ¥72 more, for a total of ¥1,264. If the supplier wants a rush fee, that's the most you should pay in a month.</p>
+<p>The programs are the <a download="" href="../book/orders/__main__.py">experiment entry point</a>, the <a download="" href="../book/orders/policies.py">ordering methods</a> and the <a download="" href="../book/ledger/engine.py">shared ledger</a>. The data is invented: a <a download="" href="../book/common.py">synthetic shop</a> and the <a download="" href="../book/match/demand.json">H02 month</a>. It doesn't show that a real store would earn this much.</p>
+<p>Run <code>python3 -B -m orders.check03</code> and the <a download="" href="../book/orders/check03.py">check script</a> creates two games. Their customers are the same for the first five days and completely different from day six. It confirms that the first six orders are identical too, which proves there was no peeking.</p>
+</details>
+
+<p class="note">Forms, ledgers and programs for every chapter: <a href="../downloads/%E5%8A%A8%E6%89%8B%E5%AD%A6AI%E4%BE%9B%E5%BA%94%E9%93%BE-%E9%9A%8F%E4%B9%A6%E5%AE%9E%E9%AA%8C.zip" download>download the lab pack</a> (0.9 MB). File contents are in Chinese.</p>
+<nav class="next" aria-label="Chapters"><a href="01.html">← Chapter 1</a><a href="04.html">Chapter 4 →</a></nav>
+</main>
+</body>
+</html>

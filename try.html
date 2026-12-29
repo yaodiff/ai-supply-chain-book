@@ -299,7 +299,8 @@ button:disabled{cursor:not-allowed;opacity:.5}
   <strong class="name">动手学 AI 供应链</strong>
   <span class="tag">首单试玩 · 槐荫小铺</span>
   <div class="bar-end">
-    <a href="index.html">完整离线书</a>
+    <a href="index.html">全书</a>
+    <a href="en/try.html" lang="en" hreflang="en">English</a>
     <button type="button" id="theme-toggle" aria-pressed="false">深色</button>
   </div>
 </header>
@@ -866,14 +867,14 @@ document.body.insertAdjacentHTML('afterbegin', Art.defs + Goods.defs + Dairy.def
       ${triedHtml}
       <p class="twist-note">
         <b>只看这三天，订 2 箱（三天净增 +224 元）赢了只订 1 箱的小树（+216 元，少卖 4 瓶）。</b><br>
-        但酸奶只有 5 天保质期：把这一局连算 30 天，强行把小树首单改成 2 箱，月底净增反而从 <b>1,472 元</b>降到 <b>1,424 元</b>；换到另一些月份结果又会翻转。<b>靠一笔单子定不了优劣——去百月挑战定一套补货策略，用 12 个月练手、100 个新月份见真章。</b>
+        可一个月不止这三天。把这一局连算 30 天，只把小树的首单改成 2 箱，后面的订单也会跟着变，月底净增反而从 <b>1,472 元</b>降到 <b>1,424 元</b>；换到另一些月份结果又会翻转。<b>靠一笔单子定不了优劣——去百月挑战定一套补货策略，用 12 个月练手、100 个新月份见真章。</b>
       </p>
       <div class="next-actions">
         <a class="sign" id="go-duel" href="index.html#lab-duel">进百月挑战，定你的补货策略 →</a>
         <p class="next-sub">直接打开完整离线书的「新手挑战」（无需联网，可随时切回 30 天逐日签单）。</p>
         <div class="quiet-links">
           <a href="index.html">从第 1 天完整玩 30 天对局</a>
-          <a href="START-HERE.md">查看新手与进阶学习路线</a>
+          <a href="https://github.com/yaodiff/ai-supply-chain-book/blob/main/START-HERE.md">查看新手与进阶学习路线</a>
         </div>
       </div>
     </section>`;
@@ -993,6 +994,10 @@ document.body.insertAdjacentHTML('afterbegin', Art.defs + Goods.defs + Dairy.def
     // 焦点移至揭晓标题，避免连续按回车误触跳转
     const heading = $('reveal-heading');
     if (heading) heading.focus({preventScroll: true});
+    // 手机上签完单，画面和结论在屏幕上方，回到标题一起看
+    const title = document.querySelector('h1');
+    const top = title.getBoundingClientRect().top;
+    if (top < 0 || top > innerHeight * .6) title.scrollIntoView({block: 'start'});
   });
 
   // 深浅色主题切换

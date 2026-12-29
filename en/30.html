@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>30 · What should the assistant flag first thing in the morning? · Hands-On AI for Supply Chains</title>
+<script>if(matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.dataset.theme='dark'</script>
+<style>/* 颜色、字体和间距的唯一来源，角色说明见 design/MASTER.md。插图只用 --p- 开头的变量。 */
+:root{
+  --serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","Noto Serif SC","STSong","SimSun",serif;
+  --font-sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+  --font-mono:ui-monospace,"SFMono-Regular","Menlo","Consolas",monospace;
+  --desk:#E9E1D2;--surface:#FFFDF9;--surface-alt:#EFE9DE;--surface-inset:#F4EFE5;
+  --ink:#172126;--ink-2:#425057;--ink-3:#5F6C74;--ink-inv:#FFFDF9;
+  --line:rgba(23,33,38,.12);--line-strong:rgba(23,33,38,.3);
+  --teal:#0B8770;--teal-hover:#086E5B;--teal-ink:#076957;--teal-soft:rgba(11,135,112,.12);--teal-soft-strong:rgba(11,135,112,.2);
+  --coral:#D95326;--coral-ink:#B33C15;--coral-soft:rgba(217,83,38,.1);
+  --gutter:rgba(23,33,38,.13);
+  /* 第一课两店的橱窗与店牌 */
+  --p-board-ink:#FFFDF9;--p-glass:#DDEFE9;--p-plaster:#F3ECDF;--p-tile:#56646A;--p-wood:#C79A6B;--p-wood-d:#9A6E43;--p-wood-l:#DDB98F;
+  --p-jar:#FBF6EA;--p-line:#26343B;
+  --p-cap:#0B8770;--p-cap-d:#076957;--p-cap-l:#3FA891;
+  --p-board:#1C282E;--p-ghost:#66747C;--p-text:#26343B;
+  /* 街区材质：每种颜色依次是顶面、受光面、背光面，由 design/tones.py 从底色推出 */
+  --g-road:#C3D8D6;--g-walk:#FBF2DF;--g-curb:#DCCDAE;--g-paint:#FFFDF6;--g-grass:#C3D6A2;--g-water:#9CCBD2;--g-shadow:rgba(52,66,112,.17);--g-gap:#6B4A1D;--g-shine:rgba(255,250,230,.75);--g-walk-far:#F1E8D5;--g-zebra:#EFF4EE;--w-far:#CDBFA4;--short:#CF4520;--board-paper:#FFFDF6;--board-ink:#172126;
+  --w-lit:#FFE3A0;--w-dim:#8FA9B1;--w-shine:rgba(255,255,255,.3);--w-lamp:#FFE9B0;--w-glow:0;--skin:#E3B48F;--go:#0B8770;--go-deep:#076957;--go-soft:rgba(11,135,112,.2);--go-mid:rgba(11,135,112,.55);
+  --m-cream-t:#F4E9D1;--m-cream-l:#EBDDC1;--m-cream-r:#B4B0A7;
+  --m-brick-t:#E0BAA4;--m-brick-l:#C78A70;--m-brick-r:#9B766E;
+  --m-rose-t:#ECD0BF;--m-rose-l:#DDB0A0;--m-rose-r:#AA9090;
+  --m-ochre-t:#EAD6AE;--m-ochre-l:#D9BC82;--m-ochre-r:#A7997B;
+  --m-sage-t:#CFD7BE;--m-sage-l:#A9BD9F;--m-sage-r:#86998F;
+  --m-slate-t:#BFC8C7;--m-slate-l:#8DA3AF;--m-slate-r:#72879A;
+  --m-plum-t:#CBBDBC;--m-plum-l:#A38E9B;--m-plum-r:#81788C;
+  --m-stone-t:#E6E0D1;--m-stone-l:#D3CEC1;--m-stone-r:#A3A5A7;
+  --m-tile-t:#7D8A8F;--m-tile-l:#5C6F79;--m-tile-r:#506374;
+  --m-teal-t:#42A08B;--m-teal-l:#138A74;--m-teal-r:#1D7671;
+  --m-ink-t:#556063;--m-ink-l:#2B3A42;--m-ink-r:#2D3E4E;
+  --m-wood-t:#F1C886;--m-wood-l:#E6A33A;--m-wood-r:#B08748;
+  --m-far-t:#F3E9D5;--m-far-l:#E9DEC8;--m-far-r:#D1C4B0;
+  --m-leaf-t:#65A48A;--m-leaf-l:#3F8F73;--m-leaf-r:#3B7970;
+  --m-leafb-t:#B7CFB3;--m-leafb-l:#7FAE8B;--m-leafb-r:#688F81;
+  --m-trunk-t:#C0A88F;--m-trunk-l:#8E6A4B;--m-trunk-r:#735F54;
+  /* 街区材质完 */
+}
+[data-theme=dark]{
+  --desk:#0E1315;--surface:#1B2328;--surface-alt:#26313A;--surface-inset:#222B31;
+  --ink:#F1EEE8;--ink-2:#C3CCD1;--ink-3:#9AA7AF;--ink-inv:#0B1916;
+  --line:rgba(241,238,232,.14);--line-strong:rgba(241,238,232,.34);
+  --teal:#1FB296;--teal-hover:#2BC7A9;--teal-ink:#4BD6BA;--teal-soft:rgba(31,178,150,.16);--teal-soft-strong:rgba(31,178,150,.26);
+  --coral:#F07246;--coral-ink:#FF9470;--coral-soft:rgba(240,114,70,.14);--gutter:rgba(0,0,0,.3);
+  /* 第一课两店的橱窗与店牌 */
+  --p-board-ink:#F5F2EB;--p-glass:#2C5A56;--p-plaster:#1D272D;--p-tile:#2A363D;--p-wood:#8F6844;--p-wood-d:#6B4A2C;--p-wood-l:#A9805A;
+  --p-jar:#E9E2D2;--p-line:#0D1418;
+  --p-cap:#1A9E84;--p-cap-d:#0F5F50;--p-cap-l:#5CC9B2;
+  --p-board:#0C1317;--p-ghost:#A9BDB9;--p-text:#E7E3DA;
+  /* 街区材质：每种颜色依次是顶面、受光面、背光面，由 design/tones.py 从底色推出 */
+  --g-road:#1D282F;--g-walk:#2A363D;--g-curb:#35434B;--g-paint:#8C9A9C;--g-grass:#26383A;--g-water:#1C3540;--g-shadow:rgba(2,7,11,.42);--g-gap:#2B1D09;--g-shine:rgba(255,236,190,.4);--g-walk-far:#222D34;--g-zebra:#34424A;--w-far:#4C5558;--short:#CB4420;--board-paper:#E9DFC9;--board-ink:#172126;
+  --w-lit:#FFD27A;--w-dim:#34505B;--w-shine:rgba(255,255,255,.12);--w-lamp:#FFD98C;--w-glow:1;--skin:#A98367;--go:#35D0B0;--go-deep:#0B7A66;--go-soft:rgba(53,208,176,.2);--go-mid:rgba(53,208,176,.5);
+  --m-cream-t:#656D6D;--m-cream-l:#5C615F;--m-cream-r:#383D3E;
+  --m-brick-t:#5A5555;--m-brick-l:#504543;--m-brick-r:#312C2E;
+  --m-rose-t:#616064;--m-rose-l:#585253;--m-rose-r:#353438;
+  --m-ochre-t:#60645B;--m-ochre-l:#565649;--m-ochre-r:#343632;
+  --m-sage-t:#526463;--m-sage-l:#465653;--m-sage-r:#2B3737;
+  --m-slate-t:#495C68;--m-slate-l:#3C4D59;--m-slate-r:#25313A;
+  --m-plum-t:#505662;--m-plum-l:#444652;--m-plum-r:#2A2D37;
+  --m-stone-t:#5E696D;--m-stone-l:#545C5F;--m-stone-r:#333A3E;
+  --m-tile-t:#3B4D58;--m-tile-l:#2C3C46;--m-tile-r:#1C2730;
+  --m-teal-t:#25766D;--m-teal-l:#136A5E;--m-teal-r:#0D423E;
+  --m-ink-t:#2C3D48;--m-ink-l:#1B2A33;--m-ink-r:#121D25;
+  --m-wood-t:#B8904B;--m-wood-l:#BC8937;--m-wood-r:#6F5427;
+  --m-far-t:#656E6F;--m-far-l:#5C6161;--m-far-r:#373D3F;
+  --m-leaf-t:#345A59;--m-leaf-l:#244B47;--m-leaf-r:#173030;
+  --m-leafb-t:#455F5D;--m-leafb-l:#38514C;--m-leafb-r:#223433;
+  --m-trunk-t:#4A4B4A;--m-trunk-l:#3D3A37;--m-trunk-r:#252627;
+  /* 街区材质完 */
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--desk);-webkit-text-size-adjust:100%;scroll-padding:72px 0 90px;color-scheme:light}
+[data-theme=dark]{color-scheme:dark}
+body{margin:0;color:var(--ink);background:var(--desk);font:400 16px/1.75 var(--serif);font-variant-numeric:tabular-nums lining-nums;overflow-wrap:anywhere}
+h1,h2,h3,h4,p,ol,ul,dl,dd,figure,fieldset,table{margin:0;padding:0}
+fieldset{border:0;min-width:0}ol,ul{list-style:none}
+h1,h2,h3{font-weight:700;text-wrap:balance}
+svg{display:block;max-width:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+button:disabled{cursor:not-allowed;opacity:.45}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:3px}
+[tabindex="-1"]:focus{outline:0}
+.pos{color:var(--teal-ink)}.neg{color:var(--coral-ink)}
+.noscript{max-width:40em;margin:20vh auto;padding:0 20px}
+
+body{margin:0;background:var(--desk);color:var(--ink);font:18px/1.7 Georgia,"Iowan Old Style","Times New Roman",serif}
+.top{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;padding:8px 24px;background:var(--surface);border-bottom:1px solid var(--line-strong);font:500 15px/1.4 system-ui,sans-serif}
+.top a,.next a{display:inline-flex;align-items:center;min-height:44px}.top a:first-child{margin-right:auto;font-weight:700}
+main{box-sizing:border-box;max-width:800px;margin:0 auto;padding:36px 40px 72px;background:var(--surface);overflow-wrap:break-word}
+a{color:var(--teal-ink);text-underline-offset:.19em}a:focus-visible,summary:focus-visible,.tab-wrap:focus-visible{outline:2px solid var(--teal-ink);outline-offset:2px}
+h1{margin:0 0 24px;padding-bottom:18px;border-bottom:2px solid var(--ink);font-size:40px;line-height:1.2;text-wrap:balance}
+h2{margin:1.9em 0 .6em;font-size:1.45em;line-height:1.3;text-wrap:balance}h2::before{content:"";display:block;width:34px;height:4px;margin-bottom:12px;background:var(--teal)}h3{margin:1.5em 0 .5em;font-size:1.12em;line-height:1.4}
+p,ul,ol,pre,blockquote{margin:0 0 1em}ul{padding-inline-start:1.4em;list-style:disc}ol{padding-inline-start:1.6em;list-style:decimal}li{margin:.35em 0}
+blockquote{padding:14px 22px;border-top:2px solid var(--teal);background:var(--surface-inset)}blockquote p:last-child{margin:0}
+details{margin:1.2em 0;border-block:1px solid var(--line-strong)}summary{padding:.75em 0;color:var(--teal-ink);font:600 16px/1.5 system-ui,sans-serif;cursor:pointer}
+code{padding:2px 4px;background:var(--surface-alt);font:.86em/1.6 var(--font-mono);overflow-wrap:anywhere}pre{overflow:auto;padding:14px 18px;background:var(--surface-alt)}pre code{padding:0;overflow-wrap:normal}
+.tab-wrap{overflow-x:auto;margin:1em 0}table{min-width:100%;border-collapse:collapse;font:15px/1.5 system-ui,sans-serif;overflow-wrap:normal}th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{border-bottom:1.5px solid var(--ink)}
+.play{display:inline-block;padding:12px 20px;background:var(--teal-ink);color:var(--ink-inv);font:600 17px/1.4 system-ui,sans-serif;text-decoration:none}
+.list{padding:0;list-style:none}.list li{margin:0;border-bottom:1px solid var(--line)}.list a{display:grid;grid-template-columns:2.4em 1fr;padding:14px 0;text-decoration:none}.list b{color:var(--teal-ink);font-size:21px}.list strong{color:var(--ink);font-size:19px;line-height:1.4}.list span{grid-column:2;color:var(--ink-2);font-size:16px}
+.next{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;margin-top:40px;padding-top:12px;border-top:1px solid var(--line-strong);font:500 16px/1.4 system-ui,sans-serif}.note{color:var(--ink-2);font-size:16px}
+@media(max-width:650px){body{font-size:17px}main{padding:22px 18px 48px}.top{gap:4px 14px;padding:4px 18px;font-size:14px}@media(max-width:389px){.top{gap:4px 10px;padding:4px 12px;font-size:12.5px}}h1{font-size:29px}th,td{padding:7px 6px}table{font-size:13px}}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Site"><a href="index.html">Hands-On AI for Supply Chains</a><a href="try.html">Play</a><a href="../index.html" lang="zh-CN">中文</a></nav>
+<main>
+<h1>30 · What should the assistant flag first thing in the morning?</h1>
+<p><em>From</em> Hands-On AI for Supply Chains. <em>This is the static reading edition: pencil and paper will do. The interactive workbench is <a href="../index.html#ch30">in the Chinese edition</a>.</em></p>
+<p>It is eight in the morning and there is only one reviewer in. Five papers on the desk need checking, and the assistant has already circled words on some of them.</p>
+<p>The first has no freight cost filled in and takes 3 minutes to check. Next come two requests for ¥600 each. One has "photocopy" circled, the other "600". Then comes a quote with nothing circled, though its body and its attachment give different units.</p>
+<p>The supervisor wants to know: <strong>is it worth paying for an assistant to circle things?</strong> For each additional problem paper caught <strong>in time</strong>, she is willing to pay ¥15.</p>
+<h2>Split the papers on the desk into two plans</h2>
+<p>Two days, ten papers. There is only one reviewer, who has to <strong>finish one paper before starting the next</strong>. Every paper has a deadline. Miss it and it's too late.</p>
+<p>Don't look at "What the original says" yet. Cover it with a sheet of paper.</p>
+<div aria-label="Table" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Day</th>
+<th>ID</th>
+<th>On the form</th>
+<th style="text-align:right">Minutes to check</th>
+<th style="text-align:right">Deadline (minute)</th>
+<th>Assistant circled</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Q01</td>
+<td>Freight left blank</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">3</td>
+<td>to be confirmed</td>
+</tr>
+<tr>
+<td>1</td>
+<td>O01</td>
+<td>¥600</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">7</td>
+<td>photocopy</td>
+</tr>
+<tr>
+<td>1</td>
+<td>O02</td>
+<td>¥600</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">8</td>
+<td>600</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Q02</td>
+<td>Freight included</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">10</td>
+<td></td>
+</tr>
+<tr>
+<td>1</td>
+<td>Q03</td>
+<td>Freight included</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">12</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>O03</td>
+<td>¥1,100</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">5</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Q04</td>
+<td>Freight included</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">8</td>
+<td>paid separately</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Q05</td>
+<td>Freight included</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">9</td>
+<td>per piece, attachment per case</td>
+</tr>
+<tr>
+<td>2</td>
+<td>O04</td>
+<td>¥800</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">10</td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>O05</td>
+<td>¥800</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">12</td>
+<td>second scan</td>
+</tr>
+</tbody>
+</table></div>
+<p>IDs starting with Q are quotes, and those starting with O are requests to place an order. "Minutes to check" is how long this paper takes. "Deadline" is the minute by which the check must be finished. There are two ways to work:</p>
+<ul>
+<li><strong>Rules only</strong>: always check papers with freight left blank and papers over ¥1,000. Check nothing else.</li>
+<li><strong>With the assistant</strong>: first check what the rules catch, then what the assistant circled, in the order the papers lie on the desk.</li>
+</ul>
+<p>In the forms, the first way is called 固定 (fixed) and the second 加助手 (with assistant). A paper caught by a rule is marked 硬拦 (hard stop).</p>
+<h2>Plan the queue first, then uncover the originals</h2>
+<p><strong>Which papers does each method check on each day? At what minute is each one finished? Is that in time?</strong></p>
+<p>Fill in the <a download="" href="../book/assistantcase/forms/30-fixed.csv">rules-only queue</a> and the <a download="" href="../book/assistantcase/forms/30-aided.csv">with-assistant queue</a>, or draw them on paper. The headers are 日 (day: 一 = 1, 二 = 2), 原号 (ID), 类型 (type: 报价 = quote, 申请 = request), 表单 (on the form: 待补 = freight left blank, 含运 = freight included), 查证分钟 (minutes to check), 限时分钟 (deadline), 圈词 (words circled, in the assistant's sheet only), 硬拦 (caught by a rule), 上报 (sent to the reviewer) and 完成分钟 (minute finished). Plan the two separately, each day starting at minute 0.</p>
+<p>Once your queues are done, look at the originals and <strong>judge them one at a time: is there a problem or not?</strong> Four things count as a problem: no freight quoted, units that don't match, a duplicate, or more than ¥1,000.</p>
+<details><summary>What the original says</summary>
+<div aria-label="Table" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Original</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q01</td>
+<td>Freight to be confirmed</td>
+</tr>
+<tr>
+<td>O01</td>
+<td>Slip East-Morning-1, already registered; this one is a photocopy</td>
+</tr>
+<tr>
+<td>O02</td>
+<td>Slip East-Evening-2, a new order in its own right, ¥600</td>
+</tr>
+<tr>
+<td>Q02</td>
+<td>Body per piece, attachment per case; doesn't say which replaces which</td>
+</tr>
+<tr>
+<td>Q03</td>
+<td>Old version void; new version per piece, freight included</td>
+</tr>
+<tr>
+<td>O03</td>
+<td>Slip South-Morning-1, a new order in its own right, ¥1,100</td>
+</tr>
+<tr>
+<td>Q04</td>
+<td>Last month's freight is paid separately; this time freight is included, per piece</td>
+</tr>
+<tr>
+<td>Q05</td>
+<td>Body per piece, attachment per case; doesn't say which replaces which</td>
+</tr>
+<tr>
+<td>O04</td>
+<td>Slip South-Evening-2, a new order in its own right</td>
+</tr>
+<tr>
+<td>O05</td>
+<td>The second scan of slip South-Evening-2</td>
+</tr>
+</tbody>
+</table></div>
+<p>Write your verdicts in the <a download="" href="../book/assistantcase/forms/30-label-blank.csv">labeling sheet</a> without looking at what the assistant circled. Its headers are 日 (day), 原号 (ID), 原件摘录 (what the original says) and 标注 (your verdict). The answers are <a download="" href="../book/assistantcase/forms/30-label-example.csv">here</a>, using 正常 (fine), 缺运费 (no freight), 单位冲突 (units don't match), 重复 (duplicate) and 超限 (over the limit).</p>
+</details>
+<h2>Compare notes and find the first paper that caused a delay</h2>
+<details><summary>Day 1</summary>
+<div aria-label="Table" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Order</th>
+<th>Problem papers caught</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rules only</td>
+<td>Q01</td>
+<td>1; missed O01 and Q02</td>
+</tr>
+<tr>
+<td>With the assistant</td>
+<td>Q01 → O01 → O02</td>
+<td>2; missed Q02</td>
+</tr>
+</tbody>
+</table></div>
+<p>O01 was finished at minute 7, just in time, and turned out to be a duplicate.</p>
+<p>O02 was fine, so 2 minutes were wasted. The assistant circled "600" because the paper before it had the same amount. <strong>The same price doesn't make it a duplicate.</strong></p>
+<p>Q02's units don't match, but the assistant circled nothing. Both methods missed it.</p>
+</details>
+<details><summary>Day 2: the assistant was right, but it was still too late</summary>
+<div aria-label="Table" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Order</th>
+<th style="text-align:right">Finished</th>
+<th style="text-align:right">Deadline</th>
+<th>Finding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>O03</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">5</td>
+<td>Over ¥1,000</td>
+</tr>
+<tr>
+<td>Q04</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">8</td>
+<td>Fine; "paid separately" was about last month</td>
+</tr>
+<tr>
+<td>Q05</td>
+<td style="text-align:right"><strong>11</strong></td>
+<td style="text-align:right">9</td>
+<td>Units don't match</td>
+</tr>
+<tr>
+<td>O05</td>
+<td style="text-align:right"><strong>14</strong></td>
+<td style="text-align:right">12</td>
+<td>Duplicate</td>
+</tr>
+</tbody>
+</table></div>
+<p>The assistant circled Q05 and O05. Both really did have problems, yet both were <strong>2 minutes late</strong>.</p>
+<p>What held them up was Q04. There was nothing wrong with it, and it took 3 minutes for nothing. <strong>Circling the wrong paper costs more than one wasted check. It also delays everything behind it.</strong></p>
+</details>
+<h2>What did it cost, and what did it buy?</h2>
+<p>The reviewer costs ¥1 a minute. The assistant costs ¥0.20 for each paper it reads, and you pay for all ten. <strong>Should you hire it?</strong></p>
+<details><summary>The answer for the supervisor</summary>
+<div aria-label="Table" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Two-day total</th>
+<th style="text-align:right">Rules only</th>
+<th style="text-align:right">With the assistant</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Caught in time</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right"><strong>3</strong></td>
+</tr>
+<tr>
+<td>Caught, but late</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td>Missed</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>Checked for nothing</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td>Reviewer</td>
+<td style="text-align:right">¥7</td>
+<td style="text-align:right">¥23</td>
+</tr>
+<tr>
+<td>Assistant fee</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">¥2</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align:right"><strong>¥7</strong></td>
+<td style="text-align:right"><strong>¥25</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>You spend ¥18 more and catch <strong>only 1 more paper in time</strong>. The supervisor is willing to pay ¥15. Don't hire it.</p>
+<p>The assistant did find more. Missed papers fell from 4 to 1. Count the late ones too, and ¥18 buys 3 more catches at ¥6 each, which leads to the opposite conclusion. <strong>"Found it" and "found it in time" have to be counted separately.</strong></p>
+<p>There is something else the purchasing supervisor needs to hear: both methods missed Q02. Rules only is cheap, but that doesn't mean it catches everything.</p>
+<p>Every row is in the <a download="" href="../book/assistantcase/forms/30-example.csv">completed comparison sheet</a>, and there is a blank one <a download="" href="../book/assistantcase/forms/30-blank.csv">here</a>. Besides the headers you already know, it has 组 (method), 引句 (words circled), 结果 (outcome), 人工分 (reviewer cost, in cents), 调用费分 (assistant fee, in cents) and 交接建议 (what to do next).</p>
+</details>
+<details><summary>When you report, don't hand in only what was checked</summary>
+<p>Hand in just the seven papers checked with the assistant and the supervisor will never know that Q02 was missed. Attach all ten, including the ones nobody checked.</p>
+<p>For the reviewer's time, add up the minutes spent on each paper. Day 2 is 4 + 3 + 4 + 3 = 14 minutes. The minute a paper was finished already includes the time before it, so don't add those up.</p>
+<p>Any words the assistant circles must actually appear in the original. If they do, that shows only that it didn't make them up, not that it was right to circle them.</p>
+</details>
+<h2>Change just one condition</h2>
+<ol>
+<li>The assistant is now free. Do you hire it?</li>
+<li>The assistant doesn't circle Q04. At what minutes are day 2's papers finished? Do you hire it?</li>
+</ol>
+<details><summary>See the sums</summary>
+<p><strong>Question 1.</strong> Still no. The reviewer costs ¥16 more and only 1 more paper is caught in time. That is ¥1 over the limit. <strong>A cheaper assistant doesn't help. The queue is the problem.</strong></p>
+<p><strong>Question 2.</strong> Day 2's papers are finished at minutes 4, 8 and 11, all in time. The total is ¥22, which is ¥15 more, and 3 more papers are caught in time at ¥5 each. <strong>Hire it.</strong></p>
+<p>But we took out Q04 only after seeing the answers. To prove the assistant can really learn to recognize "that was last month", you have to test it on days it hasn't seen.</p>
+</details>
+<h3>Two more, changing one thing at a time</h3>
+<p>Change only one thing in each:</p>
+<ol start="3">
+<li>The reviewer gets faster at checking Q04: from 3 minutes down to 2, or to 1.</li>
+<li>Q05's deadline is relaxed: from minute 9 to minute 10, or to minute 11.</li>
+</ol>
+<details><summary>See the sums for both</summary>
+<p><strong>Question 3.</strong></p>
+<div aria-label="Table" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align:right">Minutes to check Q04</th>
+<th>Day 2 finish times</th>
+<th style="text-align:right">More caught in time</th>
+<th style="text-align:right">Extra cost</th>
+<th>Hire it?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">3</td>
+<td>4, 7, 11, 14</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">¥18</td>
+<td>No</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td>4, 6, 10, 13</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">¥17</td>
+<td>No</td>
+</tr>
+<tr>
+<td style="text-align:right">1</td>
+<td>4, 5, 9, 12</td>
+<td style="text-align:right"><strong>3</strong></td>
+<td style="text-align:right">¥16</td>
+<td><strong>Yes</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Saving 1 minute does nothing. Save 2 and the last two papers both just make it.</p>
+<p><strong>Question 4.</strong> Costs don't change, so it is still ¥18 more. With a deadline of minute 10, Q05 isn't finished until minute 11 and is still late. With a deadline of minute 11, it just makes it. That is 2 more papers in time at ¥9 each. <strong>Hire it.</strong></p>
+<p>Move a single line and the conclusion flips. <strong>That is why deadlines must be set in advance. You can't change them after seeing the results.</strong></p>
+</details>
+<h2>Replay both days</h2>
+<p>Run these from the <code>book</code> folder of the unzipped download. All you need is Python 3.11. The second command makes the assistant free:</p>
+<pre><code class="language-sh">python3 -B -m assistantcase 30
+python3 -B -m assistantcase 30 --fee 0
+</code></pre>
+<p>This is an offline replay: the program reads the circled words from a file and never calls an online model. Compare the output with the <a download="" href="../book/assistantcase/expected/30.json">expected results</a>; the method is in the <a download="" href="../book/assistantcase/__main__.py">program</a>. The output labels are in Chinese: look under 合计 (total) for 按时命中数 (caught in time), 逾期命中数 (caught late), 漏报数 (missed), 误报数 (checked for nothing) and 总成本分 (total cost, in cents).</p>
+<details><summary>Change the data and try it yourself</summary>
+<p>Copy three files, the <a download="" href="../book/assistantcase/records.csv">originals</a>, the <a download="" href="../book/assistantcase/replay.json">words the assistant circled</a> and the <a download="" href="../book/assistantcase/labels.json">labels</a>, into a new folder named <code>trial</code> inside <code>book</code>.</p>
+<ul>
+<li>Question 2: in the circled words, set the value for Q04 to empty (<code>""</code>).</li>
+<li>Question 3: in the originals, change 查证分钟 (minutes to check) for Q04.</li>
+<li>Question 4: in the originals, change 限时分钟 (deadline) for Q05.</li>
+</ul>
+<p>Then run <code>python3 -B -m assistantcase 30 --data trial</code>. The IDs in the three files have to match one for one. Duplicates cause an error.</p>
+</details>
+<p>The words the assistant circled were written in advance. No real AI was called. The times and costs are assumptions too, and ten papers over two days can't tell you which AI is any good.</p>
+
+<p class="note">Forms, ledgers and programs for every chapter: <a href="../downloads/%E5%8A%A8%E6%89%8B%E5%AD%A6AI%E4%BE%9B%E5%BA%94%E9%93%BE-%E9%9A%8F%E4%B9%A6%E5%AE%9E%E9%AA%8C.zip" download>download the lab pack</a> (0.9 MB). File contents are in Chinese.</p>
+<nav class="next" aria-label="Chapters"><a href="26.html">← Chapter 26</a><a href="index.html">Back to contents</a></nav>
+</main>
+</body>
+</html>

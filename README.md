@@ -2,7 +2,9 @@
 
 **先替街角酸奶店签一张补货单：柜里有 24 瓶现货，每箱 6 瓶，今天订的货后天早上才到——你今天订几箱？**
 
-**[▶ 在线试玩：签第一张单](https://yaodiff.github.io/ai-supply-chain-book/try.html)**　·　**[在线读全书](https://yaodiff.github.io/ai-supply-chain-book/)**　（不用安装，建议用电脑浏览器）
+**[▶ 在线试玩：签第一张单](https://yaodiff.github.io/ai-supply-chain-book/try.html)**　·　**[在线读全书](https://yaodiff.github.io/ai-supply-chain-book/)**　·　[English](README.en.md)
+
+不用安装，手机和电脑都能打开，建议用电脑浏览器。
 
 这是一本**先亲手做经营决定、再用账本和模型对账**的离线互动书与 Python 实验包。先在试玩页签一笔单子看后天货架怎么变，再去 100 个新月份和四模型实验室里检验你的补货办法。
 

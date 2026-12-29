@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>26 · No two used cars are alike. How do you pick a comparable? · Hands-On AI for Supply Chains</title>
+<script>if(matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.dataset.theme='dark'</script>
+<style>/* 颜色、字体和间距的唯一来源，角色说明见 design/MASTER.md。插图只用 --p- 开头的变量。 */
+:root{
+  --serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","Noto Serif SC","STSong","SimSun",serif;
+  --font-sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+  --font-mono:ui-monospace,"SFMono-Regular","Menlo","Consolas",monospace;
+  --desk:#E9E1D2;--surface:#FFFDF9;--surface-alt:#EFE9DE;--surface-inset:#F4EFE5;
+  --ink:#172126;--ink-2:#425057;--ink-3:#5F6C74;--ink-inv:#FFFDF9;
+  --line:rgba(23,33,38,.12);--line-strong:rgba(23,33,38,.3);
+  --teal:#0B8770;--teal-hover:#086E5B;--teal-ink:#076957;--teal-soft:rgba(11,135,112,.12);--teal-soft-strong:rgba(11,135,112,.2);
+  --coral:#D95326;--coral-ink:#B33C15;--coral-soft:rgba(217,83,38,.1);
+  --gutter:rgba(23,33,38,.13);
+  /* 第一课两店的橱窗与店牌 */
+  --p-board-ink:#FFFDF9;--p-glass:#DDEFE9;--p-plaster:#F3ECDF;--p-tile:#56646A;--p-wood:#C79A6B;--p-wood-d:#9A6E43;--p-wood-l:#DDB98F;
+  --p-jar:#FBF6EA;--p-line:#26343B;
+  --p-cap:#0B8770;--p-cap-d:#076957;--p-cap-l:#3FA891;
+  --p-board:#1C282E;--p-ghost:#66747C;--p-text:#26343B;
+  /* 街区材质：每种颜色依次是顶面、受光面、背光面，由 design/tones.py 从底色推出 */
+  --g-road:#C3D8D6;--g-walk:#FBF2DF;--g-curb:#DCCDAE;--g-paint:#FFFDF6;--g-grass:#C3D6A2;--g-water:#9CCBD2;--g-shadow:rgba(52,66,112,.17);--g-gap:#6B4A1D;--g-shine:rgba(255,250,230,.75);--g-walk-far:#F1E8D5;--g-zebra:#EFF4EE;--w-far:#CDBFA4;--short:#CF4520;--board-paper:#FFFDF6;--board-ink:#172126;
+  --w-lit:#FFE3A0;--w-dim:#8FA9B1;--w-shine:rgba(255,255,255,.3);--w-lamp:#FFE9B0;--w-glow:0;--skin:#E3B48F;--go:#0B8770;--go-deep:#076957;--go-soft:rgba(11,135,112,.2);--go-mid:rgba(11,135,112,.55);
+  --m-cream-t:#F4E9D1;--m-cream-l:#EBDDC1;--m-cream-r:#B4B0A7;
+  --m-brick-t:#E0BAA4;--m-brick-l:#C78A70;--m-brick-r:#9B766E;
+  --m-rose-t:#ECD0BF;--m-rose-l:#DDB0A0;--m-rose-r:#AA9090;
+  --m-ochre-t:#EAD6AE;--m-ochre-l:#D9BC82;--m-ochre-r:#A7997B;
+  --m-sage-t:#CFD7BE;--m-sage-l:#A9BD9F;--m-sage-r:#86998F;
+  --m-slate-t:#BFC8C7;--m-slate-l:#8DA3AF;--m-slate-r:#72879A;
+  --m-plum-t:#CBBDBC;--m-plum-l:#A38E9B;--m-plum-r:#81788C;
+  --m-stone-t:#E6E0D1;--m-stone-l:#D3CEC1;--m-stone-r:#A3A5A7;
+  --m-tile-t:#7D8A8F;--m-tile-l:#5C6F79;--m-tile-r:#506374;
+  --m-teal-t:#42A08B;--m-teal-l:#138A74;--m-teal-r:#1D7671;
+  --m-ink-t:#556063;--m-ink-l:#2B3A42;--m-ink-r:#2D3E4E;
+  --m-wood-t:#F1C886;--m-wood-l:#E6A33A;--m-wood-r:#B08748;
+  --m-far-t:#F3E9D5;--m-far-l:#E9DEC8;--m-far-r:#D1C4B0;
+  --m-leaf-t:#65A48A;--m-leaf-l:#3F8F73;--m-leaf-r:#3B7970;
+  --m-leafb-t:#B7CFB3;--m-leafb-l:#7FAE8B;--m-leafb-r:#688F81;
+  --m-trunk-t:#C0A88F;--m-trunk-l:#8E6A4B;--m-trunk-r:#735F54;
+  /* 街区材质完 */
+}
+[data-theme=dark]{
+  --desk:#0E1315;--surface:#1B2328;--surface-alt:#26313A;--surface-inset:#222B31;
+  --ink:#F1EEE8;--ink-2:#C3CCD1;--ink-3:#9AA7AF;--ink-inv:#0B1916;
+  --line:rgba(241,238,232,.14);--line-strong:rgba(241,238,232,.34);
+  --teal:#1FB296;--teal-hover:#2BC7A9;--teal-ink:#4BD6BA;--teal-soft:rgba(31,178,150,.16);--teal-soft-strong:rgba(31,178,150,.26);
+  --coral:#F07246;--coral-ink:#FF9470;--coral-soft:rgba(240,114,70,.14);--gutter:rgba(0,0,0,.3);
+  /* 第一课两店的橱窗与店牌 */
+  --p-board-ink:#F5F2EB;--p-glass:#2C5A56;--p-plaster:#1D272D;--p-tile:#2A363D;--p-wood:#8F6844;--p-wood-d:#6B4A2C;--p-wood-l:#A9805A;
+  --p-jar:#E9E2D2;--p-line:#0D1418;
+  --p-cap:#1A9E84;--p-cap-d:#0F5F50;--p-cap-l:#5CC9B2;
+  --p-board:#0C1317;--p-ghost:#A9BDB9;--p-text:#E7E3DA;
+  /* 街区材质：每种颜色依次是顶面、受光面、背光面，由 design/tones.py 从底色推出 */
+  --g-road:#1D282F;--g-walk:#2A363D;--g-curb:#35434B;--g-paint:#8C9A9C;--g-grass:#26383A;--g-water:#1C3540;--g-shadow:rgba(2,7,11,.42);--g-gap:#2B1D09;--g-shine:rgba(255,236,190,.4);--g-walk-far:#222D34;--g-zebra:#34424A;--w-far:#4C5558;--short:#CB4420;--board-paper:#E9DFC9;--board-ink:#172126;
+  --w-lit:#FFD27A;--w-dim:#34505B;--w-shine:rgba(255,255,255,.12);--w-lamp:#FFD98C;--w-glow:1;--skin:#A98367;--go:#35D0B0;--go-deep:#0B7A66;--go-soft:rgba(53,208,176,.2);--go-mid:rgba(53,208,176,.5);
+  --m-cream-t:#656D6D;--m-cream-l:#5C615F;--m-cream-r:#383D3E;
+  --m-brick-t:#5A5555;--m-brick-l:#504543;--m-brick-r:#312C2E;
+  --m-rose-t:#616064;--m-rose-l:#585253;--m-rose-r:#353438;
+  --m-ochre-t:#60645B;--m-ochre-l:#565649;--m-ochre-r:#343632;
+  --m-sage-t:#526463;--m-sage-l:#465653;--m-sage-r:#2B3737;
+  --m-slate-t:#495C68;--m-slate-l:#3C4D59;--m-slate-r:#25313A;
+  --m-plum-t:#505662;--m-plum-l:#444652;--m-plum-r:#2A2D37;
+  --m-stone-t:#5E696D;--m-stone-l:#545C5F;--m-stone-r:#333A3E;
+  --m-tile-t:#3B4D58;--m-tile-l:#2C3C46;--m-tile-r:#1C2730;
+  --m-teal-t:#25766D;--m-teal-l:#136A5E;--m-teal-r:#0D423E;
+  --m-ink-t:#2C3D48;--m-ink-l:#1B2A33;--m-ink-r:#121D25;
+  --m-wood-t:#B8904B;--m-wood-l:#BC8937;--m-wood-r:#6F5427;
+  --m-far-t:#656E6F;--m-far-l:#5C6161;--m-far-r:#373D3F;
+  --m-leaf-t:#345A59;--m-leaf-l:#244B47;--m-leaf-r:#173030;
+  --m-leafb-t:#455F5D;--m-leafb-l:#38514C;--m-leafb-r:#223433;
+  --m-trunk-t:#4A4B4A;--m-trunk-l:#3D3A37;--m-trunk-r:#252627;
+  /* 街区材质完 */
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--desk);-webkit-text-size-adjust:100%;scroll-padding:72px 0 90px;color-scheme:light}
+[data-theme=dark]{color-scheme:dark}
+body{margin:0;color:var(--ink);background:var(--desk);font:400 16px/1.75 var(--serif);font-variant-numeric:tabular-nums lining-nums;overflow-wrap:anywhere}
+h1,h2,h3,h4,p,ol,ul,dl,dd,figure,fieldset,table{margin:0;padding:0}
+fieldset{border:0;min-width:0}ol,ul{list-style:none}
+h1,h2,h3{font-weight:700;text-wrap:balance}
+svg{display:block;max-width:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+button:disabled{cursor:not-allowed;opacity:.45}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:3px}
+[tabindex="-1"]:focus{outline:0}
+.pos{color:var(--teal-ink)}.neg{color:var(--coral-ink)}
+.noscript{max-width:40em;margin:20vh auto;padding:0 20px}
+
+body{margin:0;background:var(--desk);color:var(--ink);font:18px/1.7 Georgia,"Iowan Old Style","Times New Roman",serif}
+.top{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;padding:8px 24px;background:var(--surface);border-bottom:1px solid var(--line-strong);font:500 15px/1.4 system-ui,sans-serif}
+.top a,.next a{display:inline-flex;align-items:center;min-height:44px}.top a:first-child{margin-right:auto;font-weight:700}
+main{box-sizing:border-box;max-width:800px;margin:0 auto;padding:36px 40px 72px;background:var(--surface);overflow-wrap:break-word}
+a{color:var(--teal-ink);text-underline-offset:.19em}a:focus-visible,summary:focus-visible,.tab-wrap:focus-visible{outline:2px solid var(--teal-ink);outline-offset:2px}
+h1{margin:0 0 24px;padding-bottom:18px;border-bottom:2px solid var(--ink);font-size:40px;line-height:1.2;text-wrap:balance}
+h2{margin:1.9em 0 .6em;font-size:1.45em;line-height:1.3;text-wrap:balance}h2::before{content:"";display:block;width:34px;height:4px;margin-bottom:12px;background:var(--teal)}h3{margin:1.5em 0 .5em;font-size:1.12em;line-height:1.4}
+p,ul,ol,pre,blockquote{margin:0 0 1em}ul{padding-inline-start:1.4em;list-style:disc}ol{padding-inline-start:1.6em;list-style:decimal}li{margin:.35em 0}
+blockquote{padding:14px 22px;border-top:2px solid var(--teal);background:var(--surface-inset)}blockquote p:last-child{margin:0}
+details{margin:1.2em 0;border-block:1px solid var(--line-strong)}summary{padding:.75em 0;color:var(--teal-ink);font:600 16px/1.5 system-ui,sans-serif;cursor:pointer}
+code{padding:2px 4px;background:var(--surface-alt);font:.86em/1.6 var(--font-mono);overflow-wrap:anywhere}pre{overflow:auto;padding:14px 18px;background:var(--surface-alt)}pre code{padding:0;overflow-wrap:normal}
+.tab-wrap{overflow-x:auto;margin:1em 0}table{min-width:100%;border-collapse:collapse;font:15px/1.5 system-ui,sans-serif;overflow-wrap:normal}th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{border-bottom:1.5px solid var(--ink)}
+.play{display:inline-block;padding:12px 20px;background:var(--teal-ink);color:var(--ink-inv);font:600 17px/1.4 system-ui,sans-serif;text-decoration:none}
+.list{padding:0;list-style:none}.list li{margin:0;border-bottom:1px solid var(--line)}.list a{display:grid;grid-template-columns:2.4em 1fr;padding:14px 0;text-decoration:none}.list b{color:var(--teal-ink);font-size:21px}.list strong{color:var(--ink);font-size:19px;line-height:1.4}.list span{grid-column:2;color:var(--ink-2);font-size:16px}
+.next{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;margin-top:40px;padding-top:12px;border-top:1px solid var(--line-strong);font:500 16px/1.4 system-ui,sans-serif}.note{color:var(--ink-2);font-size:16px}
+@media(max-width:650px){body{font-size:17px}main{padding:22px 18px 48px}.top{gap:4px 14px;padding:4px 18px;font-size:14px}@media(max-width:389px){.top{gap:4px 10px;padding:4px 12px;font-size:12.5px}}h1{font-size:29px}th,td{padding:7px 6px}table{font-size:13px}}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Site"><a href="index.html">Hands-On AI for Supply Chains</a><a href="try.html">Play</a><a href="../index.html" lang="zh-CN">中文</a></nav>
+<main>
+<h1>26 · No two used cars are alike. How do you pick a comparable?</h1>
+<p><em>From</em> Hands-On AI for Supply Chains. <em>This is the static reading edition: pencil and paper will do. The interactive workbench is <a href="../index.html#ch26">in the Chinese edition</a>.</em></p>
+<p>On May 1, a Grade A car arrives at the lot with 41,000 km on the clock.</p>
+<p>The buyer pulls up an ad. "Same model, also 41,000 km, listed at ¥120,000! We're listing ours at ¥104,000. If anything, that's low."</p>
+<p>The manager turns the ad over. "<strong>What did someone actually pay for it?</strong>"</p>
+<h2>First, pick out the sales you can use</h2>
+<p>These are the used-car records, sealed at the end of April. Every car is the same model and year:</p>
+<div aria-label="Table" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Car</th>
+<th>Inspection grade</th>
+<th style="text-align:right">Km</th>
+<th style="text-align:right">List price (¥)</th>
+<th style="text-align:right">Sold for (¥)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H1</td>
+<td>A</td>
+<td style="text-align:right">40,000</td>
+<td style="text-align:right">105,000</td>
+<td style="text-align:right">100,000</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>A</td>
+<td style="text-align:right">44,000</td>
+<td style="text-align:right">103,000</td>
+<td style="text-align:right">98,000</td>
+</tr>
+<tr>
+<td>H3</td>
+<td>A</td>
+<td style="text-align:right">54,000</td>
+<td style="text-align:right">96,000</td>
+<td style="text-align:right">90,000</td>
+</tr>
+<tr>
+<td>H4</td>
+<td>A</td>
+<td style="text-align:right">60,000</td>
+<td style="text-align:right">92,000</td>
+<td style="text-align:right">88,000</td>
+</tr>
+<tr>
+<td>H5</td>
+<td>B</td>
+<td style="text-align:right">42,000</td>
+<td style="text-align:right">88,000</td>
+<td style="text-align:right">84,000</td>
+</tr>
+<tr>
+<td>H6</td>
+<td>B</td>
+<td style="text-align:right">48,000</td>
+<td style="text-align:right">85,000</td>
+<td style="text-align:right">80,000</td>
+</tr>
+<tr>
+<td>H7</td>
+<td>A</td>
+<td style="text-align:right">41,000</td>
+<td style="text-align:right">120,000</td>
+<td style="text-align:right">Not sold yet</td>
+</tr>
+</tbody>
+</table></div>
+<p>The buyer was talking about H7.</p>
+<p>Put a price on the new arrival, T1 (Grade A, 41,000 km). <strong>Use only cars that have sold, and only cars with the same grade.</strong> Which two do you pick?</p>
+<details><summary>Pick H1 and H2</summary>
+<p>H7 has exactly the same mileage, but it <strong>hasn't sold yet</strong>. ¥120,000 is only what the seller hopes for. You can't use it.</p>
+<p>H5 is just 1,000 km away, but it is Grade B. You can't use that either.</p>
+<p>The two nearest Grade A cars are H1 (1,000 km away) and H2 (3,000 km away). Take the average: (100,000 + 98,000) ÷ 2 = <strong>¥99,000</strong>.</p>
+<p>Cars like these two are called <em>comparable cars</em>, or comps.</p>
+</details>
+<h2>Two ways to estimate a price</h2>
+<p>The lot has two ways to estimate a price and wants to compare them:</p>
+<ul>
+<li><strong>Old method</strong>: line up sold cars of the same grade by sale price and take the middle one. If two are in the middle, average them.</li>
+<li><strong>New method</strong>: average the two cars of the same grade with the nearest mileage. Ignore any car more than 10,000 km away. If you can't find two, give no estimate.</li>
+</ul>
+<p>The new method is a simple kind of AI called <strong>nearest neighbors</strong>: find the past examples that look most like this one and see how they turned out. In the forms, the old method is called 基准 (baseline) and the new one 近邻 (neighbors).</p>
+<p>Eight cars arrived in May. Each was priced on the morning it came in:</p>
+<div aria-label="Table" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Car</th>
+<th style="text-align:right">Arrived</th>
+<th>Inspection grade</th>
+<th style="text-align:right">Km</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1</td>
+<td style="text-align:right">May 1</td>
+<td>A</td>
+<td style="text-align:right">41,000</td>
+</tr>
+<tr>
+<td>T2</td>
+<td style="text-align:right">May 1</td>
+<td>B</td>
+<td style="text-align:right">45,000</td>
+</tr>
+<tr>
+<td>T3</td>
+<td style="text-align:right">May 6</td>
+<td>A</td>
+<td style="text-align:right">56,000</td>
+</tr>
+<tr>
+<td>T4</td>
+<td style="text-align:right">May 6</td>
+<td>B</td>
+<td style="text-align:right">43,000</td>
+</tr>
+<tr>
+<td>T5</td>
+<td style="text-align:right">May 11</td>
+<td>A</td>
+<td style="text-align:right">75,000</td>
+</tr>
+<tr>
+<td>T6</td>
+<td style="text-align:right">May 16</td>
+<td>A</td>
+<td style="text-align:right">49,000</td>
+</tr>
+<tr>
+<td>T7</td>
+<td style="text-align:right">May 21</td>
+<td>C</td>
+<td style="text-align:right">42,000</td>
+</tr>
+<tr>
+<td>T8</td>
+<td style="text-align:right">May 26</td>
+<td>A</td>
+<td style="text-align:right">61,000</td>
+</tr>
+</tbody>
+</table></div>
+<p>Grade C means the car may have structural damage. Neither method prices it; it goes for a specialist inspection.</p>
+<p>Start with the <a download="" href="../book/appraisal/forms/26-blank.csv">blank review sheet</a> and leave the last three columns until month end. Its headers are 车号 (car), 预测日 (estimate date), 检测 (grade: 甲 = A, 乙 = B, 丙 = C), 公里 (km), 挂牌元 (list price, ¥), 基准元 (baseline estimate, ¥), 近邻候选及公里差 (neighbors chosen and km apart), 近邻元 (neighbor estimate, ¥), 近邻判定 (reason for the neighbor result), 月底回填成交元 (sale price, filled in at month end, ¥), 基准绝对误差元 (baseline error, ¥) and 近邻绝对误差元 (neighbor error, ¥). <strong>For which cars will the new method say "no estimate"?</strong></p>
+<p>The manager's terms: switch only if the new method can price at least six of the eight cars <strong>and is more accurate than the old method on the same cars</strong>.</p>
+<details><summary>Rules for registering cars and sealing the records</summary>
+<ul>
+<li>A car advertised twice counts once, using the details from its first registration. H1 was listed again in April at ¥103,000, and T2 again in late May at ¥86,000. Neither is a new car.</li>
+<li>Once the records are sealed at the end of April, cars sold in May can't be added. That is how you find out how long old records stay useful.</li>
+<li>List price, what the lot paid for the car and how long it took to sell can't be used in the estimate.</li>
+<li>Write down the estimate first, then look at the sale. The <a download="" href="../book/workbook/README.md">Excel workbook</a> (in Chinese) covers only T1 on its page 26. That can't stand for the whole month, so don't look at it yet.</li>
+</ul>
+</details>
+<h2>Don't open the payment records until month end</h2>
+<p>The May sales are in:</p>
+<div aria-label="Table" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Car</th>
+<th style="text-align:right">Paid on</th>
+<th style="text-align:right">Sold for (¥)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H7</td>
+<td style="text-align:right">May 1</td>
+<td style="text-align:right">110,000</td>
+</tr>
+<tr>
+<td>T1</td>
+<td style="text-align:right">May 6</td>
+<td style="text-align:right">98,000</td>
+</tr>
+<tr>
+<td>T3</td>
+<td style="text-align:right">May 16</td>
+<td style="text-align:right">94,000</td>
+</tr>
+<tr>
+<td>T4</td>
+<td style="text-align:right">May 21</td>
+<td style="text-align:right">81,000</td>
+</tr>
+<tr>
+<td>T5</td>
+<td style="text-align:right">May 31</td>
+<td style="text-align:right">85,000</td>
+</tr>
+</tbody>
+</table></div>
+<p>T2, T6, T7 and T8 haven't sold. H7 is an old car that arrived in April, so it doesn't count toward May's results.</p>
+<p><strong>Which method is more accurate?</strong> Fill in the <a download="" href="../book/appraisal/forms/26-month-blank.csv">month-end decision sheet</a>. Its headers are 方法 (method), 五月车辆数 (cars in May), 出数辆数 (cars priced), 覆盖率 (share priced), 可评分辆数 (cars that can be scored), 绝对误差和元 (total error, ¥), 平均绝对误差元 (average error, ¥), 共同车号 (cars both methods priced), 共同辆数 (how many of those), 共同误差和元 (total error on them, ¥), 共同平均误差元 (average error on them, ¥), 跨月凭证处理 (how records that cross months were handled) and 签注意见 (your decision).</p>
+<details><summary>At first glance, the new method wins</summary>
+<div aria-label="Table" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Car</th>
+<th style="text-align:right">Old method off by (¥)</th>
+<th style="text-align:right">New method off by (¥)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1</td>
+<td style="text-align:right">4,000</td>
+<td style="text-align:right">1,000</td>
+</tr>
+<tr>
+<td>T3</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">5,000</td>
+</tr>
+<tr>
+<td>T4</td>
+<td style="text-align:right">1,000</td>
+<td style="text-align:right">1,000</td>
+</tr>
+<tr>
+<td>T5</td>
+<td style="text-align:right">9,000</td>
+<td style="text-align:right"><strong>No estimate</strong></td>
+</tr>
+<tr>
+<td>Average</td>
+<td style="text-align:right">3,500</td>
+<td style="text-align:right"><strong>2,333</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The new method is off by only ¥2,333 on average, which looks much better. It also priced six of the eight cars, so it clears that bar.</p>
+<p><strong>Don't sign yet. What's wrong here?</strong></p>
+</details>
+<details><summary>Look again, and the new method loses</summary>
+<p>T5 was the hardest to price. It had 75,000 km on it, and no car in the old records had gone that far. The old method gave a number anyway and was off by ¥9,000. The new method said "no estimate" and got out of it.</p>
+<p><strong>Compare only the three cars that both methods priced:</strong></p>
+<div aria-label="Table" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>T1, T3, T4</th>
+<th style="text-align:right">Average error (¥)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Old method</td>
+<td style="text-align:right"><strong>1,667</strong></td>
+</tr>
+<tr>
+<td>New method</td>
+<td style="text-align:right">2,333</td>
+</tr>
+</tbody>
+</table></div>
+<p>The old method is more accurate. <strong>Decision: keep the old method.</strong> The comps the new method finds can be attached for the appraiser's reference.</p>
+<p><strong>Answer only the easy questions and of course your average looks good.</strong> When you compare two methods, check that they sat the same exam.</p>
+<p>Completed versions: the <a download="" href="../book/appraisal/forms/26-example.csv">review sheet example</a> and the <a download="" href="../book/appraisal/forms/26-month-example.csv">month-end example</a>.</p>
+</details>
+<details><summary>How solid is this conclusion?</summary>
+<p>It rests on three cars, so it is fragile. If T3 had sold for ¥89,000 instead of ¥94,000, the new method would have won.</p>
+<p>Four more cars haven't sold, and nobody knows how far off their estimates are. The cars that sell first may simply be the easy ones to price.</p>
+<p>A more accurate estimate doesn't mean more profit, either. Nothing here tests what would happen if you changed list prices to follow the estimates.</p>
+<p>The new method priced neither T5 nor T7, but the next step is different for each. T5 needs sales of high-mileage cars to compare with. T7 needs an inspection. Say so on the sheet.</p>
+</details>
+<h2>Three ways to peek at the answers</h2>
+<p>The reviewer checks three things. People have slipped up on every one of them:</p>
+<ol>
+<li><strong>Counting one car twice.</strong> H1 was advertised twice. Count it twice and the estimate for T1 goes from ¥99,000 to ¥100,000.</li>
+<li><strong>Using something you only learned later.</strong> Cover up every May sale and price the cars again. None of the eight results should change. If one does, you peeked.</li>
+<li><strong>Dropping the cars that didn't sell.</strong> If you count only from the payment records, you will never know how many cars came in during May.</li>
+</ol>
+<details><summary>How many cars in all? Let's reconcile</summary>
+<p>There are 17 registrations. Take out the two repeats, for H1 and T2, and 15 cars are left. 6 sold before the records were sealed, H7 carried over into the next month, and 8 arrived in May. 6 + 1 + 8 = 15. It adds up.</p>
+<p>If H1's payment record hadn't turned up until May, you couldn't have used it when the records were sealed at the end of April. The date written on a document and the date you first see it may not be the same.</p>
+</details>
+<h2>Stretch the ruler, use one neighbor, or lose one</h2>
+<p>Some of the numbers in the new method were picked by feel. Change one at a time and compare again:</p>
+<ol>
+<li>Use only the <strong>one</strong> nearest car.</li>
+<li>H1's payment record arrives late, so you can't use it.</li>
+<li>Extend the limit to <strong>21,000 km</strong>.</li>
+</ol>
+<details><summary>See the three changes worked out, and how far to trust them</summary>
+<div aria-label="Table" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Change</th>
+<th style="text-align:right">Cars priced</th>
+<th style="text-align:right">Old method off by (¥)</th>
+<th style="text-align:right">New method off by (¥)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Original</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">1,667</td>
+<td style="text-align:right">2,333</td>
+</tr>
+<tr>
+<td>One car only</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">1,667</td>
+<td style="text-align:right">3,000</td>
+</tr>
+<tr>
+<td>Without H1</td>
+<td style="text-align:right"><strong>5</strong></td>
+<td style="text-align:right">2,500</td>
+<td style="text-align:right">3,000</td>
+</tr>
+<tr>
+<td>Limit of 21,000 km</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">3,500</td>
+<td style="text-align:right"><strong>2,750</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Each row compares only the cars that both methods priced.</p>
+<ul>
+<li><strong>One car only</strong>: less accurate. A single car's price has too much luck in it. T2 is equally far from H5 and H6, so the choice comes down to the ID number, and the estimate can jump from ¥84,000 to ¥80,000.</li>
+<li><strong>Without H1</strong>: T1 can't find two neighbors. Only 5 cars get a price, which misses the bar.</li>
+<li><strong>Longer limit</strong>: this time the new method wins. It even prices T5, at ¥89,000, just ¥4,000 off.</li>
+</ul>
+<p><strong>Can you sign off on the third one?</strong> Not so fast. Both cars used for T5 had at least 15,000 km less on them, and no car in the old records is above 70,000 km. This guess happened to land close. That doesn't mean the method can price high-mileage cars. What's missing is high-mileage sales, so go and find some. Stretching the ruler won't help.</p>
+</details>
+<h2>Decide once more</h2>
+<ol>
+<li>If the limit is only 4,000 km, how many cars can the new method still price?</li>
+<li>Change just one thing: T3 ends up selling for ¥89,000. Do you switch to the new method?</li>
+</ol>
+<details><summary>Answers</summary>
+<p><strong>Question 1.</strong> Only three: T1, T2 and T3. That is fewer than six, so don't switch.</p>
+<p><strong>Question 2.</strong> The old method is off by ¥3,333 on average and the new one by ¥667, so under the manager's terms you can switch. Changing a single payment record reversed the conclusion. That is why you shouldn't put too much faith in results from three cars.</p>
+</details>
+<h2>Run the numbers yourself</h2>
+<p>Run these from the <code>book</code> folder of the unzipped download. All you need is Python 3.11. The second command is Question 1 above:</p>
+<pre><code class="language-sh">python3 -B -m appraisal 26
+python3 -B -m appraisal 26 --radius 4000
+</code></pre>
+<p>Compare the output with the <a download="" href="../book/appraisal/expected/26.json">expected results</a>; the method is in the <a download="" href="../book/appraisal/__main__.py">program</a>. The output labels are in Chinese: look under 对照 (comparison) for 覆盖 (cars priced) and 共同平均绝对误差元 (average error on the cars both methods priced, ¥).</p>
+<p>To try your own cars, copy the <a download="" href="../book/appraisal/cars.csv">car register</a> and the <a download="" href="../book/appraisal/sales.csv">payment records</a> into a folder named <code>sample</code> inside <code>book</code>, edit them there, and add <code>--data sample</code> to the end of the command. Keep the Chinese headers and grades as they are. In the register they are 车号 (car), 记录日 (date registered), 款型 (model), 检测 (grade), 公里 (km), 挂牌元 (list price, ¥) and 收车本金元 (what the lot paid, ¥); in the payment records, 车号 (car), 成交确认日 (date the sale was confirmed) and 成交元 (sale price, ¥). Don't put unsold cars in the payment records.</p>
+<p>All the cars are made up. The next chapter, <a href="../index.html#ch27">Chapter 27</a> (in Chinese), looks at the four cars that didn't sell and how much money is tied up in them.</p>
+
+<p class="note">Forms, ledgers and programs for every chapter: <a href="../downloads/%E5%8A%A8%E6%89%8B%E5%AD%A6AI%E4%BE%9B%E5%BA%94%E9%93%BE-%E9%9A%8F%E4%B9%A6%E5%AE%9E%E9%AA%8C.zip" download>download the lab pack</a> (0.9 MB). File contents are in Chinese.</p>
+<nav class="next" aria-label="Chapters"><a href="14.html">← Chapter 14</a><a href="30.html">Chapter 30 →</a></nav>
+</main>
+</body>
+</html>

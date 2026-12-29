@@ -1014,6 +1014,10 @@ document.body.insertAdjacentHTML('afterbegin', Art.defs + Goods.defs + Dairy.def
     // Move focus to the result heading so repeated Enter presses can't follow a link
     const heading = $('reveal-heading');
     if (heading) heading.focus({preventScroll: true});
+    // On a phone the result is above the fold after signing, so go back up to it
+    const title = document.querySelector('h1');
+    const top = title.getBoundingClientRect().top;
+    if (top < 0 || top > innerHeight * .6) title.scrollIntoView({block: 'start'});
   });
 
   // Light and dark themes

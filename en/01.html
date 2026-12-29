@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>01 · Two stores sold the same amount. Is demand really the same? · Hands-On AI for Supply Chains</title>
+<script>if(matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.dataset.theme='dark'</script>
+<style>/* 颜色、字体和间距的唯一来源，角色说明见 design/MASTER.md。插图只用 --p- 开头的变量。 */
+:root{
+  --serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","Noto Serif SC","STSong","SimSun",serif;
+  --font-sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+  --font-mono:ui-monospace,"SFMono-Regular","Menlo","Consolas",monospace;
+  --desk:#E9E1D2;--surface:#FFFDF9;--surface-alt:#EFE9DE;--surface-inset:#F4EFE5;
+  --ink:#172126;--ink-2:#425057;--ink-3:#5F6C74;--ink-inv:#FFFDF9;
+  --line:rgba(23,33,38,.12);--line-strong:rgba(23,33,38,.3);
+  --teal:#0B8770;--teal-hover:#086E5B;--teal-ink:#076957;--teal-soft:rgba(11,135,112,.12);--teal-soft-strong:rgba(11,135,112,.2);
+  --coral:#D95326;--coral-ink:#B33C15;--coral-soft:rgba(217,83,38,.1);
+  --gutter:rgba(23,33,38,.13);
+  /* 第一课两店的橱窗与店牌 */
+  --p-board-ink:#FFFDF9;--p-glass:#DDEFE9;--p-plaster:#F3ECDF;--p-tile:#56646A;--p-wood:#C79A6B;--p-wood-d:#9A6E43;--p-wood-l:#DDB98F;
+  --p-jar:#FBF6EA;--p-line:#26343B;
+  --p-cap:#0B8770;--p-cap-d:#076957;--p-cap-l:#3FA891;
+  --p-board:#1C282E;--p-ghost:#66747C;--p-text:#26343B;
+  /* 街区材质：每种颜色依次是顶面、受光面、背光面，由 design/tones.py 从底色推出 */
+  --g-road:#C3D8D6;--g-walk:#FBF2DF;--g-curb:#DCCDAE;--g-paint:#FFFDF6;--g-grass:#C3D6A2;--g-water:#9CCBD2;--g-shadow:rgba(52,66,112,.17);--g-gap:#6B4A1D;--g-shine:rgba(255,250,230,.75);--g-walk-far:#F1E8D5;--g-zebra:#EFF4EE;--w-far:#CDBFA4;--short:#CF4520;--board-paper:#FFFDF6;--board-ink:#172126;
+  --w-lit:#FFE3A0;--w-dim:#8FA9B1;--w-shine:rgba(255,255,255,.3);--w-lamp:#FFE9B0;--w-glow:0;--skin:#E3B48F;--go:#0B8770;--go-deep:#076957;--go-soft:rgba(11,135,112,.2);--go-mid:rgba(11,135,112,.55);
+  --m-cream-t:#F4E9D1;--m-cream-l:#EBDDC1;--m-cream-r:#B4B0A7;
+  --m-brick-t:#E0BAA4;--m-brick-l:#C78A70;--m-brick-r:#9B766E;
+  --m-rose-t:#ECD0BF;--m-rose-l:#DDB0A0;--m-rose-r:#AA9090;
+  --m-ochre-t:#EAD6AE;--m-ochre-l:#D9BC82;--m-ochre-r:#A7997B;
+  --m-sage-t:#CFD7BE;--m-sage-l:#A9BD9F;--m-sage-r:#86998F;
+  --m-slate-t:#BFC8C7;--m-slate-l:#8DA3AF;--m-slate-r:#72879A;
+  --m-plum-t:#CBBDBC;--m-plum-l:#A38E9B;--m-plum-r:#81788C;
+  --m-stone-t:#E6E0D1;--m-stone-l:#D3CEC1;--m-stone-r:#A3A5A7;
+  --m-tile-t:#7D8A8F;--m-tile-l:#5C6F79;--m-tile-r:#506374;
+  --m-teal-t:#42A08B;--m-teal-l:#138A74;--m-teal-r:#1D7671;
+  --m-ink-t:#556063;--m-ink-l:#2B3A42;--m-ink-r:#2D3E4E;
+  --m-wood-t:#F1C886;--m-wood-l:#E6A33A;--m-wood-r:#B08748;
+  --m-far-t:#F3E9D5;--m-far-l:#E9DEC8;--m-far-r:#D1C4B0;
+  --m-leaf-t:#65A48A;--m-leaf-l:#3F8F73;--m-leaf-r:#3B7970;
+  --m-leafb-t:#B7CFB3;--m-leafb-l:#7FAE8B;--m-leafb-r:#688F81;
+  --m-trunk-t:#C0A88F;--m-trunk-l:#8E6A4B;--m-trunk-r:#735F54;
+  /* 街区材质完 */
+}
+[data-theme=dark]{
+  --desk:#0E1315;--surface:#1B2328;--surface-alt:#26313A;--surface-inset:#222B31;
+  --ink:#F1EEE8;--ink-2:#C3CCD1;--ink-3:#9AA7AF;--ink-inv:#0B1916;
+  --line:rgba(241,238,232,.14);--line-strong:rgba(241,238,232,.34);
+  --teal:#1FB296;--teal-hover:#2BC7A9;--teal-ink:#4BD6BA;--teal-soft:rgba(31,178,150,.16);--teal-soft-strong:rgba(31,178,150,.26);
+  --coral:#F07246;--coral-ink:#FF9470;--coral-soft:rgba(240,114,70,.14);--gutter:rgba(0,0,0,.3);
+  /* 第一课两店的橱窗与店牌 */
+  --p-board-ink:#F5F2EB;--p-glass:#2C5A56;--p-plaster:#1D272D;--p-tile:#2A363D;--p-wood:#8F6844;--p-wood-d:#6B4A2C;--p-wood-l:#A9805A;
+  --p-jar:#E9E2D2;--p-line:#0D1418;
+  --p-cap:#1A9E84;--p-cap-d:#0F5F50;--p-cap-l:#5CC9B2;
+  --p-board:#0C1317;--p-ghost:#A9BDB9;--p-text:#E7E3DA;
+  /* 街区材质：每种颜色依次是顶面、受光面、背光面，由 design/tones.py 从底色推出 */
+  --g-road:#1D282F;--g-walk:#2A363D;--g-curb:#35434B;--g-paint:#8C9A9C;--g-grass:#26383A;--g-water:#1C3540;--g-shadow:rgba(2,7,11,.42);--g-gap:#2B1D09;--g-shine:rgba(255,236,190,.4);--g-walk-far:#222D34;--g-zebra:#34424A;--w-far:#4C5558;--short:#CB4420;--board-paper:#E9DFC9;--board-ink:#172126;
+  --w-lit:#FFD27A;--w-dim:#34505B;--w-shine:rgba(255,255,255,.12);--w-lamp:#FFD98C;--w-glow:1;--skin:#A98367;--go:#35D0B0;--go-deep:#0B7A66;--go-soft:rgba(53,208,176,.2);--go-mid:rgba(53,208,176,.5);
+  --m-cream-t:#656D6D;--m-cream-l:#5C615F;--m-cream-r:#383D3E;
+  --m-brick-t:#5A5555;--m-brick-l:#504543;--m-brick-r:#312C2E;
+  --m-rose-t:#616064;--m-rose-l:#585253;--m-rose-r:#353438;
+  --m-ochre-t:#60645B;--m-ochre-l:#565649;--m-ochre-r:#343632;
+  --m-sage-t:#526463;--m-sage-l:#465653;--m-sage-r:#2B3737;
+  --m-slate-t:#495C68;--m-slate-l:#3C4D59;--m-slate-r:#25313A;
+  --m-plum-t:#505662;--m-plum-l:#444652;--m-plum-r:#2A2D37;
+  --m-stone-t:#5E696D;--m-stone-l:#545C5F;--m-stone-r:#333A3E;
+  --m-tile-t:#3B4D58;--m-tile-l:#2C3C46;--m-tile-r:#1C2730;
+  --m-teal-t:#25766D;--m-teal-l:#136A5E;--m-teal-r:#0D423E;
+  --m-ink-t:#2C3D48;--m-ink-l:#1B2A33;--m-ink-r:#121D25;
+  --m-wood-t:#B8904B;--m-wood-l:#BC8937;--m-wood-r:#6F5427;
+  --m-far-t:#656E6F;--m-far-l:#5C6161;--m-far-r:#373D3F;
+  --m-leaf-t:#345A59;--m-leaf-l:#244B47;--m-leaf-r:#173030;
+  --m-leafb-t:#455F5D;--m-leafb-l:#38514C;--m-leafb-r:#223433;
+  --m-trunk-t:#4A4B4A;--m-trunk-l:#3D3A37;--m-trunk-r:#252627;
+  /* 街区材质完 */
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--desk);-webkit-text-size-adjust:100%;scroll-padding:72px 0 90px;color-scheme:light}
+[data-theme=dark]{color-scheme:dark}
+body{margin:0;color:var(--ink);background:var(--desk);font:400 16px/1.75 var(--serif);font-variant-numeric:tabular-nums lining-nums;overflow-wrap:anywhere}
+h1,h2,h3,h4,p,ol,ul,dl,dd,figure,fieldset,table{margin:0;padding:0}
+fieldset{border:0;min-width:0}ol,ul{list-style:none}
+h1,h2,h3{font-weight:700;text-wrap:balance}
+svg{display:block;max-width:100%}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+button:disabled{cursor:not-allowed;opacity:.45}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:3px}
+[tabindex="-1"]:focus{outline:0}
+.pos{color:var(--teal-ink)}.neg{color:var(--coral-ink)}
+.noscript{max-width:40em;margin:20vh auto;padding:0 20px}
+
+body{margin:0;background:var(--desk);color:var(--ink);font:18px/1.7 Georgia,"Iowan Old Style","Times New Roman",serif}
+.top{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;padding:8px 24px;background:var(--surface);border-bottom:1px solid var(--line-strong);font:500 15px/1.4 system-ui,sans-serif}
+.top a,.next a{display:inline-flex;align-items:center;min-height:44px}.top a:first-child{margin-right:auto;font-weight:700}
+main{box-sizing:border-box;max-width:800px;margin:0 auto;padding:36px 40px 72px;background:var(--surface);overflow-wrap:break-word}
+a{color:var(--teal-ink);text-underline-offset:.19em}a:focus-visible,summary:focus-visible,.tab-wrap:focus-visible{outline:2px solid var(--teal-ink);outline-offset:2px}
+h1{margin:0 0 24px;padding-bottom:18px;border-bottom:2px solid var(--ink);font-size:40px;line-height:1.2;text-wrap:balance}
+h2{margin:1.9em 0 .6em;font-size:1.45em;line-height:1.3;text-wrap:balance}h2::before{content:"";display:block;width:34px;height:4px;margin-bottom:12px;background:var(--teal)}h3{margin:1.5em 0 .5em;font-size:1.12em;line-height:1.4}
+p,ul,ol,pre,blockquote{margin:0 0 1em}ul{padding-inline-start:1.4em;list-style:disc}ol{padding-inline-start:1.6em;list-style:decimal}li{margin:.35em 0}
+blockquote{padding:14px 22px;border-top:2px solid var(--teal);background:var(--surface-inset)}blockquote p:last-child{margin:0}
+details{margin:1.2em 0;border-block:1px solid var(--line-strong)}summary{padding:.75em 0;color:var(--teal-ink);font:600 16px/1.5 system-ui,sans-serif;cursor:pointer}
+code{padding:2px 4px;background:var(--surface-alt);font:.86em/1.6 var(--font-mono);overflow-wrap:anywhere}pre{overflow:auto;padding:14px 18px;background:var(--surface-alt)}pre code{padding:0;overflow-wrap:normal}
+.tab-wrap{overflow-x:auto;margin:1em 0}table{min-width:100%;border-collapse:collapse;font:15px/1.5 system-ui,sans-serif;overflow-wrap:normal}th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{border-bottom:1.5px solid var(--ink)}
+.play{display:inline-block;padding:12px 20px;background:var(--teal-ink);color:var(--ink-inv);font:600 17px/1.4 system-ui,sans-serif;text-decoration:none}
+.list{padding:0;list-style:none}.list li{margin:0;border-bottom:1px solid var(--line)}.list a{display:grid;grid-template-columns:2.4em 1fr;padding:14px 0;text-decoration:none}.list b{color:var(--teal-ink);font-size:21px}.list strong{color:var(--ink);font-size:19px;line-height:1.4}.list span{grid-column:2;color:var(--ink-2);font-size:16px}
+.next{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 20px;margin-top:40px;padding-top:12px;border-top:1px solid var(--line-strong);font:500 16px/1.4 system-ui,sans-serif}.note{color:var(--ink-2);font-size:16px}
+@media(max-width:650px){body{font-size:17px}main{padding:22px 18px 48px}.top{gap:4px 14px;padding:4px 18px;font-size:14px}@media(max-width:389px){.top{gap:4px 10px;padding:4px 12px;font-size:12.5px}}h1{font-size:29px}th,td{padding:7px 6px}table{font-size:13px}}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Site"><a href="index.html">Hands-On AI for Supply Chains</a><a href="try.html">Play</a><a href="../index.html" lang="zh-CN">中文</a></nav>
+<main>
+<h1>01 · Two stores sold the same amount. Is demand really the same?</h1>
+<p><em>From</em> Hands-On AI for Supply Chains. <em>This is the static reading edition: pencil and paper will do. The interactive workbench is <a href="../index.html#ch01">in the Chinese edition</a>.</em></p>
+<p>It's 10 p.m. on June 26. The store manager wants to know which store to check first tomorrow morning. Purchasing is waiting too: should we order an extra case for that store tonight?</p>
+<p>Two stores sold exactly the same amount of the same product today.</p>
+<div aria-label="Table" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Shift record</th>
+<th style="text-align:right">Store A (128)</th>
+<th style="text-align:right">Store B (162)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>06:00–10:00</td>
+<td style="text-align:right">1.1 points</td>
+<td style="text-align:right">1.9 points</td>
+</tr>
+<tr>
+<td>10:00–22:00</td>
+<td style="text-align:right">0.8 points</td>
+<td style="text-align:right">0 points</td>
+</tr>
+<tr>
+<td>Total</td>
+<td style="text-align:right"><strong>1.9 points</strong></td>
+<td style="text-align:right"><strong>1.9 points</strong></td>
+</tr>
+<tr>
+<td>Flagged out of stock</td>
+<td style="text-align:right">0 hours</td>
+<td style="text-align:right">12 hours in a row</td>
+</tr>
+</tbody>
+</table></div>
+<p>A "point" is a rescaled sales figure. You can use it to compare, but you can't turn it back into bottles or money. Neither store ran a discount.</p>
+<p>Open the <a download="" href="../book/demand/forms/01-shift.csv">shift record</a> and fill in the <a download="" href="../book/demand/forms/01-blank.csv">restocking evidence sheet</a>, one row per store. <strong>Which store do you check first? Do you order tonight? What evidence is still missing?</strong></p>
+<p>The files have Chinese headers. In the shift record they are, left to right: 日期 date, 城市编号 city ID, 门店编号 store ID, 商品编号 product ID, 起始小时 starting hour, 销量指数 sales in points, 缺货标记 out-of-stock flag. In the evidence sheet: 核查日 date checked, 截止时刻 cutoff time, 城市编号 city ID, 门店编号 store ID, 商品编号 product ID, 窗内销量指数 points sold in the window, 观察小时数 hours observed, 缺货小时数 hours out of stock, 无缺货标记小时数 hours with no out-of-stock flag, 缺货时段 when it was out of stock, 已见证据 evidence seen, 还缺什么 what's missing, 现在可以做什么 what to do now, 复核人 who follows up, 复核期限 follow-up deadline.</p>
+<details><summary>Written yours down? Check it against the handover note</summary>
+<p><strong>Check Store B first. Don't order tonight.</strong></p>
+<p>Store B sold 1.9 points in just four hours, then carried an out-of-stock flag for the next 12. Ask the manager to look at the shelf first thing tomorrow, then the back room. If there's stock in the back, put it on the shelf and you're done. If the back room is empty too, find out whether anything is in transit and the earliest day it could land.</p>
+<p><strong>Those 12 zeros don't mean nobody came.</strong> In the record, "sold" gets a 0. "Could have sold, with stock" gets "unknown". Maybe ten people came. Maybe no one did. The sales record can't tell you.</p>
+<p>See the <a download="" href="../book/demand/forms/01-example.csv">completed example</a>. "Hours available to sell" is column G minus column H: 16 hours for Store A, 4 hours for Store B.</p>
+</details>
+<h2>Can we fill in Store B's missing 12 hours?</h2>
+<p>Someone says, "Store B sold 1.9 points in four hours. At that pace, 16 hours would bring 1.9 ÷ 4 × 16 = 7.6 points."</p>
+<p><strong>Does this method work?</strong> Store A was in stock all day, so we can test it there. Store A sold 1.1 points in its first four hours. By the same method, how much should it have sold all day?</p>
+<details><summary>Test it on Store A</summary>
+<p>You get 1.1 ÷ 4 × 16 = <strong>4.4 points</strong>. Store A actually sold <strong>1.9 points</strong>. The estimate is more than double the truth.</p>
+<p>A busy morning doesn't make a busy day. Store B's 7.6 points is just as shaky, and you certainly shouldn't order from it.</p>
+<div aria-label="Table" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Hour starting</th>
+<th style="text-align:right">Store A (128)</th>
+<th style="text-align:right">Store B (162)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>06:00</td>
+<td style="text-align:right">0.1</td>
+<td style="text-align:right">0.2</td>
+</tr>
+<tr>
+<td>07:00</td>
+<td style="text-align:right">0.3</td>
+<td style="text-align:right">0.5</td>
+</tr>
+<tr>
+<td>08:00</td>
+<td style="text-align:right">0.1</td>
+<td style="text-align:right">0.7</td>
+</tr>
+<tr>
+<td>09:00</td>
+<td style="text-align:right">0.6</td>
+<td style="text-align:right">0.5</td>
+</tr>
+<tr>
+<td>First four hours</td>
+<td style="text-align:right">1.1</td>
+<td style="text-align:right">1.9</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>To find out whether a way of filling gaps works, test it first on days when you know the answer.</strong> We'll do that for the rest of the chapter.</p>
+</details>
+<h2>A comparison: whose story can the next day tell?</h2>
+<p>The next day, both stores were in stock. Store B sold 1.7 points and Store A sold 2.0 points, counting 6 a.m. to 10 p.m.</p>
+<p><strong>Can we say Store B would have sold about 1.7 points the day before, had it not run out?</strong></p>
+<details><summary>Answer</summary>
+<p>No. The next day's customers aren't the previous day's customers. And the people who left empty-handed may never have come back.</p>
+<p>What we really want is Store B's record for <strong>the same day, the 26th, without the stockout</strong>. That day happened only once. We will never have that record.</p>
+<p>There's another trap when you copy the numbers:</p>
+<div aria-label="Table" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>June 27</th>
+<th style="text-align:right">Store A (128)</th>
+<th style="text-align:right">Store B (162)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>06:00–22:00</td>
+<td style="text-align:right">2.0 points</td>
+<td style="text-align:right">1.7 points</td>
+</tr>
+<tr>
+<td>All other hours</td>
+<td style="text-align:right">0.2 points</td>
+<td style="text-align:right">0.1 points</td>
+</tr>
+<tr>
+<td>Full day</td>
+<td style="text-align:right"><strong>2.2 points</strong></td>
+<td style="text-align:right"><strong>1.8 points</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>During opening hours the gap is 0.3 points. Copy the full-day figures and it becomes 0.4. Before you compare two numbers, make sure they cover the same hours. The detail is in the <a download="" href="../book/demand/forms/01-next.csv">next day's hourly record</a>.</p>
+</details>
+<details><summary>Forty thousand pairs of stores still can't settle it</summary>
+<p>This <a download="" href="../book/demand/pairs.sql">pairing query</a> searches the public data for pairs of stores in the same city, on the same day, with the same product and the same sales. One was in stock all day. The other was out for at least 8 hours. Which one sold more the next day?</p>
+<div aria-label="Table" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Pairs compared</th>
+<th style="text-align:right">Number of pairs</th>
+<th style="text-align:right">The store that had run out sold more next day</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>All</td>
+<td style="text-align:right">40,994</td>
+<td style="text-align:right">15,723</td>
+</tr>
+<tr>
+<td>Only pairs where both had stock the next day</td>
+<td style="text-align:right">13,224</td>
+<td style="text-align:right">5,068</td>
+</tr>
+<tr>
+<td>And only one such pair in the group</td>
+<td style="text-align:right">640</td>
+<td style="text-align:right">273</td>
+</tr>
+</tbody>
+</table></div>
+<p>The "both had stock the next day" row looks the fairest. But it throws away 27,770 pairs, or 67.74%. Which stores get thrown out? <strong>The ones still out of stock the next day.</strong> They may well include the stores with the slowest deliveries, the ones that need the most help. Pick your data and you bend your conclusion.</p>
+<p>Besides, when you sign tonight's order, nobody knows who will run out tomorrow. You can't use that condition.</p>
+<div aria-label="Table" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Pairs compared</th>
+<th style="text-align:right">Sold less</th>
+<th style="text-align:right">Sold the same</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>All</td>
+<td style="text-align:right">20,939</td>
+<td style="text-align:right">4,332</td>
+</tr>
+<tr>
+<td>Only pairs where both had stock the next day</td>
+<td style="text-align:right">6,678</td>
+<td style="text-align:right">1,478</td>
+</tr>
+<tr>
+<td>And only one such pair in the group</td>
+<td style="text-align:right">302</td>
+<td style="text-align:right">65</td>
+</tr>
+</tbody>
+</table></div>
+<p>More, less and the same add up to the number of pairs. The 27,770 discarded pairs come from this sum: 16,955 pairs where A was flagged, plus 21,726 where B was flagged, minus the 10,911 where both were flagged and so got counted twice.</p>
+<p>And 273 ÷ 640 is not "the success rate of sending an extra case". It counts pairs, not stores.</p>
+</details>
+<h2>Offline experiment: cover up sales we can see</h2>
+<p>Now let's put AI to the test. Take a store that was in stock all day, <strong>hide three hours on purpose</strong>, let the AI guess, then uncover them.</p>
+<h3>Pick the two days most like today</h3>
+<p>It's July 1. You need to guess how much of one product will sell in the hours starting 14:00, 15:00 and 16:00. You have complete records for the four earlier days, and today's record up to 14:00.</p>
+<p>The method is plain: <strong>find the two earlier days most like today, and take their average.</strong> This is called nearest neighbors, and it's a simple kind of AI.</p>
+<p>What does "like" mean? Compare today with an earlier day hour by hour. Count every gap as positive, and add them up. The smaller the total, the more alike they are. If two days tie, take the earlier one.</p>
+<p>Open the <a download="" href="../book/demand/forms/01-near.csv">five-day puzzle sheet</a>. The three blanks in the last row are what you need to guess. (Headers: 城市 city, 店 store, 商品 product, 日期 date; the numbered columns are hours.)</p>
+<p>First compare using all eight hours, 06:00 through 13:00. Then suppose the 13:00 figure hasn't arrived yet, and use only seven. <strong>Do you pick the same two days?</strong></p>
+<details><summary>Check the two days and the three estimates</summary>
+<div aria-label="Table" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>June</th>
+<th style="text-align:right">Total gap, eight hours</th>
+<th style="text-align:right">Total gap, seven hours</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>26</td>
+<td style="text-align:right"><strong>1.20</strong></td>
+<td style="text-align:right"><strong>1.00</strong></td>
+</tr>
+<tr>
+<td>27</td>
+<td style="text-align:right">2.50</td>
+<td style="text-align:right">2.20</td>
+</tr>
+<tr>
+<td>28</td>
+<td style="text-align:right"><strong>1.50</strong></td>
+<td style="text-align:right">1.50</td>
+</tr>
+<tr>
+<td>29</td>
+<td style="text-align:right">1.50</td>
+<td style="text-align:right"><strong>1.40</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The 26th is always the closest. Second place changes hands. With eight hours, the 28th and 29th tie, so we take the earlier one, the 28th. Drop one hour and the 29th moves ahead.</p>
+<div aria-label="Table" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Hour to guess</th>
+<th style="text-align:right">Eight hours</th>
+<th style="text-align:right">Seven hours</th>
+<th style="text-align:right">Middle of the four days</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>14:00</td>
+<td style="text-align:right">0.20</td>
+<td style="text-align:right">0.10</td>
+<td style="text-align:right">0.15</td>
+</tr>
+<tr>
+<td>15:00</td>
+<td style="text-align:right">0.10</td>
+<td style="text-align:right">0.15</td>
+<td style="text-align:right">0.10</td>
+</tr>
+<tr>
+<td>16:00</td>
+<td style="text-align:right">0.35</td>
+<td style="text-align:right">0.25</td>
+<td style="text-align:right">0.20</td>
+</tr>
+</tbody>
+</table></div>
+<p>The last column is even less work. Don't pick days at all. Sort the same hour from all four days, low to high, and average the middle two. That's the <strong>median</strong>, and it's our challenger. <strong>AI has to beat the laziest method before it's worth using.</strong></p>
+<p>To check this with a program, run it from the <code>book</code> directory of the lab pack that comes with the book. Change 8 to 7 to see one hour less.</p>
+<pre><code class="language-sh">python3 -m demand 01 --seen 8
+</code></pre>
+</details>
+<details><summary>Uncover the real sales: who was closer over three hours?</summary>
+<p>The three hours actually sold <strong>0.20, 0 and 0.10</strong> points.</p>
+<div aria-label="Table" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th style="text-align:right">Total miss</th>
+<th style="text-align:right">Average per hour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nearest neighbors, eight hours</td>
+<td style="text-align:right">0.35</td>
+<td style="text-align:right">0.1167</td>
+</tr>
+<tr>
+<td>Nearest neighbors, seven hours</td>
+<td style="text-align:right">0.40</td>
+<td style="text-align:right">0.1333</td>
+</tr>
+<tr>
+<td>Four-day median</td>
+<td style="text-align:right">0.25</td>
+<td style="text-align:right"><strong>0.0833</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The laziest method, the median, came closest. But one puzzle can't tell you which is better. We'll set more of them below.</p>
+<p><strong>What if a little more had sold at 16:00?</strong> Keep 14:00 and 15:00 as they are and change only the 16:00 figure. Find the point where the two methods, eight-hour neighbors and the median, tie.</p>
+<pre><code class="language-sh">python3 -m demand 01 --seen 8 --assume 0.20 0 0.35
+</code></pre>
+<p>The answer is <strong>0.25 points</strong>. There, both miss by 0.20 points in total. Any higher and nearest neighbors wins. Any lower and the median wins. <strong>Change one number and the winner changes</strong>, so never choose a method on a single puzzle.</p>
+<p>To see the actual score, replace <code>--assume</code> and the numbers after it with <code>--reveal</code>. The raw data is in lines 13 to 17 of the <a download="" href="../book/demand/sample.csv">hourly sample</a>.</p>
+</details>
+<h3>Try more days. Does the result hold?</h3>
+<p>Call one product in one store a series. This time the test uses 15 series and 26 days of records, with part of every day hidden. We hide it three ways:</p>
+<ul>
+<li><strong>Random gap</strong>: hide three hours picked by chance, as if the record got lost.</li>
+<li><strong>Busiest hours</strong>: hide the three hours that were busiest over the past four days.</li>
+<li><strong>Like a real stockout</strong>: start with a stock figure, and hide everything after it sells out.</li>
+</ul>
+<p><strong>Guess first: how many of the three does nearest neighbors win?</strong></p>
+<details><summary>See the scores</summary>
+<p>Average miss per hour. Smaller is better:</p>
+<div aria-label="Table" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>What we hid</th>
+<th style="text-align:right">Median</th>
+<th style="text-align:right">Nearest neighbors</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Random gap</td>
+<td style="text-align:right"><strong>0.150</strong></td>
+<td style="text-align:right">0.169</td>
+</tr>
+<tr>
+<td>Busiest hours</td>
+<td style="text-align:right"><strong>0.197</strong></td>
+<td style="text-align:right">0.208</td>
+</tr>
+<tr>
+<td>Like a real stockout</td>
+<td style="text-align:right"><strong>0.157</strong></td>
+<td style="text-align:right">0.165</td>
+</tr>
+</tbody>
+</table></div>
+<p>The median wins all three, though not by much. For this data, start with the easy method.</p>
+<p>Now look at the direction of the misses. Positive means the guess was too high, negative means too low:</p>
+<div aria-label="Table" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>What we hid</th>
+<th style="text-align:right">Median</th>
+<th style="text-align:right">Nearest neighbors</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Random gap</td>
+<td style="text-align:right">−0.009</td>
+<td style="text-align:right">+0.003</td>
+</tr>
+<tr>
+<td>Busiest hours</td>
+<td style="text-align:right">+0.053</td>
+<td style="text-align:right">+0.039</td>
+</tr>
+<tr>
+<td>Like a real stockout</td>
+<td style="text-align:right"><strong>−0.063</strong></td>
+<td style="text-align:right"><strong>−0.051</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>When we hide sales the way a real stockout does, both methods guess too low.</strong> Order from those numbers, and the stores that run out will keep getting too little.</p>
+<p>One more caution. On random gaps, nearest neighbors is almost dead center on average. That doesn't make it accurate. It was high one day and low the next, and the two canceled out.</p>
+</details>
+<details><summary>Want to redo it? Here are all the rules</summary>
+<ol>
+<li><strong>The past four days</strong>: June 26 to 29. Product 19 is left out. All four days must be at full price, with no promotion, no stockout during opening hours, and at least 2 points sold each day. Sort by city, store and product ID, low to high, and take the first 24 series, 96 days in all.</li>
+<li><strong>The three test days</strong>: June 30 to July 2. Keep only days at full price, with no promotion and no stockout. That leaves 15 series and 26 days. The other 9 series have no qualifying records and sit out. The past four days cover 20 stores and 7 products in one city; the test covers 13 stores and 6 products.</li>
+<li><strong>Random gap</strong>: with the fixed seed 101, draw a starting hour between 06:00 and 19:00, then hide three hours in a row.</li>
+<li><strong>Busiest hours</strong>: add up the past four days and pick the three highest hours. On a tie, take the earlier one. You may not use the test day's own numbers to pick.</li>
+<li><strong>Like a real stockout</strong>: stock is 60% of the median daily sales over the past four days. Subtract sales hour by hour, and hide everything after it runs out. In the hour it runs out, you see only the last bit sold, and neither method may guess below that. On 3 days it never sold out, so they don't count.</li>
+<li>The first two tests cover 78 hours each. The third covers 23 days and 166 hours. Every hour counts the same.</li>
+</ol>
+<p><strong>Work one hour through.</strong> Product 114 at store 1 sold 4.0, 3.9, 2.2 and 3.8 points on the past four days, so stock is (3.8 + 3.9) ÷ 2 × 60% = 2.31 points. On June 30 it had sold 2.2 points before 11:00, so at 11:00 we see only the last 0.11 points. The same hour on the past four days was 0.3, 0, 0.2 and 0.4, so the median guesses 0.25. Nearest neighbors picks the middle two days and guesses 0.10. It can't go below what was seen, so that's raised to 0.11. Uncovered, the answer is 0.7. The guesses are 0.45 and 0.59 points too low.</p>
+<p>Run this in the <code>book</code> directory. All you need is Python 3.11, with no internet connection:</p>
+<pre><code class="language-sh">python3 -m demand 01
+</code></pre>
+<p>Compare with the <a download="" href="../book/demand/expected/01.json">expected results</a>. The method is in the <a download="" href="../book/demand/__main__.py">experiment code</a> and the data is in the <a download="" href="../book/demand/sample.csv">hourly sample</a>.</p>
+</details>
+<h2>How it fails: a right guess, a wrong purchase</h2>
+<p>Suppose your guess is exactly right: Store B really could have sold a lot more that day. <strong>Should you order another case?</strong></p>
+<details><summary>First ask where the stock is</summary>
+<p>If a case was sitting in the back room all along, and the morning shift just forgot to put it out, ordering another one won't rescue that morning. What you need is to fill the shelf.</p>
+<p>If the stock really is gone, ask what time the new stock arrives. If it lands after the customers have left, the extra only turns into waste.</p>
+<p>Now put money on it (these figures are made up). A case holds 6 items. Each costs ¥6 and sells for ¥10, and whatever's left expires worthless. Sell 4 more items and you make 4 × 10 − 36 = <strong>¥4</strong>. Sell only 3 more and you lose <strong>¥6</strong>.</p>
+<p>One item turns a profit into a loss. Our guesses so far were in points, which can't be turned into items, so they can't answer this question.</p>
+</details>
+<h2>Practice: two more checks before handover</h2>
+<ol>
+<li>A group had two pairs of stores. Drop the pair with a stockout the next day and only one is left. Can you use "only one pair in the group" tonight to decide who gets a delivery?</li>
+<li>A sales record would have run 0.8, then 0.2 points, but only 0.3 points of stock was left. What does the store actually see?</li>
+</ol>
+<details><summary>Show the working</summary>
+<p><strong>Question 1.</strong> No. The pair does meet the condition, but tonight you don't yet know who will run out tomorrow.</p>
+<p><strong>Question 2.</strong> You see 0.3 points sold in the first hour, then a sellout. You see nothing at all in the second hour.</p>
+<p>Say a model guesses 0.1 and 0.4. The first must be raised to 0.3, because that much has already sold. Now compare with the original record, 0.8 and 0.2. The misses are −0.5 and +0.2, so the average miss is 0.35 and the average direction is −0.15.</p>
+<p>Grade the test against the original 0.8. If you use the visible 0.3 as the answer, you reward the model that mistakes a stockout for no demand.</p>
+</details>
+<h2>One more order: sold out two afternoons, so is it still worth a shelf check?</h2>
+<p>Let's finish with something you can use: <strong>an afternoon reminder that tells staff which products' shelves to check first.</strong></p>
+<p>The rule: if a product is expected to sell 1 point or more between 14:00 and 22:00, go and check it. Here is one product's afternoon over four days:</p>
+<div aria-label="Table" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align:right">June 26</th>
+<th style="text-align:right">June 27</th>
+<th>June 28</th>
+<th>June 29</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1.6</td>
+<td style="text-align:right">1.1</td>
+<td>Sold out by midday</td>
+<td>Sold out by midday</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two ways to do the sum:</p>
+<ul>
+<li><strong>Count as 0</strong>: add up all four days and divide by 4.</li>
+<li><strong>Skip</strong>: use only the two days you can see, and divide by 2.</li>
+</ul>
+<p><strong>Do you check tomorrow?</strong></p>
+<details><summary>Do the sum, then look</summary>
+<ul>
+<li>Count as 0: 2.7 ÷ 4 = 0.675. <strong>Don't check.</strong></li>
+<li>Skip: 2.7 ÷ 2 = 1.35. <strong>Check.</strong></li>
+</ul>
+<p>The next afternoon it actually sold 2.3 points, so a check was right. The best seller was gone by midday. <strong>Count that as 0, and you've decided nobody wanted it.</strong></p>
+<p>Skipping isn't always right either. One product came out at 1.90 that way and sold only 0.9 that day: a wasted trip. Another got no reminder from either method and sold 1.3.</p>
+<p>To try it yourself, fill in the <a download="" href="../book/demand/forms/01-afternoon.csv">shelf-check practice sheet</a>. The product above is product 834 at store 59. 遮 means "hidden": we covered it on purpose. The answers are in the <a download="" href="../book/demand/sample.csv">original records</a>, lines 34 to 38. The sheet's headers are 原行 source line, 城市 city, 店 store, 商品 product, 训练日期 date used for the estimate, then the hours, then 可见合计 visible total, 计零均值 average counting as 0, 跳过均值 average with skipping, 计零查否 check if counted as 0?, 跳过查否 check if skipped?.</p>
+</details>
+<p>Take 24 products and plan three days in a row. That makes 72 possible trips:</p>
+<div aria-label="Table" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>How you send people</th>
+<th style="text-align:right">Trips made</th>
+<th style="text-align:right">Should have checked, didn't</th>
+<th style="text-align:right">Wasted trips</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Count as 0</td>
+<td style="text-align:right">18</td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>Skip</td>
+<td style="text-align:right">63</td>
+<td style="text-align:right"><strong>1</strong></td>
+<td style="text-align:right">5</td>
+</tr>
+<tr>
+<td>Check everything</td>
+<td style="text-align:right">72</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">5</td>
+</tr>
+</tbody>
+</table></div>
+<p>The last two columns count only the 26 trips whose answers we can look up. Of those, 21 were worth making and 5 weren't. The other 46 have no qualifying sales record, and we can't guess which kind they are.</p>
+<h3>Only six checks a day. Who gets the last slot?</h3>
+<p>A colleague says, "Skipping missed 14 fewer trips. That shows it's better at picking."</p>
+<p><strong>If you can make only six trips a day, taking the highest estimates first, will the two methods pick a different six?</strong> Use the <a download="" href="../book/demand/forms/01-quota-blank.csv">blank three-day roster</a> to work out who comes sixth and seventh. (Headers: 城市 city, 店 store, 商品 product, 排班日 roster date, 每日名额 slots per day, 两天合计 two-day total, 计零名次 rank counting as 0, 跳过名次 rank with skipping, 计零查否 check if counted as 0?, 跳过查否 check if skipped?, 验证原行 source line for checking, 实售点 points sold, 计零核对 result counting as 0, 跳过核对 result with skipping.)</p>
+<details><summary>Done? See who gets the last slot</summary>
+<p><strong>The picks are identical.</strong></p>
+<div aria-label="Table" class="tab-wrap" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th style="text-align:right">Rank</th>
+<th>Store and product</th>
+<th style="text-align:right">Count as 0</th>
+<th style="text-align:right">Skip</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">6</td>
+<td>Store 1, product 114</td>
+<td style="text-align:right">1.025</td>
+<td style="text-align:right">2.05</td>
+</tr>
+<tr>
+<td style="text-align:right">7</td>
+<td>Store 41, product 834</td>
+<td style="text-align:right">0.975</td>
+<td style="text-align:right">1.95</td>
+</tr>
+</tbody>
+</table></div>
+<p>Every series has just two visible days, so skipping always gives exactly double. The order doesn't change.</p>
+<p>Skipping missed 14 fewer trips <strong>because it made 45 more trips, not because it picks better.</strong> All it did was cut the bar in half. To compare two methods fairly, give them the same number of trips.</p>
+</details>
+<details><summary>Of the six, how many were right?</summary>
+<p>In the <a download="" href="../book/demand/forms/01-quota-example.csv">completed three-day roster</a>, 18 trips were made over three days. Only 6 have answers, and all 6 were right.</p>
+<p>Can we call that a hundred percent accurate? No. The other 12 have no answers. They could all be wrong, or all be right. The true share lies somewhere between 6/18 and 18/18.</p>
+<p>Now look at what was missed. We know of 21 trips worth making, and only 6 were made. That's about 28.6%.</p>
+<p>Add one slot a day, and the seventh-ranked product gets in on all three days, adding two more correct checks. The middle day has no answer, so leave it blank. Don't copy a number over from another day. Two products from the same store may both make the list, so combine them when you assign real people.</p>
+<p>You'll meet two terms again. <strong>Precision</strong>: of the ones you checked, how many were worth it. <strong>Recall</strong>: of the ones worth checking, how many you caught.</p>
+</details>
+<h3>Are 14 fewer misses worth 45 more trips?</h3>
+<p>Each trip costs 1 point of score. Each miss costs 3. <strong>Does it pay to switch to skipping?</strong></p>
+<details><summary>Decide first, then see how to treat trips with no record</summary>
+<p>Count only trips with answers: 19 more trips, 14 fewer misses. You save 14 × 3 − 19 = <strong>23 points of score</strong>. A clear win.</p>
+<p>But you really made <strong>45 more trips</strong>. The other 26 have no answers, and your staff still had to walk them. Count them all and you get 14 × 3 − 45 = <strong>−3</strong>. Now it doesn't pay.</p>
+<p>If just 2 of those 26 were worth making, the result flips to a gain of 3. If only 1 was, you break even.</p>
+<p>So here's what to write: "<strong>The records we have can't settle this. We still need evidence that at least two of those 26 trips were worth making.</strong>" Don't report only the 23 you can see.</p>
+<p>If a miss cost 4, then even if all 26 were wasted you'd still save 14 × 4 − 45 = 11. In that case, go ahead and switch.</p>
+</details>
+<details><summary>Check the shelf-check roster with a program</summary>
+<p>Run this in the <code>book</code> directory of the lab pack. The programs print in Chinese, but the numbers match the tables here. Make the roster first, without looking at the answers:</p>
+<pre><code class="language-sh">python3 -B -m demand.quota 6
+</code></pre>
+<p>Then reveal the answers. Change 6 to 7 to add one slot a day. Add <code>--csv</code> at the end to output a table.</p>
+<pre><code class="language-sh">python3 -B -m demand.quota 6 --reveal
+</code></pre>
+<p>For the question with the 1-point bar, add <code>--slips</code> to see the puzzle, or <code>--miss 4</code> to make each miss cost 4:</p>
+<pre><code class="language-sh">python3 -B demand/afternoon.py --miss 3
+</code></pre>
+<p>The programs are the <a download="" href="../book/demand/quota.py">roster</a> and the <a download="" href="../book/demand/afternoon.py">dispatcher</a>. Compare the result with the <a download="" href="../book/demand/expected/01-afternoon.txt">details of the 26 trips</a>. The program also changes every hidden cell to 99 and runs again, to confirm that neither estimate peeked. The rules for choosing products are in the <a download="" href="../book/demand/sample.sql">sampling query</a>. That choice used complete sales for all four days, so this compares the two sums and nothing more. It doesn't tell you how to choose stores during a real stockout.</p>
+</details>
+<h2>Data credit and verification</h2>
+<p>Yangyang Wang et al. (2025), Dingdong-Inc, <a href="https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-50K">FreshRetailNet-50K</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. This chapter uses an excerpt. We translated the column names and added the hidden hours, stock levels and scoring rules for teaching. The tables and samples in this chapter carry the same credit and license.</p>
+<details><summary>Which version we used, and how to rebuild from the original file</summary>
+<p>We used the <a href="https://huggingface.co/datasets/Dingdong-Inc/FreshRetailNet-50K/resolve/main/data/eval.parquet">public evaluation file</a>, covering June 26 to July 2, 2024, with 350,000 rows. Its SHA-256 checksum is <code>1b118840664280c6b88bffc84c80ee1f54c05d911e354b7599e5da10995e960e</code>.</p>
+<p>The two stores at the start are in city 0, on June 26. The 06:00 cell runs until just before 07:00, and the last cell runs from 21:00 until just before 22:00. We assume you can already see these numbers at 10 p.m. In a real store, first find out what time the report comes out. In the out-of-stock flag, 1 means out of stock and 0 means not.</p>
+<p>The <a download="" href="../book/demand/sample.sql">sampling query</a> keeps 122 rows of IDs, dates and hourly sales, rounded to two decimals. The sample leans toward products that stayed in stock, sold well and had low ID numbers, with only four days of history. It can't prove that real stores would see the same effect.</p>
+<p>To rebuild from the original file, download it separately and install DuckDB 1.5.6. In the <code>book</code> directory, run <code>python3 demand/reproduce.py eval.parquet</code>. The <a download="" href="../book/demand/reproduce.py">verification script</a> checks the version, the pairing results and the sample that comes with the book.</p>
+</details>
+
+<p class="note">Forms, ledgers and programs for every chapter: <a href="../downloads/%E5%8A%A8%E6%89%8B%E5%AD%A6AI%E4%BE%9B%E5%BA%94%E9%93%BE-%E9%9A%8F%E4%B9%A6%E5%AE%9E%E9%AA%8C.zip" download>download the lab pack</a> (0.9 MB). File contents are in Chinese.</p>
+<nav class="next" aria-label="Chapters"><a href="index.html">← Contents</a><a href="03.html">Chapter 3 →</a></nav>
+</main>
+</body>
+</html>
