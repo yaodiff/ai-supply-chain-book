@@ -5,6 +5,7 @@ from urllib.parse import quote
 from bs4 import BeautifulSoup
 from build import ROOT, embedded_book, source
 from build_en import CSS
+from share import tags
 
 BOOK = '动手学 AI 供应链'
 LABS = {1, 3, 4, 11, 14, 16, 17, 26, 27, 30, 32, 33, 34}
@@ -14,13 +15,14 @@ body{font-family:var(--serif);line-height:1.9}h1{line-height:1.3}
 .list b{font-size:19px}.list strong{font-weight:400}.list li a{padding:11px 0}
 '''
 
-def page(title, body):
+def page(title, body, text, path):
     return f'''<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(title)}</title>
+{tags(title, text, path)}
 <script>if(matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.dataset.theme='dark'</script>
 <style>{source('shell/tokens.css')}{CSS}{ZH}</style>
 </head>
@@ -59,6 +61,11 @@ def lesson(html, key):
         head.insert_after(note)
     return title, doc
 
+def opening(doc):
+    """预览文字取正文开头几段，跳过练习提示。"""
+    text = ' '.join(p.get_text().strip() for p in doc.find_all('p', recursive=False)[:4] if 'lab' not in p.get('class', []))
+    return re.sub(r'\s+', ' ', text)[:110]
+
 def build():
     pages = embedded_book()['pages']
     toc = BeautifulSoup(pages.pop('toc'), 'html.parser')
@@ -70,7 +77,7 @@ def build():
         turn = f'<a href="{order[i-1]}.html">← 上一篇</a>' if i else ''
         turn += '<a href="index.html">目录</a>'
         turn += f'<a href="{order[i+1]}.html">下一篇 →</a>' if i+1 < len(order) else ''
-        (out/f'{key}.html').write_text(page(f'{title} · {BOOK}', f'{doc}\n<nav class="next" aria-label="翻页">{turn}</nav>'), encoding='utf-8')
+        (out/f'{key}.html').write_text(page(f'{title} · {BOOK}', f'{doc}\n<nav class="next" aria-label="翻页">{turn}</nav>', opening(doc), f'read/{key}.html'), encoding='utf-8')
     parts = []
     for part in toc.select('section.part'):
         items = ''.join(f'<li><a href="{b["data-go"]}.html"><b>{b.span.get_text().replace("附 ","附")}</b><strong>{escape(b.get_text()[len(b.span.get_text()):])}</strong></a></li>' for b in part.select('button[data-go]'))
@@ -80,7 +87,7 @@ def build():
 <p><a class="play" href="../try.html">先玩一局：今天订几箱？</a></p>
 <p class="note">这是<strong>文字版</strong>，每章一页，打开快。想在网页上填单、玩 30 天酸奶店和 180 天车场，请到<a href="../index.html">互动版</a>（第一次打开约 0.7 MB）。第一次来，可以<a href="start.html">先看从哪读起</a>。</p>
 {chr(10).join(parts)}'''
-    (out/'index.html').write_text(page(BOOK, body), encoding='utf-8')
+    (out/'index.html').write_text(page(BOOK, body, '34 道经营题，每章从一件小事算起。先自己写个数，再打开答案。', 'read/'), encoding='utf-8')
     print('已生成文字版目录和', len(made), '篇')
 
 if __name__ == '__main__':

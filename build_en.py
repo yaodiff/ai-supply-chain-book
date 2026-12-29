@@ -4,6 +4,7 @@ import re
 from html import escape
 from urllib.parse import quote, unquote, urlsplit
 from build import KIT, ROOT, render_lesson, source
+from share import tags
 
 BOOK = 'Hands-On AI for Supply Chains'
 # 章号、目录里的一句话
@@ -34,13 +35,14 @@ code{padding:2px 4px;background:var(--surface-alt);font:.86em/1.6 var(--font-mon
 @media(max-width:650px){body{font-size:17px}main{padding:22px 18px 48px}.top{gap:4px 14px;padding:4px 18px;font-size:14px}@media(max-width:389px){.top{gap:4px 10px;padding:4px 12px;font-size:12.5px}}h1{font-size:29px}th,td{padding:7px 6px}table{font-size:13px}}
 '''
 
-def page(title, body, home):
+def page(title, body, home, text, path):
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(title)}</title>
+{tags(title, text, path, 'en')}
 <script>if(matchMedia('(prefers-color-scheme:dark)').matches)document.documentElement.dataset.theme='dark'</script>
 <style>{source('shell/tokens.css')}{CSS}</style>
 </head>
@@ -83,7 +85,7 @@ def build():
     for i, (no, (title, doc)) in enumerate(made.items()):
         turn = f'<a href="{order[i-1]}.html">← Chapter {int(order[i-1])}</a>' if i else '<a href="index.html">← Contents</a>'
         turn += f'<a href="{order[i+1]}.html">Chapter {int(order[i+1])} →</a>' if i+1 < len(order) else '<a href="index.html">Back to contents</a>'
-        (ROOT/'en'/f'{no}.html').write_text(page(f'{title} · {BOOK}', f'{doc}\n<p class="note">Forms, ledgers and programs for every chapter: <a href="../downloads/{quote(KIT)}" download>download the lab pack</a> (0.9 MB). File contents are in Chinese.</p>\n<nav class="next" aria-label="Chapters">{turn}</nav>', 'index.html'), encoding='utf-8')
+        (ROOT/'en'/f'{no}.html').write_text(page(f'{title} · {BOOK}', f'{doc}\n<p class="note">Forms, ledgers and programs for every chapter: <a href="../downloads/{quote(KIT)}" download>download the lab pack</a> (0.9 MB). File contents are in Chinese.</p>\n<nav class="next" aria-label="Chapters">{turn}</nav>', 'index.html', dict(CHAPTERS)[no], f'en/{no}.html'), encoding='utf-8')
     items = ''.join(f'<li><a href="{no}.html"><b>{no}</b><strong>{escape(bare(made[no][0]))}</strong><span>{escape(line)}</span></a></li>' for no, line in CHAPTERS)
     body = f'''<h1>{BOOK}</h1>
 <p>You run a small shop. There are 24 bottles of yogurt on the shelf, and anything you order today arrives the morning after tomorrow. How many cases do you order?</p>
@@ -93,7 +95,7 @@ def build():
 <ul class="list">{items}</ul>
 <p class="note">The full book has 34 chapters, three business games and hands-on labs. Those are <a href="../index.html">in Chinese</a> for now. The shops, cars and orders are made up for teaching, except the public sales data credited in Chapter 1. Nothing here is a claim about real profits.</p>
 <p class="note">Original work is under the <a href="../LICENSE">MIT license</a>. The FreshRetailNet-50K data and what is derived from it stay under CC BY 4.0. <a href="https://github.com/yaodiff/ai-supply-chain-book">Source on GitHub</a></p>'''
-    (ROOT/'en'/'index.html').write_text(page(BOOK, body, 'index.html'), encoding='utf-8')
+    (ROOT/'en'/'index.html').write_text(page(BOOK, body, 'index.html', 'Decide first, then check the books and see whether an AI model would have done better. Six chapters and a playable first order in English.', 'en/'), encoding='utf-8')
     print('已生成英文首页和', len(made), '章')
 
 if __name__ == '__main__':
